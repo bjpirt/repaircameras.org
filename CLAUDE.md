@@ -152,6 +152,14 @@ admin/src/
 3. Reference PDFs in frontmatter `relatedFiles` array using `{manufacturer}/{filename}` without extension (e.g., `pentax/pentax-mx-service-manual`)
 4. PDF metadata (title/description) should be embedded in the PDF itself
 
+### Adding a lens page
+
+Lenses mirror cameras under `site/lenses/`, using the same `item.11ty.tsx` layout.
+
+1. Create `site/lenses/{manufacturer}/{model}.md` with `tags: [lenses]`, `manufacturer`, `model` and `relatedArchives` etc.
+2. If the manufacturer is new to lenses, add `site/lenses/{manufacturer}/index.md` with `tags: manufacturers`, `layout: manufacturerIndex.11ty.tsx`, `itemCollection: lenses` and `itemLabel: Lens`
+3. Camera and lens manufacturer indexes share the `manufacturers` collection. Use `manufacturersUnder()` from `lib/manufacturers.ts` to separate them by URL prefix
+
 ### Adding PDF files
 
 1. Place PDF in `site/files/{manufacturer}/` directory with a descriptive kebab-case filename
