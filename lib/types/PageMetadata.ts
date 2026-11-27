@@ -7,7 +7,8 @@ type PageMetadata = {
   url: string;
   data: {
     manufacturer?: string;
-    model?: string;
+    // YAML parses purely numeric models (e.g. `model: 139`) as numbers
+    model?: string | number;
     title?: string;
     relatedArchives?: string[];
   };

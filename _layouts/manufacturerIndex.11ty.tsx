@@ -1,36 +1,43 @@
 import { MainTemplate } from "@components/MainTemplate";
 import PageMetadata, { Page } from "../lib/types/PageMetadata";
+import { modelsForManufacturer } from "../lib/manufacturers";
 
 type ViewProps = {
   content: string;
   manufacturer: string;
-  collections: {
-    cameras: any;
-    all: PageMetadata[];
-  };
+  // Which collection holds this manufacturer's models, so the same layout
+  // serves cameras and lenses
+  itemCollection?: string;
+  itemLabel?: string;
+  collections: Record<string, PageMetadata[]> & { all: PageMetadata[] };
   page: Page;
 };
 
 export function index({
   content,
   manufacturer,
+  itemCollection = "cameras",
+  itemLabel = "Camera",
   collections,
   page,
-  collections: { all: allPages },
 }: ViewProps): JSX.Element {
+  const models = modelsForManufacturer(
+    collections[itemCollection] ?? [],
+    manufacturer,
+  );
+
   return (
-    <MainTemplate title={manufacturer} page={page} allPages={allPages}>
-      <h3>{manufacturer} Camera Models</h3>
+    <MainTemplate title={manufacturer} page={page} allPages={collections.all}>
+      <h3>
+        {manufacturer} {itemLabel} Models
+      </h3>
       {content}
       <ul class="linkList">
-        {collections.cameras
-          .filter((camera) => camera.data.manufacturer === manufacturer)
-          .sort((a, b) => (a.model > b.model ? 1 : b.model > a.model ? -1 : 0))
-          .map((camera) => (
-            <li>
-              <a href={camera.url}>{camera.data.model}</a>
-            </li>
-          ))}
+        {models.map((model) => (
+          <li>
+            <a href={model.url}>{model.data.model}</a>
+          </li>
+        ))}
       </ul>
     </MainTemplate>
   );

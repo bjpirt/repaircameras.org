@@ -4,10 +4,12 @@ import Link from "../lib/types/Link";
 import IaFile from "../lib/types/IaFile";
 import Publication from "../lib/types/Publication";
 import { PublicationLink } from "@components/PublicationLink";
+import { manufacturersUnder, sortManufacturers } from "../lib/manufacturers";
 
 type ViewProps = {
   collections: {
     cameras: PageMetadata[];
+    lenses?: PageMetadata[];
     manufacturers: PageMetadata[];
     all: PageMetadata[];
   };
@@ -26,6 +28,19 @@ export function index({
   ia,
   publications,
 }: ViewProps): JSX.Element {
+  // Camera and lens manufacturers share one collection, told apart by URL
+  const cameraManufacturers = manufacturersUnder(
+    collections.manufacturers,
+    "/cameras/",
+  );
+  const lensManufacturers = sortManufacturers(
+    manufacturersUnder(collections.manufacturers, "/lenses/"),
+  );
+  const lensCount = collections.lenses?.length ?? 0;
+  // A maker of both cameras and lenses counts once
+  const manufacturerCount = new Set(
+    collections.manufacturers.map((man) => man.data.manufacturer),
+  ).size;
   const resourceCount =
     Object.keys(files).length +
     Object.keys(links).length +
@@ -35,9 +50,10 @@ export function index({
       <div id="banner">
         <h2>Helping to keep cameras alive</h2>
         <h2 class="sub">
-          An open archive of {resourceCount} resources for{" "}
-          {collections.cameras.length} cameras from{" "}
-          {collections.manufacturers.length} manufacturers, and growing...
+          An open archive of {resourceCount} resources covering{" "}
+          {collections.cameras.length + lensCount}{" "}
+          {lensCount > 0 ? "cameras and lenses" : "cameras"} from{" "}
+          {manufacturerCount} manufacturers
         </h2>
       </div>
     ) : undefined;
@@ -49,14 +65,31 @@ export function index({
       allPages={collections.all}
       preMain={preMain}
     >
-      <h3>Camera Manufacturers</h3>
+      <h3>
+        <a href="/cameras/">Camera Manufacturers</a>
+      </h3>
       <ul class="linkList">
-        {collections.manufacturers.map((man) => (
+        {cameraManufacturers.map((man) => (
           <li>
             <a href={man.url}>{man.data.manufacturer}</a>
           </li>
         ))}
       </ul>
+
+      {lensManufacturers.length > 0 ? (
+        <>
+          <h3>
+            <a href="/lenses/">Lens Manufacturers</a>
+          </h3>
+          <ul class="linkList">
+            {lensManufacturers.map((man) => (
+              <li>
+                <a href={man.url}>{man.data.manufacturer}</a>
+              </li>
+            ))}
+          </ul>
+        </>
+      ) : undefined}
 
       {Object.keys(publications).length > 0 ? (
         <div class="files publications">
