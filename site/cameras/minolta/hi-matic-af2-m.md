@@ -8,4 +8,5 @@ relatedFiles:
 relatedLinks:
 relatedArchives:
   - minolta-hi-matic-af2-m-spt-article
+  - minolta-various-service-manual
 ---

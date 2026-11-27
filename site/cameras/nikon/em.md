@@ -8,4 +8,5 @@ relatedFiles:
 relatedLinks:
 relatedArchives:
   - nikon-em-spt-article
+  - nikon-em-service-manual
 ---
