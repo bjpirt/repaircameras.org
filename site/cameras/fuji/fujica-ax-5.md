@@ -8,4 +8,5 @@ relatedFiles:
 relatedLinks:
 relatedArchives:
   - spt-journal-spt-fujica-ax5
+  - fuji-fujica-ax-5-repair-manual
 ---

@@ -11,6 +11,7 @@ relatedArchives:
   - nikon-fe-exploded-diagrams
   - nikon-fe-fe2-service-manual
   - nikon-fe-wiring-diagram
+  - nikon-fe-repair-manual
 troubleshooting:
   - symptom: No power when using the power test switch
     cause: The battery holder has broken
