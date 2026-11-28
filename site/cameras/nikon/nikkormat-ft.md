@@ -8,4 +8,5 @@ relatedFiles:
 relatedLinks:
 relatedArchives:
   - nikon-nikkormat-fs-ft-service-manual
+  - 1971-07-spt-service-notes-july-august-1971
 ---

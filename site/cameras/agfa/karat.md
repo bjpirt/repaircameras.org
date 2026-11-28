@@ -8,4 +8,5 @@ relatedFiles:
 relatedLinks:
 relatedArchives:
   - agfa-karat-repair-guide
+  - 1971-03-spt-service-notes-march-april-1971
 ---

@@ -8,4 +8,5 @@ relatedFiles:
 relatedLinks:
 relatedArchives:
   - canon-ef-24mm-f-2-8-parts-list
+  - canon-ef-24mm-f-2-8-service-manual
 ---
