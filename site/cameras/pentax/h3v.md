@@ -8,4 +8,5 @@ relatedFiles:
 relatedLinks:
 relatedArchives:
   - pentax-h3v-national-camera-guide
+  - 1972-05-spt-service-notes-may-june-1972
 ---
