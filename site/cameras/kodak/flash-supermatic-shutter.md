@@ -8,4 +8,5 @@ relatedFiles:
 relatedLinks:
 relatedArchives:
   - kodak-flash-supermatic-shutter-repair-manual
+  - kodak-flash-supermatic-shutter-service-manual
 ---
