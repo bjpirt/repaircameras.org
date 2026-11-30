@@ -8,4 +8,5 @@ relatedFiles:
 relatedLinks:
 relatedArchives:
   - canon-ef-85mm-f-1-2l-parts-list
+  - canon-ef-50mm-f-1-0l-service-manual
 ---

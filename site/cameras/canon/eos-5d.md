@@ -8,4 +8,5 @@ relatedFiles:
 relatedLinks:
 relatedArchives:
   - canon-eos-5d-parts-list
+  - canon-eos-5d-service-manual
 ---

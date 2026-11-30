@@ -8,4 +8,5 @@ relatedFiles:
 relatedLinks:
 relatedArchives:
   - zeiss-ikon-contessa-matic-service-manual
+  - 1970-11-spt-service-notes-november-december-1970
 ---

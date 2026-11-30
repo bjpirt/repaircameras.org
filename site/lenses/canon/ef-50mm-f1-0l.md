@@ -8,4 +8,5 @@ relatedFiles:
 relatedLinks:
 relatedArchives:
   - canon-ef-50mm-f-1-0l-parts-list
+  - canon-ef-50mm-f-1-0l-service-manual
 ---

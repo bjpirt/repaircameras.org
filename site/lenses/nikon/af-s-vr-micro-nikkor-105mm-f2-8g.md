@@ -8,4 +8,5 @@ relatedFiles:
 relatedLinks:
 relatedArchives:
   - nikon-af-s-vr-micro-nikkor-105mm-f-2-8g-repair-manual
+  - nikon-af-s-vr-micro-nikkor-105mm-f-2-8g-parts-list
 ---
