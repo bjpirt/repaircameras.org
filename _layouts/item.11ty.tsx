@@ -5,6 +5,7 @@ import { MainTemplate } from "@components/MainTemplate";
 import PageMetadata, { Page } from "../lib/types/PageMetadata";
 import { ResourceLink } from "@components/ResourceLink";
 import { ProcessedTutorial } from "../lib/types/tutorial";
+import { relatedFilesFor } from "../lib/relatedFiles";
 
 type TroubleshootingEntry = {
   symptom: string;
@@ -44,28 +45,18 @@ const filesSection = (
     <div class="files">
       <h3>Files</h3>
       <div class="fileList">
-        {relatedFiles.map((file) => {
-          if (files[file]) {
-            const url = `/files/${file}.pdf`;
-            return <ResourceLink id={file} url={url} file={files[file]} />;
-          }
-          throw new Error(`File not found: ${file}`);
-        })}
-        {relatedArchives.map((id) => {
-          if (ia[id]) {
-            return (
-              <ResourceLink
-                id={id}
-                url={ia[id].url}
-                file={ia[id]}
-                badge="Internet Archive"
-                size={ia[id].size}
-                newTab={false}
-              />
-            );
-          }
-          throw new Error(`Archived file not found: ${id}`);
-        })}
+        {relatedFilesFor(relatedFiles, files, relatedArchives, ia).map(
+          ({ id, url, file, badge, size, newTab }) => (
+            <ResourceLink
+              id={id}
+              url={url}
+              file={file}
+              badge={badge}
+              size={size}
+              newTab={newTab}
+            />
+          ),
+        )}
       </div>
     </div>
   );
