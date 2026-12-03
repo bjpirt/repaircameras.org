@@ -7,7 +7,6 @@ model: Electro 35
 relatedFiles:
 relatedLinks:
 relatedArchives:
-  - yashica-electro-35-repair-manual
   - yashica-electro-35-national-camera-guide
 ---
 

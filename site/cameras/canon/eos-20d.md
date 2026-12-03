@@ -8,4 +8,5 @@ relatedFiles:
 relatedLinks:
 relatedArchives:
   - canon-eos-20d-parts-list
+  - canon-eos-20d-service-manual
 ---

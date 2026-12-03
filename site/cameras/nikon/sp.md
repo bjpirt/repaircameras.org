@@ -8,4 +8,5 @@ relatedFiles:
 relatedLinks:
 relatedArchives:
   - nikon-sp-service-manual
+  - nikon-f-f36-motor-drive-service-manual
 ---
