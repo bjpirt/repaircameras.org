@@ -28,10 +28,10 @@ export function index({
   ia,
   publications,
 }: ViewProps): JSX.Element {
-  // Camera and lens manufacturers share one collection, told apart by URL
-  const cameraManufacturers = manufacturersUnder(
-    collections.manufacturers,
-    "/cameras/",
+  // Camera and lens manufacturers share one collection, told apart by URL.
+  // Eleventy orders collections by file date, so sort explicitly
+  const cameraManufacturers = sortManufacturers(
+    manufacturersUnder(collections.manufacturers, "/cameras/"),
   );
   const lensManufacturers = sortManufacturers(
     manufacturersUnder(collections.manufacturers, "/lenses/"),
