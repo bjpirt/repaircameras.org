@@ -4,7 +4,6 @@ tags:
   - cameras
 manufacturer: Mamiya
 model: M645 Super
-relatedFiles:
 relatedLinks:
 relatedArchives:
   - mamiya-m645-super-repair-manual

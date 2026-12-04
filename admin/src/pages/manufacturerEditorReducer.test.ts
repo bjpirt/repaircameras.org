@@ -65,7 +65,7 @@ describe("buildAndValidate", () => {
 
   it("requires a free, well-formed address for a new manufacturer", () => {
     const state = apply(createInitialState("cameras", null), { type: "SET_NAME", name: "Nikon" });
-    const taken = { items: new Set<string>(), manufacturers: new Set(["nikon"]) };
+    const taken = { items: new Set<string>(), manufacturers: new Set(["nikon"]), files: new Set<string>() };
 
     expect(buildAndValidate(state, taken)).toEqual({ errors: ['There\'s already a manufacturer at "nikon"'] });
     expect(buildAndValidate({ ...state, slug: "Nikon Corp" }, NOTHING_TAKEN)).toEqual({

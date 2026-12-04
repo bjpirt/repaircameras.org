@@ -4,7 +4,6 @@ tags:
   - cameras
 manufacturer: Canon
 model: E-F
-relatedFiles:
 relatedLinks:
 relatedArchives:
   - canon-e-f-national-camera-service-manual

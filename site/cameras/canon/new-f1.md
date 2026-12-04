@@ -4,7 +4,6 @@ tags:
   - cameras
 manufacturer: Canon
 model: New F1
-relatedFiles:
 relatedLinks:
 relatedArchives:
   - canon-ae-finder-fn-spt-article

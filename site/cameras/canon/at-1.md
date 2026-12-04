@@ -4,7 +4,6 @@ tags:
   - cameras
 manufacturer: Canon
 model: AT-1
-relatedFiles:
 relatedLinks:
 relatedArchives:
   - canon-at-1-service-manual

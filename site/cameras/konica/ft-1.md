@@ -4,7 +4,6 @@ tags:
   - cameras
 manufacturer: Konica
 model: FT-1
-relatedFiles:
 relatedLinks:
 relatedArchives:
   - konica-ft-1-service-manual

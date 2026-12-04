@@ -4,7 +4,6 @@ tags:
   - cameras
 manufacturer: Graflex
 model: Grafmatic 45 Sheet Film Holder
-relatedFiles:
 relatedLinks:
 relatedArchives:
   - graflex-grafmatic-45-sheet-film-holder-service-manual

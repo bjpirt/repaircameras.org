@@ -48,6 +48,7 @@ describe("takenSlugs", () => {
     expect(takenSlugs(testIndex(), "cameras")).toEqual({
       items: new Set(["nikon/fe", "nikon/f55", "pentax/mx"]),
       manufacturers: new Set(["nikon", "pentax"]),
+      files: new Set(),
     });
   });
 

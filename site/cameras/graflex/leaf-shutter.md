@@ -4,7 +4,6 @@ tags:
   - cameras
 manufacturer: Graflex
 model: Leaf Shutter
-relatedFiles:
 relatedLinks:
 relatedArchives:
   - graflex-leaf-shutter-service-manual

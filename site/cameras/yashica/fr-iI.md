@@ -4,7 +4,6 @@ tags:
   - cameras
 manufacturer: Yashica
 model: FR II
-relatedFiles:
 relatedLinks:
 relatedArchives:
   - yashica-fr-ii-exploded-diagram

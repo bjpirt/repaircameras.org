@@ -4,7 +4,6 @@ tags:
   - cameras
 manufacturer: Kodak
 model: Retina Reflex
-relatedFiles:
 relatedLinks:
 relatedArchives:
   - kodak-retina-reflex-service-manual

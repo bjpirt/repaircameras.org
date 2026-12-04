@@ -4,7 +4,6 @@ tags:
   - cameras
 manufacturer: Yashica
 model: 300 Auto Focus
-relatedFiles:
 relatedLinks:
 relatedArchives:
   - yashica-300-auto-focus-repair-manual

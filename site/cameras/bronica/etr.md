@@ -4,7 +4,6 @@ tags:
   - cameras
 manufacturer: Bronica
 model: ETR
-relatedFiles:
 relatedLinks:
 relatedArchives:
   - bronica-etr-accessories-parts-list

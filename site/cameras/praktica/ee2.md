@@ -4,7 +4,6 @@ tags:
   - cameras
 manufacturer: Praktica
 model: EE2
-relatedFiles:
 relatedLinks:
 relatedArchives:
   - praktica-ee2-article-german

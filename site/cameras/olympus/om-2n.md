@@ -4,7 +4,6 @@ tags:
   - cameras
 manufacturer: Olympus
 model: OM-2n
-relatedFiles:
 relatedLinks:
 relatedArchives:
   - olympus-om-2n-electronic-troubleshooting-guide

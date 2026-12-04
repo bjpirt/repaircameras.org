@@ -4,7 +4,6 @@ tags:
   - cameras
 manufacturer: Minolta
 model: Hi-Matic E
-relatedFiles:
 relatedLinks:
 relatedArchives:
   - minolta-hi-matic-e-national-camera-guide

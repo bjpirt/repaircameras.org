@@ -4,7 +4,6 @@ tags:
   - cameras
 manufacturer: Fuji
 model: Fujica AX-1
-relatedFiles:
 relatedLinks:
 relatedArchives:
   - fuji-fujica-ax-1-repair-manual

@@ -4,7 +4,6 @@ tags:
   - cameras
 manufacturer: Nikon
 model: FM2 / FM2n
-relatedFiles:
 relatedLinks:
 relatedArchives:
   - nikon-fm2-repair-manual

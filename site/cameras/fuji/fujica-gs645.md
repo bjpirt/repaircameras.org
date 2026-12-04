@@ -4,7 +4,6 @@ tags:
   - cameras
 manufacturer: Fuji
 model: Fujica GS645
-relatedFiles:
 relatedLinks:
 relatedArchives:
   - fuji-fujica-gs645-service-manual

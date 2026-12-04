@@ -4,7 +4,6 @@ tags:
   - lenses
 manufacturer: Canon
 model: EF 28mm f/2.8
-relatedFiles:
 relatedLinks:
 relatedArchives:
   - canon-ef-28mm-f-2-8-parts-list

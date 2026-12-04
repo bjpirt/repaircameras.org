@@ -9,3 +9,8 @@ export const LinkEntrySchema = z.object({
 });
 
 export type LinkEntry = z.infer<typeof LinkEntrySchema>;
+
+// Writes a link as site/_data/links/{id}.json
+export function serializeLinkEntry({ title, url, description }: LinkEntry): string {
+  return JSON.stringify({ title, url, description }, null, 2) + "\n";
+}

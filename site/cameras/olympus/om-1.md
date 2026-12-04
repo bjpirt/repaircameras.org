@@ -4,7 +4,6 @@ tags:
   - cameras
 manufacturer: Olympus
 model: OM-1
-relatedFiles:
 relatedLinks:
 relatedArchives:
   - olympus-om-1-repair-manual

@@ -21,11 +21,11 @@ export default function AliasesEditor({ aliases, onAdd, onRemove }: Props) {
       {aliases.length > 0 && (
         <div className="link-chips">
           {aliases.map((alias) => (
-            <span key={alias} className="pdf-chip">
+            <span key={alias} className="chip">
               {alias}
               <button
                 type="button"
-                className="pdf-chip-remove"
+                className="chip-remove"
                 onClick={() => onRemove(alias)}
                 aria-label={`Remove ${alias}`}
               >

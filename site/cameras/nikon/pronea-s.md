@@ -4,7 +4,6 @@ tags:
   - cameras
 manufacturer: Nikon
 model: Pronea S
-relatedFiles:
 relatedLinks:
 relatedArchives:
   - nikon-pronea-s-parts-list

@@ -4,7 +4,6 @@ tags:
   - cameras
 manufacturer: Canon
 model: Sureshot Supreme
-relatedFiles:
 relatedLinks:
 relatedArchives:
   - canon-sureshot-supreme-service-manual

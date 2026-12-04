@@ -4,7 +4,6 @@ tags:
   - cameras
 manufacturer: Pentax
 model: ES
-relatedFiles:
 relatedLinks:
 relatedArchives:
   - pentax-es-ccm-article

@@ -4,7 +4,6 @@ tags:
   - cameras
 manufacturer: Yashica
 model: Electro 35
-relatedFiles:
 relatedLinks:
 relatedArchives:
   - yashica-electro-35-national-camera-guide

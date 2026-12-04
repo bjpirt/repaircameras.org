@@ -4,7 +4,6 @@ tags:
   - cameras
 manufacturer: Chinon
 model: CP-7m
-relatedFiles:
 relatedLinks:
 relatedArchives:
   - chinon-cp-7m-service-manual

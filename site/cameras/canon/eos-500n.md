@@ -4,7 +4,6 @@ tags:
   - cameras
 manufacturer: Canon
 model: EOS 500N
-relatedFiles:
 relatedLinks:
 relatedArchives:
   - canon-eos-500n-service-manual

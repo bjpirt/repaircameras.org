@@ -4,7 +4,6 @@ tags:
   - cameras
 manufacturer: Nikon
 model: FE
-relatedFiles:
 relatedLinks:
   - nikon-fe-richard-haw
 relatedArchives:

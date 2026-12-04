@@ -4,7 +4,6 @@ tags:
   - cameras
 manufacturer: Nikon
 model: FM
-relatedFiles:
 relatedLinks:
 relatedArchives:
   - nikon-fm-repair-manual

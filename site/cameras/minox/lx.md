@@ -4,7 +4,6 @@ tags:
   - cameras
 manufacturer: Minox
 model: LX
-relatedFiles:
 relatedLinks:
 relatedArchives:
   - minox-lx-service-manual

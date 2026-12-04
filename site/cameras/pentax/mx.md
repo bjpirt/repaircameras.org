@@ -4,7 +4,6 @@ tags:
   - cameras
 manufacturer: Pentax
 model: MX
-relatedFiles:
 relatedLinks:
 relatedArchives:
   - pentax-mx-service-manual

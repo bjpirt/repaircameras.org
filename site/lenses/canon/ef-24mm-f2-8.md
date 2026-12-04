@@ -4,7 +4,6 @@ tags:
   - lenses
 manufacturer: Canon
 model: EF 24mm f/2.8
-relatedFiles:
 relatedLinks:
 relatedArchives:
   - canon-ef-24mm-f-2-8-parts-list

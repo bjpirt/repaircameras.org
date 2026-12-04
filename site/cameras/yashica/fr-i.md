@@ -4,7 +4,6 @@ tags:
   - cameras
 manufacturer: Yashica
 model: FR I
-relatedFiles:
 relatedLinks:
 relatedArchives:
   - yashica-fr-i-exploded-diagram

@@ -4,7 +4,6 @@ tags:
   - cameras
 manufacturer: Agfa
 model: Optima 1
-relatedFiles:
 relatedLinks:
 relatedArchives:
   - agfa-optima-1-repair-manual-german

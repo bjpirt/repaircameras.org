@@ -4,7 +4,6 @@ tags:
   - cameras
 manufacturer: Pentax
 model: LX
-relatedFiles:
 relatedLinks:
 relatedArchives:
   - pentax-lx-service-manual

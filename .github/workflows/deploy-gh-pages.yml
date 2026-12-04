@@ -30,9 +30,6 @@ jobs:
       - name: Update OS package list
         run: sudo apt update
 
-      - name: Install OS packages
-        run: sudo apt install imagemagick ghostscript
-
       - name: Install dependencies
         run: |
           npm ci
@@ -44,7 +41,7 @@ jobs:
           VITE_GITHUB_CLIENT_ID: ${{ secrets.VITE_GITHUB_CLIENT_ID }}
 
       - name: Check file links
-        run: node bin/check-links.js
+        run: npx tsx bin/check-links.ts
 
       - name: Build site
         run: npm run build

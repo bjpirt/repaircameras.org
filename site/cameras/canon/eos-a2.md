@@ -4,7 +4,6 @@ tags:
   - cameras
 manufacturer: Canon
 model: EOS A2
-relatedFiles:
 relatedLinks:
 relatedArchives:
   - canon-eos-a2-parts-list

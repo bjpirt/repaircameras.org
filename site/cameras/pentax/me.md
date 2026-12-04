@@ -4,7 +4,6 @@ tags:
   - cameras
 manufacturer: Pentax
 model: ME
-relatedFiles:
 relatedLinks:
 relatedArchives:
   - pentax-me-service-manual

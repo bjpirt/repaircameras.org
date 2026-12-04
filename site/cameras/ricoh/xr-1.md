@@ -4,7 +4,6 @@ tags:
   - cameras
 manufacturer: Ricoh
 model: XR-1
-relatedFiles:
 relatedLinks:
 relatedArchives:
   - ricoh-xr-1-repair-manual

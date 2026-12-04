@@ -4,7 +4,6 @@ tags:
   - cameras
 manufacturer: Mamiya
 model: Seiko Shutter
-relatedFiles:
 relatedLinks:
 relatedArchives:
   - mamiya-seiko-shutter-service-manual

@@ -4,7 +4,6 @@ tags:
   - cameras
 manufacturer: Contax
 model: RX
-relatedFiles:
 relatedLinks:
 relatedArchives:
   - contax-rx-service-manual

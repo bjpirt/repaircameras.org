@@ -14,7 +14,6 @@ type ViewProps = {
     all: PageMetadata[];
   };
   page: Page;
-  files: Record<string, File>;
   links: Record<string, Link>;
   ia: Record<string, IaFile>;
   publications: Record<string, Publication>;
@@ -23,7 +22,6 @@ type ViewProps = {
 export function index({
   collections,
   page,
-  files,
   links,
   ia,
   publications,
@@ -42,7 +40,6 @@ export function index({
     collections.manufacturers.map((man) => man.data.manufacturer),
   ).size;
   const resourceCount =
-    Object.keys(files).length +
     Object.keys(links).length +
     Object.keys(ia).length;
   const preMain =

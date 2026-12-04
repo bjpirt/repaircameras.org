@@ -4,7 +4,6 @@ tags:
   - cameras
 manufacturer: Olympus
 model: OM-4
-relatedFiles:
 relatedLinks:
 relatedArchives:
   - olympus-om-4-service-manual

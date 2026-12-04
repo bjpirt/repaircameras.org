@@ -4,7 +4,6 @@ tags:
   - cameras
 manufacturer: Contax
 model: Aria
-relatedFiles:
 relatedLinks:
 relatedArchives:
   - contax-aria-exploded-diagrams

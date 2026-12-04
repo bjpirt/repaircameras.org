@@ -4,7 +4,6 @@ tags:
   - cameras
 manufacturer: Graflex
 model: Super Graphic
-relatedFiles:
 relatedLinks:
 relatedArchives:
   - graflex-speed-graphic-45-service-manual

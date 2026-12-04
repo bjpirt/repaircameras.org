@@ -4,7 +4,6 @@ tags:
   - cameras
 manufacturer: Mamiya
 model: ZE
-relatedFiles:
 relatedLinks:
 relatedArchives:
   - mamiya-ze-service-manual

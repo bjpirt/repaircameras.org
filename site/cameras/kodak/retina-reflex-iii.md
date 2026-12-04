@@ -4,7 +4,6 @@ tags:
   - cameras
 manufacturer: Kodak
 model: Retina Reflex III
-relatedFiles:
 relatedLinks:
 relatedArchives:
   - kodak-retina-reflex-iii-service-manual

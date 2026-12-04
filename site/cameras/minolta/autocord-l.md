@@ -4,7 +4,6 @@ tags:
   - cameras
 manufacturer: Minolta
 model: Autocord L
-relatedFiles:
 relatedLinks:
 relatedArchives:
   - minolta-autocord-l-exploded-diagram

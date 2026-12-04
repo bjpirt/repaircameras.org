@@ -4,7 +4,6 @@ tags:
   - cameras
 manufacturer: Praktica
 model: IV
-relatedFiles:
 relatedLinks:
 relatedArchives:
   - praktica-iv-exploded-diagram

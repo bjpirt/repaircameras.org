@@ -4,7 +4,6 @@ tags:
   - cameras
 manufacturer: Canon
 model: Canonet
-relatedFiles:
 relatedLinks:
 relatedArchives:
   - canon-canonet-service-manual

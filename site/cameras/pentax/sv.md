@@ -4,7 +4,6 @@ tags:
   - cameras
 manufacturer: Pentax
 model: SV
-relatedFiles:
 relatedLinks:
 relatedArchives:
   - pentax-sv-exploded-diagram

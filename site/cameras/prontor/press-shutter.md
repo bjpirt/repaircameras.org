@@ -4,7 +4,6 @@ tags:
   - cameras
 manufacturer: Prontor
 model: Press Shutter
-relatedFiles:
 relatedLinks:
 relatedArchives:
   - prontor-press-shutter-repair-manual

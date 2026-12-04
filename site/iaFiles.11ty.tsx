@@ -1,4 +1,5 @@
 import { MainTemplate } from "@components/MainTemplate";
+import { EditPageLink } from "@components/EditPageLink";
 import PageMetadata, { Page } from "../lib/types/PageMetadata";
 import IaFile from "../lib/types/IaFile";
 import { formatFileSize } from "../lib/formatSize";
@@ -65,7 +66,10 @@ export function iaFiles({
       pageScripts={<script src="/static/js/ia-embed.js" defer></script>}
     >
       <div id="content">
-        <h2>{iaFile.title}</h2>
+        <div class="page-title-row">
+          <h2>{iaFile.title}</h2>
+          <EditPageLink page={page} />
+        </div>
         {iaFile.description ? <p>{iaFile.description}</p> : undefined}
 
         {readerFacade(iaFile)}

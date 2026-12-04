@@ -4,7 +4,6 @@ tags:
   - cameras
 manufacturer: Kodak
 model: Retina IIc
-relatedFiles:
 relatedLinks:
 relatedArchives:
   - kodak-retina-iic-iiic-iiic-parts-list

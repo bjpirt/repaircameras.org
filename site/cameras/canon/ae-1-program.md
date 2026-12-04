@@ -4,7 +4,6 @@ tags:
   - cameras
 manufacturer: Canon
 model: AE-1 Program
-relatedFiles:
 relatedLinks:
 relatedArchives:
   - canon-ae-1-program-article

@@ -58,7 +58,6 @@ describe("itemEditorReducer", () => {
         model: "F55",
         body: "An SLR.",
         aliases: ["N55"],
-        relatedFiles: [],
         relatedLinks: ["video"],
         relatedArchives: ["manual"],
         troubleshooting: [],
@@ -246,7 +245,7 @@ describe("buildAndValidate", () => {
     });
 
     it("can't take the address of an existing page", () => {
-      const taken = { items: new Set(["canon/ef-50mm-f1-8"]), manufacturers: new Set(["canon"]) };
+      const taken = { items: new Set(["canon/ef-50mm-f1-8"]), manufacturers: new Set(["canon"]), files: new Set<string>() };
       expect(errorsOf(ready, taken)).toContain('There\'s already a page at "canon/ef-50mm-f1-8"');
     });
 
@@ -261,10 +260,160 @@ describe("buildAndValidate", () => {
     });
 
     it("won't create a manufacturer that already exists", () => {
-      const taken = { items: new Set<string>(), manufacturers: new Set(["canon"]) };
+      const taken = { items: new Set<string>(), manufacturers: new Set(["canon"]), files: new Set<string>() };
       expect(errorsOf({ ...ready, isNewManufacturer: true }, taken)).toContain(
         'There\'s already a manufacturer at "canon"; choose it from the list',
       );
+    });
+  });
+});
+
+describe("files on the page", () => {
+  const archived = { identifier: "repaircameras-nikon-fe-manual", file: "nikon-fe-manual.pdf", title: "Nikon FE Manual", size: 99 };
+
+  it("attaches and detaches existing files", () => {
+    let state = apply(existingPage(), { type: "ADD_RELATED_ARCHIVE", fileId: "a" }, { type: "ADD_RELATED_ARCHIVE", fileId: "a" });
+    expect(state.relatedArchives).toEqual(["a"]);
+    state = apply(state, { type: "REMOVE_RELATED_ARCHIVE", fileId: "a" });
+    expect(state.relatedArchives).toEqual([]);
+  });
+
+  it("fills in a new file from its Internet Archive lookup", () => {
+    const state = apply(
+      existingPage(),
+      { type: "ADD_NEW_FILE", source: "archive" },
+      { type: "UPDATE_NEW_FILE", index: 0, field: "archiveInput", value: "https://archive.org/details/x" },
+      { type: "LOOKUP_START", index: 0 },
+      { type: "LOOKUP_FOUND", index: 0, entry: { ...archived, description: "Full manual" }, suggestedId: "nikon-fe-manual" },
+    );
+    expect(state.newFiles[0]).toMatchObject({
+      lookup: "found",
+      id: "nikon-fe-manual",
+      title: "Nikon FE Manual",
+      description: "Full manual",
+    });
+  });
+
+  it("needs looking up again when the link changes", () => {
+    const state = apply(
+      existingPage(),
+      { type: "ADD_NEW_FILE", source: "archive" },
+      { type: "LOOKUP_FOUND", index: 0, entry: archived, suggestedId: "nikon-fe-manual" },
+      { type: "UPDATE_NEW_FILE", index: 0, field: "archiveInput", value: "https://archive.org/details/other" },
+    );
+    expect(state.newFiles[0]).toMatchObject({ lookup: "idle", found: null });
+  });
+
+  it("keeps an id the contributor typed when the lookup finishes", () => {
+    const state = apply(
+      existingPage(),
+      { type: "ADD_NEW_FILE", source: "archive" },
+      { type: "UPDATE_NEW_FILE", index: 0, field: "id", value: "my-id" },
+      { type: "LOOKUP_FOUND", index: 0, entry: archived, suggestedId: "nikon-fe-manual" },
+    );
+    expect(state.newFiles[0].id).toBe("my-id");
+  });
+
+  it("suggests a shared file's id from its title", () => {
+    const state = apply(
+      existingPage(),
+      { type: "ADD_NEW_FILE", source: "shared" },
+      { type: "UPDATE_NEW_FILE", index: 0, field: "title", value: "Nikon FE Repair Guide" },
+    );
+    expect(state.newFiles[0].id).toBe("nikon-fe-repair-guide");
+  });
+
+  it("records a failed lookup", () => {
+    const state = apply(
+      existingPage(),
+      { type: "ADD_NEW_FILE", source: "archive" },
+      { type: "LOOKUP_FAILED", index: 0, error: "No such item" },
+    );
+    expect(state.newFiles[0]).toMatchObject({ lookup: "failed", lookupError: "No such item" });
+  });
+
+  it("lists a file the site already has instead of adding it again", () => {
+    const state = apply(existingPage(), { type: "ADD_NEW_FILE", source: "archive" }, { type: "USE_EXISTING_FILE", index: 0, fileId: "known" });
+    expect(state.newFiles).toEqual([]);
+    expect(state.relatedArchives).toEqual(["known"]);
+  });
+
+  describe("validation", () => {
+    const withFiles = (...actions: ItemEditorAction[]) => apply(existingPage(), ...actions);
+
+    it("creates an archived file's entry and lists it on the page", () => {
+      const result = validOrThrow(
+        withFiles(
+          { type: "ADD_NEW_FILE", source: "archive" },
+          { type: "LOOKUP_FOUND", index: 0, entry: archived, suggestedId: "nikon-fe-manual" },
+          { type: "SET_NEW_FILE_THUMBNAIL", index: 0, blob: thumbnail, preview: "blob:x" },
+        ),
+      );
+      expect(result.page.relatedArchives).toEqual(["nikon-fe-manual"]);
+      expect(result.newFiles).toEqual([{ id: "nikon-fe-manual", entry: archived, thumbnail }]);
+      expect(result.notes).toEqual([]);
+    });
+
+    it("creates a shared file's entry waiting for upload, with a note for the reviewer", () => {
+      const result = validOrThrow(
+        withFiles(
+          { type: "ADD_NEW_FILE", source: "shared" },
+          { type: "UPDATE_NEW_FILE", index: 0, field: "sharedUrl", value: "https://drive.example.com/fe.pdf" },
+          { type: "UPDATE_NEW_FILE", index: 0, field: "title", value: "Nikon FE Repair Guide" },
+        ),
+      );
+      expect(result.newFiles).toEqual([
+        {
+          id: "nikon-fe-repair-guide",
+          entry: { identifier: "", file: "", title: "Nikon FE Repair Guide", description: undefined },
+          thumbnail: null,
+        },
+      ]);
+      expect(result.notes).toEqual([
+        'Upload "Nikon FE Repair Guide" from https://drive.example.com/fe.pdf to the Internet Archive, ' +
+          'then fill in "identifier" and "file" in site/_data/ia/nikon-fe-repair-guide.json.',
+      ]);
+    });
+
+    it("explains what a new file is missing", () => {
+      expect(
+        errorsOf(withFiles({ type: "ADD_NEW_FILE", source: "archive" }, { type: "ADD_NEW_FILE", source: "shared" })),
+      ).toEqual([
+        "New file 1: look up its Internet Archive link first",
+        "New file 1: title is required",
+        "New file 1: id must be lowercase letters, numbers, dots, hyphens or underscores",
+        "New file 2: the shared link must be a full web address",
+        "New file 2: title is required",
+        "New file 2: id must be lowercase letters, numbers, dots, hyphens or underscores",
+      ]);
+    });
+
+    it("won't reuse the id of an existing or another new file", () => {
+      const state = withFiles(
+        { type: "ADD_NEW_FILE", source: "shared" },
+        { type: "UPDATE_NEW_FILE", index: 0, field: "title", value: "Known File" },
+        { type: "UPDATE_NEW_FILE", index: 0, field: "sharedUrl", value: "https://x.com/a" },
+        { type: "ADD_NEW_FILE", source: "shared" },
+        { type: "UPDATE_NEW_FILE", index: 1, field: "title", value: "Twin" },
+        { type: "UPDATE_NEW_FILE", index: 1, field: "sharedUrl", value: "https://x.com/b" },
+        { type: "ADD_NEW_FILE", source: "shared" },
+        { type: "UPDATE_NEW_FILE", index: 2, field: "title", value: "Twin" },
+        { type: "UPDATE_NEW_FILE", index: 2, field: "sharedUrl", value: "https://x.com/c" },
+      );
+      const taken = { ...NOTHING_TAKEN, files: new Set(["known-file"]) };
+      expect(errorsOf(state, taken)).toEqual([
+        'New file 1: there\'s already a file called "known-file"; attach it from the list instead',
+        'New file 3: another new file is also called "twin"',
+      ]);
+    });
+  });
+
+  it("SAVE_SUCCESS keeps new files listed and clears the forms", () => {
+    const state = apply(existingPage(), { type: "ADD_NEW_FILE", source: "shared" });
+    const saved = { ...validOrThrow(existingPage()).page, relatedArchives: ["new-file"] };
+    expect(itemEditorReducer(state, { type: "SAVE_SUCCESS", saved })).toMatchObject({
+      relatedArchives: ["new-file"],
+      newFiles: [],
     });
   });
 });

@@ -4,7 +4,6 @@ tags:
   - cameras
 manufacturer: Graflex
 model: 1000 Shutter
-relatedFiles:
 relatedLinks:
 relatedArchives:
   - graflex-1000-shutter-service-manual

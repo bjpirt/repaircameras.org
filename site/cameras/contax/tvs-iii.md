@@ -4,7 +4,6 @@ tags:
   - cameras
 manufacturer: Contax
 model: TVS III
-relatedFiles:
 relatedLinks:
 relatedArchives:
   - contax-tvs-iii-repair-manual

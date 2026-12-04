@@ -4,7 +4,6 @@ tags:
   - cameras
 manufacturer: Graflex
 model: Graphic 35
-relatedFiles:
 relatedLinks:
 relatedArchives:
   - graflex-graphic-35-service-manual

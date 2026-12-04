@@ -1,4 +1,3 @@
-import File from "../lib/types/File";
 import Link from "../lib/types/Link";
 import IaFile from "../lib/types/IaFile";
 import { MainTemplate } from "@components/MainTemplate";
@@ -19,10 +18,8 @@ type ViewProps = {
   title: string;
   manufacturer: string;
   model: string;
-  files: Record<string, File>;
   links: Record<string, Link>;
   ia: Record<string, IaFile>;
-  relatedFiles: string[];
   relatedLinks: string[];
   relatedArchives?: string[];
   aliases?: string[];
@@ -33,29 +30,20 @@ type ViewProps = {
   };
 };
 
-// Locally hosted PDFs and Internet Archive files share one section — where a
-// file is hosted isn't something the reader should have to care about.
-const filesSection = (
-  relatedFiles: string[],
-  files: Record<string, File>,
-  relatedArchives: string[],
-  ia: Record<string, IaFile>,
-) => {
+const filesSection = (relatedArchives: string[], ia: Record<string, IaFile>) => {
   return (
     <div class="files">
       <h3>Files</h3>
       <div class="fileList">
-        {relatedFilesFor(relatedFiles, files, relatedArchives, ia).map(
-          ({ url, file, badge, size, newTab }) => (
-            <ResourceLink
-              url={url}
-              file={file}
-              badge={badge}
-              size={size}
-              newTab={newTab}
-            />
-          ),
-        )}
+        {relatedFilesFor(relatedArchives, ia).map((file) => (
+          <ResourceLink
+            url={file.url}
+            file={file}
+            badge="Internet Archive"
+            size={file.size}
+            newTab={false}
+          />
+        ))}
       </div>
     </div>
   );
@@ -113,8 +101,6 @@ export function item({
   title,
   manufacturer,
   model,
-  relatedFiles,
-  files,
   links,
   ia,
   relatedLinks,
@@ -141,14 +127,7 @@ export function item({
           : undefined}
       </div>
 
-      {relatedFiles?.length > 0 || relatedArchives?.length > 0
-        ? filesSection(
-            relatedFiles ?? [],
-            files,
-            relatedArchives ?? [],
-            ia,
-          )
-        : undefined}
+      {relatedArchives?.length > 0 ? filesSection(relatedArchives, ia) : undefined}
 
       {relatedLinks?.length > 0 ? linksSection(relatedLinks, links) : undefined}
     </MainTemplate>

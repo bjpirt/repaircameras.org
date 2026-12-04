@@ -4,7 +4,6 @@ tags:
   - cameras
 manufacturer: Agfa
 model: Ambiflex
-relatedFiles:
 relatedLinks:
 relatedArchives:
   - agfa-ambiflex-parts-list

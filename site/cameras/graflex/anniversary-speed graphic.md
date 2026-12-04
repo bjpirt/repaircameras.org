@@ -4,7 +4,6 @@ tags:
   - cameras
 manufacturer: Graflex
 model: Anniversary Speed Graphic
-relatedFiles:
 relatedLinks:
 relatedArchives:
   - graflex-anniversary-speed-graphic-service-manual

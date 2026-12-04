@@ -4,7 +4,6 @@ tags:
   - cameras
 manufacturer: Contax
 model: RTS III
-relatedFiles:
 relatedLinks:
 relatedArchives:
   - contax-rts-iii-exploded-diagrams

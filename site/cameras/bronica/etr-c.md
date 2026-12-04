@@ -4,7 +4,6 @@ tags:
   - cameras
 manufacturer: Bronica
 model: ETR-C
-relatedFiles:
 relatedLinks:
 relatedArchives:
   - bronica-etr-c-service-manual

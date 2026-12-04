@@ -4,7 +4,6 @@ tags:
   - cameras
 manufacturer: Fuji
 model: Fujica ST-705
-relatedFiles:
 relatedLinks:
 relatedArchives:
   - fuji-fujica-st-705-repair-manual

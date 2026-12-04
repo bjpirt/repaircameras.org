@@ -4,7 +4,6 @@ tags:
   - cameras
 manufacturer: Fuji
 model: Fujica AX-3
-relatedFiles:
 relatedLinks:
 relatedArchives:
   - fuji-fujica-ax-3-repair-manual

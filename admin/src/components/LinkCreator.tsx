@@ -1,5 +1,5 @@
-import { useRef, useCallback } from "react";
 import type { NewLinkFormState } from "../pages/itemEditorReducer";
+import ThumbnailInput from "./ThumbnailInput";
 import "./LinkCreator.css";
 
 interface LinkCreatorProps {
@@ -37,39 +37,12 @@ export default function LinkCreator({
   onSetThumbnail,
   onRemove,
 }: LinkCreatorProps) {
-  const fileInputRef = useRef<HTMLInputElement>(null);
   const youTubeId = extractYouTubeId(link.url);
 
   const handleUrlChange = (url: string) => {
     onUpdate(index, "url", url);
     if (!link.id) {
       onUpdate(index, "id", suggestLinkId(url));
-    }
-  };
-
-  const handlePaste = useCallback(
-    (e: React.ClipboardEvent) => {
-      const items = e.clipboardData.items;
-      for (const item of items) {
-        if (item.type.startsWith("image/")) {
-          e.preventDefault();
-          const blob = item.getAsFile();
-          if (blob) {
-            const preview = URL.createObjectURL(blob);
-            onSetThumbnail(index, blob, preview);
-          }
-          return;
-        }
-      }
-    },
-    [index, onSetThumbnail],
-  );
-
-  const handleFileSelect = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (file) {
-      const preview = URL.createObjectURL(file);
-      onSetThumbnail(index, file, preview);
     }
   };
 
@@ -121,40 +94,24 @@ export default function LinkCreator({
           />
         </label>
 
-        <div className="link-creator-thumbnail">
-          <label>Thumbnail</label>
-          {youTubeId && !link.thumbnailPreview && (
-            <p className="thumbnail-hint">
-              <a
-                href={`https://img.youtube.com/vi/${youTubeId}/maxresdefault.jpg`}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Open YouTube thumbnail
-              </a>
-              {" "}— then right-click → Copy Image, and paste below
-            </p>
-          )}
-
-          <div
-            className="thumbnail-paste-zone"
-            onPaste={handlePaste}
-            tabIndex={0}
-          >
-            {link.thumbnailPreview ? (
-              <img src={link.thumbnailPreview} alt="Thumbnail preview" />
-            ) : (
-              <span>Paste image here or click to upload</span>
-            )}
-            <input
-              ref={fileInputRef}
-              type="file"
-              accept="image/*"
-              onChange={handleFileSelect}
-              className="thumbnail-file-input"
-            />
-          </div>
-        </div>
+        <ThumbnailInput
+          preview={link.thumbnailPreview}
+          onChange={(blob, preview) => onSetThumbnail(index, blob, preview)}
+          hint={
+            youTubeId && !link.thumbnailPreview ? (
+              <>
+                <a
+                  href={`https://img.youtube.com/vi/${youTubeId}/maxresdefault.jpg`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Open YouTube thumbnail
+                </a>{" "}
+                — then right-click → Copy Image, and paste below
+              </>
+            ) : undefined
+          }
+        />
       </div>
     </div>
   );

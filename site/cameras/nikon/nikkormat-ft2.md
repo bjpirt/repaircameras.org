@@ -4,7 +4,6 @@ tags:
   - cameras
 manufacturer: Nikon
 model: Nikkormat FT2
-relatedFiles:
 relatedLinks:
 relatedArchives:
   - nikon-nikkormat-ft2-service

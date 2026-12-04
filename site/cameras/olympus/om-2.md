@@ -4,7 +4,6 @@ tags:
   - cameras
 manufacturer: Olympus
 model: OM-2
-relatedFiles:
 relatedLinks:
 relatedArchives:
   - olympus-om-2-spt-article

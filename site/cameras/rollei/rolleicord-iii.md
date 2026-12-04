@@ -4,7 +4,6 @@ tags:
   - cameras
 manufacturer: Rollei
 model: Rolleicord III
-relatedFiles:
 relatedLinks:
 relatedArchives:
   - rollei-rolleicord-iii-exploded-diagram

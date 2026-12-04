@@ -4,7 +4,6 @@ tags:
   - cameras
 manufacturer: Agfa
 model: Colorflex
-relatedFiles:
 relatedLinks:
 relatedArchives:
   - agfa-colorflex-parts-list

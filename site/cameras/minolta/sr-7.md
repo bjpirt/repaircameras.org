@@ -4,7 +4,6 @@ tags:
   - cameras
 manufacturer: Minolta
 model: SR-7
-relatedFiles:
 relatedLinks:
 relatedArchives:
   - minolta-sr-1-sr-7-parts-list

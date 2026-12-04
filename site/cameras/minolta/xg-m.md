@@ -4,7 +4,6 @@ tags:
   - cameras
 manufacturer: Minolta
 model: XG-M
-relatedFiles:
 relatedLinks:
 relatedArchives:
   - minolta-xg-m-spt-article

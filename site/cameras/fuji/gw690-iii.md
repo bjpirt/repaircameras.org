@@ -4,7 +4,6 @@ tags:
   - cameras
 manufacturer: Fuji
 model: GW690-III
-relatedFiles:
 relatedLinks:
 relatedArchives:
   - fuji-gw690-iii-service-manual

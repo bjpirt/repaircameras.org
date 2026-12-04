@@ -3,7 +3,7 @@ import { render, screen } from "@testing-library/react";
 import { createMemoryRouter, RouterProvider } from "react-router";
 import { appRoutes } from "./App";
 import { testIndex } from "./test-utils";
-import { fetchItemPage, fetchManufacturerPage, listPdfFiles } from "./services/github-content";
+import { fetchIaEntry, fetchItemPage, fetchManufacturerPage } from "./services/github-content";
 
 vi.mock("./hooks/useAuth", () => ({
   useAuth: () => ({
@@ -22,7 +22,7 @@ vi.mock("./services/github-content", async (importOriginal) => ({
   ...(await importOriginal<typeof import("./services/github-content")>()),
   fetchItemPage: vi.fn(),
   fetchManufacturerPage: vi.fn(),
-  listPdfFiles: vi.fn(),
+  fetchIaEntry: vi.fn(),
 }));
 
 vi.mock("./config", () => ({
@@ -38,7 +38,6 @@ function renderAt(path: string) {
 beforeEach(() => {
   localStorage.clear();
   vi.stubGlobal("fetch", vi.fn().mockResolvedValue({ ok: true, json: () => Promise.resolve(testIndex()) }));
-  vi.mocked(listPdfFiles).mockResolvedValue([]);
 });
 
 describe("admin routes", () => {
@@ -62,7 +61,6 @@ describe("admin routes", () => {
       model: "FE",
       body: "",
       aliases: [],
-      relatedFiles: [],
       relatedLinks: [],
       relatedArchives: [],
       troubleshooting: [],
@@ -76,6 +74,18 @@ describe("admin routes", () => {
   it("creates new pages and manufacturers", async () => {
     renderAt("/lenses/new");
     expect(await screen.findByText("New lens page")).toBeInTheDocument();
+  });
+
+  it("lists and edits files at their site address", async () => {
+    vi.mocked(fetchIaEntry).mockResolvedValue({ identifier: "x", file: "x.pdf", title: "Nikon FE Manual" });
+    renderAt("/files/nikon-fe-manual");
+    expect(await screen.findByText("Edit file")).toBeInTheDocument();
+    expect(fetchIaEntry).toHaveBeenCalledWith("test-token", expect.anything(), "nikon-fe-manual");
+  });
+
+  it("lists links", async () => {
+    renderAt("/links");
+    expect(await screen.findByRole("link", { name: "Nikon FE teardown" })).toBeInTheDocument();
   });
 
   it("shows nothing for an unknown section", async () => {

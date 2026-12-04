@@ -4,7 +4,6 @@ tags:
   - cameras
 manufacturer: Graflex
 model: Grafmatic 23 Sheet Film Holder
-relatedFiles:
 relatedLinks:
 relatedArchives:
   - graflex-grafmatic-23-sheet-film-holder-service-manual

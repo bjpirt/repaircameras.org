@@ -4,7 +4,6 @@ tags:
   - cameras
 manufacturer: Minolta
 model: XD7
-relatedFiles:
 relatedLinks:
 relatedArchives:
   - minolta-xd7-xd11-service-manual

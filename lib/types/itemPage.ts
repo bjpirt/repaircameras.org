@@ -15,7 +15,6 @@ export const ItemPageSchema = z.object({
     .transform(String)
     .pipe(z.string().min(1, "Model is required")),
   body: z.string(),
-  relatedFiles: z.array(z.string()),
   relatedLinks: z.array(z.string()),
   // Files hosted on the Internet Archive (site/_data/ia/{id}.json)
   relatedArchives: z.array(z.string()).default([]),

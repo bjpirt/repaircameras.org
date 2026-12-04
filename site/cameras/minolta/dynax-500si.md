@@ -4,7 +4,6 @@ tags:
   - cameras
 manufacturer: Minolta
 model: Dynax 500si
-relatedFiles:
 relatedLinks:
 relatedArchives:
   - minolta-dynax-500si-service-manual

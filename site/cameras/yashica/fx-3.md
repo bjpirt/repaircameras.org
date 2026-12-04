@@ -4,7 +4,6 @@ tags:
   - cameras
 manufacturer: Yashica
 model: FX-3
-relatedFiles:
 relatedLinks:
 relatedArchives:
   - yashica-fx-3-fx-7-repair-manual

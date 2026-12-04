@@ -4,7 +4,6 @@ tags:
   - cameras
 manufacturer: Pentax
 model: Spotmatic SP 1000
-relatedFiles:
 relatedLinks:
 relatedArchives:
   - pentax-spotmatic-sp1000-parts-list

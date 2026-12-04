@@ -4,7 +4,6 @@ tags:
   - cameras
 manufacturer: Edixa
 model: Reflex
-relatedFiles:
 relatedLinks:
 relatedArchives:
   - edixa-reflex-repair-notes

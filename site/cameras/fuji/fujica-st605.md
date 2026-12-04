@@ -4,7 +4,6 @@ tags:
   - cameras
 manufacturer: Fuji
 model: Fujica ST605
-relatedFiles:
 relatedLinks:
 relatedArchives:
   - fuji-fujica-st-topcoverremoval

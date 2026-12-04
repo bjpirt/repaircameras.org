@@ -4,7 +4,6 @@ tags:
   - cameras
 manufacturer: Copal
 model: No 0. Shutter
-relatedFiles:
 relatedLinks:
 relatedArchives:
   - copal-no-0-parts-list

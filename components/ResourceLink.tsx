@@ -1,10 +1,10 @@
-import File from "../lib/types/File";
+import Resource from "../lib/types/Resource";
 import { formatFileSize } from "../lib/formatSize";
 import { thumbnailUrl } from "../lib/thumbnails";
 
 type Props = {
   url: string;
-  file: File;
+  file: Resource;
   badge?: string;
   size?: number;
   // PDFs and external resources open in a new tab; on-site pages don't

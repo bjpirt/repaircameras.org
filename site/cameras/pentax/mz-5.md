@@ -4,7 +4,6 @@ tags:
   - cameras
 manufacturer: Pentax
 model: MZ-5
-relatedFiles:
 relatedLinks:
 relatedArchives:
   - pentax-mz-5-service-manual

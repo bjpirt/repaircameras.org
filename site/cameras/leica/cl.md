@@ -4,7 +4,6 @@ tags:
   - cameras
 manufacturer: Leica
 model: CL
-relatedFiles:
 relatedLinks:
 relatedArchives:
   - leica-shutter-national-camera-manual

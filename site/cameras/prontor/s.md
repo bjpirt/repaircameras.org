@@ -4,7 +4,6 @@ tags:
   - cameras
 manufacturer: Prontor
 model: S
-relatedFiles:
 relatedLinks:
 relatedArchives:
   - prontor-s-sv-svs1-repair-manual-part2

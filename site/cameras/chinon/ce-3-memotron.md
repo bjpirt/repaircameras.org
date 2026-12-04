@@ -4,7 +4,6 @@ tags:
   - cameras
 manufacturer: Chinon
 model: CE-3 Memotron
-relatedFiles:
 relatedLinks:
 relatedArchives:
   - chinon-ce-3-cm-3-pw-510-service-manual

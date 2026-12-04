@@ -4,7 +4,6 @@ tags:
   - cameras
 manufacturer: Copal
 model: No. 3 Shutter
-relatedFiles:
 relatedLinks:
 relatedArchives:
   - copal-no-3-parts-list

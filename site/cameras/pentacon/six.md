@@ -4,7 +4,6 @@ tags:
   - cameras
 manufacturer: Pentacon
 model: Six
-relatedFiles:
 relatedLinks:
 relatedArchives:
   - pentacon-six-service-manual

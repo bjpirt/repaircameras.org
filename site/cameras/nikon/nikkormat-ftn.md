@@ -4,7 +4,6 @@ tags:
   - cameras
 manufacturer: Nikon
 model: Nikkormat FTn
-relatedFiles:
 relatedLinks:
   - nikon-nikkormat-ftn-youtube
 relatedArchives:

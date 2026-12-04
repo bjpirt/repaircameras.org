@@ -4,7 +4,6 @@ tags:
   - cameras
 manufacturer: Nikon
 model: F
-relatedFiles:
 relatedLinks:
 relatedArchives:
   - nikon-f-photomic-t-finder-repair-manual

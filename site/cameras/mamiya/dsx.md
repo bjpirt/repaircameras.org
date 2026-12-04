@@ -4,7 +4,6 @@ tags:
   - cameras
 manufacturer: Mamiya
 model: DSX
-relatedFiles:
 relatedLinks:
 relatedArchives:
   - mamiya-msx-dsx-service-manual

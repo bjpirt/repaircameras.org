@@ -4,7 +4,6 @@ tags:
   - lenses
 manufacturer: Minolta
 model: MD 16mm f/2.8 Fisheye
-relatedFiles:
 relatedLinks:
 relatedArchives:
   - minolta-md-16mm-f-2-8-fisheye-repair-guide

@@ -4,7 +4,6 @@ tags:
   - cameras
 manufacturer: Nikon
 model: Nikonos IV-A
-relatedFiles:
 relatedLinks:
 relatedArchives:
   - nikon-nikonos-iv-a-service-manual

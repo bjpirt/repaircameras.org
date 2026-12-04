@@ -4,7 +4,6 @@ tags:
   - cameras
 manufacturer: Nikon
 model: Nikonos-III
-relatedFiles:
 relatedLinks:
 relatedArchives:
   - nikon-nikonos-iii-service-manual

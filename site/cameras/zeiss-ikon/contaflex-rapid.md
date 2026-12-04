@@ -4,7 +4,6 @@ tags:
   - cameras
 manufacturer: Zeiss Ikon
 model: Contaflex Rapid
-relatedFiles:
 relatedLinks:
 relatedArchives:
   - zeiss-ikon-contaflex-super-rapid-prima-service-manual

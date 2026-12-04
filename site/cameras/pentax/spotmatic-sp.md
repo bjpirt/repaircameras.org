@@ -4,7 +4,6 @@ tags:
   - cameras
 manufacturer: Pentax
 model: Spotmatic SP
-relatedFiles:
 relatedLinks:
 relatedArchives:
   - pentax-spotmatic-sp-exploded-diagram-2

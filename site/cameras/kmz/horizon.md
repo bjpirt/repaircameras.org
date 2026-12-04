@@ -4,7 +4,6 @@ tags:
   - cameras
 manufacturer: KMZ
 model: Horizon
-relatedFiles:
 relatedLinks:
 relatedArchives:
   - kmz-horizon-article

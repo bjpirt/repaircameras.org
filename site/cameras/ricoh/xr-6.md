@@ -4,7 +4,6 @@ tags:
   - cameras
 manufacturer: Ricoh
 model: XR-6
-relatedFiles:
 relatedLinks:
 relatedArchives:
   - ricoh-xr-6-repair-manual

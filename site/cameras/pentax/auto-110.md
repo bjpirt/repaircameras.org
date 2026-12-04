@@ -4,7 +4,6 @@ tags:
   - cameras
 manufacturer: Pentax
 model: Auto 110
-relatedFiles:
 relatedLinks:
 relatedArchives:
   - pentax-auto-110-service-manual

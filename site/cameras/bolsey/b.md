@@ -4,7 +4,6 @@ tags:
   - cameras
 manufacturer: Bolsey
 model: B
-relatedFiles:
 relatedLinks:
 relatedArchives:
   - bolsey-b-2-ground-camera-service-manual

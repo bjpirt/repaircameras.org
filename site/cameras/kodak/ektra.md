@@ -4,7 +4,6 @@ tags:
   - cameras
 manufacturer: Kodak
 model: Ektra
-relatedFiles:
 relatedLinks:
 relatedArchives:
   - kodak-ektra-repair-manual

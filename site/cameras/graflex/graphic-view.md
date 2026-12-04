@@ -4,7 +4,6 @@ tags:
   - cameras
 manufacturer: Graflex
 model: Graphic View
-relatedFiles:
 relatedLinks:
 relatedArchives:
   - graflex-graphic-view-service-manual

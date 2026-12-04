@@ -4,7 +4,6 @@ tags:
   - cameras
 manufacturer: Canon
 model: EOS 7
-relatedFiles:
 relatedLinks:
 relatedArchives:
   - canon-eos-7-parts-list

@@ -2,9 +2,14 @@ import { describe, it, expect, vi, beforeEach } from "vitest";
 import { parseFrontmatter } from "@shared/frontmatter";
 import { ItemPageSchema } from "@shared/types/itemPage";
 import {
+  fetchIaEntry,
   fetchItemPage,
+  fetchLinkEntry,
   fetchManufacturerPage,
+  fileUsageChanges,
+  iaEntryChanges,
   itemPageChanges,
+  linkEntryChanges,
   manufacturerSaveChanges,
   renamedItemChanges,
 } from "./github-content";
@@ -195,5 +200,89 @@ describe("manufacturerSaveChanges", () => {
     expect(parseFrontmatter(textOf(changes, "site/cameras/asahi/k2.md")).attributes.manufacturer).toBe(
       "Asahi Pentax",
     );
+  });
+});
+
+describe("Internet Archive file entries", () => {
+  it("writes an entry and its thumbnail", () => {
+    const thumbnail = new Blob(["jpg"]);
+    const changes = iaEntryChanges("fe-manual", { identifier: "item", file: "fe.pdf", title: "FE Manual" }, thumbnail);
+
+    expect(JSON.parse(textOf(changes, "site/_data/ia/fe-manual.json"))).toEqual({
+      identifier: "item",
+      file: "fe.pdf",
+      title: "FE Manual",
+    });
+    expect(changes).toContainEqual({ path: "site/_data/ia/fe-manual.jpg", binary: thumbnail });
+  });
+
+  it("writes no thumbnail when none is chosen", () => {
+    expect(iaEntryChanges("x", { identifier: "", file: "", title: "X" }, null).map((c) => c.path)).toEqual([
+      "site/_data/ia/x.json",
+    ]);
+  });
+
+  it("reads an entry, including one waiting for its upload", async () => {
+    vi.mocked(fetchTextFile).mockResolvedValue({ text: '{"identifier":"","file":"","title":"Shared"}', sha: "s" });
+    await expect(fetchIaEntry("token", source, "shared")).resolves.toEqual({ identifier: "", file: "", title: "Shared" });
+    expect(fetchTextFile).toHaveBeenCalledWith("token", "site/_data/ia/shared.json", source);
+  });
+
+  it("explains an invalid or missing entry", async () => {
+    vi.mocked(fetchTextFile).mockResolvedValueOnce({ text: '{"identifier":"x","file":"x"}', sha: "s" });
+    await expect(fetchIaEntry("token", source, "bad")).rejects.toThrow("site/_data/ia/bad.json is invalid");
+    vi.mocked(fetchTextFile).mockResolvedValueOnce(null);
+    await expect(fetchIaEntry("token", source, "gone")).rejects.toThrow("There's no file entry at site/_data/ia/gone.json");
+  });
+});
+
+describe("links", () => {
+  it("reads and writes a link", async () => {
+    vi.mocked(fetchTextFile).mockResolvedValue({
+      text: '{"title":"Video","url":"https://example.com/v","description":""}',
+      sha: "s",
+    });
+    const link = await fetchLinkEntry("token", source, "video");
+    expect(link).toEqual({ title: "Video", url: "https://example.com/v", description: "" });
+
+    expect(linkEntryChanges("video", { ...link, title: "Better title" }, null)).toEqual([
+      { path: "site/_data/links/video.json", text: expect.stringContaining('"title": "Better title"') },
+    ]);
+  });
+});
+
+describe("itemPageChanges with new files", () => {
+  it("writes each new file's entry alongside the page", () => {
+    const changes = itemPageChanges({
+      item: { section: "cameras", manufacturerSlug: "pentax", slug: "mx" },
+      page,
+      newLinks: [],
+      newFiles: [{ id: "mx-manual", entry: { identifier: "", file: "", title: "MX Manual" }, thumbnail: null }],
+    });
+    expect(changes.map((c) => c.path)).toEqual(["site/cameras/pentax/mx.md", "site/_data/ia/mx-manual.json"]);
+  });
+});
+
+describe("fileUsageChanges", () => {
+  it("adds the file to some pages and removes it from others", async () => {
+    vi.mocked(fetchTextFile).mockImplementation(async (_token, path) => ({
+      text: path.endsWith("fe.md")
+        ? "---\nmanufacturer: Nikon\nmodel: FE\nrelatedArchives:\n  - other\n---\n"
+        : "---\nmanufacturer: Nikon\nmodel: FM\nrelatedArchives:\n  - manual\n  - other\n---\n",
+      sha: "s",
+    }));
+
+    const changes = await fileUsageChanges("token", source, "manual", {
+      attach: [{ section: "cameras", manufacturerSlug: "nikon", slug: "fe" }],
+      detach: [{ section: "cameras", manufacturerSlug: "nikon", slug: "fm" }],
+    });
+
+    expect(parseFrontmatter(textOf(changes, "site/cameras/nikon/fe.md")).attributes.relatedArchives).toEqual([
+      "other",
+      "manual",
+    ]);
+    expect(parseFrontmatter(textOf(changes, "site/cameras/nikon/fm.md")).attributes.relatedArchives).toEqual([
+      "other",
+    ]);
   });
 });

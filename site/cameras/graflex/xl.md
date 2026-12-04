@@ -4,7 +4,6 @@ tags:
   - cameras
 manufacturer: Graflex
 model: XL
-relatedFiles:
 relatedLinks:
 relatedArchives:
   - graflex-xl-service-manual

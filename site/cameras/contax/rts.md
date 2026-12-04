@@ -4,7 +4,6 @@ tags:
   - cameras
 manufacturer: Contax
 model: RTS
-relatedFiles:
 relatedLinks:
 relatedArchives:
   - contax-rts-spt-article

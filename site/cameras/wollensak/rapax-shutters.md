@@ -4,7 +4,6 @@ tags:
   - cameras
 manufacturer: Wollensak
 model: Rapax Shutters
-relatedFiles:
 relatedLinks:
 relatedArchives:
   - wollensak-rapax-shutters-disassembly-charts

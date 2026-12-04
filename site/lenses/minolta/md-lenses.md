@@ -4,7 +4,6 @@ tags:
   - lenses
 manufacturer: Minolta
 model: MD Lenses
-relatedFiles:
 relatedLinks:
 relatedArchives:
   - minolta-md-lenses-service-manual

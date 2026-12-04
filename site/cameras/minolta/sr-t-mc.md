@@ -4,7 +4,6 @@ tags:
   - cameras
 manufacturer: Minolta
 model: SR-T MC
-relatedFiles:
 relatedLinks:
 relatedArchives:
   - minolta-sr-t-303-102-super-service-manual

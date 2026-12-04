@@ -4,7 +4,6 @@ tags:
   - cameras
 manufacturer: Minolta
 model: Dynax 303si
-relatedFiles:
 relatedLinks:
 relatedArchives:
   - minolta-dynax-303si-service-manual

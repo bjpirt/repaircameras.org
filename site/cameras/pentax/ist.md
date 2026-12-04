@@ -4,7 +4,6 @@ tags:
   - cameras
 manufacturer: Pentax
 model: "*ist"
-relatedFiles:
 relatedLinks:
 relatedArchives:
   - pentax-ist-service-manual

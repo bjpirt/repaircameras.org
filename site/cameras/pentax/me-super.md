@@ -4,7 +4,6 @@ tags:
   - cameras
 manufacturer: Pentax
 model: ME Super
-relatedFiles:
 relatedLinks:
 relatedArchives:
   - pentax-me-super-guide

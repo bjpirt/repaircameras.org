@@ -4,7 +4,6 @@ tags:
   - cameras
 manufacturer: Yashica
 model: FX-D Quartz
-relatedFiles:
 relatedLinks:
 relatedArchives:
   - yashica-fx-d-quartz-exploded-diagram

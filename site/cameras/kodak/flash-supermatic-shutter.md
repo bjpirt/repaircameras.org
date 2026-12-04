@@ -4,7 +4,6 @@ tags:
   - cameras
 manufacturer: Kodak
 model: Flash Supermatic Shutter
-relatedFiles:
 relatedLinks:
 relatedArchives:
   - kodak-flash-supermatic-shutter-repair-manual

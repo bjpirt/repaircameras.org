@@ -4,7 +4,6 @@ tags:
   - cameras
 manufacturer: Nikon
 model: FE2
-relatedFiles:
 relatedLinks:
 relatedArchives:
   - nikon-fe2-repair-manual

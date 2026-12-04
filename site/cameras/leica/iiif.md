@@ -4,7 +4,6 @@ tags:
   - cameras
 manufacturer: Leica
 model: iiif
-relatedFiles:
 relatedLinks:
 relatedArchives:
   - leica-barnack-shutter-curtains

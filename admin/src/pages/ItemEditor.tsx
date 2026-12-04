@@ -6,14 +6,15 @@ import { takenSlugs } from "../content/takenSlugs";
 import { useDraft } from "../drafts/DraftContext";
 import { useUnsavedEdits } from "../hooks/useUnsavedEdits";
 import { useSession } from "../session";
+import { lookUpArchiveItem, parseArchiveIdentifier, siteIdForIdentifier } from "../services/archive";
 import { itemPageChanges, pathExists, type NewLinkEntry } from "../services/github-content";
 import AliasesEditor from "../components/AliasesEditor";
 import EditorMessages from "../components/EditorMessages";
 import LeaveConfirmation from "../components/LeaveConfirmation";
 import LinkCreator from "../components/LinkCreator";
-import LinkPicker from "../components/LinkPicker";
 import ManufacturerChooser from "../components/ManufacturerChooser";
-import PdfPicker from "../components/PdfPicker";
+import NewFileForm from "../components/NewFileForm";
+import ResourcePicker from "../components/ResourcePicker";
 import TroubleshootingEditor from "../components/TroubleshootingEditor";
 import {
   buildAndValidate,
@@ -89,14 +90,17 @@ export default function ItemEditor({ section }: { section: Section }) {
       }
 
       const name = `${result.page.manufacturer} ${result.page.model}`;
+      const subject = `${state.isNew ? "Add" : "Update"} ${labels.singular}: ${name}`;
       await saveChanges(
         itemPageChanges({
           item,
           page: result.page,
           newLinks: completeNewLinks(state),
+          newFiles: result.newFiles,
           newManufacturer: result.newManufacturer,
         }),
-        `${state.isNew ? "Add" : "Update"} ${labels.singular}: ${name}`,
+        // Notes in the message body reach the reviewer via the pull request
+        [subject, ...result.notes].join("\n\n"),
       );
 
       dispatch({ type: "SAVE_SUCCESS", saved: result.page });
@@ -105,6 +109,30 @@ export default function ItemEditor({ section }: { section: Section }) {
       dispatch({ type: "SET_ERROR", error: err instanceof Error ? err.message : "Failed to save" });
     }
   }, [state, index, section, token, source, saveChanges, labels.singular]);
+
+  // Fill in a new file's details from its Internet Archive link. A file the
+  // site already has is listed instead of added again.
+  const handleLookUp = async (position: number) => {
+    const identifier = parseArchiveIdentifier(state.newFiles[position].archiveInput);
+    if (!identifier) {
+      dispatch({ type: "LOOKUP_FAILED", index: position, error: "That doesn't look like an Internet Archive link" });
+      return;
+    }
+    const suggestedId = siteIdForIdentifier(identifier);
+    if (takenSlugs(index, section).files.has(suggestedId)) {
+      dispatch({ type: "USE_EXISTING_FILE", index: position, fileId: suggestedId });
+      return;
+    }
+
+    dispatch({ type: "LOOKUP_START", index: position });
+    try {
+      const entry = await lookUpArchiveItem(identifier);
+      dispatch({ type: "LOOKUP_FOUND", index: position, entry, suggestedId });
+    } catch (err) {
+      const error = err instanceof Error ? err.message : "Lookup failed";
+      dispatch({ type: "LOOKUP_FAILED", index: position, error });
+    }
+  };
 
   if (state.loading) {
     return <div className="loading">Loading {labels.singular}...</div>;
@@ -218,38 +246,33 @@ export default function ItemEditor({ section }: { section: Section }) {
       </section>
 
       <section className="editor-section">
-        <h3>Related Files (PDFs)</h3>
-        <PdfPicker
-          availablePdfs={state.availablePdfs}
-          selectedPdfs={state.relatedFiles}
-          onAdd={(fileId) => dispatch({ type: "ADD_RELATED_FILE", fileId })}
-          onRemove={(fileId) => dispatch({ type: "REMOVE_RELATED_FILE", fileId })}
+        <h3>Files</h3>
+        <ResourcePicker
+          resources={index?.files ?? []}
+          selectedIds={state.relatedArchives}
+          placeholder="Search files on the site..."
+          onAdd={(fileId) => dispatch({ type: "ADD_RELATED_ARCHIVE", fileId })}
+          onRemove={(fileId) => dispatch({ type: "REMOVE_RELATED_ARCHIVE", fileId })}
         />
-      </section>
-
-      <section className="editor-section">
-        <h3>Related Links</h3>
-        <LinkPicker
-          links={index?.links ?? []}
-          selectedIds={state.relatedLinks}
-          onAdd={(linkId) => dispatch({ type: "ADD_RELATED_LINK", linkId })}
-          onRemove={(linkId) => dispatch({ type: "REMOVE_RELATED_LINK", linkId })}
-        />
-        {state.newLinks.map((link, i) => (
-          <LinkCreator
+        {state.newFiles.map((file, i) => (
+          <NewFileForm
             key={i}
-            link={link}
+            file={file}
             index={i}
-            onUpdate={(idx, field, value) => dispatch({ type: "UPDATE_NEW_LINK", index: idx, field, value })}
-            onSetThumbnail={(idx, blob, preview) =>
-              dispatch({ type: "SET_NEW_LINK_THUMBNAIL", index: idx, blob, preview })
-            }
-            onRemove={(idx) => dispatch({ type: "REMOVE_NEW_LINK", index: idx })}
+            onUpdate={(field, value) => dispatch({ type: "UPDATE_NEW_FILE", index: i, field, value })}
+            onLookUp={() => handleLookUp(i)}
+            onSetThumbnail={(blob, preview) => dispatch({ type: "SET_NEW_FILE_THUMBNAIL", index: i, blob, preview })}
+            onRemove={() => dispatch({ type: "REMOVE_NEW_FILE", index: i })}
           />
         ))}
-        <button type="button" className="btn-secondary btn-small" onClick={() => dispatch({ type: "ADD_NEW_LINK" })}>
-          + Create new link
-        </button>
+        <div className="editor-add-buttons">
+          <button type="button" className="btn-secondary btn-small" onClick={() => dispatch({ type: "ADD_NEW_FILE", source: "archive" })}>
+            + Add a file from the Internet Archive
+          </button>
+          <button type="button" className="btn-secondary btn-small" onClick={() => dispatch({ type: "ADD_NEW_FILE", source: "shared" })}>
+            + Add a file shared elsewhere
+          </button>
+        </div>
       </section>
 
       <section className="editor-section">

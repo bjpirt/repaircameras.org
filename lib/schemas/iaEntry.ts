@@ -46,3 +46,12 @@ export function parseIaEntry(id: string, raw: unknown): IaEntry {
 
   return entry;
 }
+
+// Writes an entry as site/_data/ia/{id}.json, in the field order the existing
+// files use. Unset optional fields are left out.
+export function serializeIaEntry(entry: IaEntry): string {
+  const { identifier, file, title, description, size, publication, date, issue } = entry;
+  return (
+    JSON.stringify({ identifier, file, title, description, size, publication, date, issue }, null, 2) + "\n"
+  );
+}

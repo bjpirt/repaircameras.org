@@ -4,7 +4,6 @@ tags:
   - cameras
 manufacturer: Topcon
 model: Super DM
-relatedFiles:
 relatedLinks:
 relatedArchives:
   - topcon-super-dm-repair-manual

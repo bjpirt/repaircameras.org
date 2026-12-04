@@ -4,7 +4,6 @@ tags:
   - cameras
 manufacturer: Fuji
 model: Fujica ST801
-relatedFiles:
 relatedLinks:
 relatedArchives:
   - fuji-fujica-st801-spt-article

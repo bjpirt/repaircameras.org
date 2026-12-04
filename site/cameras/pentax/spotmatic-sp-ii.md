@@ -4,7 +4,6 @@ tags:
   - cameras
 manufacturer: Pentax
 model: Spotmatic SP II
-relatedFiles:
 relatedLinks:
 relatedArchives:
   - pentax-spotmatic-sp-ii-parts-list

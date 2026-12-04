@@ -4,7 +4,6 @@ tags:
   - cameras
 manufacturer: Bronica
 model: ETRS
-relatedFiles:
 relatedLinks:
 relatedArchives:
   - bronica-etrs-repair-manual

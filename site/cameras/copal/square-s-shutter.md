@@ -4,7 +4,6 @@ tags:
   - cameras
 manufacturer: Copal
 model: Square S Shutter
-relatedFiles:
 relatedLinks:
 relatedArchives:
   - copal-square-s-shutter-repair-manual

@@ -4,7 +4,6 @@ tags:
   - cameras
 manufacturer: Minolta
 model: A
-relatedFiles:
 relatedLinks:
 relatedArchives:
   - minolta-a-exploded-diagram

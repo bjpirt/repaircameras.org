@@ -4,7 +4,6 @@ tags:
   - cameras
 manufacturer: Fuji
 model: Fujica AZ-1
-relatedFiles:
 relatedLinks:
 relatedArchives:
   - fuji-fujica-st-topcoverremoval

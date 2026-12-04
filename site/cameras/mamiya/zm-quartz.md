@@ -4,7 +4,6 @@ tags:
   - cameras
 manufacturer: Mamiya
 model: ZM Quartz
-relatedFiles:
 relatedLinks:
 relatedArchives:
   - mamiya-zm-quartz-repair-manual

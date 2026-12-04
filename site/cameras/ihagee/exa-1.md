@@ -4,7 +4,6 @@ tags:
   - cameras
 manufacturer: Ihagee
 model: Exa 1
-relatedFiles:
 relatedLinks:
 relatedArchives:
   - ihagee-exa-1-repair-manual

@@ -4,7 +4,6 @@ tags:
   - cameras
 manufacturer: Minolta
 model: XE
-relatedFiles:
 relatedLinks:
 relatedArchives:
   - minolta-xe-service-manual

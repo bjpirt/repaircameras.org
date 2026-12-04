@@ -34,9 +34,8 @@ npx tsc --noEmit        # TypeScript check only
 - **Site content**: `site/` directory
   - Camera pages: `site/cameras/{manufacturer}/{model}.md` - Markdown files with frontmatter
   - Manufacturer indexes: `site/cameras/{manufacturer}/index.md`
-  - PDF manuals: `site/files/{manufacturer}/{filename}.pdf` - Service manuals, repair guides, parts catalogs
-    - Organised in manufacturer subfolders (e.g., `site/files/pentax/pentax-mx-service-manual.pdf`)
-    - Naming convention: `{manufacturer}-{model}-{document-type}.pdf`
+  - Lens pages: `site/lenses/{manufacturer}/{model}.md`
+  - Files (service manuals, repair guides, parts lists) are hosted on the Internet Archive, each described by `site/_data/ia/{id}.json` with an optional `{id}.jpg` thumbnail. Ids follow `{manufacturer}-{model}-{document-type}` in kebab-case
     - Use kebab-case for all components
   - Static assets: `site/static/`
 
@@ -50,8 +49,8 @@ tags:
   - cameras
 manufacturer: Pentax
 model: MX
-relatedFiles:
-  - pentax/pentax-mx-service-manual  # {manufacturer}/{filename} without .pdf
+relatedArchives:
+  - pentax-mx-service-manual  # ID from site/_data/ia/
 relatedLinks:
   - pentax-k1000-youtube      # ID from site/_data/links/
 aliases:                      # Other names it was sold under, shown as "Also known as …"
@@ -73,7 +72,8 @@ troubleshooting:
 
 - **Components**: `components/` - Reusable TSX components
   - `MainTemplate.tsx` - Base HTML template with header/footer/breadcrumbs
-  - `ResourceLink.tsx` - Displays PDF/link thumbnails
+  - `ResourceLink.tsx` - Displays file/link thumbnails
+  - `EditPageLink.tsx` - The "Edit this page" link to the matching admin route
   - `Breadcrumbs.tsx` - Navigation breadcrumbs
 
 - **Component imports**: Use `@components/*` path alias (configured in tsconfig.json)
@@ -83,11 +83,12 @@ troubleshooting:
 The site uses Eleventy's global data system (`site/_data/`) to load files and external links. Each JSON data file is validated against its schema in `lib/schemas/`, and an invalid file fails the build with an error naming it.
 
 - **`ia.js`**: Reads `site/_data/ia/{id}.json` (Internet Archive files, validated by `IaEntrySchema`) with an optional `{id}.jpg` thumbnail. Entries whose `identifier` or `file` is blank are waiting for upload (see "Files shared by contributors" below) and fail the build
-- **`files.js`**: Recursively scans `site/files/{manufacturer}/` subdirectories, extracts metadata (title, description) from PDF properties, generates thumbnails at build time, stores in `_site/img/thumbnails/`
 - **`links.js`**: Reads JSON files from `site/_data/links/` (validated by `LinkEntrySchema`), pairs with corresponding JPG thumbnails, processes images for display
 - **`publications.js`**: Reads JSON files from `site/_data/publications/` (validated by `PublicationEntrySchema`), one per publication (e.g. a journal). Issues are not listed here — they are `site/_data/ia/` entries tagged with `publication` and `date`, joined at render time by `lib/publications.ts`
 
-These data files are available globally in all templates as `ia`, `files`, `links` and `publications` objects. IA files are keyed by their JSON file name. Files are keyed by `{manufacturer}/{filename}` (e.g., `pentax/pentax-mx-service-manual`). Links are keyed by filename without extension.
+These data files are available globally in all templates as `ia`, `links` and `publications` objects, each keyed by its JSON file name.
+
+`npx tsx bin/check-links.ts` (run in CI) checks every camera and lens page only lists files and links that exist, and warns about files no page lists.
 
 A missing thumbnail doesn't fail the build: it logs a warning and the page shows `site/static/img/file-placeholder.svg` (see `lib/thumbnails.ts`).
 
@@ -130,7 +131,7 @@ A React single-page app for managing site content via GitHub's API. Built with V
 
 - **Providers** (set up by the auth gate in `App.tsx`): `SessionProvider` (`useSession()` for the token and username), `ContentIndexProvider` (`useContentIndex()`), `DraftProvider` (`useDraft()` to read pages from the draft with `source`, and `saveChanges()` to commit to it)
 - **Editors**: `useReducer` with a reducer file per editor (`itemEditorReducer.ts`, `manufacturerEditorReducer.ts`), each with a `buildAndValidate()` using the shared Zod schemas. Editors work out the `FileChange`s a save writes and hand them to `saveChanges()`; `useUnsavedEdits()` guards unsaved changes
-- **GitHub service layer**: `github.ts` (Git tree API, reading files from a `ContentSource`, and `commitToBranch()`), `github-content.ts` (reading manufacturer and item pages, and the changes a save writes, including renaming a manufacturer's items)
+- **GitHub service layer**: `github.ts` (Git tree API, reading files from a `ContentSource`, and `commitToBranch()`), `github-content.ts` (reading manufacturer pages, item pages, file entries and links, and the changes a save writes, including renaming a manufacturer's items and listing a file on several pages), `archive.ts` (looking up an archive.org item's details)
 - **Path alias**: `@shared/*` maps to `../lib/*` (configured in both `tsconfig.json` and `vite.config.ts`)
 - **Page tests** use `renderRoutes()` and `fakeDraft()` from `src/test-utils.tsx`, mocking `useDraft()` to check what was saved
 
@@ -138,11 +139,11 @@ A React single-page app for managing site content via GitHub's API. Built with V
 
 ```
 admin/src/
-├── components/       # Reusable UI (AliasesEditor, LinkPicker, LinkCreator, ManufacturerChooser, PdfPicker, TroubleshootingEditor, EditorMessages, LeaveConfirmation)
+├── components/       # Reusable UI (AliasesEditor, ResourcePicker, LinkCreator, NewFileForm, ThumbnailInput, ManufacturerChooser, TroubleshootingEditor, ContentTabs, EditorMessages, LeaveConfirmation)
 ├── content/          # Content index provider, search, slug checks
 ├── drafts/           # Draft provider, storage, pull request summary, DraftBar
 ├── hooks/            # useAuth, useUnsavedEdits
-├── pages/            # ContentList, ItemEditor, ManufacturerEditor + reducers + loader
+├── pages/            # ContentList, ResourceList, ItemEditor, ManufacturerEditor, FileEditor, LinkEditor + reducers + loader
 ├── services/         # GitHub API clients
 ├── styles/           # Styles shared by every editor
 ├── App.tsx           # Routing, providers & auth gate
@@ -161,15 +162,17 @@ Routes mirror the site's URLs, so a page's "Edit this page" link is `/admin` + i
 - `/{section}/{manufacturer}` — Edit a manufacturer (renaming it updates its models)
 - `/{section}/{manufacturer}/{model}` — Edit a camera or lens page
 - `/manufacturers/new` — New manufacturer (`?section=lenses` for a lens maker)
+- `/files`, `/files/{id}` — Search and edit Internet Archive files: details, thumbnail, publication issue, where it lives on the archive, and which pages list it
+- `/links`, `/links/{id}` — Search and edit links
 
 ## Adding New Content
 
 ### Adding a camera page
 
+The admin editor is the easiest way. By hand:
+
 1. Create `site/cameras/{manufacturer}/{model}.md` with proper frontmatter
-2. Add any related PDF files to `site/files/{manufacturer}/` with descriptive filename (e.g., `site/files/pentax/pentax-mx-service-manual.pdf`)
-3. Reference PDFs in frontmatter `relatedFiles` array using `{manufacturer}/{filename}` without extension (e.g., `pentax/pentax-mx-service-manual`)
-4. PDF metadata (title/description) should be embedded in the PDF itself
+2. List its files in `relatedArchives` by their `site/_data/ia/` ids
 
 ### Adding a lens page
 
@@ -179,19 +182,13 @@ Lenses mirror cameras under `site/lenses/`, using the same `item.11ty.tsx` layou
 2. If the manufacturer is new to lenses, add `site/lenses/{manufacturer}/index.md` with `tags: manufacturers`, `layout: manufacturerIndex.11ty.tsx`, `itemCollection: lenses` and `itemLabel: Lens`
 3. Camera and lens manufacturer indexes share the `manufacturers` collection. Use `manufacturersUnder()` from `lib/manufacturers.ts` to separate them by URL prefix
 
-### Adding PDF files
+### Adding files
 
-1. Place PDF in `site/files/{manufacturer}/` directory with a descriptive kebab-case filename
-2. **Set PDF metadata properties** - the site reads and displays these:
-   - **Title**: Displayed as the file title in the UI
-   - **Subject**: Displayed as the file description
-   - Use a PDF editor to set these properties (e.g., Preview on Mac: Tools → Show Inspector → Description tab)
-3. Reference the PDF in camera pages using `relatedFiles` array with `{manufacturer}/{filename}` (no extension)
-4. The build process automatically:
-   - Extracts title/subject metadata from the PDF
-   - Generates a thumbnail from the first page
-   - Creates responsive thumbnail images
-   - Makes the file available in templates via the global `files` object
+Files live on the Internet Archive. In the admin, add one from a camera or lens page, either from its archive.org link (details are filled in automatically) or from a public share link for a maintainer to upload. By hand:
+
+1. Create `site/_data/ia/{id}.json` with `identifier` (the archive.org item), `file` (the PDF's name in the item), `title`, and optionally `description` and `size`
+2. Optionally add a `{id}.jpg` thumbnail; without one the site shows a placeholder
+3. List the id in the `relatedArchives` of each page it belongs to
 
 ### Adding a publication issue
 
@@ -248,6 +245,5 @@ The build fails while `identifier` or `file` is blank, so the pull request can't
 ## Notes
 
 - The site uses GFDL license
-- PDFs are passed through to output without processing
-- Thumbnails are generated automatically on first build
+- Thumbnails are resized automatically at build time
 - Static images in `site/static/img/` are copied to output

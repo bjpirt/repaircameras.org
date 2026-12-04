@@ -4,7 +4,6 @@ tags:
   - cameras
 manufacturer: Canon
 model: Canonet Giii
-relatedFiles:
 relatedLinks:
 relatedArchives:
   - canon-canonet-full-service-manual

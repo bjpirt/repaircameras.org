@@ -4,7 +4,6 @@ tags:
   - cameras
 manufacturer: Canon
 model: EOS 5D
-relatedFiles:
 relatedLinks:
 relatedArchives:
   - canon-eos-5d-parts-list

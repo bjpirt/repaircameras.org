@@ -4,7 +4,6 @@ tags:
   - cameras
 manufacturer: Olympus
 model: Mju-ii
-relatedFiles:
 relatedLinks:
 relatedArchives:
   - olympus-mju-ii-exploded-diagram

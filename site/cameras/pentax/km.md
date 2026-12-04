@@ -4,7 +4,6 @@ tags:
   - cameras
 manufacturer: Pentax
 model: KM
-relatedFiles:
 relatedLinks:
 relatedArchives:
   - pentax-km-parts-list

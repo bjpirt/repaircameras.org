@@ -19,8 +19,6 @@ jobs:
             package-lock.json
             admin/package-lock.json
 
-      - name: Install OS packages
-        run: sudo apt-get update && sudo apt-get install -y imagemagick ghostscript
 
       - name: Install dependencies
         run: |
@@ -33,7 +31,7 @@ jobs:
           VITE_GITHUB_CLIENT_ID: placeholder
 
       - name: Check file links
-        run: node bin/check-links.js
+        run: npx tsx bin/check-links.ts
 
       - name: Build site
         run: npm run build

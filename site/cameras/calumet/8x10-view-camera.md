@@ -4,7 +4,6 @@ tags:
   - cameras
 manufacturer: Calumet
 model: 8X10 View Camera
-relatedFiles:
 relatedLinks:
 relatedArchives:
   - calumet-8x10-parts-drawings

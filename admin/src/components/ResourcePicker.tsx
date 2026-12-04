@@ -1,17 +1,23 @@
 import { useEffect, useRef, useState } from "react";
-import type { IndexedLink } from "@shared/contentIndex";
+
+interface Resource {
+  id: string;
+  title: string;
+}
 
 interface Props {
-  links: IndexedLink[];
+  resources: Resource[];
   selectedIds: string[];
+  // e.g. "Search existing links..."
+  placeholder: string;
   onAdd: (id: string) => void;
   onRemove: (id: string) => void;
 }
 
 const MAX_RESULTS = 20;
 
-// Attach existing links (videos, articles) to a page by searching their titles
-export default function LinkPicker({ links, selectedIds, onAdd, onRemove }: Props) {
+// Attach existing files or links to a page by searching their titles
+export default function ResourcePicker({ resources, selectedIds, placeholder, onAdd, onRemove }: Props) {
   const [query, setQuery] = useState("");
   const [open, setOpen] = useState(false);
   const pickerRef = useRef<HTMLDivElement>(null);
@@ -24,12 +30,12 @@ export default function LinkPicker({ links, selectedIds, onAdd, onRemove }: Prop
     return () => document.removeEventListener("mousedown", closeOnOutsideClick);
   }, []);
 
-  const titleOf = (id: string) => links.find((link) => link.id === id)?.title ?? id;
+  const titleOf = (id: string) => resources.find((resource) => resource.id === id)?.title ?? id;
   const lowerQuery = query.toLowerCase();
   const results = query
-    ? links
-        .filter((link) => !selectedIds.includes(link.id))
-        .filter((link) => `${link.title} ${link.id}`.toLowerCase().includes(lowerQuery))
+    ? resources
+        .filter((resource) => !selectedIds.includes(resource.id))
+        .filter((resource) => `${resource.title} ${resource.id}`.toLowerCase().includes(lowerQuery))
         .slice(0, MAX_RESULTS)
     : [];
 
@@ -37,11 +43,11 @@ export default function LinkPicker({ links, selectedIds, onAdd, onRemove }: Prop
     <>
       <div className="link-chips">
         {selectedIds.map((id) => (
-          <span key={id} className="pdf-chip">
+          <span key={id} className="chip">
             {titleOf(id)}
             <button
               type="button"
-              className="pdf-chip-remove"
+              className="chip-remove"
               onClick={() => onRemove(id)}
               aria-label={`Remove ${titleOf(id)}`}
             >
@@ -51,11 +57,11 @@ export default function LinkPicker({ links, selectedIds, onAdd, onRemove }: Prop
         ))}
       </div>
 
-      {links.length > 0 && (
+      {resources.length > 0 && (
         <div className="link-picker" ref={pickerRef}>
           <input
             type="text"
-            placeholder="Search existing links..."
+            placeholder={placeholder}
             value={query}
             onChange={(e) => {
               setQuery(e.target.value);
@@ -64,18 +70,18 @@ export default function LinkPicker({ links, selectedIds, onAdd, onRemove }: Prop
             onFocus={() => setOpen(true)}
           />
           {open && results.length > 0 && (
-            <ul className="pdf-picker-dropdown">
-              {results.map((link) => (
-                <li key={link.id}>
+            <ul className="picker-dropdown">
+              {results.map((resource) => (
+                <li key={resource.id}>
                   <button
                     type="button"
                     onClick={() => {
-                      onAdd(link.id);
+                      onAdd(resource.id);
                       setQuery("");
                       setOpen(false);
                     }}
                   >
-                    {link.title}
+                    {resource.title}
                   </button>
                 </li>
               ))}

@@ -4,7 +4,6 @@ tags:
   - cameras
 manufacturer: Leica
 model: Leicaflex
-relatedFiles:
 relatedLinks:
 relatedArchives:
   - leica-leicaflex-service-manual

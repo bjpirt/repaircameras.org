@@ -4,7 +4,6 @@ tags:
   - cameras
 manufacturer: Canon
 model: Demi
-relatedFiles:
 relatedLinks:
 relatedArchives:
   - canon-demi-service-manual

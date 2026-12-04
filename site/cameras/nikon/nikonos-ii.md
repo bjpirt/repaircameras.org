@@ -4,7 +4,6 @@ tags:
   - cameras
 manufacturer: Nikon
 model: Nikonos-II
-relatedFiles:
 relatedLinks:
 relatedArchives:
   - nikon-nikonos-ii-service-manual

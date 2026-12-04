@@ -4,7 +4,6 @@ tags:
   - cameras
 manufacturer: Konica
 model: Koni-Omega
-relatedFiles:
 relatedLinks:
 relatedArchives:
   - konica-koni-omega-repair-manual

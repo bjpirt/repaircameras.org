@@ -4,7 +4,6 @@ tags:
   - cameras
 manufacturer: Yashica
 model: TL Electro X
-relatedFiles:
 relatedLinks:
 relatedArchives:
   - yashica-tl-electro-x-service-manual

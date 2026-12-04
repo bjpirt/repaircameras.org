@@ -4,7 +4,6 @@ tags:
   - cameras
 manufacturer: Pentax
 model: Super Program
-relatedFiles:
 relatedLinks:
 relatedArchives:
   - pentax-super-program-service-manual

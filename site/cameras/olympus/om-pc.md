@@ -4,7 +4,6 @@ tags:
   - cameras
 manufacturer: Olympus
 model: OM-PC
-relatedFiles:
 relatedLinks:
 relatedArchives:
   - olympus-om-pc-service-manual

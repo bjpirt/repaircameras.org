@@ -4,7 +4,6 @@ tags:
   - cameras
 manufacturer: Topcon
 model: Super D
-relatedFiles:
 relatedLinks:
 relatedArchives:
   - topcon-super-d-repair-manual

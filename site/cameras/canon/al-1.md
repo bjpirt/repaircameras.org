@@ -4,7 +4,6 @@ tags:
   - cameras
 manufacturer: Canon
 model: AL-1
-relatedFiles:
 relatedLinks:
 relatedArchives:
   - canon-al-1-service-manual

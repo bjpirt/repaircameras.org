@@ -4,7 +4,6 @@ tags:
   - cameras
 manufacturer: Zeiss Ikon
 model: Contaflex
-relatedFiles:
 relatedLinks:
 relatedArchives:
   - zeiss-ikon-contaflex-service-manual

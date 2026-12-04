@@ -4,7 +4,6 @@ tags:
   - cameras
 manufacturer: Canon
 model: FX
-relatedFiles:
 relatedLinks:
 relatedArchives:
   - canon-fx-repair-manual

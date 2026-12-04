@@ -4,7 +4,6 @@ tags:
   - cameras
 manufacturer: Pentax
 model: Spotmatic SP F
-relatedFiles:
 relatedLinks:
 relatedArchives:
   - pentax-spotmatic-k1000-meter-substitution

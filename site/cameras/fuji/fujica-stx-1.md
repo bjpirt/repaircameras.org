@@ -4,7 +4,6 @@ tags:
   - cameras
 manufacturer: Fuji
 model: Fujica STX-1
-relatedFiles:
 relatedLinks:
 relatedArchives:
   - fuji-fujica-stx-1-exposure-meter-service-manual

@@ -4,7 +4,6 @@ tags:
   - cameras
 manufacturer: Nikon
 model: FA
-relatedFiles:
 relatedLinks:
 relatedArchives:
   - nikon-fa-service-manual

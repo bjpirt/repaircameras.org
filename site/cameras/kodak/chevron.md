@@ -4,7 +4,6 @@ tags:
   - cameras
 manufacturer: Kodak
 model: Chevron
-relatedFiles:
 relatedLinks:
 relatedArchives:
   - kodak-chevron-parts-list

@@ -4,7 +4,6 @@ tags:
   - cameras
 manufacturer: Minolta
 model: XG-E
-relatedFiles:
 relatedLinks:
 relatedArchives:
   - spt-minolta-xg-update-spt-journal

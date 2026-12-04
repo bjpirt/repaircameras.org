@@ -4,7 +4,6 @@ tags:
   - cameras
 manufacturer: Sigma
 model: SA-9N
-relatedFiles:
 relatedLinks:
 relatedArchives:
   - sigma-sa-9n-parts-list

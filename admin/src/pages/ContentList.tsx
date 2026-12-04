@@ -1,8 +1,9 @@
 import { useState } from "react";
-import { Link, NavLink } from "react-router";
-import { SECTION_LABELS, SECTIONS, type Section } from "@shared/sections";
+import { Link } from "react-router";
+import { SECTION_LABELS, type Section } from "@shared/sections";
 import { useContentIndex } from "../content/ContentIndexContext";
 import { searchSection } from "../content/search";
+import ContentTabs from "../components/ContentTabs";
 import "./ContentList.css";
 
 // Every manufacturer and model in a section, searchable, with links to edit
@@ -16,13 +17,7 @@ export default function ContentList({ section }: { section: Section }) {
   return (
     <div className="content-list">
       <div className="content-list-header">
-        <nav className="content-tabs" aria-label="Sections">
-          {SECTIONS.map((s) => (
-            <NavLink key={s} to={`/${s}`} className="content-tab">
-              {SECTION_LABELS[s].pluralTitle}
-            </NavLink>
-          ))}
-        </nav>
+        <ContentTabs />
         <div className="content-list-actions">
           <Link to={`/${section}/new`} className="btn-primary">
             New {labels.singular}

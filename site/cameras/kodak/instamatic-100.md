@@ -4,7 +4,6 @@ tags:
   - cameras
 manufacturer: Kodak
 model: Instamatic 100
-relatedFiles:
 relatedLinks:
 relatedArchives:
   - kodak-instamatic-100-parts-list

@@ -4,7 +4,6 @@ tags:
   - cameras
 manufacturer: Minolta
 model: Autocord
-relatedFiles:
 relatedLinks:
 relatedArchives:
   - minolta-autocord-service-manual

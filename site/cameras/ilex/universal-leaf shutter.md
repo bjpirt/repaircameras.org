@@ -4,7 +4,6 @@ tags:
   - cameras
 manufacturer: Ilex
 model: Universal Leaf Shutter
-relatedFiles:
 relatedLinks:
 relatedArchives:
   - ilex-universal-leaf-shutter-diagram

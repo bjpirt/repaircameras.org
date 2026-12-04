@@ -4,7 +4,6 @@ tags:
   - cameras
 manufacturer: Nikon
 model: FM3A
-relatedFiles:
 relatedLinks:
 relatedArchives:
   - nikon-fm3a-service-manual

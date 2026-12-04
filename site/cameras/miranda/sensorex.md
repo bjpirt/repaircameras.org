@@ -4,7 +4,6 @@ tags:
   - cameras
 manufacturer: Miranda
 model: Sensorex
-relatedFiles:
 relatedLinks:
 relatedArchives:
   - miranda-sensorex-service-manual

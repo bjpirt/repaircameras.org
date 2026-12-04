@@ -4,7 +4,6 @@ tags:
   - cameras
 manufacturer: Pentax
 model: KX
-relatedFiles:
 relatedLinks:
 relatedArchives:
   - pentax-spotmatic-meter

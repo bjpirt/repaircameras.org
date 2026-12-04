@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest";
-import { isPendingUpload, parseIaEntry } from "./iaEntry";
-import { LinkEntrySchema } from "./link";
+import { isPendingUpload, parseIaEntry, serializeIaEntry } from "./iaEntry";
+import { LinkEntrySchema, serializeLinkEntry } from "./link";
 import { PublicationEntrySchema } from "./publication";
 import { parseEntry } from "./parseEntry";
 
@@ -82,6 +82,28 @@ describe("PublicationEntrySchema", () => {
       title: "SPT Journal",
       description: "",
       cover: "issue-1",
+    });
+  });
+});
+
+describe("serializeIaEntry", () => {
+  it("writes the fields in the existing files' order, leaving out unset ones", () => {
+    const json = serializeIaEntry({ title: "Issue", size: 10, file: "x.pdf", identifier: "item", date: "1972-05" });
+    expect(Object.keys(JSON.parse(json))).toEqual(["identifier", "file", "title", "size", "date"]);
+    expect(json.endsWith("}\n")).toBe(true);
+  });
+
+  it("round-trips through parseIaEntry", () => {
+    expect(parseIaEntry("x", JSON.parse(serializeIaEntry(iaEntry)))).toEqual(iaEntry);
+  });
+});
+
+describe("serializeLinkEntry", () => {
+  it("writes the title, URL and description", () => {
+    expect(JSON.parse(serializeLinkEntry({ title: "T", url: "https://x.com", description: "D" }))).toEqual({
+      title: "T",
+      url: "https://x.com",
+      description: "D",
     });
   });
 });

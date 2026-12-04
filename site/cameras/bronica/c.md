@@ -4,7 +4,6 @@ tags:
   - cameras
 manufacturer: Bronica
 model: C
-relatedFiles:
 relatedLinks:
 relatedArchives:
   - bronica-s2-c-repair-manual

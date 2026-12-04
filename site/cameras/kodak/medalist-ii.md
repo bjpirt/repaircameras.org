@@ -4,7 +4,6 @@ tags:
   - cameras
 manufacturer: Kodak
 model: Medalist II
-relatedFiles:
 relatedLinks:
 relatedArchives:
   - kodak-medalist-ii-service-manual

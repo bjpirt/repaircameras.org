@@ -4,7 +4,6 @@ tags:
   - cameras
 manufacturer: Nord
 model: Automatic SLR
-relatedFiles:
 relatedLinks:
 relatedArchives:
   - nord-automatic-slr-service-manual

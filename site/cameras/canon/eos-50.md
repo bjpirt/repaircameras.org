@@ -4,7 +4,6 @@ tags:
   - cameras
 manufacturer: Canon
 model: EOS 50
-relatedFiles:
 relatedLinks:
 relatedArchives:
   - canon-eos-50-service-manual

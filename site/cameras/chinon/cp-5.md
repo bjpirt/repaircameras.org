@@ -4,7 +4,6 @@ tags:
   - cameras
 manufacturer: Chinon
 model: CP-5
-relatedFiles:
 relatedLinks:
 relatedArchives:
   - chinon-cp-5-twin-program-service-manual

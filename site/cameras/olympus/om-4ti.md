@@ -4,7 +4,6 @@ tags:
   - cameras
 manufacturer: Olympus
 model: OM-4Ti
-relatedFiles:
 relatedLinks:
 relatedArchives:
   - olympus-om-4ti-service-manual

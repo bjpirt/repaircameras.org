@@ -13,6 +13,9 @@ import { ContentIndexProvider } from "./content/ContentIndexContext";
 import { DraftProvider } from "./drafts/DraftContext";
 import DraftBar from "./drafts/DraftBar";
 import ContentList from "./pages/ContentList";
+import FileEditor from "./pages/FileEditor";
+import LinkEditor from "./pages/LinkEditor";
+import ResourceList from "./pages/ResourceList";
 import ItemEditor from "./pages/ItemEditor";
 import ManufacturerEditor from "./pages/ManufacturerEditor";
 import "./styles/editor.css";
@@ -108,6 +111,15 @@ function NotFound() {
   );
 }
 
+// Keyed by id, so moving between files or links starts a fresh editor
+function FileRoute() {
+  return <FileEditor key={useParams().id} />;
+}
+
+function LinkRoute() {
+  return <LinkEditor key={useParams().id} />;
+}
+
 // Routes mirror the site's URLs, so /cameras/nikon/fe/ on the site is edited
 // at /admin/cameras/nikon/fe. Each page is keyed by its address so moving
 // between pages starts a fresh editor.
@@ -135,6 +147,10 @@ export const appRoutes: RouteObject[] = [
     children: [
       { index: true, element: <Navigate to="/cameras" replace /> },
       { path: "manufacturers/new", element: <ManufacturerEditor /> },
+      { path: "files", element: <ResourceList kind="files" /> },
+      { path: "files/:id", element: <FileRoute /> },
+      { path: "links", element: <ResourceList kind="links" /> },
+      { path: "links/:id", element: <LinkRoute /> },
       { path: ":section", element: <SectionRoute page="list" /> },
       { path: ":section/new", element: <SectionRoute page="newItem" /> },
       { path: ":section/:manufacturer", element: <SectionRoute page="manufacturer" /> },

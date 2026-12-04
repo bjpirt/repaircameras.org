@@ -4,7 +4,6 @@ tags:
   - cameras
 manufacturer: Kodak
 model: Medalist
-relatedFiles:
 relatedLinks:
 relatedArchives:
   - kodak-medalist-parts-list

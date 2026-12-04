@@ -4,7 +4,6 @@ tags:
   - cameras
 manufacturer: Konica
 model: Auto S3
-relatedFiles:
 relatedLinks:
 relatedArchives:
   - konica-auto-s3-service-manual

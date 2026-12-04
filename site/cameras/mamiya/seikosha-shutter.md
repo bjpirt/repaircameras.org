@@ -4,7 +4,6 @@ tags:
   - cameras
 manufacturer: Mamiya
 model: Seikosha Shutter
-relatedFiles:
 relatedLinks:
 relatedArchives:
   - mamiya-seikosha-shutter-design-changes

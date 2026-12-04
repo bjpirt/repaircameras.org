@@ -4,7 +4,6 @@ tags:
   - cameras
 manufacturer: Canon
 model: Demi EE 28
-relatedFiles:
 relatedLinks:
 relatedArchives:
   - canon-demi-ee-28-repair-manual

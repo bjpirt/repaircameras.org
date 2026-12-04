@@ -4,7 +4,6 @@ tags:
   - cameras
 manufacturer: Olympus
 model: XA
-relatedFiles:
 relatedLinks:
 relatedArchives:
   - olympus-xa-exploded-diagram

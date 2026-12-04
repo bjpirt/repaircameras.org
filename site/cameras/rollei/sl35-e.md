@@ -4,7 +4,6 @@ tags:
   - cameras
 manufacturer: Rollei
 model: SL35 E
-relatedFiles:
 relatedLinks:
 relatedArchives:
   - rollei-sl35-e-service-manual

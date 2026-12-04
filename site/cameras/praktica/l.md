@@ -4,7 +4,6 @@ tags:
   - cameras
 manufacturer: Praktica
 model: L
-relatedFiles:
 relatedLinks:
 relatedArchives:
   - praktica-l-service-manual-german

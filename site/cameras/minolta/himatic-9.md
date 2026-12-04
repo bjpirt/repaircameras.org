@@ -4,7 +4,6 @@ tags:
   - cameras
 manufacturer: Minolta
 model: Himatic 9
-relatedFiles:
 relatedLinks:
 relatedArchives:
   - minolta-himatic-9-service-manual

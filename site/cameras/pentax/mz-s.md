@@ -4,7 +4,6 @@ tags:
   - cameras
 manufacturer: Pentax
 model: MZ-S
-relatedFiles:
 relatedLinks:
 relatedArchives:
   - pentax-mz-s-parts-list

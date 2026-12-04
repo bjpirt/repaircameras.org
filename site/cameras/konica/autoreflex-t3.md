@@ -4,7 +4,6 @@ tags:
   - cameras
 manufacturer: Konica
 model: Autoreflex T3
-relatedFiles:
 relatedLinks:
 relatedArchives:
   - konica-autoreflex-t3-repair-manual

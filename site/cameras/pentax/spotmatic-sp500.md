@@ -4,7 +4,6 @@ tags:
   - cameras
 manufacturer: Pentax
 model: Spotmatic SP 500
-relatedFiles:
 relatedLinks:
 relatedArchives:
   - pentax-spotmatic-sp500-parts-list

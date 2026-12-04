@@ -4,7 +4,6 @@ tags:
   - cameras
 manufacturer: Fuji
 model: Fujica DL-100
-relatedFiles:
 relatedLinks:
 relatedArchives:
   - fuji-fujica-dl-100-repair-manual

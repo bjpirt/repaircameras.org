@@ -4,7 +4,6 @@ tags:
   - cameras
 manufacturer: Nikon
 model: Nikonos V
-relatedFiles:
 relatedLinks:
 relatedArchives:
   - nikon-nikonos-v-service-manual

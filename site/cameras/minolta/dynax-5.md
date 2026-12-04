@@ -4,7 +4,6 @@ tags:
   - cameras
 manufacturer: Minolta
 model: Dynax 5
-relatedFiles:
 relatedLinks:
 relatedArchives:
   - minolta-dynax-5-service-manual

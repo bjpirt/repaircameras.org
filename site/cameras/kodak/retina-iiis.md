@@ -4,7 +4,6 @@ tags:
   - cameras
 manufacturer: Kodak
 model: Retina IIIs
-relatedFiles:
 relatedLinks:
 relatedArchives:
   - kodak-retina-iiis-repair-manual

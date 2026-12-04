@@ -4,7 +4,6 @@ tags:
   - cameras
 manufacturer: Minolta
 model: Himatic G
-relatedFiles:
 relatedLinks:
 relatedArchives:
   - minolta-himatic-g-service-manual

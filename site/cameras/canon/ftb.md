@@ -4,7 +4,6 @@ tags:
   - cameras
 manufacturer: Canon
 model: FTb
-relatedFiles:
 relatedLinks:
 relatedArchives:
   - canon-ftb-national-camera-repair-guide

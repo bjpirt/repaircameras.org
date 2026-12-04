@@ -4,7 +4,6 @@ tags:
   - cameras
 manufacturer: Olympus
 model: Pen FT
-relatedFiles:
 relatedLinks:
 relatedArchives:
   - olympus-pen-ft-exploded-diagram

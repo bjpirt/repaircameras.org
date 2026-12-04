@@ -1,16 +1,16 @@
 import { describe, it, expect, vi } from "vitest";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import LinkPicker from "./LinkPicker";
+import ResourcePicker from "./ResourcePicker";
 
 const links = [
   { id: "nikon-fe-video", title: "Nikon FE teardown", url: "https://example.com/fe" },
   { id: "pentax-k1000-youtube", title: "Pentax K1000 repair", url: "https://example.com/k1000" },
 ];
 
-describe("LinkPicker", () => {
+describe("ResourcePicker", () => {
   it("shows attached links by title", () => {
-    render(<LinkPicker links={links} selectedIds={["nikon-fe-video", "unknown-id"]} onAdd={vi.fn()} onRemove={vi.fn()} />);
+    render(<ResourcePicker resources={links} placeholder="Search existing links..." selectedIds={["nikon-fe-video", "unknown-id"]} onAdd={vi.fn()} onRemove={vi.fn()} />);
     expect(screen.getByText("Nikon FE teardown")).toBeInTheDocument();
     expect(screen.getByText("unknown-id")).toBeInTheDocument();
   });
@@ -18,7 +18,7 @@ describe("LinkPicker", () => {
   it("finds links by title and attaches one", async () => {
     const user = userEvent.setup();
     const onAdd = vi.fn();
-    render(<LinkPicker links={links} selectedIds={[]} onAdd={onAdd} onRemove={vi.fn()} />);
+    render(<ResourcePicker resources={links} placeholder="Search existing links..." selectedIds={[]} onAdd={onAdd} onRemove={vi.fn()} />);
 
     await user.type(screen.getByPlaceholderText("Search existing links..."), "k1000");
     await user.click(screen.getByText("Pentax K1000 repair"));
@@ -28,7 +28,7 @@ describe("LinkPicker", () => {
 
   it("doesn't offer links that are already attached", async () => {
     const user = userEvent.setup();
-    render(<LinkPicker links={links} selectedIds={["nikon-fe-video"]} onAdd={vi.fn()} onRemove={vi.fn()} />);
+    render(<ResourcePicker resources={links} placeholder="Search existing links..." selectedIds={["nikon-fe-video"]} onAdd={vi.fn()} onRemove={vi.fn()} />);
 
     await user.type(screen.getByPlaceholderText("Search existing links..."), "teardown");
 
@@ -38,7 +38,7 @@ describe("LinkPicker", () => {
   it("detaches a link", async () => {
     const user = userEvent.setup();
     const onRemove = vi.fn();
-    render(<LinkPicker links={links} selectedIds={["nikon-fe-video"]} onAdd={vi.fn()} onRemove={onRemove} />);
+    render(<ResourcePicker resources={links} placeholder="Search existing links..." selectedIds={["nikon-fe-video"]} onAdd={vi.fn()} onRemove={onRemove} />);
 
     await user.click(screen.getByLabelText("Remove Nikon FE teardown"));
 

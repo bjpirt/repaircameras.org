@@ -4,7 +4,6 @@ tags:
   - cameras
 manufacturer: Minolta
 model: Maxxum 9
-relatedFiles:
 relatedLinks:
 relatedArchives:
   - minolta-maxxum-9-parts-list

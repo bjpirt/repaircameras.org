@@ -4,7 +4,6 @@ tags:
   - cameras
 manufacturer: Canon
 model: EOS 1N RS
-relatedFiles:
 relatedLinks:
 relatedArchives:
   - canon-eos-1n-rs-service-manual

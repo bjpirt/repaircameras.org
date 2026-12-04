@@ -4,7 +4,6 @@ tags:
   - cameras
 manufacturer: Pentax
 model: MZ-M
-relatedFiles:
 relatedLinks:
 relatedArchives:
   - pentax-mz-m-parts-list

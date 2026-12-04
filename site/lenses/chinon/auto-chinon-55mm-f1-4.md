@@ -4,7 +4,6 @@ tags:
   - lenses
 manufacturer: Chinon
 model: Auto Chinon 55mm f/1.4
-relatedFiles:
 relatedLinks:
 relatedArchives:
   - chinon-ce-3-cm-3-pw-510-service-manual

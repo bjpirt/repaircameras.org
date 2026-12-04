@@ -4,7 +4,6 @@ tags:
   - cameras
 manufacturer: Rollei
 model: Rolleiflex SL 66
-relatedFiles:
 relatedLinks:
 relatedArchives:
   - rollei-rolleiflex-sl-66-service-manual

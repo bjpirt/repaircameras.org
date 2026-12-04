@@ -4,7 +4,6 @@ tags:
   - cameras
 manufacturer: Linhof
 model: Technica V
-relatedFiles:
 relatedLinks:
 relatedArchives:
   - linhof-technika-v-parts-list

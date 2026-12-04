@@ -4,7 +4,6 @@ tags:
   - cameras
 manufacturer: Contax
 model: RTS-II
-relatedFiles:
 relatedLinks:
 relatedArchives:
   - contax-rts-ii-repair-manual

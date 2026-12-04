@@ -4,7 +4,6 @@ tags:
   - cameras
 manufacturer: Rollei
 model: Rolleiflex TLR
-relatedFiles:
 relatedLinks:
 relatedArchives:
   - rollei-rolleiflex-tlr-national-camera-guide

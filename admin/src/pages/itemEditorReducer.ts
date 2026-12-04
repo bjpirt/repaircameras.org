@@ -1,5 +1,7 @@
 import type { ManufacturerPage } from "@shared/manufacturerPage";
+import type { IaEntry } from "@shared/schemas/iaEntry";
 import type { TakenSlugs } from "../content/takenSlugs";
+import type { NewFileEntry } from "../services/github-content";
 import type { Section } from "@shared/sections";
 import { slugify } from "@shared/slug";
 import { slugErrors } from "../content/slugErrors";
@@ -15,6 +17,28 @@ export interface NewLinkFormState {
   thumbnailBlob: Blob | null;
   thumbnailPreview: string | null;
 }
+
+// A file being added to the page: one already on the Internet Archive, found
+// from its link, or one shared elsewhere for the maintainer to upload
+export interface NewFileFormState {
+  source: "archive" | "shared";
+  // For "archive": the pasted archive.org link and what looking it up found
+  archiveInput: string;
+  lookup: "idle" | "looking-up" | "found" | "failed";
+  lookupError: string | null;
+  found: IaEntry | null;
+  // For "shared": where the contributor has shared the file
+  sharedUrl: string;
+  // The entry's id in site/_data/ia, suggested until the contributor edits it
+  id: string;
+  idEdited: boolean;
+  title: string;
+  description: string;
+  thumbnailBlob: Blob | null;
+  thumbnailPreview: string | null;
+}
+
+export type NewFileField = "archiveInput" | "sharedUrl" | "id" | "title" | "description";
 
 export interface ItemEditorState {
   section: Section;
@@ -33,15 +57,13 @@ export interface ItemEditorState {
   model: string;
   body: string;
   aliases: string[];
-  relatedFiles: string[];
   relatedLinks: string[];
-  // Preserved from the loaded page; not editable in the UI yet
+  // Internet Archive files listed on the page
   relatedArchives: string[];
   otherFrontmatter: Record<string, unknown>;
   troubleshooting: TroubleshootingEntry[];
   newLinks: NewLinkFormState[];
-
-  availablePdfs: string[];
+  newFiles: NewFileFormState[];
 
   loading: boolean;
   saving: boolean;
@@ -61,8 +83,8 @@ export type ItemEditorAction =
   | { type: "SET_NEW_MANUFACTURER_NAME"; name: string }
   | { type: "ADD_ALIAS"; alias: string }
   | { type: "REMOVE_ALIAS"; alias: string }
-  | { type: "ADD_RELATED_FILE"; fileId: string }
-  | { type: "REMOVE_RELATED_FILE"; fileId: string }
+  | { type: "ADD_RELATED_ARCHIVE"; fileId: string }
+  | { type: "REMOVE_RELATED_ARCHIVE"; fileId: string }
   | { type: "ADD_RELATED_LINK"; linkId: string }
   | { type: "REMOVE_RELATED_LINK"; linkId: string }
   | { type: "ADD_TROUBLESHOOTING" }
@@ -72,7 +94,15 @@ export type ItemEditorAction =
   | { type: "REMOVE_NEW_LINK"; index: number }
   | { type: "UPDATE_NEW_LINK"; index: number; field: "id" | "title" | "url" | "description"; value: string }
   | { type: "SET_NEW_LINK_THUMBNAIL"; index: number; blob: Blob; preview: string }
-  | { type: "SET_AVAILABLE_PDFS"; pdfs: string[] }
+  | { type: "ADD_NEW_FILE"; source: NewFileFormState["source"] }
+  | { type: "REMOVE_NEW_FILE"; index: number }
+  | { type: "UPDATE_NEW_FILE"; index: number; field: NewFileField; value: string }
+  | { type: "SET_NEW_FILE_THUMBNAIL"; index: number; blob: Blob; preview: string }
+  | { type: "LOOKUP_START"; index: number }
+  | { type: "LOOKUP_FOUND"; index: number; entry: IaEntry; suggestedId: string }
+  | { type: "LOOKUP_FAILED"; index: number; error: string }
+  // The looked-up file is already on the site, so list it instead
+  | { type: "USE_EXISTING_FILE"; index: number; fileId: string }
   | { type: "SET_LOADING"; loading: boolean }
   | { type: "SAVE_START" }
   // Carries the page as saved, which includes any links created in this save
@@ -104,13 +134,12 @@ export function createInitialState(
     model: "",
     body: "",
     aliases: [],
-    relatedFiles: [],
     relatedLinks: [],
     relatedArchives: [],
     otherFrontmatter: {},
     troubleshooting: [],
     newLinks: [],
-    availablePdfs: [],
+    newFiles: [],
     loading: existing !== null,
     saving: false,
     isDirty: false,
@@ -146,6 +175,45 @@ function setField(state: ItemEditorState, field: TextField, value: string): Item
   }
 }
 
+const withoutIndex = <T,>(list: T[], index: number) => list.filter((_, i) => i !== index);
+
+const updateAt = <T,>(list: T[], index: number, update: (entry: T) => T) =>
+  list.map((entry, i) => (i === index ? update(entry) : entry));
+
+const emptyNewFile = (source: NewFileFormState["source"]): NewFileFormState => ({
+  source,
+  archiveInput: "",
+  lookup: "idle",
+  lookupError: null,
+  found: null,
+  sharedUrl: "",
+  id: "",
+  idEdited: false,
+  title: "",
+  description: "",
+  thumbnailBlob: null,
+  thumbnailPreview: null,
+});
+
+function updateNewFile(file: NewFileFormState, field: NewFileField, value: string): NewFileFormState {
+  switch (field) {
+    case "id":
+      return { ...file, id: value, idEdited: true };
+    case "title":
+      // A shared file's id comes from its title; an archived one's from its identifier
+      return {
+        ...file,
+        title: value,
+        ...(file.source === "shared" && !file.idEdited ? { id: slugify(value) } : {}),
+      };
+    case "archiveInput":
+      // A different link needs looking up again
+      return { ...file, archiveInput: value, lookup: "idle", lookupError: null, found: null };
+    default:
+      return { ...file, [field]: value };
+  }
+}
+
 export function itemEditorReducer(state: ItemEditorState, action: ItemEditorAction): ItemEditorState {
   switch (action.type) {
     case "LOAD_PAGE": {
@@ -156,7 +224,6 @@ export function itemEditorReducer(state: ItemEditorState, action: ItemEditorActi
         model: page.model,
         body: page.body,
         aliases: page.aliases,
-        relatedFiles: page.relatedFiles,
         relatedLinks: page.relatedLinks,
         relatedArchives: page.relatedArchives,
         otherFrontmatter: page.otherFrontmatter,
@@ -199,12 +266,69 @@ export function itemEditorReducer(state: ItemEditorState, action: ItemEditorActi
     case "REMOVE_ALIAS":
       return edited(state, { aliases: without(state.aliases, action.alias) });
 
-    case "ADD_RELATED_FILE":
-      if (state.relatedFiles.includes(action.fileId)) return state;
-      return edited(state, { relatedFiles: [...state.relatedFiles, action.fileId] });
+    case "ADD_RELATED_ARCHIVE":
+      if (state.relatedArchives.includes(action.fileId)) return state;
+      return edited(state, { relatedArchives: [...state.relatedArchives, action.fileId] });
 
-    case "REMOVE_RELATED_FILE":
-      return edited(state, { relatedFiles: without(state.relatedFiles, action.fileId) });
+    case "REMOVE_RELATED_ARCHIVE":
+      return edited(state, { relatedArchives: without(state.relatedArchives, action.fileId) });
+
+    case "ADD_NEW_FILE":
+      return edited(state, { newFiles: [...state.newFiles, emptyNewFile(action.source)] });
+
+    case "REMOVE_NEW_FILE":
+      return edited(state, { newFiles: withoutIndex(state.newFiles, action.index) });
+
+    case "UPDATE_NEW_FILE":
+      return edited(state, {
+        newFiles: updateAt(state.newFiles, action.index, (file) => updateNewFile(file, action.field, action.value)),
+      });
+
+    case "SET_NEW_FILE_THUMBNAIL":
+      return edited(state, {
+        newFiles: updateAt(state.newFiles, action.index, (file) => ({
+          ...file,
+          thumbnailBlob: action.blob,
+          thumbnailPreview: action.preview,
+        })),
+      });
+
+    case "LOOKUP_START":
+      return {
+        ...state,
+        newFiles: updateAt(state.newFiles, action.index, (file) => ({ ...file, lookup: "looking-up", lookupError: null })),
+      };
+
+    case "LOOKUP_FOUND":
+      return edited(state, {
+        newFiles: updateAt(state.newFiles, action.index, (file) => ({
+          ...file,
+          lookup: "found",
+          found: action.entry,
+          title: action.entry.title,
+          description: action.entry.description ?? "",
+          id: file.idEdited ? file.id : action.suggestedId,
+        })),
+      });
+
+    case "LOOKUP_FAILED":
+      return {
+        ...state,
+        newFiles: updateAt(state.newFiles, action.index, (file) => ({
+          ...file,
+          lookup: "failed",
+          lookupError: action.error,
+          found: null,
+        })),
+      };
+
+    case "USE_EXISTING_FILE":
+      return edited(state, {
+        newFiles: withoutIndex(state.newFiles, action.index),
+        relatedArchives: state.relatedArchives.includes(action.fileId)
+          ? state.relatedArchives
+          : [...state.relatedArchives, action.fileId],
+      });
 
     case "ADD_RELATED_LINK":
       if (state.relatedLinks.includes(action.linkId)) return state;
@@ -258,9 +382,6 @@ export function itemEditorReducer(state: ItemEditorState, action: ItemEditorActi
         ),
       });
 
-    case "SET_AVAILABLE_PDFS":
-      return { ...state, availablePdfs: action.pdfs };
-
     case "SET_LOADING":
       return { ...state, loading: action.loading };
 
@@ -270,9 +391,11 @@ export function itemEditorReducer(state: ItemEditorState, action: ItemEditorActi
     case "SAVE_SUCCESS":
       return {
         ...state,
-        // New links are now part of the page, so later saves keep them
+        // New links and files are now part of the page, so later saves keep them
         relatedLinks: action.saved.relatedLinks,
+        relatedArchives: action.saved.relatedArchives,
         newLinks: [],
+        newFiles: [],
         saving: false,
         isDirty: false,
         saveSuccess: true,
@@ -293,8 +416,11 @@ export interface ValidItem {
   page: ItemPage;
   // Set when the save also creates the manufacturer
   newManufacturer?: ManufacturerPage;
+  // File entries to create, listed on the page
+  newFiles: NewFileEntry[];
+  // For the reviewer: shared files to upload, carried in the commit message
+  notes: string[];
 }
-
 
 function newLinkErrors(links: NewLinkFormState[]): string[] {
   return links.flatMap((link, i) => [
@@ -304,6 +430,59 @@ function newLinkErrors(links: NewLinkFormState[]): string[] {
     ...(link.thumbnailBlob ? [] : [`New link ${i + 1}: Thumbnail is required`]),
   ]);
 }
+
+// File ids follow archive.org identifiers, which can include dots and underscores
+const FILE_ID = /^[a-z0-9][a-z0-9._-]*$/;
+
+const isWebAddress = (value: string) => {
+  try {
+    return ["http:", "https:"].includes(new URL(value).protocol);
+  } catch {
+    return false;
+  }
+};
+
+function newFileErrors(files: NewFileFormState[], taken: TakenSlugs): string[] {
+  const ids = files.map((file) => file.id);
+
+  return files.flatMap((file, i) => {
+    const label = `New file ${i + 1}`;
+    const errors: string[] = [];
+
+    if (file.source === "archive" && file.lookup !== "found") {
+      errors.push(`${label}: look up its Internet Archive link first`);
+    }
+    if (file.source === "shared" && !isWebAddress(file.sharedUrl.trim())) {
+      errors.push(`${label}: the shared link must be a full web address`);
+    }
+    if (!file.title.trim()) errors.push(`${label}: title is required`);
+
+    if (!FILE_ID.test(file.id)) {
+      errors.push(`${label}: id must be lowercase letters, numbers, dots, hyphens or underscores`);
+    } else if (taken.files.has(file.id)) {
+      errors.push(`${label}: there's already a file called "${file.id}"; attach it from the list instead`);
+    } else if (ids.indexOf(file.id) !== i) {
+      errors.push(`${label}: another new file is also called "${file.id}"`);
+    }
+    return errors;
+  });
+}
+
+// A shared file's entry is complete apart from where it lives on the
+// Internet Archive, which the maintainer fills in after uploading it
+function newFileEntry(file: NewFileFormState): NewFileEntry {
+  const title = file.title.trim();
+  const description = file.description.trim() || undefined;
+  const entry =
+    file.source === "archive" && file.found
+      ? { ...file.found, title, description }
+      : { identifier: "", file: "", title, description };
+  return { id: file.id, entry, thumbnail: file.thumbnailBlob };
+}
+
+const uploadNote = (file: NewFileFormState) =>
+  `Upload "${file.title.trim()}" from ${file.sharedUrl.trim()} to the Internet Archive, ` +
+  `then fill in "identifier" and "file" in site/_data/ia/${file.id}.json.`;
 
 function locationErrors(state: ItemEditorState, taken: TakenSlugs): string[] {
   if (!state.isNew) return [];
@@ -325,25 +504,29 @@ function locationErrors(state: ItemEditorState, taken: TakenSlugs): string[] {
   return errors;
 }
 
+const withNew = (existing: string[], added: string[]) => [
+  ...existing,
+  ...added.filter((id) => id && !existing.includes(id)),
+];
+
 export function buildAndValidate(
   state: ItemEditorState,
   taken: TakenSlugs,
 ): ValidItem | { errors: string[] } {
-  const newLinkIds = state.newLinks.map((link) => link.id).filter(Boolean);
   const result = ItemPageSchema.safeParse({
     manufacturer: state.manufacturer,
     model: state.model,
     body: state.body,
     aliases: state.aliases,
-    relatedFiles: state.relatedFiles,
-    relatedLinks: [...state.relatedLinks, ...newLinkIds.filter((id) => !state.relatedLinks.includes(id))],
-    relatedArchives: state.relatedArchives,
+    relatedLinks: withNew(state.relatedLinks, state.newLinks.map((link) => link.id)),
+    relatedArchives: withNew(state.relatedArchives, state.newFiles.map((file) => file.id)),
     troubleshooting: state.troubleshooting,
     otherFrontmatter: state.otherFrontmatter,
   });
 
   const errors = [
     ...locationErrors(state, taken),
+    ...newFileErrors(state.newFiles, taken),
     ...newLinkErrors(state.newLinks),
     ...(result.success ? [] : result.error.issues.map((issue) => issue.message)),
   ];
@@ -351,6 +534,8 @@ export function buildAndValidate(
 
   return {
     page: result.data,
+    newFiles: state.newFiles.map(newFileEntry),
+    notes: state.newFiles.filter((file) => file.source === "shared").map(uploadNote),
     ...(state.isNewManufacturer
       ? { newManufacturer: { name: state.manufacturer.trim(), body: "", otherFrontmatter: {} } }
       : {}),

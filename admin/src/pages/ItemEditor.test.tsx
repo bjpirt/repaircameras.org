@@ -1,13 +1,14 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
-import { screen, waitFor } from "@testing-library/react";
+import { screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { parseFrontmatter } from "@shared/frontmatter";
 import { ItemPageSchema } from "@shared/types/itemPage";
 import ItemEditor from "./ItemEditor";
-import { fakeDraft, renderRoutes } from "../test-utils";
+import { fakeDraft, renderRoutes, testIndex } from "../test-utils";
 import type { DraftContextValue } from "../drafts/DraftContext";
 import type { FileChange } from "../services/github";
-import { fetchItemPage, listPdfFiles, pathExists } from "../services/github-content";
+import { fetchItemPage, pathExists } from "../services/github-content";
+import { lookUpArchiveItem } from "../services/archive";
 
 const draftState = vi.hoisted(() => ({ current: null as DraftContextValue | null }));
 vi.mock("../drafts/DraftContext", () => ({ useDraft: () => draftState.current }));
@@ -15,8 +16,12 @@ vi.mock("../drafts/DraftContext", () => ({ useDraft: () => draftState.current })
 vi.mock("../services/github-content", async (importOriginal) => ({
   ...(await importOriginal<typeof import("../services/github-content")>()),
   fetchItemPage: vi.fn(),
-  listPdfFiles: vi.fn(),
   pathExists: vi.fn(),
+}));
+
+vi.mock("../services/archive", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("../services/archive")>()),
+  lookUpArchiveItem: vi.fn(),
 }));
 
 vi.mock("../config", () => ({
@@ -27,7 +32,6 @@ const nikonFe = ItemPageSchema.parse({
   manufacturer: "Nikon",
   model: "FE",
   body: "A classic SLR.",
-  relatedFiles: [],
   relatedLinks: [],
   relatedArchives: ["nikon-fe-parts-list"],
   aliases: ["FE Black"],
@@ -45,19 +49,24 @@ const editorRoutes = [
 // What the editor saved to the draft
 function savedChanges() {
   const [changes, message] = vi.mocked(draftState.current!.saveChanges).mock.calls[0];
-  const textAt = (path: string) => {
+  const rawAt = (path: string) => {
     const change = (changes as FileChange[]).find((c) => c.path === path);
     if (!change || !("text" in change)) throw new Error(`Nothing saved at ${path}`);
-    return parseFrontmatter(change.text);
+    return change.text;
   };
-  return { paths: (changes as FileChange[]).map((c) => c.path), message, textAt };
+  return {
+    paths: (changes as FileChange[]).map((c) => c.path),
+    message,
+    textAt: (path: string) => parseFrontmatter(rawAt(path)),
+    jsonAt: (path: string) => JSON.parse(rawAt(path)),
+  };
 }
 
 beforeEach(() => {
   draftState.current = fakeDraft();
   vi.mocked(fetchItemPage).mockReset().mockResolvedValue(nikonFe);
-  vi.mocked(listPdfFiles).mockReset().mockResolvedValue([]);
   vi.mocked(pathExists).mockReset().mockResolvedValue(false);
+  vi.mocked(lookUpArchiveItem).mockReset();
 });
 
 describe("ItemEditor — existing page", () => {
@@ -240,5 +249,108 @@ describe("ItemEditor — new page", () => {
 
     expect(await screen.findByText("There's already a page at pentax/lx")).toBeInTheDocument();
     expect(draftState.current!.saveChanges).not.toHaveBeenCalled();
+  });
+});
+
+describe("ItemEditor — files", () => {
+  const withFiles = testIndex({
+    files: [{ id: "nikon-fe-parts-list", title: "Nikon FE Parts List", hasThumbnail: true }],
+  });
+
+  it("attaches a file the site already has", async () => {
+    const user = userEvent.setup();
+    vi.mocked(fetchItemPage).mockResolvedValue({ ...nikonFe, relatedArchives: [] });
+    renderRoutes(editorRoutes, "/cameras/nikon/fe", { index: withFiles });
+
+    await user.type(await screen.findByPlaceholderText("Search files on the site..."), "parts");
+    await user.click(screen.getByRole("button", { name: "Nikon FE Parts List" }));
+    await user.click(screen.getByText("Save to draft"));
+
+    await waitFor(() => expect(draftState.current!.saveChanges).toHaveBeenCalled());
+    expect(savedChanges().textAt("site/cameras/nikon/fe.md").attributes.relatedArchives).toEqual([
+      "nikon-fe-parts-list",
+    ]);
+  });
+
+  it("adds a file from its Internet Archive link", async () => {
+    const user = userEvent.setup();
+    vi.mocked(lookUpArchiveItem).mockResolvedValue({
+      identifier: "repaircameras-nikon-fe-service-manual",
+      file: "nikon-fe-service-manual.pdf",
+      title: "Nikon FE Service Manual",
+      size: 2048,
+    });
+    renderRoutes(editorRoutes, "/cameras/nikon/fe", { index: withFiles });
+
+    await user.click(await screen.findByText("+ Add a file from the Internet Archive"));
+    await user.type(
+      screen.getByPlaceholderText("https://archive.org/details/..."),
+      "https://archive.org/details/repaircameras-nikon-fe-service-manual",
+    );
+    await user.click(screen.getByText("Look up"));
+    expect(await screen.findByDisplayValue("Nikon FE Service Manual")).toBeInTheDocument();
+    expect(screen.getByDisplayValue("nikon-fe-service-manual")).toBeInTheDocument();
+    await user.click(screen.getByText("Save to draft"));
+
+    await waitFor(() => expect(draftState.current!.saveChanges).toHaveBeenCalled());
+    const saved = savedChanges();
+    expect(saved.paths).toEqual(["site/cameras/nikon/fe.md", "site/_data/ia/nikon-fe-service-manual.json"]);
+    expect(saved.textAt("site/cameras/nikon/fe.md").attributes.relatedArchives).toEqual([
+      "nikon-fe-parts-list",
+      "nikon-fe-service-manual",
+    ]);
+    expect(lookUpArchiveItem).toHaveBeenCalledWith("repaircameras-nikon-fe-service-manual");
+  });
+
+  it("lists a looked-up file the site already has instead of adding it again", async () => {
+    const user = userEvent.setup();
+    vi.mocked(fetchItemPage).mockResolvedValue({ ...nikonFe, relatedArchives: [] });
+    renderRoutes(editorRoutes, "/cameras/nikon/fe", { index: withFiles });
+
+    await user.click(await screen.findByText("+ Add a file from the Internet Archive"));
+    await user.type(
+      screen.getByPlaceholderText("https://archive.org/details/..."),
+      "https://archive.org/details/repaircameras-nikon-fe-parts-list",
+    );
+    await user.click(screen.getByText("Look up"));
+
+    expect(await screen.findByText("Nikon FE Parts List")).toBeInTheDocument();
+    expect(screen.queryByLabelText("New file 1")).not.toBeInTheDocument();
+    expect(lookUpArchiveItem).not.toHaveBeenCalled();
+  });
+
+  it("explains a link that isn't from the Internet Archive", async () => {
+    const user = userEvent.setup();
+    renderRoutes(editorRoutes, "/cameras/nikon/fe");
+
+    await user.click(await screen.findByText("+ Add a file from the Internet Archive"));
+    await user.type(screen.getByPlaceholderText("https://archive.org/details/..."), "https://example.com/x.pdf");
+    await user.click(screen.getByText("Look up"));
+
+    expect(await screen.findByText("That doesn't look like an Internet Archive link")).toBeInTheDocument();
+  });
+
+  it("adds a shared file waiting for upload, with a note for the reviewer", async () => {
+    const user = userEvent.setup();
+    renderRoutes(editorRoutes, "/cameras/nikon/fe");
+
+    await user.click(await screen.findByText("+ Add a file shared elsewhere"));
+    await user.type(screen.getByPlaceholderText("https://drive.google.com/..."), "https://drive.example.com/fe-guide.pdf");
+    const newFile = screen.getByLabelText("New file 1");
+    await user.type(within(newFile).getByLabelText("Title"), "Nikon FE Repair Guide");
+    await user.click(screen.getByText("Save to draft"));
+
+    await waitFor(() => expect(draftState.current!.saveChanges).toHaveBeenCalled());
+    const saved = savedChanges();
+    expect(saved.jsonAt("site/_data/ia/nikon-fe-repair-guide.json")).toEqual({
+      identifier: "",
+      file: "",
+      title: "Nikon FE Repair Guide",
+    });
+    expect(saved.message).toBe(
+      "Update camera: Nikon FE\n\n" +
+        'Upload "Nikon FE Repair Guide" from https://drive.example.com/fe-guide.pdf to the Internet Archive, ' +
+        'then fill in "identifier" and "file" in site/_data/ia/nikon-fe-repair-guide.json.',
+    );
   });
 });

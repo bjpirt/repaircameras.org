@@ -4,7 +4,6 @@ tags:
   - cameras
 manufacturer: Canon
 model: EOS 650D
-relatedFiles:
 relatedLinks:
 relatedArchives:
   - canon-eos-650d-parts-list

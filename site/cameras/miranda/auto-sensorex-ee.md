@@ -4,7 +4,6 @@ tags:
   - cameras
 manufacturer: Miranda
 model: Auto Sensorex EE
-relatedFiles:
 relatedLinks:
 relatedArchives:
   - miranda-auto-sensorex-ee-service-manual

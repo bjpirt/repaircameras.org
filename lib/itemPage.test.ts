@@ -41,7 +41,6 @@ describe("parseItemPage", () => {
       body: "An entry-level SLR.",
       relatedArchives: ["nikon-f55-service-manual"],
       aliases: ["N55"],
-      relatedFiles: [],
       relatedLinks: [],
       troubleshooting: [],
     });
@@ -56,9 +55,18 @@ describe("parseItemPage", () => {
   });
 
   it("treats empty YAML lists as empty arrays", () => {
-    const page = parseItemPage(lensPage);
-    expect(page.relatedFiles).toEqual([]);
-    expect(page.relatedLinks).toEqual([]);
+    expect(parseItemPage(lensPage).relatedLinks).toEqual([]);
+  });
+
+  it("drops an empty legacy relatedFiles list", () => {
+    const saved = serializeItemPage(parseItemPage(lensPage), "lenses");
+    expect(parseFrontmatter(saved).attributes).not.toHaveProperty("relatedFiles");
+  });
+
+  it("refuses a page that still lists local files", () => {
+    expect(() =>
+      parseItemPage("---\nmanufacturer: Nikon\nmodel: FE\nrelatedFiles:\n  - nikon/fe-manual\n---\n"),
+    ).toThrow("lists local files under relatedFiles");
   });
 
   it("reads a numeric model as text", () => {
@@ -93,7 +101,6 @@ describe("serializeItemPage", () => {
       manufacturer: "Sigma",
       model: "15mm f/2.8",
       body: "",
-      relatedFiles: [],
       relatedLinks: [],
       troubleshooting: [],
     });

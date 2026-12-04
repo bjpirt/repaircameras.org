@@ -4,7 +4,6 @@ tags:
   - cameras
 manufacturer: Canon
 model: P
-relatedFiles:
 relatedLinks:
 relatedArchives:
   - canon-vi-p-service-manual

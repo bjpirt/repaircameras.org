@@ -4,7 +4,6 @@ tags:
   - cameras
 manufacturer: Bronica
 model: ETRSi
-relatedFiles:
 relatedLinks:
 relatedArchives:
   - bronica-etrsi-repair-manual

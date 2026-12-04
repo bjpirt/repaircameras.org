@@ -4,7 +4,6 @@ tags:
   - cameras
 manufacturer: Canon
 model: AE-1
-relatedFiles:
 relatedLinks:
 relatedArchives:
   - canon-ae-1-spt-article

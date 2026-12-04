@@ -4,7 +4,6 @@ tags:
   - cameras
 manufacturer: Leica
 model: iiig
-relatedFiles:
 relatedLinks:
 relatedArchives:
   - leica-barnack-shutter-curtains

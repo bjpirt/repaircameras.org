@@ -4,7 +4,6 @@ tags:
   - cameras
 manufacturer: Ricoh
 model: XR-7
-relatedFiles:
 relatedLinks:
 relatedArchives:
   - ricoh-xr-7-repair-manual

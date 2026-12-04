@@ -1,11 +1,11 @@
 import { useEffect, useRef } from "react";
 import { useDraft } from "../drafts/DraftContext";
 import { useSession } from "../session";
-import { fetchItemPage, listPdfFiles, type ItemRef } from "../services/github-content";
+import { fetchItemPage, type ItemRef } from "../services/github-content";
 import type { ItemEditorAction } from "./itemEditorReducer";
 
-// Loads an existing page into the editor (from the draft, so it includes
-// changes saved earlier in it), plus the legacy local PDFs to pick from
+// Loads an existing page into the editor, from the draft so it includes
+// changes saved earlier in it
 export function useItemLoader(item: ItemRef | null, dispatch: React.Dispatch<ItemEditorAction>) {
   const { token } = useSession();
   const { source } = useDraft();
@@ -19,27 +19,16 @@ export function useItemLoader(item: ItemRef | null, dispatch: React.Dispatch<Ite
   const slug = item?.slug;
 
   useEffect(() => {
+    if (!section || !manufacturerSlug || !slug) return;
     let cancelled = false;
 
-    async function load() {
-      try {
-        if (section && manufacturerSlug && slug) {
-          const page = await fetchItemPage(token, sourceRef.current, { section, manufacturerSlug, slug });
-          if (!cancelled) dispatch({ type: "LOAD_PAGE", page });
-        }
-      } catch (err) {
-        if (!cancelled) {
-          dispatch({ type: "SET_ERROR", error: err instanceof Error ? err.message : "Failed to load" });
-        }
-      }
-    }
-
-    load();
-    listPdfFiles(token)
-      .then((pdfs) => !cancelled && dispatch({ type: "SET_AVAILABLE_PDFS", pdfs }))
-      .catch(() => {
-        // Only the legacy PDF picker needs these
-      });
+    fetchItemPage(token, sourceRef.current, { section, manufacturerSlug, slug })
+      .then((page) => !cancelled && dispatch({ type: "LOAD_PAGE", page }))
+      .catch(
+        (err) =>
+          !cancelled &&
+          dispatch({ type: "SET_ERROR", error: err instanceof Error ? err.message : "Failed to load" }),
+      );
 
     return () => {
       cancelled = true;

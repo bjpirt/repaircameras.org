@@ -4,7 +4,6 @@ tags:
   - cameras
 manufacturer: Minox
 model: EC
-relatedFiles:
 relatedLinks:
 relatedArchives:
   - minox-ec-repair-manual

@@ -4,7 +4,6 @@ tags:
   - lenses
 manufacturer: Minolta
 model: AF 20mm f/2.8
-relatedFiles:
 relatedLinks:
 relatedArchives:
   - minolta-af-20mm-f-2-8-repair-manual

@@ -4,7 +4,6 @@ tags:
   - cameras
 manufacturer: Nikon
 model: Nikkormat EL
-relatedFiles:
 relatedLinks:
 relatedArchives:
   - nikon-nikkormat-el-repair-manual

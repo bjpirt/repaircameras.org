@@ -4,7 +4,6 @@ tags:
   - cameras
 manufacturer: Voigtlander
 model: Bessamatic
-relatedFiles:
 relatedLinks:
 relatedArchives:
   - voigtlander-bessamatic-repair-manual

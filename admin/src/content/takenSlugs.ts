@@ -8,9 +8,11 @@ export interface TakenSlugs {
   // "manufacturerSlug/slug" for every item
   items: Set<string>;
   manufacturers: Set<string>;
+  // Ids of Internet Archive file entries (shared by every section)
+  files: Set<string>;
 }
 
-export const NOTHING_TAKEN: TakenSlugs = { items: new Set(), manufacturers: new Set() };
+export const NOTHING_TAKEN: TakenSlugs = { items: new Set(), manufacturers: new Set(), files: new Set() };
 
 export function takenSlugs(index: ContentIndex | null, section: Section): TakenSlugs {
   if (!index) return NOTHING_TAKEN;
@@ -19,5 +21,6 @@ export function takenSlugs(index: ContentIndex | null, section: Section): TakenS
       index.items.filter((i) => i.section === section).map((i) => `${i.manufacturerSlug}/${i.slug}`),
     ),
     manufacturers: new Set(index.manufacturers.filter((m) => m.section === section).map((m) => m.slug)),
+    files: new Set(index.files.map((file) => file.id)),
   };
 }

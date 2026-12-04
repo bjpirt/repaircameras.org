@@ -4,7 +4,6 @@ tags:
   - cameras
 manufacturer: Minolta
 model: XG-A
-relatedFiles:
 relatedLinks:
 relatedArchives:
   - minolta-xg-a-service-manual

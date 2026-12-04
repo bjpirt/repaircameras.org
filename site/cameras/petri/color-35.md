@@ -4,7 +4,6 @@ tags:
   - cameras
 manufacturer: Petri
 model: Color 35
-relatedFiles:
 relatedLinks:
 relatedArchives:
   - petri-color-35-service-manual

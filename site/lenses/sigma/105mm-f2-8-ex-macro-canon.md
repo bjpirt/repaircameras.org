@@ -4,7 +4,6 @@ tags:
   - lenses
 manufacturer: Sigma
 model: 105mm f/2.8 EX Macro (Canon)
-relatedFiles:
 relatedLinks:
 relatedArchives:
   - sigma-105mm-f-2-8-ex-macro-canon-parts-list

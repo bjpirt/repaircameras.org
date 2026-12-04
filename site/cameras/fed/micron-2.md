@@ -4,7 +4,6 @@ tags:
   - cameras
 manufacturer: FED
 model: Micron 2
-relatedFiles:
 relatedLinks:
 relatedArchives:
   - fed-micron-2-parts-list
