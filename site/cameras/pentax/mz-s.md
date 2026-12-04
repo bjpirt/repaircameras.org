@@ -5,8 +5,8 @@ tags:
 manufacturer: Pentax
 model: MZ-S
 relatedFiles:
-  - pentax/pentax-mz-s-parts-list
 relatedLinks:
 relatedArchives:
+  - pentax-mz-s-parts-list
   - pentax-mz-s-service-manual
 ---
