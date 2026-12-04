@@ -54,6 +54,8 @@ relatedFiles:
   - pentax/pentax-mx-service-manual  # {manufacturer}/{filename} without .pdf
 relatedLinks:
   - pentax-k1000-youtube      # ID from site/_data/links/
+aliases:                      # Other names it was sold under, shown as "Also known as …"
+  - Asahi Pentax MX
 troubleshooting:
   - symptom: Shutter stuck
     cause: Old lubricant
@@ -99,10 +101,12 @@ A missing thumbnail doesn't fail the build: it logs a warning and the page shows
 
 ### Shared Library (`lib/`)
 
-- Type definitions: `lib/types/` — `File.ts`, `Link.ts`, `PageMetadata.ts`, `ImageMetadata.ts`, `cameraPage.ts`
+- Type definitions: `lib/types/` — `File.ts`, `Link.ts`, `PageMetadata.ts`, `ImageMetadata.ts`, `itemPage.ts`
 - Data file schemas: `lib/schemas/` — `iaEntry.ts`, `link.ts`, `publication.ts`, plus `parseEntry.ts` for validating a file with a helpful error
 - `lib/frontmatter.ts` — generic YAML frontmatter parse/stringify
 - `lib/itemPage.ts` — reads and writes camera and lens pages, keeping any frontmatter the editor doesn't manage (layout, tags, custom fields)
+- `lib/manufacturerPage.ts` — reads and writes manufacturer index pages
+- `lib/sections.ts` — the `cameras` and `lenses` sections, their labels and repo paths; `lib/slug.ts` — slugs for new pages
 - `lib/build/` — Node-only helpers for the Eleventy data files (reading JSON entries, generating thumbnails); never imported by the admin
 - Shared between site (via tsx at runtime) and admin (via `@shared/*` path alias). Site data files import from `lib/` with the `.ts` extension
 
@@ -119,33 +123,44 @@ A React single-page app for managing site content via GitHub's API. Built with V
 
 - **React 19** with **React Router 7** for client-side routing
 - **GitHub OAuth** authentication via Cloudflare Worker (`cloudflare-worker/`)
-- Fork/PR workflow: changes are saved to a fork branch, then submitted as a pull request
+- **Drafts**: a contributor's changes across any number of pages are saved as commits on one `draft/{date}-{suffix}` branch (on their fork, or the repo itself for the owner) and submitted together as one pull request. The pull request description is built from the draft's commit messages, and a commit message body is passed on as a note for the reviewer
+- **Content index**: lists and pickers search `/admin/content-index.json` (published with each site build). It reflects the last deploy, so editors check GitHub before creating anything. In `npm run admin:dev`, Vite serves the copy from the last local site build (`npm run build` first)
 
 #### Key Patterns
 
-- **State management**: `useReducer` in `cameraEditorReducer.ts`, with a companion `buildAndValidate()` function using Zod schemas
-- **Data loading hooks**: `useCameraLoader.ts` — handles auto-resume from existing fork branches
-- **GitHub service layer**: `github.ts` (shared Git tree API utilities, and `commitToBranch()`, which commits any set of file changes to a fork branch), `github-camera.ts` (camera-specific operations: `cameraPageChanges()` works out the files a save writes)
+- **Providers** (set up by the auth gate in `App.tsx`): `SessionProvider` (`useSession()` for the token and username), `ContentIndexProvider` (`useContentIndex()`), `DraftProvider` (`useDraft()` to read pages from the draft with `source`, and `saveChanges()` to commit to it)
+- **Editors**: `useReducer` with a reducer file per editor (`itemEditorReducer.ts`, `manufacturerEditorReducer.ts`), each with a `buildAndValidate()` using the shared Zod schemas. Editors work out the `FileChange`s a save writes and hand them to `saveChanges()`; `useUnsavedEdits()` guards unsaved changes
+- **GitHub service layer**: `github.ts` (Git tree API, reading files from a `ContentSource`, and `commitToBranch()`), `github-content.ts` (reading manufacturer and item pages, and the changes a save writes, including renaming a manufacturer's items)
 - **Path alias**: `@shared/*` maps to `../lib/*` (configured in both `tsconfig.json` and `vite.config.ts`)
+- **Page tests** use `renderRoutes()` and `fakeDraft()` from `src/test-utils.tsx`, mocking `useDraft()` to check what was saved
 
 #### Structure
 
 ```
 admin/src/
-├── components/       # Reusable UI (PdfPicker, TroubleshootingEditor, LinkCreator, EditorMessages)
-├── hooks/            # useAuth
-├── pages/            # Route components (CameraList/Editor) + reducer + loader
-├── services/         # GitHub API clients, frontmatter
-├── App.tsx           # Routing & auth gate
+├── components/       # Reusable UI (AliasesEditor, LinkPicker, LinkCreator, ManufacturerChooser, PdfPicker, TroubleshootingEditor, EditorMessages, LeaveConfirmation)
+├── content/          # Content index provider, search, slug checks
+├── drafts/           # Draft provider, storage, pull request summary, DraftBar
+├── hooks/            # useAuth, useUnsavedEdits
+├── pages/            # ContentList, ItemEditor, ManufacturerEditor + reducers + loader
+├── services/         # GitHub API clients
+├── styles/           # Styles shared by every editor
+├── App.tsx           # Routing, providers & auth gate
+├── session.tsx       # Signed-in contributor
 ├── config.ts         # Environment config (repo owner/name/branch, OAuth endpoints)
+├── test-utils.tsx    # Helpers for page tests
 └── test-setup.ts     # Vitest setup (@testing-library/jest-dom)
 ```
 
 #### Routes
 
-- `/cameras` — Camera page list
-- `/cameras/new` — New camera page editor
-- `/cameras/:manufacturer/:model` — Edit existing camera page
+Routes mirror the site's URLs, so a page's "Edit this page" link is `/admin` + its URL:
+
+- `/cameras`, `/lenses` — Searchable list of a section's manufacturers and models
+- `/{section}/new` — New camera or lens page (`?manufacturer={slug}` preselects the manufacturer)
+- `/{section}/{manufacturer}` — Edit a manufacturer (renaming it updates its models)
+- `/{section}/{manufacturer}/{model}` — Edit a camera or lens page
+- `/manufacturers/new` — New manufacturer (`?section=lenses` for a lens maker)
 
 ## Adding New Content
 

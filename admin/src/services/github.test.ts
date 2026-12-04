@@ -14,6 +14,10 @@ import {
   createPullRequest,
   commitToBranch,
   type CommitRequest,
+  fetchTextFile,
+  listDirectory,
+  listBranchCommits,
+  upstreamSource,
 } from "./github";
 
 vi.mock("../config", () => ({
@@ -491,5 +495,94 @@ describe("commitToBranch", () => {
       "Syncing fork...",
       "Creating commit...",
     ]);
+  });
+});
+
+describe("fetchTextFile", () => {
+  const draft = { owner: "contributor", ref: "draft/2026-12-04-abcd" };
+
+  it("decodes the file from the given owner and branch", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn().mockResolvedValueOnce(jsonResponse({ content: btoa("---\nmodel: FE\n---\n"), sha: "abc" })),
+    );
+
+    await expect(fetchTextFile(TOKEN, "site/cameras/nikon/fe.md", draft)).resolves.toEqual({
+      text: "---\nmodel: FE\n---\n",
+      sha: "abc",
+    });
+    expect(fetch).toHaveBeenCalledWith(
+      "https://api.github.com/repos/contributor/test-repo/contents/site/cameras/nikon/fe.md?ref=draft%2F2026-12-04-abcd",
+      expect.anything(),
+    );
+  });
+
+  it("reads upstream main via upstreamSource", async () => {
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValueOnce(jsonResponse({ content: "", sha: "x" })));
+    await fetchTextFile(TOKEN, "a.md", upstreamSource());
+    expect(fetch).toHaveBeenCalledWith(
+      "https://api.github.com/repos/test-owner/test-repo/contents/a.md?ref=main",
+      expect.anything(),
+    );
+  });
+
+  it("returns null when the file doesn't exist", async () => {
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValueOnce(jsonResponse({}, 404)));
+    await expect(fetchTextFile(TOKEN, "missing.md", draft)).resolves.toBeNull();
+  });
+
+  it("throws on other errors", async () => {
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValueOnce(jsonResponse({}, 500)));
+    await expect(fetchTextFile(TOKEN, "a.md", draft)).rejects.toThrow("Failed to fetch a.md: 500");
+  });
+});
+
+describe("listDirectory", () => {
+  it("returns the entries, or none when the directory doesn't exist", async () => {
+    const entries = [{ name: "fe.md", path: "site/cameras/nikon/fe.md", sha: "1", type: "file" }];
+    vi.stubGlobal(
+      "fetch",
+      vi.fn().mockResolvedValueOnce(jsonResponse(entries)).mockResolvedValueOnce(jsonResponse({}, 404)),
+    );
+
+    await expect(listDirectory(TOKEN, "site/cameras/nikon", upstreamSource())).resolves.toEqual(entries);
+    await expect(listDirectory(TOKEN, "site/cameras/none", upstreamSource())).resolves.toEqual([]);
+  });
+});
+
+describe("listBranchCommits", () => {
+  it("returns the messages of commits not yet upstream", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn().mockResolvedValueOnce(
+        jsonResponse({
+          commits: [
+            { commit: { message: "Add camera: Pentax MX" } },
+            { commit: { message: "Update lens: Canon EF 24mm f/2.8" } },
+          ],
+        }),
+      ),
+    );
+
+    await expect(listBranchCommits(TOKEN, "contributor", "draft/x")).resolves.toEqual([
+      "Add camera: Pentax MX",
+      "Update lens: Canon EF 24mm f/2.8",
+    ]);
+    expect(fetch).toHaveBeenCalledWith(
+      "https://api.github.com/repos/test-owner/test-repo/compare/main...contributor:draft/x",
+      expect.anything(),
+    );
+  });
+
+  it("returns null when the branch no longer exists", async () => {
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValueOnce(jsonResponse({}, 404)));
+    await expect(listBranchCommits(TOKEN, "contributor", "draft/x")).resolves.toBeNull();
+  });
+
+  it("throws when the comparison fails", async () => {
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValueOnce(jsonResponse({}, 500)));
+    await expect(listBranchCommits(TOKEN, "contributor", "draft/x")).rejects.toThrow(
+      "Failed to compare contributor:draft/x: 500",
+    );
   });
 });

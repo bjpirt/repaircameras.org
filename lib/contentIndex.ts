@@ -1,4 +1,4 @@
-import type { Section } from "./itemPage";
+import { isSection, SECTIONS, type Section } from "./sections";
 import type IaFile from "./types/IaFile";
 import type Link from "./types/Link";
 import type PageMetadata from "./types/PageMetadata";
@@ -63,15 +63,13 @@ export type ContentSources = {
   publications: Record<string, Publication>;
 };
 
-const SECTIONS: readonly Section[] = ["cameras", "lenses"];
-
 // "/cameras/nikon/fe/" → { section: "cameras", segments: ["nikon", "fe"] }
 function locate(url: string): { section: Section; segments: string[] } {
   const [section, ...segments] = url.split("/").filter(Boolean);
-  if (!SECTIONS.includes(section as Section)) {
+  if (!isSection(section)) {
     throw new Error(`${url} isn't in a known section (${SECTIONS.join(", ")})`);
   }
-  return { section: section as Section, segments };
+  return { section, segments };
 }
 
 const byName = (a: string, b: string) =>

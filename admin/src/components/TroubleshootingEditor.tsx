@@ -1,4 +1,4 @@
-import type { TroubleshootingEntry } from "@shared/types/cameraPage";
+import type { TroubleshootingEntry } from "@shared/types/itemPage";
 import "./TroubleshootingEditor.css";
 
 interface TroubleshootingEditorProps {

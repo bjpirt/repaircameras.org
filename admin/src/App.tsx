@@ -1,24 +1,22 @@
 import {
   createBrowserRouter,
+  Navigate,
   RouterProvider,
   Outlet,
-  Link,
+  useParams,
+  type RouteObject,
 } from "react-router";
+import { isSection } from "@shared/sections";
 import { useAuth } from "./hooks/useAuth";
-import CameraList from "./pages/CameraList";
-import CameraEditor from "./pages/CameraEditor";
+import { SessionProvider } from "./session";
+import { ContentIndexProvider } from "./content/ContentIndexContext";
+import { DraftProvider } from "./drafts/DraftContext";
+import DraftBar from "./drafts/DraftBar";
+import ContentList from "./pages/ContentList";
+import ItemEditor from "./pages/ItemEditor";
+import ManufacturerEditor from "./pages/ManufacturerEditor";
+import "./styles/editor.css";
 import "./App.css";
-
-function Home() {
-  return (
-    <div>
-      <h2>Welcome</h2>
-      <p>
-        <Link to="/cameras">View camera pages</Link>
-      </p>
-    </div>
-  );
-}
 
 function AuthGate() {
   const { state, login, logout } = useAuth();
@@ -30,7 +28,7 @@ function AuthGate() {
           <h1>Contribute to Repair Cameras</h1>
           <p className="login-intro">
             Help build a free resource for anyone repairing film cameras. You
-            can add new cameras or edit existing pages.
+            can add cameras, lenses and manufacturers, or edit existing pages.
           </p>
           <div className="login-steps">
             <h2>How it works</h2>
@@ -88,44 +86,65 @@ function AuthGate() {
           <button onClick={logout}>Sign out</button>
         </div>
       </header>
-      <main>
-        <Outlet context={state} />
-      </main>
+      <SessionProvider session={{ token: state.token, username: state.user.login }}>
+        <ContentIndexProvider>
+          <DraftProvider>
+            <main>
+              <DraftBar />
+              <Outlet />
+            </main>
+          </DraftProvider>
+        </ContentIndexProvider>
+      </SessionProvider>
     </div>
   );
 }
 
-function HomePage() {
-  return <Home />;
+function NotFound() {
+  return (
+    <div className="error-screen">
+      <p>There's nothing here.</p>
+    </div>
+  );
 }
 
-function CameraListPage() {
-  const { state } = useAuth();
-  if (state.status !== "authenticated") return null;
-  return <CameraList token={state.token} username={state.user.login} />;
+// Routes mirror the site's URLs, so /cameras/nikon/fe/ on the site is edited
+// at /admin/cameras/nikon/fe. Each page is keyed by its address so moving
+// between pages starts a fresh editor.
+function SectionRoute({ page }: { page: "list" | "newItem" | "manufacturer" | "item" }) {
+  const params = useParams();
+  const { section } = params;
+  if (!isSection(section)) return <NotFound />;
+
+  const key = `${section}/${params.manufacturer ?? ""}/${params.model ?? ""}`;
+  switch (page) {
+    case "list":
+      return <ContentList section={section} />;
+    case "newItem":
+    case "item":
+      return <ItemEditor key={key} section={section} />;
+    case "manufacturer":
+      return <ManufacturerEditor key={key} section={section} />;
+  }
 }
 
-function CameraEditorPage() {
-  const { state } = useAuth();
-  if (state.status !== "authenticated") return null;
-  return <CameraEditor token={state.token} username={state.user.login} />;
-}
+export const appRoutes: RouteObject[] = [
+  {
+    path: "/",
+    element: <AuthGate />,
+    children: [
+      { index: true, element: <Navigate to="/cameras" replace /> },
+      { path: "manufacturers/new", element: <ManufacturerEditor /> },
+      { path: ":section", element: <SectionRoute page="list" /> },
+      { path: ":section/new", element: <SectionRoute page="newItem" /> },
+      { path: ":section/:manufacturer", element: <SectionRoute page="manufacturer" /> },
+      { path: ":section/:manufacturer/:model", element: <SectionRoute page="item" /> },
+      { path: "*", element: <NotFound /> },
+    ],
+  },
+];
 
-const router = createBrowserRouter(
-  [
-    {
-      path: "/",
-      element: <AuthGate />,
-      children: [
-        { index: true, element: <HomePage /> },
-        { path: "cameras", element: <CameraListPage /> },
-        { path: "cameras/new", element: <CameraEditorPage /> },
-        { path: "cameras/:manufacturer/:model", element: <CameraEditorPage /> },
-      ],
-    },
-  ],
-  { basename: "/admin" },
-);
+const router = createBrowserRouter(appRoutes, { basename: "/admin" });
 
 export default function App() {
   return <RouterProvider router={router} />;

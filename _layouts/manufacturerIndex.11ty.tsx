@@ -1,4 +1,5 @@
 import { MainTemplate } from "@components/MainTemplate";
+import { EditPageLink } from "@components/EditPageLink";
 import PageMetadata, { Page } from "../lib/types/PageMetadata";
 import { modelsForManufacturer } from "../lib/manufacturers";
 
@@ -28,9 +29,12 @@ export function index({
 
   return (
     <MainTemplate title={manufacturer} page={page} allPages={collections.all}>
-      <h3>
-        {manufacturer} {itemLabel} Models
-      </h3>
+      <div class="page-title-row">
+        <h3>
+          {manufacturer} {itemLabel} Models
+        </h3>
+        <EditPageLink page={page} />
+      </div>
       {content}
       <ul class="linkList">
         {models.map((model) => (

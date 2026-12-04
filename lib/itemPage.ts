@@ -1,8 +1,6 @@
 import { parseFrontmatter, stringifyFrontmatter } from "./frontmatter";
-import { CameraPageSchema, type CameraPage } from "./types/cameraPage";
-
-// The top-level site sections that hold item pages
-export type Section = "cameras" | "lenses";
+import type { Section } from "./sections";
+import { ItemPageSchema, type ItemPage } from "./types/itemPage";
 
 // Frontmatter the editor reads and writes. Everything else is carried through
 // in otherFrontmatter.
@@ -28,14 +26,14 @@ const sectionDefaults = (section: Section) => ({
 // An empty `relatedFiles:` in YAML parses as null
 const listOrEmpty = (value: unknown) => (value == null ? [] : value);
 
-export function parseItemPage(markdown: string): CameraPage {
+export function parseItemPage(markdown: string): ItemPage {
   const { attributes, body } = parseFrontmatter(markdown);
 
   const otherFrontmatter = Object.fromEntries(
     Object.entries(attributes).filter(([key]) => !isManaged(key)),
   );
 
-  const result = CameraPageSchema.safeParse({
+  const result = ItemPageSchema.safeParse({
     manufacturer: attributes.manufacturer ?? "",
     model: attributes.model ?? "",
     body,
@@ -53,7 +51,7 @@ export function parseItemPage(markdown: string): CameraPage {
   return result.data;
 }
 
-export function serializeItemPage(page: CameraPage, section: Section): string {
+export function serializeItemPage(page: ItemPage, section: Section): string {
   const { body, otherFrontmatter, ...fields } = page;
 
   return stringifyFrontmatter(

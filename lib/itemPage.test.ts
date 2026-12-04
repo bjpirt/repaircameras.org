@@ -1,7 +1,7 @@
 import { describe, it, expect } from "vitest";
 import { parseFrontmatter } from "./frontmatter";
 import { parseItemPage, serializeItemPage } from "./itemPage";
-import { CameraPageSchema } from "./types/cameraPage";
+import { ItemPageSchema } from "./types/itemPage";
 
 const lensPage = `---
 layout: item.11ty.tsx
@@ -89,7 +89,7 @@ describe("serializeItemPage", () => {
   });
 
   it("gives a new page the layout and tags for its section", () => {
-    const page = CameraPageSchema.parse({
+    const page = ItemPageSchema.parse({
       manufacturer: "Sigma",
       model: "15mm f/2.8",
       body: "",

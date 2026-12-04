@@ -5,6 +5,8 @@ import { MainTemplate } from "@components/MainTemplate";
 import PageMetadata, { Page } from "../lib/types/PageMetadata";
 import { ResourceLink } from "@components/ResourceLink";
 import { relatedFilesFor } from "../lib/relatedFiles";
+import { alsoKnownAs } from "../lib/aliases";
+import { EditPageLink } from "@components/EditPageLink";
 
 type TroubleshootingEntry = {
   symptom: string;
@@ -23,6 +25,7 @@ type ViewProps = {
   relatedFiles: string[];
   relatedLinks: string[];
   relatedArchives?: string[];
+  aliases?: string[];
   troubleshooting?: TroubleshootingEntry[];
   page: Page;
   collections: {
@@ -116,20 +119,21 @@ export function item({
   ia,
   relatedLinks,
   relatedArchives,
+  aliases,
   troubleshooting,
   page,
   collections: { all: allPages },
 }: ViewProps): JSX.Element {
+  const knownAs = alsoKnownAs(aliases);
+
   return (
     <MainTemplate title={title} page={page} allPages={allPages}>
       <div id="content">
         <div class="page-title-row">
           <h2>{`${manufacturer} ${model}`}</h2>
-          {/* The admin UI only edits camera pages so far */}
-          {page.url.startsWith("/cameras/") ? (
-            <a href={`/admin${page.url.replace(/\/$/, "")}`} class="edit-page-link">&#x270E; Edit this page</a>
-          ) : undefined}
+          <EditPageLink page={page} />
         </div>
+        {knownAs ? <p class="also-known-as">{knownAs}</p> : undefined}
         {content}
 
         {troubleshooting?.length > 0

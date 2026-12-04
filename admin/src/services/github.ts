@@ -22,9 +22,52 @@ export function headers(token: string) {
   };
 }
 
-export function repoUrl(path: string): string {
-  const base = `${API_BASE}/repos/${config.repoOwner}/${config.repoName}/contents/${path}`;
-  return `${base}?ref=${encodeURIComponent(config.repoBranch)}`;
+// --- Reading content ---
+
+// Which copy of the repo to read: the upstream branch, or a contributor's
+// draft branch on their fork
+export interface ContentSource {
+  owner: string;
+  ref: string;
+}
+
+export const upstreamSource = (): ContentSource => ({
+  owner: config.repoOwner,
+  ref: config.repoBranch,
+});
+
+export const contentsUrl = (path: string, { owner, ref }: ContentSource): string =>
+  `${API_BASE}/repos/${owner}/${config.repoName}/contents/${path}?ref=${encodeURIComponent(ref)}`;
+
+export interface TextFile {
+  text: string;
+  sha: string;
+}
+
+// A file's text, or null when it doesn't exist
+export async function fetchTextFile(
+  token: string,
+  path: string,
+  source: ContentSource,
+): Promise<TextFile | null> {
+  const res = await fetch(contentsUrl(path, source), { headers: headers(token) });
+  if (res.status === 404) return null;
+  if (!res.ok) throw new Error(`Failed to fetch ${path}: ${res.status}`);
+
+  const file: GitHubFileContent = await res.json();
+  return { text: decodeBase64Utf8(file.content), sha: file.sha };
+}
+
+// A directory's entries, or none when it doesn't exist
+export async function listDirectory(
+  token: string,
+  path: string,
+  source: ContentSource,
+): Promise<GitHubContentItem[]> {
+  const res = await fetch(contentsUrl(path, source), { headers: headers(token) });
+  if (res.status === 404) return [];
+  if (!res.ok) throw new Error(`Failed to list ${path}: ${res.status}`);
+  return res.json();
 }
 
 export function decodeBase64Utf8(base64: string): string {
@@ -293,6 +336,30 @@ export async function updateRef(
   if (!res.ok) {
     throw new Error(`Failed to update branch ${branch}: ${res.status}`);
   }
+}
+
+// The messages of commits on a fork branch that aren't upstream yet, oldest
+// first, or null when the branch no longer exists
+export async function listBranchCommits(
+  token: string,
+  forkOwner: string,
+  branch: string,
+): Promise<string[] | null> {
+  const head = `${forkOwner}:${branch}`;
+  // The compare endpoint takes "base...owner:branch" with ":" and "/" as-is
+  const basehead = encodeURI(`${config.repoBranch}...${head}`);
+  const res = await fetch(
+    `${API_BASE}/repos/${config.repoOwner}/${config.repoName}/compare/${basehead}`,
+    { headers: headers(token) },
+  );
+
+  if (res.status === 404) return null;
+  if (!res.ok) {
+    throw new Error(`Failed to compare ${head}: ${res.status}`);
+  }
+
+  const data: { commits: Array<{ commit: { message: string } }> } = await res.json();
+  return data.commits.map((c) => c.commit.message);
 }
 
 export interface PullRequestResult {

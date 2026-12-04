@@ -1,5 +1,5 @@
 import { useRef, useCallback } from "react";
-import type { NewLinkFormState } from "../pages/cameraEditorReducer";
+import type { NewLinkFormState } from "../pages/itemEditorReducer";
 import "./LinkCreator.css";
 
 interface LinkCreatorProps {

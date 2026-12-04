@@ -7,7 +7,7 @@ export const TroubleshootingEntrySchema = z.object({
 });
 
 // A camera or lens page (site/{cameras,lenses}/{manufacturer}/{model}.md)
-export const CameraPageSchema = z.object({
+export const ItemPageSchema = z.object({
   manufacturer: z.string().min(1, "Manufacturer is required"),
   // YAML reads purely numeric models (e.g. `model: 139`) as numbers
   model: z
@@ -28,4 +28,4 @@ export const CameraPageSchema = z.object({
 });
 
 export type TroubleshootingEntry = z.infer<typeof TroubleshootingEntrySchema>;
-export type CameraPage = z.infer<typeof CameraPageSchema>;
+export type ItemPage = z.infer<typeof ItemPageSchema>;
