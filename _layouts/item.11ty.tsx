@@ -4,7 +4,6 @@ import IaFile from "../lib/types/IaFile";
 import { MainTemplate } from "@components/MainTemplate";
 import PageMetadata, { Page } from "../lib/types/PageMetadata";
 import { ResourceLink } from "@components/ResourceLink";
-import { ProcessedTutorial } from "../lib/types/tutorial";
 import { relatedFilesFor } from "../lib/relatedFiles";
 
 type TroubleshootingEntry = {
@@ -21,11 +20,9 @@ type ViewProps = {
   files: Record<string, File>;
   links: Record<string, Link>;
   ia: Record<string, IaFile>;
-  tutorials: ProcessedTutorial[];
   relatedFiles: string[];
   relatedLinks: string[];
   relatedArchives?: string[];
-  relatedTutorials?: string[];
   troubleshooting?: TroubleshootingEntry[];
   page: Page;
   collections: {
@@ -84,31 +81,6 @@ const linksSection = (relatedLinks: string[], links: Record<string, Link>) => {
   );
 };
 
-const tutorialsSection = (
-  relatedTutorials: string[],
-  tutorials: ProcessedTutorial[],
-) => {
-  return (
-    <div class="files">
-      <h3>Tutorials</h3>
-      <ul class="tutorial-list tutorial-list--inline">
-        {relatedTutorials.map((id) => {
-          const tutorial = tutorials.find((t) => t.id === id);
-          if (!tutorial) throw new Error(`Tutorial not found: ${id}`);
-          return (
-            <li class="tutorial-card">
-              <a href={`/tutorials/${tutorial.id}/`}>
-                <strong>{tutorial.title}</strong>
-              </a>
-              <p>{tutorial.description}</p>
-            </li>
-          );
-        })}
-      </ul>
-    </div>
-  );
-};
-
 const troubleshootingSection = (entries: TroubleshootingEntry[]) => {
   return (
     <div class="troubleshooting">
@@ -146,9 +118,7 @@ export function item({
   ia,
   relatedLinks,
   relatedArchives,
-  relatedTutorials,
   troubleshooting,
-  tutorials,
   page,
   collections: { all: allPages },
 }: ViewProps): JSX.Element {
@@ -168,10 +138,6 @@ export function item({
           ? troubleshootingSection(troubleshooting)
           : undefined}
       </div>
-
-      {relatedTutorials?.length > 0
-        ? tutorialsSection(relatedTutorials, tutorials)
-        : undefined}
 
       {relatedFiles?.length > 0 || relatedArchives?.length > 0
         ? filesSection(
