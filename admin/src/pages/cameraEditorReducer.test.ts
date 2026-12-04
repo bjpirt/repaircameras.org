@@ -22,6 +22,12 @@ function makeState(overrides: Partial<CameraEditorState> = {}): CameraEditorStat
   };
 }
 
+function buildAndValidateOrThrow(state: CameraEditorState) {
+  const result = buildAndValidate(state);
+  if ("errors" in result) throw new Error(result.errors.join(", "));
+  return result.data;
+}
+
 // --- buildAndValidate ---
 
 describe("buildAndValidate", () => {
@@ -126,6 +132,14 @@ describe("buildAndValidate", () => {
     }
   });
 
+  it("carries aliases and unmanaged frontmatter through unchanged", () => {
+    const data = buildAndValidateOrThrow(
+      makeState({ aliases: ["N55"], otherFrontmatter: { tags: ["lenses"], custom: 1 } }),
+    );
+    expect(data.aliases).toEqual(["N55"]);
+    expect(data.otherFrontmatter).toEqual({ tags: ["lenses"], custom: 1 });
+  });
+
   it("carries relatedArchives through unchanged", () => {
     const state = makeState({ relatedArchives: ["nikon-f4-parts-list"] });
     const result = buildAndValidate(state);
@@ -165,7 +179,9 @@ describe("cameraEditorReducer", () => {
         relatedFiles: ["manual-1"],
         relatedLinks: ["link-1"],
         relatedArchives: ["nikon-f4-parts-list"],
+        aliases: ["N4"],
         troubleshooting: [{ symptom: "S", cause: "C", solution: "X" }],
+        otherFrontmatter: { tags: ["cameras"] },
       },
       sha: "abc123",
     });
@@ -175,6 +191,8 @@ describe("cameraEditorReducer", () => {
     expect(next.relatedFiles).toEqual(["manual-1"]);
     expect(next.relatedLinks).toEqual(["link-1"]);
     expect(next.relatedArchives).toEqual(["nikon-f4-parts-list"]);
+    expect(next.aliases).toEqual(["N4"]);
+    expect(next.otherFrontmatter).toEqual({ tags: ["cameras"] });
     expect(next.troubleshooting).toHaveLength(1);
     expect(next.loading).toBe(false);
     expect(next.isDirty).toBe(false);
@@ -303,11 +321,25 @@ describe("cameraEditorReducer", () => {
       saving: true,
       newLinks: [{ id: "x", title: "", url: "", description: "", thumbnailBlob: null, thumbnailPreview: null }],
     });
-    const next = cameraEditorReducer(state, { type: "SET_SAVE_SUCCESS" });
+    const saved = buildAndValidateOrThrow(makeState());
+
+    const next = cameraEditorReducer(state, { type: "SET_SAVE_SUCCESS", saved });
     expect(next.saveSuccess).toBe(true);
     expect(next.isDirty).toBe(false);
     expect(next.saving).toBe(false);
     expect(next.newLinks).toEqual([]);
+  });
+
+  it("SET_SAVE_SUCCESS keeps links created in the save, so the next save doesn't drop them", () => {
+    const state = makeState({ relatedLinks: ["existing-video"] });
+    const saved = {
+      ...buildAndValidateOrThrow(state),
+      relatedLinks: ["existing-video", "new-video"],
+    };
+
+    const next = cameraEditorReducer(state, { type: "SET_SAVE_SUCCESS", saved });
+    expect(next.relatedLinks).toEqual(["existing-video", "new-video"]);
+    expect(buildAndValidateOrThrow(next).relatedLinks).toEqual(["existing-video", "new-video"]);
   });
 
   it("SET_ERROR clears loading and saving", () => {

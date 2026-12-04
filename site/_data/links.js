@@ -1,34 +1,21 @@
-import fs from "fs";
-import Path from "path";
-import Image from "@11ty/eleventy-img";
+import { readJsonEntries } from "../../lib/build/readEntries.ts";
+import { generateThumbnail } from "../../lib/build/thumbnail.ts";
+import { parseEntry } from "../../lib/schemas/parseEntry.ts";
+import { LinkEntrySchema } from "../../lib/schemas/link.ts";
 
+const LINKS_DIR = "site/_data/links";
+
+// External resources (videos, articles), keyed by id (the JSON file's name)
 const links = async () => {
-  const allLinks = (await fs.promises.readdir("site/_data/links"))
-    .filter((f) => f.endsWith(".json"))
-    .map((f) => `site/_data/links/${f}`);
-
   const output = {};
 
-  for (const link of allLinks) {
-    console.log(link);
-    const imagePath = link.replace(".json", ".jpg");
-    const id = Path.parse(link).name;
-    const linkData = JSON.parse(await fs.promises.readFile(link));
-
-    linkData["thumbnail"] = await Image(imagePath, {
-      widths: [110],
+  for (const { id, path, raw } of await readJsonEntries(LINKS_DIR)) {
+    const entry = parseEntry(LinkEntrySchema, path, raw);
+    const thumbnail = await generateThumbnail(`${LINKS_DIR}/${id}.jpg`, {
       outputDir: "_site/img/links",
       urlPath: "/img/links/",
-      filenameFormat: function (id, src, width, format) {
-        // id: hash of the original image
-        // src: original image path
-        // width: current width in px
-        // format: current file format
-        return `${src.replace("site/_data/links", "")}-${id}-${width}.${format}`;
-      },
     });
-
-    output[id] = linkData;
+    output[id] = { ...entry, thumbnail };
   }
 
   return output;

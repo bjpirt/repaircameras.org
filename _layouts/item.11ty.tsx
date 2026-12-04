@@ -43,9 +43,8 @@ const filesSection = (
       <h3>Files</h3>
       <div class="fileList">
         {relatedFilesFor(relatedFiles, files, relatedArchives, ia).map(
-          ({ id, url, file, badge, size, newTab }) => (
+          ({ url, file, badge, size, newTab }) => (
             <ResourceLink
-              id={id}
               url={url}
               file={file}
               badge={badge}
@@ -68,7 +67,6 @@ const linksSection = (relatedLinks: string[], links: Record<string, Link>) => {
           if (links[link]) {
             return (
               <ResourceLink
-                id={link}
                 url={links[link].url}
                 file={links[link]}
               />

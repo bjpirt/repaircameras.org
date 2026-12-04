@@ -78,13 +78,18 @@ troubleshooting:
 
 ### Data Pipeline
 
-The site uses Eleventy's global data system (`site/_data/`) to process PDFs and external links:
+The site uses Eleventy's global data system (`site/_data/`) to load files and external links. Each JSON data file is validated against its schema in `lib/schemas/`, and an invalid file fails the build with an error naming it.
 
+- **`ia.js`**: Reads `site/_data/ia/{id}.json` (Internet Archive files, validated by `IaEntrySchema`) with an optional `{id}.jpg` thumbnail. Entries whose `identifier` or `file` is blank are waiting for upload (see "Files shared by contributors" below) and fail the build
 - **`files.js`**: Recursively scans `site/files/{manufacturer}/` subdirectories, extracts metadata (title, description) from PDF properties, generates thumbnails at build time, stores in `_site/img/thumbnails/`
-- **`links.js`**: Reads JSON files from `site/_data/links/`, pairs with corresponding JPG thumbnails, processes images for display
-- **`publications.js`**: Reads JSON files from `site/_data/publications/`, one per publication (e.g. a journal). Issues are not listed here — they are `site/_data/ia/` entries tagged with `publication` and `date`, joined at render time by `lib/publications.ts`
+- **`links.js`**: Reads JSON files from `site/_data/links/` (validated by `LinkEntrySchema`), pairs with corresponding JPG thumbnails, processes images for display
+- **`publications.js`**: Reads JSON files from `site/_data/publications/` (validated by `PublicationEntrySchema`), one per publication (e.g. a journal). Issues are not listed here — they are `site/_data/ia/` entries tagged with `publication` and `date`, joined at render time by `lib/publications.ts`
 
-These data files are available globally in all templates as `files` and `links` objects. Files are keyed by `{manufacturer}/{filename}` (e.g., `pentax/pentax-mx-service-manual`). Links are keyed by filename without extension.
+These data files are available globally in all templates as `ia`, `files`, `links` and `publications` objects. IA files are keyed by their JSON file name. Files are keyed by `{manufacturer}/{filename}` (e.g., `pentax/pentax-mx-service-manual`). Links are keyed by filename without extension.
+
+A missing thumbnail doesn't fail the build: it logs a warning and the page shows `site/static/img/file-placeholder.svg` (see `lib/thumbnails.ts`).
+
+**Content index**: `site/contentIndex.11ty.js` publishes `/admin/content-index.json`, a summary of every manufacturer, camera, lens, IA file, link and publication built by `lib/contentIndex.ts`. The admin uses it to search content without reading hundreds of files from GitHub.
 
 ### Build Configuration
 
@@ -95,8 +100,11 @@ These data files are available globally in all templates as `files` and `links` 
 ### Shared Library (`lib/`)
 
 - Type definitions: `lib/types/` — `File.ts`, `Link.ts`, `PageMetadata.ts`, `ImageMetadata.ts`, `cameraPage.ts`
-- `lib/frontmatter.ts` — YAML frontmatter parse/stringify for camera markdown files
-- Shared between site (via tsx at runtime) and admin (via `@shared/*` path alias)
+- Data file schemas: `lib/schemas/` — `iaEntry.ts`, `link.ts`, `publication.ts`, plus `parseEntry.ts` for validating a file with a helpful error
+- `lib/frontmatter.ts` — generic YAML frontmatter parse/stringify
+- `lib/itemPage.ts` — reads and writes camera and lens pages, keeping any frontmatter the editor doesn't manage (layout, tags, custom fields)
+- `lib/build/` — Node-only helpers for the Eleventy data files (reading JSON entries, generating thumbnails); never imported by the admin
+- Shared between site (via tsx at runtime) and admin (via `@shared/*` path alias). Site data files import from `lib/` with the `.ts` extension
 
 ### TypeScript
 
@@ -117,7 +125,7 @@ A React single-page app for managing site content via GitHub's API. Built with V
 
 - **State management**: `useReducer` in `cameraEditorReducer.ts`, with a companion `buildAndValidate()` function using Zod schemas
 - **Data loading hooks**: `useCameraLoader.ts` — handles auto-resume from existing fork branches
-- **GitHub service layer**: `github.ts` (shared Git tree API utilities), `github-camera.ts` (camera-specific operations)
+- **GitHub service layer**: `github.ts` (shared Git tree API utilities, and `commitToBranch()`, which commits any set of file changes to a fork branch), `github-camera.ts` (camera-specific operations: `cameraPageChanges()` works out the files a save writes)
 - **Path alias**: `@shared/*` maps to `../lib/*` (configured in both `tsconfig.json` and `vite.config.ts`)
 
 #### Structure
@@ -184,6 +192,21 @@ Publications (e.g. SPT Journal) are runs of issues hosted on the Internet Archiv
    ```
    `date` (`YYYY-MM`) sets the year group and the sort order; `issue` is the label shown under the year heading
 2. To start a new publication, add `site/_data/publications/{id}.json` with `title`, `description` and optionally `cover` (the id of the issue whose thumbnail represents it). It appears in the home page Publications section automatically
+
+### Files shared by contributors
+
+A contributor can submit a file that isn't on the Internet Archive yet by sharing a public link. Its `site/_data/ia/{id}.json` is created with everything except where the file lives, and the link goes in the pull request description:
+
+```json
+{
+  "identifier": "",
+  "file": "",
+  "title": "Pentax MX Service Manual",
+  "description": "Service manual for the Pentax MX"
+}
+```
+
+The build fails while `identifier` or `file` is blank, so the pull request can't go live until the maintainer uploads the file to the Internet Archive and fills them in.
 
 ### Adding external resources
 

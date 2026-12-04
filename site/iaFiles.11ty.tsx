@@ -2,6 +2,7 @@ import { MainTemplate } from "@components/MainTemplate";
 import PageMetadata, { Page } from "../lib/types/PageMetadata";
 import IaFile from "../lib/types/IaFile";
 import { formatFileSize } from "../lib/formatSize";
+import { thumbnailUrl } from "../lib/thumbnails";
 
 type ViewProps = {
   iaFile: IaFile;
@@ -22,11 +23,6 @@ export const data = {
   },
 };
 
-const getThumbnailUrl = (iaFile: IaFile): string => {
-  const image = iaFile.thumbnail.webp.find((i) => i.width === 110);
-  return image ? image.url : "/img/default-file-thumbnail.webp";
-};
-
 // Cameras that reference this file, so a manual page links back into the site
 const usedBy = (iaFile: IaFile, allPages: PageMetadata[]): PageMetadata[] =>
   allPages.filter((p) => (p.data.relatedArchives ?? []).includes(iaFile.id));
@@ -40,7 +36,7 @@ const readerFacade = (iaFile: IaFile) => {
         data-ia-embed={iaFile.embedUrl}
         data-ia-title={iaFile.title}
       >
-        <img src={getThumbnailUrl(iaFile)} alt={`Cover of ${iaFile.title}`} />
+        <img src={thumbnailUrl(iaFile.thumbnail)} alt={`Cover of ${iaFile.title}`} />
         <span class="iaReader-cta">Read online</span>
       </button>
       <noscript>

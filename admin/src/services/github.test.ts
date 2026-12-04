@@ -12,6 +12,8 @@ import {
   createRef,
   updateRef,
   createPullRequest,
+  commitToBranch,
+  type CommitRequest,
 } from "./github";
 
 vi.mock("../config", () => ({
@@ -342,5 +344,152 @@ describe("createPullRequest", () => {
     await expect(
       createPullRequest(TOKEN, "title", "body", "head", "base"),
     ).rejects.toThrow("Failed to create pull request: 422");
+  });
+});
+
+describe("commitToBranch", () => {
+  type Call = { method: string; url: string; body: Record<string, unknown> | null };
+
+  // Answers each GitHub API call by method and path, recording every call so
+  // tests can check which steps ran. Blob shas count up so each is distinct.
+  function mockGitHub() {
+    const calls: Call[] = [];
+    let blobCount = 0;
+
+    const respond = (method: string, path: string): Response => {
+      if (method === "POST" && path.endsWith("/forks")) return jsonResponse({ owner: { login: "contributor" } }, 202);
+      if (method === "POST" && path.endsWith("/merge-upstream")) return jsonResponse({}, 200);
+      if (method === "POST" && path.endsWith("/git/blobs")) return jsonResponse({ sha: `blob-${++blobCount}` }, 201);
+      if (method === "GET" && path.includes("/git/ref/heads/")) return jsonResponse({ object: { sha: "parent-sha" } });
+      if (method === "GET" && path.includes("/git/commits/")) return jsonResponse({ tree: { sha: "base-tree" } });
+      if (method === "POST" && path.endsWith("/git/trees")) return jsonResponse({ sha: "new-tree" }, 201);
+      if (method === "POST" && path.endsWith("/git/commits")) return jsonResponse({ sha: "new-commit" }, 201);
+      if (method === "POST" && path.endsWith("/git/refs")) return jsonResponse({}, 201);
+      if (method === "PATCH" && path.includes("/git/refs/heads/")) return jsonResponse({}, 200);
+      throw new Error(`Unexpected GitHub call: ${method} ${path}`);
+    };
+
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (url: string, init?: RequestInit) => {
+        const method = init?.method ?? "GET";
+        const body = init?.body ? JSON.parse(init.body as string) : null;
+        calls.push({ method, url, body });
+        return respond(method, new URL(url).pathname);
+      }),
+    );
+
+    const find = (method: string, pathEnd: string) =>
+      calls.filter((c) => c.method === method && new URL(c.url).pathname.endsWith(pathEnd));
+
+    return { calls, find };
+  }
+
+  const request = (overrides: Partial<CommitRequest> = {}): CommitRequest => ({
+    existingForkOwner: null,
+    existingBranchName: null,
+    newBranchName: "camera/new/pentax/mx",
+    changes: [{ path: "site/cameras/pentax/mx.md", text: "---\nmodel: MX\n---\n" }],
+    message: "Add camera: Pentax MX",
+    onProgress: () => {},
+    ...overrides,
+  });
+
+  it("forks, syncs and creates a branch from upstream on a contributor's first save", async () => {
+    const github = mockGitHub();
+
+    const result = await commitToBranch(TOKEN, "contributor", request());
+
+    expect(result).toEqual({ forkOwner: "contributor", branchName: "camera/new/pentax/mx" });
+    expect(github.find("POST", "/test-owner/test-repo/forks")).toHaveLength(1);
+    expect(github.find("POST", "/contributor/test-repo/merge-upstream")).toHaveLength(1);
+    // The branch starts from the upstream main branch, not the fork's copy
+    expect(github.find("GET", "/test-owner/test-repo/git/ref/heads/main")).toHaveLength(1);
+    expect(github.find("POST", "/contributor/test-repo/git/trees")[0].body).toEqual({
+      base_tree: "base-tree",
+      tree: [{ path: "site/cameras/pentax/mx.md", mode: "100644", type: "blob", sha: "blob-1" }],
+    });
+    expect(github.find("POST", "/contributor/test-repo/git/commits")[0].body).toEqual({
+      message: "Add camera: Pentax MX",
+      tree: "new-tree",
+      parents: ["parent-sha"],
+    });
+    expect(github.find("POST", "/contributor/test-repo/git/refs")[0].body).toEqual({
+      ref: "refs/heads/camera/new/pentax/mx",
+      sha: "new-commit",
+    });
+  });
+
+  it("branches on the repo itself, without forking or syncing, for the repo owner", async () => {
+    const github = mockGitHub();
+
+    const result = await commitToBranch(TOKEN, "test-owner", request());
+
+    expect(result).toEqual({ forkOwner: "test-owner", branchName: "camera/new/pentax/mx" });
+    expect(github.find("POST", "/forks")).toHaveLength(0);
+    expect(github.find("POST", "/merge-upstream")).toHaveLength(0);
+    expect(github.find("POST", "/test-owner/test-repo/git/refs")).toHaveLength(1);
+  });
+
+  it("adds a commit on top of the existing branch on later saves", async () => {
+    const github = mockGitHub();
+
+    const result = await commitToBranch(
+      TOKEN,
+      "contributor",
+      request({
+        existingForkOwner: "contributor",
+        existingBranchName: "camera/new/pentax/mx",
+        message: "Update camera: Pentax MX",
+      }),
+    );
+
+    expect(result).toEqual({ forkOwner: "contributor", branchName: "camera/new/pentax/mx" });
+    expect(github.find("POST", "/forks")).toHaveLength(0);
+    expect(github.find("POST", "/merge-upstream")).toHaveLength(0);
+    expect(github.find("GET", "/contributor/test-repo/git/ref/heads/camera%2Fnew%2Fpentax%2Fmx")).toHaveLength(1);
+    expect(github.find("POST", "/git/refs")).toHaveLength(0);
+    expect(github.find("PATCH", "/contributor/test-repo/git/refs/heads/camera%2Fnew%2Fpentax%2Fmx")[0].body).toEqual({
+      sha: "new-commit",
+      force: true,
+    });
+  });
+
+  it("uploads text as UTF-8 and binary files as base64", async () => {
+    const github = mockGitHub();
+
+    await commitToBranch(
+      TOKEN,
+      "test-owner",
+      request({
+        changes: [
+          { path: "site/_data/links/video.json", text: '{"title":"Video"}' },
+          { path: "site/_data/links/video.jpg", binary: new Blob(["jpg-bytes"], { type: "image/jpeg" }) },
+        ],
+      }),
+    );
+
+    expect(github.find("POST", "/git/blobs").map((c) => c.body)).toEqual([
+      { content: '{"title":"Video"}', encoding: "utf-8" },
+      { content: btoa("jpg-bytes"), encoding: "base64" },
+    ]);
+    expect(github.find("POST", "/git/trees")[0].body?.tree).toEqual([
+      { path: "site/_data/links/video.json", mode: "100644", type: "blob", sha: "blob-1" },
+      { path: "site/_data/links/video.jpg", mode: "100644", type: "blob", sha: "blob-2" },
+    ]);
+  });
+
+  it("reports each step as it goes", async () => {
+    mockGitHub();
+    const onProgress = vi.fn();
+
+    await commitToBranch(TOKEN, "contributor", request({ onProgress }));
+
+    expect(onProgress.mock.calls.map(([step]) => step)).toEqual([
+      "Creating fork...",
+      "Uploading files...",
+      "Syncing fork...",
+      "Creating commit...",
+    ]);
   });
 });

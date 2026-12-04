@@ -10,7 +10,9 @@ type PageMetadata = {
     // YAML parses purely numeric models (e.g. `model: 139`) as numbers
     model?: string | number;
     title?: string;
-    relatedArchives?: string[];
+    relatedArchives?: string[] | null;
+    relatedLinks?: string[] | null;
+    aliases?: string[];
   };
 };
 

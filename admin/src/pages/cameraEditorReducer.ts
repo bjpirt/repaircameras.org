@@ -30,6 +30,8 @@ export interface CameraEditorState {
   relatedLinks: string[];
   // Preserved from the loaded page; not editable in the UI yet
   relatedArchives: string[];
+  aliases: string[];
+  otherFrontmatter: Record<string, unknown>;
   troubleshooting: TroubleshootingEntry[];
 
   newLinks: NewLinkFormState[];
@@ -72,7 +74,8 @@ export type CameraEditorAction =
   | { type: "SET_SAVING"; saving: boolean }
   | { type: "SET_ERROR"; error: string | null }
   | { type: "SET_VALIDATION_ERRORS"; errors: string[] }
-  | { type: "SET_SAVE_SUCCESS" }
+  // Carries the page as saved, which includes any links created in this save
+  | { type: "SET_SAVE_SUCCESS"; saved: CameraPage }
   | { type: "CLEAR_SAVE_SUCCESS" }
   | { type: "SET_PR_PROGRESS"; message: string }
   | { type: "SET_PR_RESULT"; result: PullRequestResult }
@@ -93,6 +96,8 @@ export function createInitialState(
     relatedFiles: [],
     relatedLinks: [],
     relatedArchives: [],
+    aliases: [],
+    otherFrontmatter: {},
     troubleshooting: [],
     newLinks: [],
     availablePdfs: [],
@@ -126,6 +131,8 @@ export function cameraEditorReducer(
         relatedFiles: action.cameraPage.relatedFiles,
         relatedLinks: action.cameraPage.relatedLinks,
         relatedArchives: action.cameraPage.relatedArchives,
+        aliases: action.cameraPage.aliases,
+        otherFrontmatter: action.cameraPage.otherFrontmatter,
         troubleshooting: action.cameraPage.troubleshooting,
         sha: action.sha,
         loading: false,
@@ -241,7 +248,17 @@ export function cameraEditorReducer(
       return { ...state, validationErrors: action.errors, saving: false };
 
     case "SET_SAVE_SUCCESS":
-      return { ...state, saveSuccess: true, saving: false, isDirty: false, newLinks: [], prProgress: null };
+      return {
+        ...state,
+        // New links are now part of the page, so later saves keep them
+        relatedLinks: action.saved.relatedLinks,
+        relatedArchives: action.saved.relatedArchives,
+        newLinks: [],
+        saveSuccess: true,
+        saving: false,
+        isDirty: false,
+        prProgress: null,
+      };
 
     case "CLEAR_SAVE_SUCCESS":
       return { ...state, saveSuccess: false };
@@ -297,7 +314,9 @@ export function buildAndValidate(
     relatedFiles: state.relatedFiles,
     relatedLinks: allRelatedLinks,
     relatedArchives: state.relatedArchives,
+    aliases: state.aliases,
     troubleshooting: state.troubleshooting,
+    otherFrontmatter: state.otherFrontmatter,
   };
 
   const result = CameraPageSchema.safeParse(cameraData);

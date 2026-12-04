@@ -19,11 +19,7 @@ export function stringifyFrontmatter(
   attributes: Record<string, unknown>,
   body: string,
 ): string {
-  const frontmatter: Record<string, unknown> = {
-    layout: "item.11ty.tsx",
-    tags: ["cameras"],
-    ...attributes,
-  };
+  const frontmatter: Record<string, unknown> = { ...attributes };
 
   // Remove empty arrays to keep output clean
   for (const [key, value] of Object.entries(frontmatter)) {

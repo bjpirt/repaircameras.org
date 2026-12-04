@@ -1,25 +1,16 @@
-import { parseFrontmatter, stringifyFrontmatter } from "@shared/frontmatter";
-import { CameraPageSchema, type CameraPage } from "@shared/types/cameraPage";
+import { parseItemPage, serializeItemPage } from "@shared/itemPage";
+import type { CameraPage } from "@shared/types/cameraPage";
 import { config } from "../config";
 import {
   API_BASE,
   headers,
   repoUrl,
   decodeBase64Utf8,
-  blobToBase64,
   type GitHubContentItem,
   type GitHubFileContent,
-  ensureFork,
-  syncFork,
-  createGitBlob,
-  createTree,
-  createCommit,
-  createRef,
-  updateRef,
-  getRefSha,
-  getCommitTreeSha,
   listForkBranches,
-  type TreeEntry,
+  commitToBranch,
+  type FileChange,
   type SaveToForkBranchResult,
   type ForkBranch,
 } from "./github";
@@ -101,25 +92,7 @@ async function fetchAndParseCameraPage(
   }
 
   const file: GitHubFileContent = await res.json();
-  const content = decodeBase64Utf8(file.content);
-  const { attributes, body } = parseFrontmatter(content);
-
-  const cameraData = {
-    manufacturer: (attributes.manufacturer as string) ?? "",
-    model: (attributes.model as string) ?? "",
-    body,
-    relatedFiles: (attributes.relatedFiles as string[]) ?? [],
-    relatedLinks: (attributes.relatedLinks as string[]) ?? [],
-    relatedArchives: (attributes.relatedArchives as string[]) ?? [],
-    troubleshooting: (attributes.troubleshooting as unknown[]) ?? [],
-  };
-
-  const result = CameraPageSchema.safeParse(cameraData);
-  if (!result.success) {
-    throw new Error(`Invalid camera page data: ${result.error.message}`);
-  }
-
-  return { cameraPage: result.data, sha: file.sha };
+  return { cameraPage: parseItemPage(decodeBase64Utf8(file.content)), sha: file.sha };
 }
 
 export async function fetchCameraPage(
@@ -181,114 +154,88 @@ export async function listCameraBranches(
   return listForkBranches(token, username, "camera/");
 }
 
+export interface CameraChanges {
+  manufacturerSlug: string;
+  modelSlug: string;
+  cameraPage: CameraPage;
+  newLinks: NewLinkEntry[];
+  // A manufacturer without an index page yet gets one
+  isNewManufacturer: boolean;
+}
+
+// Every file a camera page save writes
+export function cameraPageChanges({
+  manufacturerSlug,
+  modelSlug,
+  cameraPage,
+  newLinks,
+  isNewManufacturer,
+}: CameraChanges): FileChange[] {
+  const changes: FileChange[] = [
+    {
+      path: `${CAMERAS_PATH}/${manufacturerSlug}/${modelSlug}.md`,
+      text: serializeItemPage(cameraPage, "cameras"),
+    },
+  ];
+
+  if (isNewManufacturer) {
+    changes.push({
+      path: `${CAMERAS_PATH}/${manufacturerSlug}/index.md`,
+      text: `---\ntags: manufacturers\nlayout: manufacturerIndex.11ty.tsx\nmanufacturer: ${cameraPage.manufacturer}\n---\n`,
+    });
+  }
+
+  for (const link of newLinks) {
+    const { title, url, description } = link;
+    changes.push(
+      {
+        path: `${LINKS_PATH}/${link.id}.json`,
+        text: JSON.stringify({ title, url, description }, null, 2) + "\n",
+      },
+      { path: `${LINKS_PATH}/${link.id}.jpg`, binary: link.thumbnailBlob },
+    );
+  }
+
+  return changes;
+}
+
+export interface SaveCameraRequest extends Omit<CameraChanges, "isNewManufacturer"> {
+  existingForkOwner: string | null;
+  existingBranchName: string | null;
+  newBranchName: string;
+  existingManufacturers: string[];
+  onProgress: (step: string) => void;
+}
+
 export async function saveCameraToForkBranch(
   token: string,
   username: string,
-  existingForkOwner: string | null,
-  existingBranchName: string | null,
-  newBranchName: string,
-  manufacturerSlug: string,
-  modelSlug: string,
-  cameraPage: CameraPage,
-  newLinks: NewLinkEntry[],
-  existingManufacturers: string[],
-  onProgress: (step: string) => void,
+  {
+    manufacturerSlug,
+    modelSlug,
+    cameraPage,
+    newLinks,
+    existingManufacturers,
+    existingForkOwner,
+    existingBranchName,
+    newBranchName,
+    onProgress,
+  }: SaveCameraRequest,
 ): Promise<SaveToForkBranchResult> {
-  const isRepoOwner = username.toLowerCase() === config.repoOwner.toLowerCase();
+  const name = `${cameraPage.manufacturer} ${cameraPage.model}`;
 
-  let forkOwner: string;
-  if (existingForkOwner) {
-    forkOwner = existingForkOwner;
-  } else if (isRepoOwner) {
-    forkOwner = config.repoOwner;
-  } else {
-    onProgress("Creating fork...");
-    const fork = await ensureFork(token);
-    forkOwner = fork.owner;
-  }
-
-  onProgress("Uploading files...");
-  const treeEntries: TreeEntry[] = [];
-
-  // Camera markdown file
-  const { body, ...frontmatterFields } = cameraPage;
-  const markdownContent = stringifyFrontmatter(
-    {
-      manufacturer: frontmatterFields.manufacturer,
-      model: frontmatterFields.model,
-      relatedFiles: frontmatterFields.relatedFiles,
-      relatedLinks: frontmatterFields.relatedLinks,
-      relatedArchives: frontmatterFields.relatedArchives,
-      troubleshooting: frontmatterFields.troubleshooting,
-    },
-    body,
-  );
-  const mdBlobSha = await createGitBlob(token, forkOwner, markdownContent, "utf-8");
-  treeEntries.push({
-    path: `${CAMERAS_PATH}/${manufacturerSlug}/${modelSlug}.md`,
-    mode: "100644",
-    type: "blob",
-    sha: mdBlobSha,
+  return commitToBranch(token, username, {
+    existingForkOwner,
+    existingBranchName,
+    newBranchName,
+    changes: cameraPageChanges({
+      manufacturerSlug,
+      modelSlug,
+      cameraPage,
+      newLinks,
+      isNewManufacturer: !existingManufacturers.includes(manufacturerSlug),
+    }),
+    message: existingBranchName ? `Update camera: ${name}` : `Add camera: ${name}`,
+    onProgress,
   });
-
-  // Manufacturer index if new manufacturer
-  if (!existingManufacturers.includes(manufacturerSlug)) {
-    const indexContent = `---\ntags: manufacturers\nlayout: manufacturerIndex.11ty.tsx\nmanufacturer: ${cameraPage.manufacturer}\n---\n`;
-    const indexBlobSha = await createGitBlob(token, forkOwner, indexContent, "utf-8");
-    treeEntries.push({
-      path: `${CAMERAS_PATH}/${manufacturerSlug}/index.md`,
-      mode: "100644",
-      type: "blob",
-      sha: indexBlobSha,
-    });
-  }
-
-  // New link files
-  for (const link of newLinks) {
-    const linkJson = JSON.stringify(
-      { title: link.title, url: link.url, description: link.description },
-      null,
-      2,
-    ) + "\n";
-    const jsonBlobSha = await createGitBlob(token, forkOwner, linkJson, "utf-8");
-    treeEntries.push({
-      path: `${LINKS_PATH}/${link.id}.json`,
-      mode: "100644",
-      type: "blob",
-      sha: jsonBlobSha,
-    });
-
-    const imgBase64 = await blobToBase64(link.thumbnailBlob);
-    const imgBlobSha = await createGitBlob(token, forkOwner, imgBase64, "base64");
-    treeEntries.push({
-      path: `${LINKS_PATH}/${link.id}.jpg`,
-      mode: "100644",
-      type: "blob",
-      sha: imgBlobSha,
-    });
-  }
-
-  if (existingBranchName) {
-    onProgress("Creating commit...");
-    const branchTipSha = await getRefSha(token, forkOwner, existingBranchName);
-    const branchTreeSha = await getCommitTreeSha(token, forkOwner, branchTipSha);
-    const treeSha = await createTree(token, forkOwner, branchTreeSha, treeEntries);
-    const commitMessage = `Update camera: ${cameraPage.manufacturer} ${cameraPage.model}`;
-    const commitSha = await createCommit(token, forkOwner, commitMessage, treeSha, branchTipSha);
-    await updateRef(token, forkOwner, existingBranchName, commitSha);
-    return { forkOwner, branchName: existingBranchName };
-  } else {
-    if (!isRepoOwner) {
-      onProgress("Syncing fork...");
-      await syncFork(token, forkOwner);
-    }
-    onProgress("Creating commit...");
-    const baseSha = await getRefSha(token, config.repoOwner, config.repoBranch);
-    const baseTreeSha = await getCommitTreeSha(token, config.repoOwner, baseSha);
-    const treeSha = await createTree(token, forkOwner, baseTreeSha, treeEntries);
-    const commitMessage = `Add camera: ${cameraPage.manufacturer} ${cameraPage.model}`;
-    const commitSha = await createCommit(token, forkOwner, commitMessage, treeSha, baseSha);
-    await createRef(token, forkOwner, newBranchName, commitSha);
-    return { forkOwner, branchName: newBranchName };
-  }
 }

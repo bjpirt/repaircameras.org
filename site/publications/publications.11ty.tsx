@@ -33,7 +33,6 @@ export const data = {
 
 const issueLink = (issue: PublicationIssue) => (
   <ResourceLink
-    id={issue.id}
     url={issue.url}
     file={{ ...issue, title: issueLabel(issue) }}
     size={issue.size}

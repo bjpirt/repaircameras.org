@@ -17,5 +17,7 @@
       "vitest": ["./node_modules/vitest"]
     }
   },
-  "include": ["src", "../lib"]
+  "include": ["src", "../lib"],
+  // Node-only helpers for the site build; the admin never imports them
+  "exclude": ["../lib/build"]
 }

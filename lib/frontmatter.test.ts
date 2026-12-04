@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { parseFrontmatter, stringifyFrontmatter } from "@shared/frontmatter";
+import { parseFrontmatter, stringifyFrontmatter } from "./frontmatter";
 
 describe("parseFrontmatter", () => {
   it("parses frontmatter and body from markdown", () => {
@@ -67,18 +67,18 @@ Body.`;
 });
 
 describe("stringifyFrontmatter", () => {
-  it("produces valid frontmatter with layout and tags", () => {
+  it("writes the attributes as YAML frontmatter above the body", () => {
     const result = stringifyFrontmatter(
       { manufacturer: "Pentax", model: "K1000" },
       "Camera description.",
     );
-    expect(result).toContain("---\n");
-    expect(result).toContain("layout: item.11ty.tsx");
-    expect(result).toContain("tags:");
-    expect(result).toContain("- cameras");
-    expect(result).toContain("manufacturer: Pentax");
-    expect(result).toContain("model: K1000");
-    expect(result).toContain("Camera description.");
+    expect(result).toBe("---\nmanufacturer: Pentax\nmodel: K1000\n---\n\nCamera description.\n");
+  });
+
+  it("adds no attributes of its own", () => {
+    const result = stringifyFrontmatter({ title: "About" }, "Body.");
+    expect(result).not.toContain("layout");
+    expect(result).not.toContain("tags");
   });
 
   it("removes empty arrays from output", () => {

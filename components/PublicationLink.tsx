@@ -20,7 +20,6 @@ export function PublicationLink({ publication, ia }: Props) {
 
   return (
     <ResourceLink
-      id={publication.id}
       url={publication.url}
       file={{
         title: publication.title,

@@ -45,7 +45,9 @@ const sampleCameraPage = {
   relatedFiles: ["nikon-fe-manual"],
   relatedLinks: ["nikon-fe-video"],
   relatedArchives: ["nikon-fe-parts-list"],
+  aliases: ["FE Black"],
   troubleshooting: [{ symptom: "Meter off", cause: "Battery", solution: "Replace battery" }],
+  otherFrontmatter: { layout: "item.11ty.tsx", tags: ["cameras"] },
 };
 
 function renderEditor(path: string) {
@@ -211,7 +213,7 @@ describe("CameraEditor — existing camera", () => {
     expect(screen.getByText("Submit as PR")).not.toBeDisabled();
   });
 
-  it("preserves relatedArchives through a save, though the UI cannot edit it", async () => {
+  it("preserves fields the UI can't edit yet through a save", async () => {
     const user = userEvent.setup();
     vi.mocked(saveCameraToForkBranch).mockResolvedValue({
       forkOwner: USERNAME,
@@ -229,8 +231,10 @@ describe("CameraEditor — existing camera", () => {
     await user.click(screen.getByText("Save to branch"));
     await waitFor(() => expect(saveCameraToForkBranch).toHaveBeenCalled());
 
-    const savedCameraPage = vi.mocked(saveCameraToForkBranch).mock.calls[0][7];
-    expect(savedCameraPage.relatedArchives).toEqual(["nikon-fe-parts-list"]);
+    const { cameraPage } = vi.mocked(saveCameraToForkBranch).mock.calls[0][2];
+    expect(cameraPage.relatedArchives).toEqual(["nikon-fe-parts-list"]);
+    expect(cameraPage.aliases).toEqual(["FE Black"]);
+    expect(cameraPage.otherFrontmatter).toEqual({ layout: "item.11ty.tsx", tags: ["cameras"] });
   });
 
   it("submits a PR with 'Update camera' title for edits", async () => {

@@ -1,26 +1,17 @@
-import fs from "fs";
-import Path from "path";
+import { readJsonEntries } from "../../lib/build/readEntries.ts";
+import { parseEntry } from "../../lib/schemas/parseEntry.ts";
+import { PublicationEntrySchema } from "../../lib/schemas/publication.ts";
 
 const PUBLICATIONS_DIR = "site/_data/publications";
 
 // Publication metadata only — the issues themselves live in _data/ia and are
 // joined on the publication id at render time (see lib/publications.ts)
 const publications = async () => {
-  const descriptors = (await fs.promises.readdir(PUBLICATIONS_DIR))
-    .filter((f) => f.endsWith(".json"))
-    .map((f) => `${PUBLICATIONS_DIR}/${f}`);
-
   const output = {};
 
-  for (const descriptor of descriptors) {
-    const id = Path.parse(descriptor).name;
-    const data = JSON.parse(await fs.promises.readFile(descriptor));
-
-    output[id] = {
-      ...data,
-      id,
-      url: `/publications/${id}/`,
-    };
+  for (const { id, path, raw } of await readJsonEntries(PUBLICATIONS_DIR)) {
+    const entry = parseEntry(PublicationEntrySchema, path, raw);
+    output[id] = { ...entry, id, url: `/publications/${id}/` };
   }
 
   return output;

@@ -47,12 +47,15 @@ export function blobToBase64(blob: Blob): Promise<string> {
 
 // --- Permission check ---
 
+const isRepoOwner = (username: string) =>
+  username.toLowerCase() === config.repoOwner.toLowerCase();
+
 export async function checkPushAccess(
   token: string,
   username: string,
 ): Promise<boolean> {
   // Repo owner always has push access
-  if (username.toLowerCase() === config.repoOwner.toLowerCase()) return true;
+  if (isRepoOwner(username)) return true;
 
   const res = await fetch(
     `${API_BASE}/repos/${config.repoOwner}/${config.repoName}/collaborators/${encodeURIComponent(username)}/permission`,
@@ -321,7 +324,94 @@ export async function createPullRequest(
   return { number: data.number, html_url: data.html_url };
 }
 
+// --- Committing changes ---
+
+// A file to write in a commit: text such as markdown or JSON, or binary data
+// such as a thumbnail image
+export type FileChange =
+  | { path: string; text: string }
+  | { path: string; binary: Blob };
+
+// Where a save landed, so the next save can add to the same branch
 export interface SaveToForkBranchResult {
   forkOwner: string;
   branchName: string;
+}
+
+export interface CommitRequest {
+  // The fork and branch from an earlier save, or null for the first save
+  existingForkOwner: string | null;
+  existingBranchName: string | null;
+  // The branch to create on the first save
+  newBranchName: string;
+  changes: FileChange[];
+  message: string;
+  onProgress: (step: string) => void;
+}
+
+// Contributors work on a fork; the repo owner branches on the repo itself
+async function resolveForkOwner(
+  token: string,
+  username: string,
+  existingForkOwner: string | null,
+  onProgress: (step: string) => void,
+): Promise<string> {
+  if (existingForkOwner) return existingForkOwner;
+  if (isRepoOwner(username)) return config.repoOwner;
+
+  onProgress("Creating fork...");
+  return (await ensureFork(token)).owner;
+}
+
+async function uploadChanges(
+  token: string,
+  owner: string,
+  changes: FileChange[],
+): Promise<TreeEntry[]> {
+  const entries: TreeEntry[] = [];
+  for (const change of changes) {
+    const sha =
+      "text" in change
+        ? await createGitBlob(token, owner, change.text, "utf-8")
+        : await createGitBlob(token, owner, await blobToBase64(change.binary), "base64");
+    entries.push({ path: change.path, mode: "100644", type: "blob", sha });
+  }
+  return entries;
+}
+
+// Commits a set of file changes in one commit. The first save creates a
+// branch from the latest upstream commit; later saves add to that branch.
+export async function commitToBranch(
+  token: string,
+  username: string,
+  request: CommitRequest,
+): Promise<SaveToForkBranchResult> {
+  const { existingBranchName, newBranchName, changes, message, onProgress } = request;
+  const forkOwner = await resolveForkOwner(token, username, request.existingForkOwner, onProgress);
+
+  onProgress("Uploading files...");
+  const treeEntries = await uploadChanges(token, forkOwner, changes);
+
+  if (existingBranchName) {
+    onProgress("Creating commit...");
+    const parentSha = await getRefSha(token, forkOwner, existingBranchName);
+    const baseTreeSha = await getCommitTreeSha(token, forkOwner, parentSha);
+    const treeSha = await createTree(token, forkOwner, baseTreeSha, treeEntries);
+    const commitSha = await createCommit(token, forkOwner, message, treeSha, parentSha);
+    await updateRef(token, forkOwner, existingBranchName, commitSha);
+    return { forkOwner, branchName: existingBranchName };
+  }
+
+  if (!isRepoOwner(username)) {
+    onProgress("Syncing fork...");
+    await syncFork(token, forkOwner);
+  }
+
+  onProgress("Creating commit...");
+  const parentSha = await getRefSha(token, config.repoOwner, config.repoBranch);
+  const baseTreeSha = await getCommitTreeSha(token, config.repoOwner, parentSha);
+  const treeSha = await createTree(token, forkOwner, baseTreeSha, treeEntries);
+  const commitSha = await createCommit(token, forkOwner, message, treeSha, parentSha);
+  await createRef(token, forkOwner, newBranchName, commitSha);
+  return { forkOwner, branchName: newBranchName };
 }

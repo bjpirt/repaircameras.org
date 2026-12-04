@@ -89,22 +89,20 @@ export default function CameraEditor({ token, username }: Props) {
           thumbnailBlob: l.thumbnailBlob!,
         }));
 
-      const saved = await saveCameraToForkBranch(
-        token,
-        username,
-        state.forkOwner,
-        state.branchName,
+      const saved = await saveCameraToForkBranch(token, username, {
+        existingForkOwner: state.forkOwner,
+        existingBranchName: state.branchName,
         newBranchName,
-        state.manufacturerSlug,
-        state.modelSlug,
-        result.data,
+        manufacturerSlug: state.manufacturerSlug,
+        modelSlug: state.modelSlug,
+        cameraPage: result.data,
         newLinks,
-        state.existingManufacturers,
-        (step) => dispatch({ type: "SET_PR_PROGRESS", message: step }),
-      );
+        existingManufacturers: state.existingManufacturers,
+        onProgress: (step) => dispatch({ type: "SET_PR_PROGRESS", message: step }),
+      });
 
       dispatch({ type: "SET_FORK_BRANCH", forkOwner: saved.forkOwner, branchName: saved.branchName });
-      dispatch({ type: "SET_SAVE_SUCCESS" });
+      dispatch({ type: "SET_SAVE_SUCCESS", saved: result.data });
     } catch (err) {
       dispatch({
         type: "SET_ERROR",

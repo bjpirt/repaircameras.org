@@ -1,9 +1,8 @@
-import { ImageCollection } from "../lib/types/ImageMetadata";
 import File from "../lib/types/File";
 import { formatFileSize } from "../lib/formatSize";
+import { thumbnailUrl } from "../lib/thumbnails";
 
 type Props = {
-  id: string;
   url: string;
   file: File;
   badge?: string;
@@ -12,20 +11,7 @@ type Props = {
   newTab?: boolean;
 };
 
-const getImageUrl = (
-  id: string,
-  width: number,
-  images: ImageCollection
-): string => {
-  const image = images.webp.find((i) => i.width === width);
-  if (!image) {
-    return "/img/default-file-thumbnail.webp";
-  }
-  return image.url;
-};
-
 export function ResourceLink({
-  id,
   url,
   file,
   badge,
@@ -42,7 +28,7 @@ export function ResourceLink({
       <div class="thumbnail">
         <a href={url} target={target}>
           <img
-            src={getImageUrl(id, 110, file.thumbnail)}
+            src={thumbnailUrl(file.thumbnail)}
             alt="Document thumbnail"
           />
         </a>
