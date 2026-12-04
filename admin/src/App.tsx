@@ -5,8 +5,6 @@ import {
   Link,
 } from "react-router";
 import { useAuth } from "./hooks/useAuth";
-import TutorialList from "./pages/TutorialList";
-import TutorialEditor from "./pages/TutorialEditor";
 import CameraList from "./pages/CameraList";
 import CameraEditor from "./pages/CameraEditor";
 import "./App.css";
@@ -15,9 +13,6 @@ function Home() {
   return (
     <div>
       <h2>Welcome</h2>
-      <p>
-        <Link to="/tutorials">View tutorials</Link>
-      </p>
       <p>
         <Link to="/cameras">View camera pages</Link>
       </p>
@@ -35,8 +30,7 @@ function AuthGate() {
           <h1>Contribute to Repair Cameras</h1>
           <p className="login-intro">
             Help build a free resource for anyone repairing film cameras. You
-            can add new cameras, edit existing pages, or write step-by-step
-            repair tutorials.
+            can add new cameras or edit existing pages.
           </p>
           <div className="login-steps">
             <h2>How it works</h2>
@@ -105,18 +99,6 @@ function HomePage() {
   return <Home />;
 }
 
-function TutorialListPage() {
-  const { state } = useAuth();
-  if (state.status !== "authenticated") return null;
-  return <TutorialList token={state.token} username={state.user.login} />;
-}
-
-function TutorialEditorPage() {
-  const { state } = useAuth();
-  if (state.status !== "authenticated") return null;
-  return <TutorialEditor token={state.token} username={state.user.login} />;
-}
-
 function CameraListPage() {
   const { state } = useAuth();
   if (state.status !== "authenticated") return null;
@@ -136,8 +118,6 @@ const router = createBrowserRouter(
       element: <AuthGate />,
       children: [
         { index: true, element: <HomePage /> },
-        { path: "tutorials", element: <TutorialListPage /> },
-        { path: "tutorials/:id", element: <TutorialEditorPage /> },
         { path: "cameras", element: <CameraListPage /> },
         { path: "cameras/new", element: <CameraEditorPage /> },
         { path: "cameras/:manufacturer/:model", element: <CameraEditorPage /> },

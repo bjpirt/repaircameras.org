@@ -10,7 +10,7 @@ function urlEntry(url, lastmod) {
 }
 
 export function render({ collections, files }) {
-  // All HTML pages (cameras, manufacturer indexes, content pages, tutorials)
+  // All HTML pages (cameras, manufacturer indexes, content pages)
   const pages = collections.all
     .filter((item) => !item.data.eleventyExcludeFromCollections)
     .filter((item) => item.url)

@@ -25,7 +25,6 @@ cd admin
 npx vitest run          # Run unit tests once
 npx vitest              # Run unit tests in watch mode
 npx tsc --noEmit        # TypeScript check only
-npx playwright test     # Run e2e tests
 ```
 
 ## Architecture
@@ -116,8 +115,8 @@ A React single-page app for managing site content via GitHub's API. Built with V
 
 #### Key Patterns
 
-- **State management**: `useReducer` with dedicated reducer files (`editorReducer.ts`, `cameraEditorReducer.ts`). Each reducer has a companion `buildAndValidate()` function using Zod schemas
-- **Data loading hooks**: `useTutorialLoader.ts`, `useCameraLoader.ts` — handle auto-resume from existing fork branches
+- **State management**: `useReducer` in `cameraEditorReducer.ts`, with a companion `buildAndValidate()` function using Zod schemas
+- **Data loading hooks**: `useCameraLoader.ts` — handles auto-resume from existing fork branches
 - **GitHub service layer**: `github.ts` (shared Git tree API utilities), `github-camera.ts` (camera-specific operations)
 - **Path alias**: `@shared/*` maps to `../lib/*` (configured in both `tsconfig.json` and `vite.config.ts`)
 
@@ -125,10 +124,10 @@ A React single-page app for managing site content via GitHub's API. Built with V
 
 ```
 admin/src/
-├── components/       # Reusable UI (PdfPicker, TroubleshootingEditor, LinkCreator, AnnotationEditor, PhotoManager)
+├── components/       # Reusable UI (PdfPicker, TroubleshootingEditor, LinkCreator, EditorMessages)
 ├── hooks/            # useAuth
-├── pages/            # Route components (TutorialList/Editor, CameraList/Editor, StepEditor) + reducers + loaders
-├── services/         # GitHub API clients, image resize, frontmatter
+├── pages/            # Route components (CameraList/Editor) + reducer + loader
+├── services/         # GitHub API clients, frontmatter
 ├── App.tsx           # Routing & auth gate
 ├── config.ts         # Environment config (repo owner/name/branch, OAuth endpoints)
 └── test-setup.ts     # Vitest setup (@testing-library/jest-dom)
@@ -136,9 +135,6 @@ admin/src/
 
 #### Routes
 
-- `/tutorials` — Tutorial list
-- `/tutorials/new` — New tutorial editor
-- `/tutorials/:id` — Edit existing tutorial
 - `/cameras` — Camera page list
 - `/cameras/new` — New camera page editor
 - `/cameras/:manufacturer/:model` — Edit existing camera page
