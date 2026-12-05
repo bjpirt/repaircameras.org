@@ -143,7 +143,7 @@ admin/src/
 ├── content/          # Content index provider, search, slug checks
 ├── drafts/           # Draft provider, storage, pull request summary, DraftBar
 ├── hooks/            # useAuth, useUnsavedEdits
-├── pages/            # ContentList, ResourceList, ItemEditor, ManufacturerEditor, FileEditor, LinkEditor + reducers + loader
+├── pages/            # ContentList, ResourceList, ItemEditor, ManufacturerEditor, FileEditor, LinkEditor, PublicationEditor + reducers + loader
 ├── services/         # GitHub API clients
 ├── styles/           # Styles shared by every editor
 ├── App.tsx           # Routing, providers & auth gate
@@ -164,6 +164,7 @@ Routes mirror the site's URLs, so a page's "Edit this page" link is `/admin` + i
 - `/manufacturers/new` — New manufacturer (`?section=lenses` for a lens maker)
 - `/files`, `/files/{id}` — Search and edit Internet Archive files: details, thumbnail, publication issue, where it lives on the archive, and which pages list it
 - `/links`, `/links/{id}` — Search and edit links
+- `/publications`, `/publications/new`, `/publications/{id}` — Create and edit publications (title, description, cover); issues are set in the file editor
 
 ## Adding New Content
 
@@ -192,7 +193,7 @@ Files live on the Internet Archive. In the admin, add one from a camera or lens 
 
 ### Adding a publication issue
 
-Publications (e.g. SPT Journal) are runs of issues hosted on the Internet Archive. `site/publications/index.md` lists them all at `/publications/`, and `site/publications/publications.11ty.tsx` renders each one at `/publications/{id}/` with its issues grouped by year.
+Publications (e.g. SPT Journal) are runs of issues hosted on the Internet Archive. In the admin, set a file's publication, date and issue label in the file editor, and edit the publication itself at `/admin/publications/{id}`. `site/publications/index.md` lists them all at `/publications/`, and `site/publications/publications.11ty.tsx` renders each one at `/publications/{id}/` with its issues grouped by year.
 
 1. Add the issue as an Internet Archive file in `site/_data/ia/` as usual, with these extra fields:
    ```json

@@ -9,10 +9,12 @@ const MAX_SHOWN = 200;
 const KINDS = {
   files: { title: "files", hint: "Search files by title..." },
   links: { title: "links", hint: "Search links by title..." },
+  publications: { title: "publications", hint: "Search publications by title..." },
 };
 
-// A searchable list of the site's Internet Archive files or external links
-export default function ResourceList({ kind }: { kind: "files" | "links" }) {
+// A searchable list of the site's Internet Archive files, external links or
+// publications
+export default function ResourceList({ kind }: { kind: keyof typeof KINDS }) {
   const contentIndex = useContentIndex();
   const [query, setQuery] = useState("");
   const { title, hint } = KINDS[kind];
@@ -31,6 +33,13 @@ export default function ResourceList({ kind }: { kind: "files" | "links" }) {
         <ContentTabs />
         {kind === "files" && (
           <p className="content-list-note">Add new files from the camera or lens page they belong to.</p>
+        )}
+        {kind === "publications" && (
+          <div className="content-list-actions">
+            <Link to="/publications/new" className="btn-primary">
+              New publication
+            </Link>
+          </div>
         )}
       </div>
 

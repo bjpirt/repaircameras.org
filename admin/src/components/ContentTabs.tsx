@@ -5,6 +5,7 @@ const TABS = [
   { to: "/lenses", label: "Lenses" },
   { to: "/files", label: "Files" },
   { to: "/links", label: "Links" },
+  { to: "/publications", label: "Publications" },
 ];
 
 // Switches between the lists of each kind of content

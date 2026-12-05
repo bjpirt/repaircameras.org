@@ -18,6 +18,7 @@ import LinkEditor from "./pages/LinkEditor";
 import ResourceList from "./pages/ResourceList";
 import ItemEditor from "./pages/ItemEditor";
 import ManufacturerEditor from "./pages/ManufacturerEditor";
+import PublicationEditor from "./pages/PublicationEditor";
 import "./styles/editor.css";
 import "./App.css";
 
@@ -120,6 +121,10 @@ function LinkRoute() {
   return <LinkEditor key={useParams().id} />;
 }
 
+function PublicationRoute() {
+  return <PublicationEditor key={useParams().id} />;
+}
+
 // Routes mirror the site's URLs, so /cameras/nikon/fe/ on the site is edited
 // at /admin/cameras/nikon/fe. Each page is keyed by its address so moving
 // between pages starts a fresh editor.
@@ -151,6 +156,9 @@ export const appRoutes: RouteObject[] = [
       { path: "files/:id", element: <FileRoute /> },
       { path: "links", element: <ResourceList kind="links" /> },
       { path: "links/:id", element: <LinkRoute /> },
+      { path: "publications", element: <ResourceList kind="publications" /> },
+      { path: "publications/new", element: <PublicationEditor /> },
+      { path: "publications/:id", element: <PublicationRoute /> },
       { path: ":section", element: <SectionRoute page="list" /> },
       { path: ":section/new", element: <SectionRoute page="newItem" /> },
       { path: ":section/:manufacturer", element: <SectionRoute page="manufacturer" /> },

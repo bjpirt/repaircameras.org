@@ -6,10 +6,12 @@ import {
   fetchItemPage,
   fetchLinkEntry,
   fetchManufacturerPage,
+  fetchPublicationEntry,
   fileUsageChanges,
   iaEntryChanges,
   itemPageChanges,
   linkEntryChanges,
+  publicationEntryChanges,
   manufacturerSaveChanges,
   renamedItemChanges,
 } from "./github-content";
@@ -283,6 +285,19 @@ describe("fileUsageChanges", () => {
     ]);
     expect(parseFrontmatter(textOf(changes, "site/cameras/nikon/fm.md")).attributes.relatedArchives).toEqual([
       "other",
+    ]);
+  });
+});
+
+describe("publications", () => {
+  it("reads and writes a publication", async () => {
+    vi.mocked(fetchTextFile).mockResolvedValue({ text: '{"title":"SPT Journal","description":"D"}', sha: "s" });
+    const publication = await fetchPublicationEntry("token", source, "spt-journal");
+    expect(publication).toEqual({ title: "SPT Journal", description: "D" });
+    expect(fetchTextFile).toHaveBeenCalledWith("token", "site/_data/publications/spt-journal.json", source);
+
+    expect(publicationEntryChanges("spt-journal", { ...publication, cover: "issue" })).toEqual([
+      { path: "site/_data/publications/spt-journal.json", text: expect.stringContaining('"cover": "issue"') },
     ]);
   });
 });

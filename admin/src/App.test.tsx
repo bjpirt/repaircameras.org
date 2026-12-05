@@ -88,6 +88,11 @@ describe("admin routes", () => {
     expect(await screen.findByRole("link", { name: "Nikon FE teardown" })).toBeInTheDocument();
   });
 
+  it("lists publications", async () => {
+    renderAt("/publications");
+    expect(await screen.findByRole("link", { name: "New publication" })).toHaveAttribute("href", "/publications/new");
+  });
+
   it("shows nothing for an unknown section", async () => {
     renderAt("/tutorials/om10");
     expect(await screen.findByText("There's nothing here.")).toBeInTheDocument();

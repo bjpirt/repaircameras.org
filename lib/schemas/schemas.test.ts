@@ -1,7 +1,7 @@
 import { describe, it, expect } from "vitest";
 import { isPendingUpload, parseIaEntry, serializeIaEntry } from "./iaEntry";
 import { LinkEntrySchema, serializeLinkEntry } from "./link";
-import { PublicationEntrySchema } from "./publication";
+import { PublicationEntrySchema, serializePublicationEntry } from "./publication";
 import { parseEntry } from "./parseEntry";
 
 const iaEntry = {
@@ -105,5 +105,19 @@ describe("serializeLinkEntry", () => {
       url: "https://x.com",
       description: "D",
     });
+  });
+});
+
+describe("serializePublicationEntry", () => {
+  it("writes the title, description and cover, leaving out an unset cover", () => {
+    expect(JSON.parse(serializePublicationEntry({ title: "SPT Journal", description: "D", cover: "issue-1" }))).toEqual({
+      title: "SPT Journal",
+      description: "D",
+      cover: "issue-1",
+    });
+    expect(Object.keys(JSON.parse(serializePublicationEntry({ title: "T", description: "" })))).toEqual([
+      "title",
+      "description",
+    ]);
   });
 });

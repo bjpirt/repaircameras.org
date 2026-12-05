@@ -6,6 +6,11 @@ import {
 } from "@shared/manufacturerPage";
 import { IaEntrySchema, serializeIaEntry, type IaEntry } from "@shared/schemas/iaEntry";
 import { LinkEntrySchema, serializeLinkEntry, type LinkEntry } from "@shared/schemas/link";
+import {
+  PublicationEntrySchema,
+  serializePublicationEntry,
+  type PublicationEntry,
+} from "@shared/schemas/publication";
 import { parseEntry } from "@shared/schemas/parseEntry";
 import { itemPath, manufacturerDir, manufacturerPath, type Section } from "@shared/sections";
 import type { ItemPage } from "@shared/types/itemPage";
@@ -17,6 +22,7 @@ import { fetchTextFile, listDirectory, type ContentSource, type FileChange } fro
 
 const IA_PATH = "site/_data/ia";
 const LINKS_PATH = "site/_data/links";
+const PUBLICATIONS_PATH = "site/_data/publications";
 
 export interface NewLinkEntry {
   id: string;
@@ -141,6 +147,25 @@ export async function fetchLinkEntry(token: string, source: ContentSource, id: s
 export const linkEntryChanges = (id: string, entry: LinkEntry, thumbnail: Blob | null): FileChange[] => [
   { path: linkEntryPath(id), text: serializeLinkEntry(entry) },
   ...(thumbnail ? [{ path: `${LINKS_PATH}/${id}.jpg`, binary: thumbnail }] : []),
+];
+
+// --- Publications ---
+
+export const publicationEntryPath = (id: string) => `${PUBLICATIONS_PATH}/${id}.json`;
+
+export async function fetchPublicationEntry(
+  token: string,
+  source: ContentSource,
+  id: string,
+): Promise<PublicationEntry> {
+  const path = publicationEntryPath(id);
+  const file = await fetchTextFile(token, path, source);
+  if (!file) throw new Error(`There's no publication at ${path}`);
+  return parseEntry(PublicationEntrySchema, path, JSON.parse(file.text));
+}
+
+export const publicationEntryChanges = (id: string, entry: PublicationEntry): FileChange[] => [
+  { path: publicationEntryPath(id), text: serializePublicationEntry(entry) },
 ];
 
 // --- Manufacturer pages ---

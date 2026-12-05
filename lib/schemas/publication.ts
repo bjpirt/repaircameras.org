@@ -12,3 +12,8 @@ export const PublicationEntrySchema = z.object({
 });
 
 export type PublicationEntry = z.infer<typeof PublicationEntrySchema>;
+
+// Writes a publication as site/_data/publications/{id}.json
+export function serializePublicationEntry({ title, description, cover }: PublicationEntry): string {
+  return JSON.stringify({ title, description, cover }, null, 2) + "\n";
+}

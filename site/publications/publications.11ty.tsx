@@ -1,5 +1,6 @@
 import { MainTemplate } from "@components/MainTemplate";
 import { ResourceLink } from "@components/ResourceLink";
+import { EditPageLink } from "@components/EditPageLink";
 import PageMetadata, { Page } from "../../lib/types/PageMetadata";
 import IaFile from "../../lib/types/IaFile";
 import Publication from "../../lib/types/Publication";
@@ -51,7 +52,10 @@ export function publications({
   return (
     <MainTemplate title={publication.title} page={page} allPages={allPages}>
       <div id="content">
-        <h2>{publication.title}</h2>
+        <div class="page-title-row">
+          <h2>{publication.title}</h2>
+          <EditPageLink page={page} />
+        </div>
         <p>{publication.description}</p>
       </div>
 
