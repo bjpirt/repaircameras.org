@@ -62,10 +62,19 @@ jobs:
         with:
           sparse-checkout: cloudflare-worker
 
+      # Wrangler 4 needs Node 22.12 or newer
+      - name: Use Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
       - name: Deploy Cloudflare Worker
         uses: cloudflare/wrangler-action@v3
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          # Without this the action installs its old default (3.90.0), whose
+          # secret upload no longer works
+          wranglerVersion: "4.171.0"
           workingDirectory: cloudflare-worker
           secrets: |
             GITHUB_CLIENT_ID
