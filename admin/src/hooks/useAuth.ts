@@ -1,6 +1,7 @@
 import { useReducer, useEffect, useCallback } from "react";
 import { config } from "../config";
 import { checkPushAccess } from "../services/github";
+import { rememberReturnRoute, routeOf } from "../returnRoute";
 
 export type GitHubUser = {
   login: string;
@@ -96,6 +97,8 @@ export function useAuth() {
   }, [exchangeCode]);
 
   const login = useCallback(() => {
+    // Come back to the page being opened, not the start page
+    rememberReturnRoute(routeOf(window.location));
     const params = new URLSearchParams({
       client_id: config.githubClientId,
       redirect_uri: config.redirectUri,

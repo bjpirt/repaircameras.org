@@ -37,6 +37,7 @@ function renderAt(path: string) {
 
 beforeEach(() => {
   localStorage.clear();
+  sessionStorage.clear();
   vi.stubGlobal("fetch", vi.fn().mockResolvedValue({ ok: true, json: () => Promise.resolve(testIndex()) }));
 });
 
@@ -91,6 +92,15 @@ describe("admin routes", () => {
   it("lists publications", async () => {
     renderAt("/publications");
     expect(await screen.findByRole("link", { name: "New publication" })).toHaveAttribute("href", "/publications/new");
+  });
+
+  it("goes back to the page being opened once signed in", async () => {
+    sessionStorage.setItem("rc_admin_return_to", "/lenses/new");
+    const router = renderAt("/");
+
+    expect(await screen.findByText("New lens page")).toBeInTheDocument();
+    expect(router.state.location.pathname).toBe("/lenses/new");
+    expect(sessionStorage.getItem("rc_admin_return_to")).toBeNull();
   });
 
   it("shows nothing for an unknown section", async () => {

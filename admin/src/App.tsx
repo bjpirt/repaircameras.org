@@ -1,13 +1,16 @@
+import { useEffect } from "react";
 import {
   createBrowserRouter,
   Navigate,
   RouterProvider,
   Outlet,
+  useNavigate,
   useParams,
   type RouteObject,
 } from "react-router";
 import { isSection } from "@shared/sections";
 import { useAuth } from "./hooks/useAuth";
+import { takeReturnRoute } from "./returnRoute";
 import { SessionProvider } from "./session";
 import { ContentIndexProvider } from "./content/ContentIndexContext";
 import { DraftProvider } from "./drafts/DraftContext";
@@ -24,6 +27,15 @@ import "./App.css";
 
 function AuthGate() {
   const { state, login, logout } = useAuth();
+  const navigate = useNavigate();
+
+  // Once signed in, go back to the page that was being opened
+  const signedIn = state.status === "authenticated";
+  useEffect(() => {
+    if (!signedIn) return;
+    const route = takeReturnRoute();
+    if (route) navigate(route, { replace: true });
+  }, [signedIn, navigate]);
 
   if (state.status === "idle") {
     return (
