@@ -213,4 +213,17 @@ describe("useAuth", () => {
       expect.stringContaining("client_id=test-client-id")
     );
   });
+
+  it("remembers the page being opened, to come back to after signing in", () => {
+    Object.defineProperty(window, "location", {
+      value: { ...window.location, search: "?manufacturer=nikon", hash: "", pathname: "/admin/cameras/new" },
+      writable: true,
+    });
+    Object.defineProperty(window.location, "href", { set: vi.fn(), configurable: true });
+
+    const { result } = renderHook(() => useAuth());
+    result.current.login();
+
+    expect(sessionStorage.getItem("rc_admin_return_to")).toBe("/cameras/new?manufacturer=nikon");
+  });
 });
