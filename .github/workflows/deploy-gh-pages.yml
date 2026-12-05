@@ -76,9 +76,17 @@ jobs:
           # secret upload no longer works
           wranglerVersion: "4.171.0"
           workingDirectory: cloudflare-worker
-          secrets: |
-            GITHUB_CLIENT_ID
-            GITHUB_CLIENT_SECRET
+          command: deploy
+
+      # After deploying: Cloudflare refuses secret changes while an uploaded
+      # version isn't deployed, and the action would upload them first
+      - name: Update Cloudflare Worker secrets
+        working-directory: cloudflare-worker
         env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           GITHUB_CLIENT_ID: ${{ secrets.CF_GITHUB_CLIENT_ID }}
           GITHUB_CLIENT_SECRET: ${{ secrets.CF_GITHUB_CLIENT_SECRET }}
+        run: |
+          jq -n --arg id "$GITHUB_CLIENT_ID" --arg secret "$GITHUB_CLIENT_SECRET" \
+            '{GITHUB_CLIENT_ID: $id, GITHUB_CLIENT_SECRET: $secret}' \
+            | npx wrangler secret bulk
