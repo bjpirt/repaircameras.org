@@ -16,7 +16,12 @@ export async function eleventySetup(eleventyConfig) {
   });
 
   eleventyConfig.addTemplateFormats("11ty.ts,11ty.tsx");
+  // `--serve` would otherwise scan JS templates and data files for their
+  // imports, and its parser can't read the TypeScript they import from lib/.
+  // Watch the shared code directly instead.
+  eleventyConfig.setWatchJavaScriptDependencies(false);
   eleventyConfig.addWatchTarget("./components/");
+  eleventyConfig.addWatchTarget("./lib/");
 
   // Support TypeScript data files — tsx/esm hook handles the transformation
   eleventyConfig.addDataExtension("ts", {
