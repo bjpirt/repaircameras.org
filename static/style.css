@@ -131,6 +131,12 @@ main #content {
   gap: 16px;
 }
 
+.also-known-as {
+  margin-top: -8px;
+  color: #666;
+  font-style: italic;
+}
+
 .edit-page-link {
   font-size: 14px;
   color: #666;
