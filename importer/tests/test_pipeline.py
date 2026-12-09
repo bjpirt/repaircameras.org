@@ -91,7 +91,7 @@ def ia(monkeypatch):
 @pytest.fixture
 def repo(tmp_path):
     root = tmp_path / "repo"
-    (root / "site" / "files").mkdir(parents=True)
+    (root / "site" / "_data" / "ia").mkdir(parents=True)
     (root / "site" / "cameras").mkdir()
     (root / "site" / "lenses").mkdir()
     return root
@@ -221,8 +221,8 @@ def test_skip_upload_tags_but_sends_nothing(ia, configured):
 
 
 def test_published_row_with_no_copy_left_is_compressed_from_raw(ia, configured, monkeypatch):
-    """A linked row's repo PDF is gone (linking deletes it); with its staged copy
-    removed too, --force-upload recompresses the raw scan rather than skipping."""
+    """A row first published from the site's retired site/files/ has no staged copy;
+    --force-upload recompresses the raw scan rather than skipping."""
     row = nikon("processed", PublishedPath="nikon/nikon-f3-repair-manual.pdf",
                 ArchiveId=ID, ArchiveUploaded="2026-08-01", ArchiveThumbnail="2026-08-01",
                 RepoUpdated="2026-08-02")
@@ -333,7 +333,7 @@ def test_correcting_a_processed_row_rewrites_its_descriptor(ia, configured):
                 RepoUpdated="2026-11-21")
     ia.add(ID, f"{STEM}.pdf", 10, thumb=True, metadata=pl.build_ia_metadata(row))
     descriptor = configured / "site/_data/ia" / f"{STEM}.json"
-    descriptor.parent.mkdir(parents=True)
+    descriptor.parent.mkdir(parents=True, exist_ok=True)
     descriptor.write_text(json.dumps({"identifier": ID, "file": f"{STEM}.pdf",
                                       "title": row["Title"], "description": row["Description"],
                                       "size": 10}))
@@ -366,7 +366,7 @@ def test_site_is_left_alone_when_ia_refuses_the_correction(ia, configured, monke
                 RepoUpdated="2026-11-21")
     ia.add(ID, f"{STEM}.pdf", 10, thumb=True, metadata=pl.build_ia_metadata(row))
     descriptor = configured / "site/_data/ia" / f"{STEM}.json"
-    descriptor.parent.mkdir(parents=True)
+    descriptor.parent.mkdir(parents=True, exist_ok=True)
     original = json.dumps({"identifier": ID, "title": row["Title"],
                            "description": row["Description"]})
     descriptor.write_text(original)

@@ -15,7 +15,7 @@ STEM = "pentax-smc-takumar-50mm-f1-4-repair-manual"
 @pytest.fixture
 def repo(tmp_path):
     root = tmp_path / "repo"
-    (root / "site" / "files").mkdir(parents=True)
+    (root / "site" / "_data" / "ia").mkdir(parents=True)
     (root / "site" / "cameras").mkdir()
     (root / "site" / "lenses").mkdir()
     return root
@@ -31,7 +31,7 @@ def page(root, rel, text):
 def item_text(section, make, model, archives=()):
     listed = "".join(f"  - {a}\n" for a in archives)
     return (f"---\nlayout: item.11ty.tsx\ntags:\n  - {section}\nmanufacturer: {make}\n"
-            f"model: {model}\nrelatedFiles:\nrelatedLinks:\nrelatedArchives:\n{listed}---\n")
+            f"model: {model}\nrelatedLinks:\nrelatedArchives:\n{listed}---\n")
 
 
 def lens_row(state="ready", **kw):

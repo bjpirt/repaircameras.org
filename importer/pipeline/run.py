@@ -63,9 +63,9 @@ def run(args) -> int:
         print("process: where is the repaircameras.org checkout? Set repo_path in "
               f"{config.CONFIG_PATH} or pass --repo.")
         return 1
-    if not os.path.isdir(os.path.join(repo_root, pl.REPO_FILES_SUBDIR)):
+    if not os.path.isdir(os.path.join(repo_root, repo.REPO_IA_SUBDIR)):
         print(f"process: {repo_root} doesn't look like the repaircameras.org checkout "
-              f"(no {pl.REPO_FILES_SUBDIR}/)")
+              f"(no {repo.REPO_IA_SUBDIR}/)")
         return 1
 
     uses_ia = not args.skip_upload

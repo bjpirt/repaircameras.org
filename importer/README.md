@@ -39,8 +39,8 @@ and the tools it drives. It's a separate project with its own venv, so it isn't 
 brew install ghostscript qpdf poppler jbig2enc coherentpdf
 ```
 
-Only rows with no `PublishedPath` need it — without it, `process` still handles the
-already-published ones, and tells you to pass `--no-compress` for the rest.
+Rows with nothing staged need it — without it, `process` still handles the rest, and
+tells you to pass `--no-compress` for those.
 
 ## Running
 
@@ -119,18 +119,14 @@ The upload stage writes the library's Title / Description / Author / Keywords in
 linearizes it, saves it to `processed-files/<OutputPath>`, and uploads it to the Internet
 Archive as its own item. It takes the PDF from the first of these that exists:
 
-1. `<repo>/site/files/<PublishedPath>` — the published copy, already compressed. This is
-   what the 413 re-publish rows use.
-2. `processed-files/<OutputPath>` — whatever is already staged here. The link stage deletes
-   the repo's PDF once the site points at the Archive, so for anything already converted
-   this is the only source left.
-3. The raw scan under `raw-files/` — **compressed first**, keeping whichever is smaller:
+1. `processed-files/<OutputPath>` — whatever is already staged here.
+2. The raw scan under `raw-files/` — **compressed first**, keeping whichever is smaller:
    the compressed copy or the cleaned original (some scans are already compact Acrobat
    files that compression only makes bigger). The raw file itself is never uploaded as-is.
 
 #### Compression
 
-Rows with no `PublishedPath` have never been compressed, so `process` does it on the way
+A row with nothing staged has never been compressed, so `process` does it on the way
 through, using [pdfCompress](file:///Users/bjpirt/Documents/personal/projects/pdfCompress).
 That binary isn't on `PATH`; it's found in its own checkout's venv, or set `$PDFCOMPRESS`.
 
@@ -337,17 +333,16 @@ Items with a task already queued or running are left alone rather than piled on.
 derives queue like anything else — watch with `archive_queue.py`; a later `process` run
 picks the thumbnails up.
 
-#### Files that were never on the site
+#### Linking a file from its pages
 
-The link stage was built to *replace* a published PDF with an Archive link, so it keys
-everything off `PublishedPath`. A file this pipeline compressed and uploaded itself has no
-`PublishedPath`, and it now handles that: the `<stem>` comes from `OutputPath` instead,
-there's no `site/files/` PDF to delete, and there's no `relatedFiles` entry to rewrite.
+The site once hosted PDFs itself (`site/files/`, listed in a page's `relatedFiles`); the
+link stage was built to replace each with an Archive link, keyed off `PublishedPath`. All
+of those are done. `PublishedPath` still names their descriptors; any other row's `<stem>`
+comes from `OutputPath`.
 
 **Writing `_data/ia/<stem>.json` does not make the file appear on the site** — it also has
-to be named in a camera or lens page's `relatedArchives` list. Published files got that by having
-their existing `relatedFiles` reference converted; a new file has no such reference, so
-the link stage adds the link itself:
+to be named in a camera or lens page's `relatedArchives` list, so the link stage adds the
+link itself:
 
 The pages it links from are the headline camera (`Manufacturer` + `Model`) **plus every
 camera in `CamerasCovered`** — a document that covers six bodies is listed on all six, which
@@ -470,17 +465,14 @@ Rows not yet uploaded need nothing — `process` sends the current metadata when
 
 ### Linking the site
 
-Once a row is `archived` — on IA *and* with its thumbnail — the link stage swaps the
-repo's own copy for a link entry. Per file it:
+Once a row is `archived` — on IA *and* with its thumbnail — the link stage puts it on the
+site. Per file it:
 
 - writes `site/_data/ia/<stem>.json` (identifier, file, title, description, size) and
   `<stem>.jpg`, downloaded from IA's own `__ia_thumb.jpg`
 - for an issue of a journal, adds `publication`, `date` and `issue` to that JSON so the
   site can place it in its run — see "Issues of a journal" above
-- deletes `site/files/<manufacturer>/<stem>.pdf`
-- moves the reference in every camera page's frontmatter from `relatedFiles:
-  <manufacturer>/<stem>` to `relatedArchives: <stem>` (note the two use different key
-  formats), or links a never-published file from its pages
+- links it from its camera or lens pages' `relatedArchives`
 - stamps `RepoUpdated` and sets the row `processed`
 
 **Changes are left uncommitted** in the checkout so you can review them:

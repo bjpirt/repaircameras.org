@@ -1,10 +1,8 @@
 """
 archived → processed: point the repaircameras.org site at the Internet Archive copy.
 
-For each archived row: write site/_data/ia/<stem>.json + .jpg (IA's thumbnail),
-delete site/files/<PublishedPath>, move `relatedFiles: <make>/<stem>` to
-`relatedArchives: <stem>` on every page, and link it from its camera or lens
-page (site_pages.py). Changes are left uncommitted in the checkout for review.
+For each archived row: write site/_data/ia/<stem>.json + .jpg (IA's thumbnail) and
+link it from its camera or lens page (site_pages.py). Changes are left uncommitted in the checkout for review.
 
 refresh_descriptor() is the correction path: a processed row corrected to fix its
 metadata gets its descriptor's title/description (and issue fields) rewritten.
@@ -17,7 +15,7 @@ import re
 import process_library as pl
 
 # Where the repo keeps its IA-hosted file descriptors (see site/_data/ia.js).
-# Keyed by the bare filename stem — flatter than relatedFiles' <make>/<stem>.
+# Keyed by the bare filename stem.
 REPO_IA_SUBDIR = os.path.join("site", "_data", "ia")
 # One descriptor per publication (hand-written site copy). We only check that the
 # run an issue claims to belong to exists.
@@ -77,7 +75,6 @@ def link(ctx):
 
     for n, row in enumerate(todo, 1):
         identifier = (row.get("ArchiveId") or "").strip()
-        published = (row.get("PublishedPath") or "").strip()
         stem = descriptor_stem(row)
         ctx.progress.item(n, stem or identifier)
         if not stem:
@@ -88,20 +85,6 @@ def link(ctx):
             remote = remote_pdf(identifier, row)
             descriptor = {"identifier": identifier, "file": remote["name"],
                           **text_fields(row), "size": int(remote.get("size") or 0)}
-            # Only a published file has a repo PDF to remove and a relatedFiles
-            # reference to rewrite.
-            pdf_path = os.path.join(repo_root, pl.REPO_FILES_SUBDIR, published) if published else ""
-            pages = []
-            if published:
-                make = os.path.dirname(published)
-                file_key = f"{make}/{stem}" if make else stem
-                for page in site_pages.item_pages(repo_root):
-                    with open(page, encoding="utf-8") as fh:
-                        text = fh.read()
-                    new_text, changed = site_pages.convert_page_reference(text, file_key, stem)
-                    if changed:
-                        pages.append((page, new_text))
-
             print(f"  {'would link' if ctx.dry_run else 'link'}  {stem}")
             print(f"        + {REPO_IA_SUBDIR}/{stem}.json  "
                   f"(file {descriptor['file']}, {descriptor['size']} bytes on IA)")
@@ -122,24 +105,12 @@ def link(ctx):
                     undated.append(stem)
                     print("        ! no usable IssueDate, so the site can't place it in "
                           "the run — it'll be skipped")
-            if not published:
-                print("        · never published — no PDF in the repo to remove")
-            elif os.path.isfile(pdf_path):
-                print(f"        - {pl.REPO_FILES_SUBDIR}/{published}")
-            else:
-                print(f"        · {pl.REPO_FILES_SUBDIR}/{published} already gone")
-            for page, _ in pages:
-                print(f"        ~ {os.path.relpath(page, repo_root)}  "
-                      "(relatedFiles -> relatedArchives)")
-            # Nothing points at this document yet (no relatedFiles entry to
-            # convert), so work out which camera/lens pages should.
-            page_actions = []
-            if not pages:
-                page_actions, notes, linked = site_pages.plan_page_links(repo_root, row, stem)
-                for note in notes:
-                    print(f"        {note}")
-                if not linked:
-                    unlinked.append(stem)
+            # Work out which camera/lens pages should list it.
+            page_actions, notes, linked = site_pages.plan_page_links(repo_root, row, stem)
+            for note in notes:
+                print(f"        {note}")
+            if not linked:
+                unlinked.append(stem)
             if ctx.dry_run:
                 done += 1
                 continue
@@ -152,12 +123,7 @@ def link(ctx):
             with open(os.path.join(ia_dir, f"{stem}.jpg"), "wb") as fh:
                 fh.write(resp.content)
             write_json(os.path.join(ia_dir, f"{stem}.json"), descriptor)
-            for page, new_text in pages:
-                with open(page, "w", encoding="utf-8") as fh:
-                    fh.write(new_text)
             site_pages.write_actions(page_actions)
-            if pdf_path and os.path.isfile(pdf_path):
-                os.remove(pdf_path)
 
             # Only once every repo write above has succeeded.
             row["RepoUpdated"] = ctx.today

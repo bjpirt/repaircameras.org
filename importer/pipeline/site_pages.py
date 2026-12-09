@@ -61,7 +61,6 @@ tags:
   - {section}
 manufacturer: {make}
 model: {model}
-relatedFiles:
 relatedLinks:
 relatedArchives:
   - {stem}
@@ -288,42 +287,3 @@ def add_related_archive(text: str, stem: str):
         j += 1
     lines.insert(j, f"  - {stem}")
     return "\n".join(lines), True
-
-
-def convert_page_reference(text: str, file_key: str, archive_key: str):
-    """Move one reference from relatedFiles to relatedArchives.
-
-    The rest of the frontmatter — key order, blank values like `relatedLinks:`,
-    the prose body — comes back byte-identical. Returns (new_text, changed).
-    """
-    lines = text.split("\n")
-    out, removed = [], False
-    for line in lines:
-        if line.strip() == f"- {file_key}":
-            removed = True
-            continue
-        out.append(line)
-    if not removed:
-        return text, False
-
-    entry = f"  - {archive_key}"
-    if any(l.strip() == f"- {archive_key}" for l in out):
-        return "\n".join(out), True          # already listed; the removal is enough
-
-    for i, line in enumerate(out):
-        if line.startswith("relatedArchives:"):
-            out.insert(i + 1, entry)
-            break
-    else:
-        # No relatedArchives key yet. Put it after relatedLinks when that exists
-        # (matching the layout already in the repo), else before the closing ---.
-        anchor = next((i for i, l in enumerate(out) if l.startswith("relatedLinks:")), None)
-        if anchor is not None:
-            end = anchor + 1
-            while end < len(out) and out[end].startswith("  - "):
-                end += 1
-        else:
-            end = next((i for i, l in enumerate(out) if i > 0 and l.strip() == "---"),
-                       len(out))
-        out[end:end] = ["relatedArchives:", entry]
-    return "\n".join(out), True
