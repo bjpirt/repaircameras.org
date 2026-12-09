@@ -88,7 +88,7 @@ file itself.
 | `uv run python process_library.py recompute` | Rebuild the derived columns on rows you've ticked `Recompute`, whatever their `State`. The per-row way to pick up an improved deriver without unfreezing everything. |
 | `uv run python process_library.py process` | **Run 2.** Move every row as far as it can go: scan, send corrections, upload `ready` rows, check `uploaded` ones for IA's thumbnail, link `archived` ones on the site. Re-run (or click the button) until everything is `processed`. |
 | `uv run python process_library.py archive-status` | Show IA's current rate-limit view for your account. |
-| `uv run python process_library.py rebuild-taxonomy --site <path>` | Regenerate `taxonomy.json` from the repaircameras.org checkout. |
+| `uv run python process_library.py rebuild-taxonomy --site <path>` | Regenerate `taxonomy.json`'s make/model pairs from the repaircameras.org checkout. Makes and aliases are in `../taxonomy/makes.json`. |
 
 ### process
 
@@ -562,7 +562,7 @@ you keep a hand-written Description. Key columns you type are never overwritten 
 `lenses`, `shutters`, `flashes`, `meters`, `camera-accessories` (motor drives, winders,
 finders, backs, bellows, grips), `projectors`, `darkroom` (enlargers, processors),
 `scanners-printers` or `tools` (collimators, testers). It's the top level of the output
-path. The filename guesser (`PRODUCT_TYPE_HINTS`, first match wins) knows everything but
+path. The filename guesser (`taxonomy/product-type-guesses.json`, first match wins) knows everything but
 `digital-cameras` — there's no reliable filename signal for digital vs film, so set that
 by hand. `cameras` (before the split) reads as `film-cameras`; `accessories` is shown as
 an unknown value until the row is reclassified. An accessory's **Model is its own name**
@@ -578,7 +578,7 @@ Craftsman issue is `issue` + `camera-craftsman`; a course lesson is `lesson` +
 `national-camera`. (They used to be one combined DocType — `spt-article`, `ccm-issue`,
 `national-camera-lessons` — and older rows are split on read with nothing derived changing.)
 
-Guessing is **priority-ordered** (`DOC_GUESS_TABLE`): the first entry whose keyword appears
+Guessing is **priority-ordered** (`taxonomy/doc-type-guesses.json`): the first rule whose keyword appears
 in the filename wins. The course lesson entry sits near the top because those files are
 named `repair-course-Lesson-8-…` — left lower down, `repair` would claim all 43 of them.
 
@@ -891,7 +891,9 @@ you'd rather not copy in what you already have.
   Timestamp first so the folder sorts chronologically. Gitignored. (`identify --list`,
   `recompute`, `process` and the app take their own.)
 - `raw-files/` — input tree (gitignored).
-- `taxonomy.json` — make/model vocabulary.
+- `taxonomy.json` — make/model pairs, for guessing models.
+- `vocabularies.py` — loads and validates the repo's shared `taxonomy/*.json`: product
+  types, doc types, series, makes and aliases, topics, and the guessing rules.
 - `find_duplicates.py` — page-level duplicate / containment / overlap detection over any
   tree of PDFs. Read-only; caches to `page-fingerprint-cache.json`.
 - `archive_queue.py` — reports where our IA derive tasks sit in the global queue. Read-only.

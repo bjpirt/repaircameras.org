@@ -51,6 +51,7 @@ import tempfile
 import unicodedata
 
 import course_lessons
+import vocabularies
 from library_store import LibraryStore
 
 # --------------------------------------------------------------------------- #
@@ -196,94 +197,33 @@ RECOMPUTE_TRUE = {"yes", "y", "true", "1", "x", "✓", "✔", "tick", "ticked"}
 # Accessories carry their OWN name as Model (MD-3, SB-600) and the bodies they fit
 # in CamerasCovered — Model = the body made titles and filenames collide with the
 # body's own manual.
-PRODUCT_TYPES = ["film-cameras", "digital-cameras", "cine-cameras", "lenses", "shutters",
-                 "flashes", "meters", "camera-accessories", "projectors", "darkroom",
-                 "scanners-printers", "tools"]
+PRODUCT_TYPES = [p["slug"] for p in vocabularies.PRODUCT_TYPES]
 # Older values, mapped on read (normalise_legacy_values). "accessories" has no
 # single successor — it was split six ways — so it's left as it is until each row
 # is reclassified, and the app shows it as an unknown value.
-LEGACY_PRODUCT_TYPES = {"cameras": "film-cameras"}
+LEGACY_PRODUCT_TYPES = {old: p["slug"] for p in vocabularies.PRODUCT_TYPES
+                        for old in p.get("legacySlugs", [])}
 SOURCES = ["official", "third-party"]
 CATEGORIES = ["manuals", "articles", "publications"]
 
 # --------------------------------------------------------------------------- #
-# Taxonomy: document types (from repaircameras.org tooling), in priority order
+# Taxonomy: document types and series (taxonomy/doc-types.json, series.json)
 # --------------------------------------------------------------------------- #
 
-# How documents are guessed from filenames: (key, display, [filename keywords],
-# requires_issue_date), first match wins. A key is a DocType, or for a series'
-# documents the old combined slug ("spt-article") that DOC_KEYS splits into
-# DocType + Series. Every derivation table below is keyed the same way
-# (doc_key()), which is what kept titles, paths and authors unchanged when the
-# Series column was split out of DocType.
-DOC_GUESS_TABLE = [
-    # No keywords, like spt-journal: "ServiceNotes" alone is not enough, because
-    # other publishers used the name too (Kodak-Supermatic-Shutter-USN-
-    # ServiceNotes1950 is a US Navy document). guess_doctype() requires an SPT
-    # marker alongside it, ahead of the table.
-    ("spt-service-notes",     "SPT Service Notes",        [],                                                True),
-    # Above service-manual and repair-manual on purpose: these are course files
-    # named "repair-course-Lesson-8-…", so "repair" would claim all 43 of them,
-    # and "repair-course-Lesson-9-compur-servicesheet.pdf" would go to "service".
-    # A file naming a lesson is a lesson whatever else it mentions.
-    # Was "lessons"; normalise_legacy_values() maps the old slug on read.
-    ("national-camera-lessons", "National Camera Lesson", ["lesson"],                                        False),
-    # A repairer's own notes on one camera (Rick Oleson's hand-drawn sheets):
-    # informal, not the manufacturer's procedure. Above service-manual, whose
-    # "service" would claim "service-notes". Only the hyphenated form counts —
-    # a bare "ServiceNotes" is another publisher's series (see spt-service-notes).
-    ("service-notes",         "Service Notes",            ["service-notes", "tech-notes", "technotes"],      False),
-    # Above service-manual, whose "service" would claim "service bulletin".
-    ("service-bulletin",      "Service Bulletin",         ["bulletin"],                                      False),
-    ("service-manual",        "Service Manual",           ["service"],                                       False),
-    ("national-camera-guide", "National Camera Guide",    ["national-camera-guide", "national_camera_guide"],False),
-    # Both National Camera types must precede the bare "guide"/"article" entries,
-    # whose keywords would otherwise claim them on the first match.
-    ("national-camera-article", "National Camera Article", ["national-camera-article",
-                                                            "national_camera_article"],  False),
-    # "assembly" also catches "disassembly"; "cla" is the clean-lube-adjust
-    # convention these third-party walkthroughs are named with.
-    ("repair-guide",          "Repair Guide",             ["repair-guide", "repair_guide", "assembly",
-                                                           "cla", "teardown", "removal"],                    False),
-    ("repair-manual",         "Repair Manual",            ["repair"],                                        False),
-    ("parts-list",            "Parts List",               ["parts", "part-list"],                            False),
-    # Above the bare "guide", which would claim both.
-    ("adjustment-guide",      "Adjustment Guide",         ["adjustment"],                                    False),
-    ("installation-guide",    "Installation Guide",       ["installation"],                                  False),
-    ("guide",                 "Guide",                    ["guide"],                                         False),
-    ("article",               "Article",                  ["article"],                                       False),
-    # wiring must be tested before exploded: the latter claims a bare "diagram".
-    ("wiring-diagram",        "Wiring Diagram",           ["wiring"],                                        False),
-    ("exploded-diagram",      "Exploded Diagram",         ["exploded", "explode", "diagram"],                False),
-    # No keywords: a journal issue is identified by carrying an issue date
-    # rather than a camera, which a keyword can't express. guess_doctype()
-    # handles it ahead of the table.
-    ("spt-journal",           "SPT Journal",              [],                                                True),
-    ("spt-article",           "SPT Journal Article",      ["spt"],                                           False),
-    ("ccm-article",           "Camera Craftsman Article", ["ccm-article", "camera-craftsman-article"],       False),
-    ("ccm-issue",             "Camera Craftsman Issue",   ["ccm-issue", "camera-craftsman-issue"],           True),
-]
+# Every derivation table below is keyed by a *document key*: a DocType, or for a
+# series' documents the slug the series gives that kind of document ("spt-article"
+# for an article in the SPT Journal). DocType used to carry those slugs itself;
+# keying by them is what kept titles, paths and authors unchanged when the Series
+# column was split out of DocType, and the slug still names the document in
+# filenames and IA identifiers.
 
 # The series a document can belong to, and how each is written for people.
-SERIES = ["spt-journal", "spt-service-notes", "camera-craftsman", "national-camera"]
-SERIES_DISPLAY = {
-    "spt-journal": "SPT Journal",
-    "spt-service-notes": "SPT Service Notes",
-    "camera-craftsman": "Camera Craftsman",
-    "national-camera": "National Camera",
-}
-# The combined slugs DocType used to carry -> (DocType, Series). Read old rows
-# through normalise_legacy_values(); derive through doc_key(), the way back.
-DOC_KEYS = {
-    "spt-service-notes":       ("issue",   "spt-service-notes"),
-    "spt-journal":             ("issue",   "spt-journal"),
-    "spt-article":             ("article", "spt-journal"),
-    "ccm-issue":               ("issue",   "camera-craftsman"),
-    "ccm-article":             ("article", "camera-craftsman"),
-    "national-camera-lessons": ("lesson",  "national-camera"),
-    "national-camera-guide":   ("guide",   "national-camera"),
-    "national-camera-article": ("article", "national-camera"),
-}
+SERIES = [s["slug"] for s in vocabularies.SERIES]
+SERIES_DISPLAY = {s["slug"]: s["display"] for s in vocabularies.SERIES}
+# Each series document key -> (DocType, Series). Read old rows through
+# normalise_legacy_values(); derive through doc_key(), the way back.
+DOC_KEYS = {d["slug"]: (d["docType"], s["slug"])
+            for s in vocabularies.SERIES for d in s["docTypes"]}
 _KEY_OF = {pair: key for key, pair in DOC_KEYS.items()}
 
 
@@ -310,100 +250,83 @@ def split_doc_key(key: str):
 
 
 # What DocType says: what the document *is*, whoever published it — the vocabulary
-# the app and identify offer. (slug, display, keywords, requires_issue_date), the
-# keywords and dates being the guess table's.
-DOC_TYPES = ([t for t in DOC_GUESS_TABLE if t[0] not in DOC_KEYS]
-             + [("lesson", "Lesson", ["lesson"], False),
-                ("issue", "Issue", [], True)])
-# Issue/article for a DocType alone (the app shows IssueDate for these).
-ISSUE_DOC_TYPES = ["issue"]
+# the app and identify offer. (slug, display, keywords, requires_issue_date): the
+# keywords are the guess rules' that name the DocType alone.
+ISSUE_DOC_TYPES = [d["slug"] for d in vocabularies.DOC_TYPES if d.get("issue")]
+DOC_TYPES = [(d["slug"], d["display"],
+              [kw for r in vocabularies.DOC_TYPE_GUESSES["rules"]
+               if r["docType"] == d["slug"] and not r.get("series") for kw in r["keywords"]],
+              d["slug"] in ISSUE_DOC_TYPES)
+             for d in vocabularies.DOC_TYPES]
 
-# detailed DocType slug -> coarse Category (folder level). Anything not listed
-# here that is a publication type is handled separately below.
-CATEGORY_MAP = {
-    "service-manual": "manuals", "repair-manual": "manuals", "parts-list": "manuals",
-    "exploded-diagram": "manuals", "wiring-diagram": "manuals",
-    "national-camera-guide": "manuals",
-    # Formal course material rather than a written piece about a camera, which is
-    # the line this map draws — so it sits with national-camera-guide, not with
-    # the "guide"/"article" types.
-    "national-camera-lessons": "manuals",
-    "national-camera-article": "articles",
-    "article": "articles", "repair-guide": "articles", "guide": "articles",
-    # Written by a named repairer, like a repair guide — so no default Author;
-    # AuthorOverride names them.
-    "service-notes": "articles",
-    # The manufacturer's own sheets, like a service manual.
-    "service-bulletin": "manuals", "adjustment-guide": "manuals",
-    # Fitting instructions (a replacement focusing screen, a seal kit) — usually
-    # the kit's maker, not the camera's, so third-party like a guide.
-    "installation-guide": "articles",
-}
-# publication DocTypes -> publication title (top-level folder under publications/)
-PUBLICATION_TITLE = {
-    "spt-journal": "spt-journal", "spt-article": "spt-journal",
-    # SPT published two periodicals, and Service Notes deliberately shares the
-    # SPT folder rather than getting its own: the filename stem leads with the
-    # issue date and then names the series, so the two sort together by date,
-    # which is how you actually browse a run of a journal.
-    "spt-service-notes": "spt-journal",
-    "ccm-article": "camera-craftsman-magazine",
-    "ccm-issue": "camera-craftsman-magazine",
-}
-# The issue DocTypes — a whole number of the periodical. Everything else in
+
+def _series_key(doctype: str, series: str) -> str:
+    """The document key for a DocType, in a series or not."""
+    return _KEY_OF.get((doctype, series), doctype) if series else doctype
+
+
+# How documents are guessed from filenames: (document key, display, [filename
+# keywords], requires_issue_date), first match wins — taxonomy/doc-type-guesses.json,
+# whose notes say why the rules are in their order. SPT Journal issues and SPT
+# Service Notes aren't in it: guess_doc_key() recognises them ahead of it.
+DOC_DISPLAY = {**{d["slug"]: d["display"] for d in vocabularies.DOC_TYPES},
+               **{d["slug"]: d["display"] for s in vocabularies.SERIES for d in s["docTypes"]}}
+DOC_GUESS_TABLE = [(_series_key(r["docType"], r.get("series", "")),
+                    DOC_DISPLAY[_series_key(r["docType"], r.get("series", ""))],
+                    r["keywords"], r["docType"] in ISSUE_DOC_TYPES)
+                   for r in vocabularies.DOC_TYPE_GUESSES["rules"]]
+
+_DOC_CATEGORY = {d["slug"]: d["category"] for d in vocabularies.DOC_TYPES if d.get("category")}
+# document key -> coarse Category (manuals/articles): the series' own category for
+# the document, else its DocType's. Publications are "publications" whatever this
+# says (doctype_to_category).
+CATEGORY_MAP = {**_DOC_CATEGORY,
+                **{d["slug"]: d.get("category") or _DOC_CATEGORY[d["docType"]]
+                   for s in vocabularies.SERIES if not s.get("publication")
+                   for d in s["docTypes"]
+                   if d.get("category") or d["docType"] in _DOC_CATEGORY}}
+# publication document key -> its folder under publications/. Two series may share
+# a folder: SPT Service Notes sits with the SPT Journal, because its filenames lead
+# with the issue date, so the two runs sort together.
+PUBLICATION_TITLE = {d["slug"]: s["publication"]["folder"]
+                     for s in vocabularies.SERIES if s.get("publication")
+                     for d in s["docTypes"]}
+# The issue keys — a whole number of the periodical. Everything else in
 # PUBLICATION_TITLE is an article *inside* one. This is the split the titles,
 # descriptions and filenames hang off, and it's the DocType that decides it:
 # earlier this keyed off whether IssueDate was set, which got it wrong for the
 # two dated issues that also name the camera they cover.
-PUBLICATION_ISSUE_TYPES = {"spt-journal", "spt-service-notes", "ccm-issue"}
-# ...and how to render that slug for humans (Author column). Title-casing the
-# slug would give "Spt Journal".
-PUBLICATION_DISPLAY = {
-    "spt-journal": "SPT Journal",
-    "camera-craftsman-magazine": "Camera Craftsman",
-}
-# The *series* a row belongs to, keyed by DocType rather than by publication
-# slug, because two series can share one folder: spt-journal and
-# spt-service-notes both live under publications/spt-journal/ but must never be
-# titled the same. (name, slug, prose) — prose carries its own article word, so
-# the description reads "of the SPT Journal" but "of SPT Service Notes".
+PUBLICATION_ISSUE_TYPES = {key for key, (dt, _s) in DOC_KEYS.items()
+                           if key in PUBLICATION_TITLE and dt in ISSUE_DOC_TYPES}
+# publication key -> (name, slug, prose) of its series. Keyed by document key
+# because two series can share one folder and must never be titled the same. An
+# issue is named by its series slug and described in the series' prose, which
+# carries its own article word ("of the SPT Journal" but "of SPT Service Notes");
+# an article by its folder and the series' plain name.
 PUBLICATION_SERIES = {
-    "spt-journal":       ("SPT Journal",       "spt-journal",       "the SPT Journal"),
-    "spt-service-notes": ("SPT Service Notes", "spt-service-notes", "SPT Service Notes"),
-    "ccm-issue":         ("Camera Craftsman",  "camera-craftsman",  "Camera Craftsman"),
-}
+    d["slug"]: ((s["display"], s["slug"], s["publication"]["issueProse"])
+                if d["slug"] in PUBLICATION_ISSUE_TYPES
+                else (s["display"], s["publication"]["folder"], s["display"]))
+    for s in vocabularies.SERIES if s.get("publication") for d in s["docTypes"]}
 
 
 def publication_series(row: dict):
-    """(name, slug, prose) for the row's series, falling back to the folder's
-    display name for a DocType with no entry of its own."""
-    dt = doc_key(row)
-    if dt in PUBLICATION_SERIES:
-        return PUBLICATION_SERIES[dt]
-    pub = PUBLICATION_TITLE.get(dt, "")
-    name = publication_display(pub)
-    return name, pub, name
-# A publication DocType is one of two quite different things, and the split is
-# what the title and description hang off: an *article about a camera*, or a
-# whole *issue* of the journal. These are the article types; anything else in
-# PUBLICATION_TITLE (spt-journal, ccm-issue) is an issue.
-#
-# The suffix is deliberately shorter than the DOC_TYPES display name ("SPT
-# Article", not "SPT Journal Article") because that is the convention the
-# hand-written titles already use — so regenerating a published row reproduces
-# what is there instead of rewriting 60-odd of them.
-PUBLICATION_ARTICLE_SUFFIX = {
-    "spt-article": "SPT Article",
-    "ccm-article": "CCM Article",
-}
-# How the description names the journal in prose. Longer than
-# PUBLICATION_DISPLAY, again matching the imported descriptions: the Author
-# column reads "Camera Craftsman", the sentence reads "Camera Craftsman
-# Magazine article on the Minox B".
-PUBLICATION_PROSE = {
-    "spt-journal": "SPT Journal",
-    "camera-craftsman-magazine": "Camera Craftsman Magazine",
-}
+    """(name, slug, prose) for the row's series."""
+    return PUBLICATION_SERIES.get(doc_key(row), ("", "", ""))
+
+
+# An article about a camera is titled for it, followed by its series' suffix. The
+# suffix is deliberately shorter than the display name ("SPT Article", not "SPT
+# Journal Article") because that is the convention the hand-written titles already
+# use — so regenerating a published row reproduces what is there instead of
+# rewriting 60-odd of them. Its description names the journal in prose ("Camera
+# Craftsman Magazine article on the Minox B"), longer than the Author column's
+# "Camera Craftsman", again matching the imported descriptions.
+PUBLICATION_ARTICLE_SUFFIX = {d["slug"]: d["titleSuffix"]
+                              for s in vocabularies.SERIES for d in s["docTypes"]
+                              if d.get("titleSuffix")}
+PUBLICATION_PROSE = {d["slug"]: d["prose"]
+                     for s in vocabularies.SERIES for d in s["docTypes"] if d.get("prose")}
 
 # --------------------------------------------------------------------------- #
 # Guessing helpers
@@ -623,47 +546,28 @@ def guess_source(slug: str) -> str:
     return ""
 
 
-# Filename signals for guess_product_type(), tried in order — the first type with a
-# match wins, so the more specific word goes first: "flashmeter" is a meter before
-# "flash" can claim it, a "shutter tester" is a tool before "shutter" claims it,
-# and Kodak's "Flash Supermatic" is a shutter before "flash" claims it. Not
-# "stylus": Epson's printers carry "epson" anyway, and Olympus made Stylus cameras.
-# Each is a regex over the lower-cased name with separators turned into "-".
-PRODUCT_TYPE_HINTS = [
-    ("tools",              r"collimator|shutter-?tester|tester"),
-    ("meters",             r"(light|flash|spot|exposure)-?meter|meter(s)?\b|lunasix|luna-?pro|"
-                           r"sekonic|gossen"),
-    ("shutters",           r"shutter|compur|prontor|copal|seikosha"),
-    ("flashes",            r"flash|strobe|strobonar|speedlite|speedlight|sunpak|\bmetz\b|"
-                           r"monolite|bowens|godox|\bt32\b|\bf280\b|\bsb-?\d"),
-    ("projectors",         r"projector|kodascope|carousel|ektagraphic|pageant|slide-?viewer"),
-    ("darkroom",           r"enlarger|darkroom|\bjobo\b|processor|multigrade"),
-    ("scanners-printers",  r"scanner|coolscan|printer|\bepson\b|minilab"),
-    ("cine-cameras",       r"super-?8|single-?8|\bcine\b|movie|bolex|beaulieu|camcorder"),
-    ("camera-accessories", r"winder|motor-?drive|bellows|grip|data-?back|intervalometer|"
-                           r"photomic|prism-?finder"),
-]
-LENS_HINTS = [
-    "lens", "lenses", "nikkor", "fujinon", "rokkor", "zuiko", "sekor",
-    "biotar", "sonnar", "planar", "tessar", "summicron", "summilux", "elmar",
-    "distagon", "zoom", "telephoto", "fisheye",
-]
+# Filename signals for guess_product_type(): (product type, compiled regex over the
+# lower-cased name with separators turned into "-"), tried in order, the first match
+# winning — taxonomy/product-type-guesses.json, whose notes say why the more
+# specific words come first.
+PRODUCT_TYPE_HINTS = [(r["productType"], re.compile(r["pattern"]))
+                      for r in vocabularies.PRODUCT_TYPE_GUESSES["rules"]]
+PRODUCT_TYPE_FALLBACK = vocabularies.PRODUCT_TYPE_GUESSES["fallback"]
 
 
 def guess_product_type(name: str) -> str:
     n = re.sub(r"[\s_]+", "-", name.lower())
     for ptype, pattern in PRODUCT_TYPE_HINTS:
-        if re.search(pattern, n):
+        if pattern.search(n):
             return ptype
-    if re.search(r"\d+\s*-?\s*\d*\s*mm", n) or any(h in n for h in LENS_HINTS):
-        return "lenses"
-    return "film-cameras"
+    return PRODUCT_TYPE_FALLBACK
 
 
 # ---- The one taxonomy-dependent function ---------------------------------- #
 # Make/model guessing driven by the repaircameras.org taxonomy, baked into
 # taxonomy.json next to this script (make/model pairs from every camera page's
-# frontmatter). Rebuild it with:  process_library.py rebuild-taxonomy --site <path>
+# frontmatter; rebuild it with:  process_library.py rebuild-taxonomy --site <path>)
+# and the makes and their aliases in taxonomy/makes.json.
 #
 # Matching strategy, tuned for PRECISION over recall (a wrong guess costs Ben a
 # correction; a blank he just fills in):
@@ -698,7 +602,9 @@ def _model_regex(model: str):
 class Taxonomy:
     """Loaded once, reused for every guess."""
 
-    def __init__(self, path: str):
+    def __init__(self, path: str, makes=None):
+        """Models from the make/model pairs in `path` (taxonomy.json); makes and
+        their aliases from taxonomy/makes.json, or `makes` in its shape."""
         self.ok = False
         self.man_terms = {}       # lowercase term -> canonical make
         self.models_by_make = {}  # make -> [(display, regex, alnum_len)]
@@ -710,11 +616,12 @@ class Taxonomy:
         except Exception:
             return
         pairs = data.get("pairs", [])
-        makes = sorted({m for m, _ in pairs})
-        for m in makes:
-            self.man_terms[m.lower()] = m
-        for alias, canon in (data.get("aliases") or {}).items():
-            self.man_terms[alias.lower()] = canon
+        makes = vocabularies.MAKES if makes is None else makes
+        for make in makes:
+            self.man_terms[make["name"].lower()] = make["name"]
+        for make in makes:
+            for alias in make.get("aliases", []):
+                self.man_terms[alias.lower()] = make["name"]
         for make, model in pairs:
             for variant in re.split(r"\s*/\s*", model):
                 variant = variant.strip()
@@ -797,22 +704,10 @@ def rebuild_taxonomy(site_root: str, out_path: str = TAXONOMY_PATH) -> int:
             mod = re.search(r"^model:\s*(.+)$", txt, re.M)
             if man and mod:
                 pairs.append([man.group(1).strip(), mod.group(1).strip()])
-    existing_aliases = {}
-    if os.path.exists(out_path):
-        try:
-            existing_aliases = json.load(open(out_path, encoding="utf-8")).get("aliases", {})
-        except Exception:
-            pass
     data = {
-        "_comment": "Camera make/model taxonomy from repaircameras.org frontmatter. "
+        "_comment": "Camera make/model pairs from repaircameras.org frontmatter, for "
+                    "guessing models. Makes and their aliases are in taxonomy/makes.json. "
                     "Regenerate: process_library.py rebuild-taxonomy --site <path>",
-        "aliases": existing_aliases or {
-            "voigtlander": "Voigtländer", "voigtländer": "Voigtländer",
-            "fujica": "Fuji", "fujifilm": "Fuji", "fuji": "Fuji",
-            "koni omega": "Koni Omega", "koniomega": "Koni Omega",
-            "zeiss ikon": "Zeiss Ikon", "zeissikon": "Zeiss Ikon",
-            "nikkormat": "Nikon", "nikkorex": "Nikon", "nikonos": "Nikon",
-        },
         "pairs": pairs,
     }
     json.dump(data, open(out_path, "w", encoding="utf-8"), indent=1, ensure_ascii=False)
@@ -881,18 +776,11 @@ def row_publication(row: dict) -> str:
     return PUBLICATION_TITLE.get(doc_key(row), "")
 
 
-def publication_display(slug: str) -> str:
-    return PUBLICATION_DISPLAY.get(slug, (slug or "").replace("-", " ").title())
-
-
-# DocTypes whose author is fixed by what they are, whatever camera they're about.
-# National Camera wrote its guides, articles and repair course (lessons); the
-# camera's maker didn't. The published National Camera articles already say so.
-DOCTYPE_AUTHORS = {
-    "national-camera-guide": "National Camera",
-    "national-camera-article": "National Camera",
-    "national-camera-lessons": "National Camera",
-}
+# Document keys whose author is fixed by their series, whatever camera they're
+# about: National Camera wrote its guides, articles and repair course (lessons);
+# the camera's maker didn't.
+DOCTYPE_AUTHORS = {d["slug"]: s["author"]
+                   for s in vocabularies.SERIES if s.get("author") for d in s["docTypes"]}
 
 
 def build_author(row: dict) -> str:
@@ -1046,13 +934,13 @@ def build_description(row: dict) -> str:
     model = (row.get("Model") or "").strip()
     subject = " ".join(x for x in (make, model) if x).strip()
     if row_category(row) == "publications":
-        pub = row_publication(row)
         issue = (row.get("IssueDate") or "").strip()
         # An article about a camera says so; a whole issue reads as an issue of
         # its series, plus whatever camera it's on record as covering.
         article_subject = publication_article_subject(row)
         if article_subject:
-            base = PUBLICATION_PROSE.get(pub) or publication_display(pub) or "Publication"
+            base = (PUBLICATION_PROSE.get(doc_key(row)) or publication_series(row)[0]
+                    or "Publication")
             return f"{base} article on the {article_subject}"
         name, _slug, prose = publication_series(row)
         when = issue_phrase(issue)
@@ -1096,11 +984,8 @@ def build_title(row: dict) -> str:
 
 
 def doctype_display(slug: str) -> str:
-    """Display name for a DocType or a combined document key."""
-    for s, disp, _kw, _d in DOC_GUESS_TABLE + DOC_TYPES:
-        if s == slug:
-            return disp
-    return slug or "Document"
+    """Display name for a DocType or a document key."""
+    return DOC_DISPLAY.get(slug) or slug or "Document"
 
 
 def normalise_filename(name: str) -> str:

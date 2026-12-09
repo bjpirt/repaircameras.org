@@ -4,12 +4,14 @@ on:
   pull_request:
     paths:
       - "importer/**"
+      - "taxonomy/**"
       - ".github/workflows/importer-ci.yml"
   push:
     branches:
       - main
     paths:
       - "importer/**"
+      - "taxonomy/**"
       - ".github/workflows/importer-ci.yml"
 
 jobs:

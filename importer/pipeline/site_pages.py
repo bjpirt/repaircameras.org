@@ -36,6 +36,7 @@ import os
 from dataclasses import dataclass
 
 import process_library as pl
+import vocabularies
 
 
 @dataclass(frozen=True)
@@ -94,8 +95,10 @@ itemLabel: Shutter
 """
 INDEX_TEMPLATES = {CAMERAS: CAMERA_INDEX_TEMPLATE, LENSES: LENS_INDEX_TEMPLATE,
                    SHUTTERS: SHUTTER_INDEX_TEMPLATE}
-# ProductTypes with a section of their own; everything else is under cameras/.
-SECTION_BY_TYPE = {"lenses": LENSES, "shutters": SHUTTERS}
+# Each ProductType's section, from taxonomy/product-types.json; anything else
+# (an unknown or legacy value) is under cameras/.
+_SECTION_NAMED = {section.name: section for section in SECTIONS}
+SECTION_BY_TYPE = {p["slug"]: _SECTION_NAMED[p["section"]] for p in vocabularies.PRODUCT_TYPES}
 
 
 # --------------------------------------------------------------------------- #

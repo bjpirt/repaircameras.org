@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "rules": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "docType": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+          },
+          "series": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+          },
+          "keywords": {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "description": "Matched within the filename, both folded to lowercase kebab-case"
+          },
+          "note": {
+            "description": "Why the entry is as it is, for whoever edits it next",
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "docType",
+          "keywords"
+        ],
+        "additionalProperties": false
+      },
+      "description": "Tried in order; the first rule with a matching keyword wins"
+    }
+  },
+  "required": [
+    "rules"
+  ],
+  "additionalProperties": false
+}

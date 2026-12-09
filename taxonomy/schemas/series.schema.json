@@ -1,0 +1,100 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "slug": {
+        "type": "string",
+        "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+      },
+      "display": {
+        "type": "string",
+        "minLength": 1
+      },
+      "hint": {
+        "type": "string",
+        "minLength": 1,
+        "description": "How to recognise one, for the identify brief"
+      },
+      "publication": {
+        "description": "Set for a periodical: its documents are publications, authored by the series",
+        "type": "object",
+        "properties": {
+          "folder": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+            "description": "Its folder under processed-files/publications/, which two series may share"
+          },
+          "issueProse": {
+            "type": "string",
+            "minLength": 1,
+            "description": "How an issue's description names it ('The May 1976 issue of the SPT Journal')"
+          }
+        },
+        "required": [
+          "folder",
+          "issueProse"
+        ]
+      },
+      "author": {
+        "description": "The author of every document in the series",
+        "type": "string",
+        "minLength": 1
+      },
+      "docTypes": {
+        "minItems": 1,
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "docType": {
+              "type": "string",
+              "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+            },
+            "slug": {
+              "type": "string",
+              "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+              "description": "Names this kind of document in the series: used in filenames and Internet Archive identifiers"
+            },
+            "display": {
+              "type": "string",
+              "minLength": 1
+            },
+            "category": {
+              "description": "Overrides the doc type's category",
+              "type": "string",
+              "enum": [
+                "manuals",
+                "articles"
+              ]
+            },
+            "titleSuffix": {
+              "description": "An article's title is its subject followed by this ('Nikon FG SPT Article')",
+              "type": "string",
+              "minLength": 1
+            },
+            "prose": {
+              "description": "How an article's description names the publication ('SPT Journal article on …')",
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "docType",
+            "slug",
+            "display"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "required": [
+      "slug",
+      "display",
+      "hint",
+      "docTypes"
+    ],
+    "additionalProperties": false
+  }
+}

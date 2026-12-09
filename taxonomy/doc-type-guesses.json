@@ -1,0 +1,140 @@
+{
+  "rules": [
+    {
+      "docType": "lesson",
+      "series": "national-camera",
+      "keywords": [
+        "lesson"
+      ],
+      "note": "Above service-manual and repair-manual: the course files are named 'repair-course-Lesson-8-…', so 'repair' would claim all of them. A file naming a lesson is a lesson whatever else it mentions."
+    },
+    {
+      "docType": "service-notes",
+      "keywords": [
+        "service-notes",
+        "tech-notes",
+        "technotes"
+      ],
+      "note": "A repairer's own notes on one camera (Rick Oleson's sheets). Above service-manual, whose 'service' would claim 'service-notes'. Only the hyphenated form counts: a bare 'ServiceNotes' is another publisher's series (SPT Service Notes are recognised in code, by an SPT marker)."
+    },
+    {
+      "docType": "service-bulletin",
+      "keywords": [
+        "bulletin"
+      ],
+      "note": "Above service-manual, whose 'service' would claim 'service bulletin'."
+    },
+    {
+      "docType": "service-manual",
+      "keywords": [
+        "service"
+      ]
+    },
+    {
+      "docType": "guide",
+      "series": "national-camera",
+      "keywords": [
+        "national-camera-guide",
+        "national_camera_guide"
+      ],
+      "note": "Both National Camera rules sit above the bare 'guide' and 'article' rules, which would otherwise claim them."
+    },
+    {
+      "docType": "article",
+      "series": "national-camera",
+      "keywords": [
+        "national-camera-article",
+        "national_camera_article"
+      ]
+    },
+    {
+      "docType": "repair-guide",
+      "keywords": [
+        "repair-guide",
+        "repair_guide",
+        "assembly",
+        "cla",
+        "teardown",
+        "removal"
+      ],
+      "note": "'assembly' also catches 'disassembly'; 'cla' is the clean-lube-adjust convention third-party walkthroughs are named with."
+    },
+    {
+      "docType": "repair-manual",
+      "keywords": [
+        "repair"
+      ]
+    },
+    {
+      "docType": "parts-list",
+      "keywords": [
+        "parts",
+        "part-list"
+      ]
+    },
+    {
+      "docType": "adjustment-guide",
+      "keywords": [
+        "adjustment"
+      ],
+      "note": "Above the bare 'guide', which would claim it."
+    },
+    {
+      "docType": "installation-guide",
+      "keywords": [
+        "installation"
+      ],
+      "note": "Above the bare 'guide', which would claim it."
+    },
+    {
+      "docType": "guide",
+      "keywords": [
+        "guide"
+      ]
+    },
+    {
+      "docType": "article",
+      "keywords": [
+        "article"
+      ]
+    },
+    {
+      "docType": "wiring-diagram",
+      "keywords": [
+        "wiring"
+      ],
+      "note": "Above exploded-diagram, which claims a bare 'diagram'."
+    },
+    {
+      "docType": "exploded-diagram",
+      "keywords": [
+        "exploded",
+        "explode",
+        "diagram"
+      ]
+    },
+    {
+      "docType": "article",
+      "series": "spt-journal",
+      "keywords": [
+        "spt"
+      ]
+    },
+    {
+      "docType": "article",
+      "series": "camera-craftsman",
+      "keywords": [
+        "ccm-article",
+        "camera-craftsman-article"
+      ]
+    },
+    {
+      "docType": "issue",
+      "series": "camera-craftsman",
+      "keywords": [
+        "ccm-issue",
+        "camera-craftsman-issue"
+      ]
+    }
+  ]
+}

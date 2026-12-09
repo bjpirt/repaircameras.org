@@ -56,11 +56,36 @@ the app back up for themselves (`backup_library()`). Backups are gitignored.
   `records.py` editing rules, `compare.py` duplicate decisions, `jobs.py` the Process
   files run (a `process --status-lines` subprocess), `server.py` routes only, `static/`
   pages.
-- `taxonomy.json` (make/model vocabulary, from `rebuild-taxonomy`), fingerprint caches,
-  `page-duplicates.json` (gitignored; absolute paths).
+- `vocabularies.py` — loads the repo's shared `taxonomy/*.json` (see below).
+- `taxonomy.json` (make/model pairs for guessing models, from `rebuild-taxonomy`),
+  fingerprint caches, `page-duplicates.json` (gitignored; absolute paths).
+- `tools/derive_snapshot.py OUT.json [LIBRARY.json]` dumps every row's derived columns,
+  IA metadata and filename guesses. Snapshot a saved copy of library.json before and
+  after a change that mustn't alter them, and diff the two.
 - One-off scripts (the xlsx→JSON migration, backfills, the pipeline-state migration)
   were deleted once run; they're in git history. Delete new one-offs once they've done
   their job too.
+
+## The shared vocabularies (`taxonomy/`)
+
+Product types (with their site section), doc types, series, makes with their
+aliases, topics, and the rules for guessing a product type and a doc type from a
+filename live in `taxonomy/*.json` at the repo root, shared with the site. **To add
+or change one, edit the JSON** — the brief, the app, guessing and derivation follow.
+`process_library.py` builds its tables (`PRODUCT_TYPES`, `DOC_TYPES`, `DOC_KEYS`,
+`CATEGORY_MAP`, `PUBLICATION_*`, `DOCTYPE_AUTHORS`, `PRODUCT_TYPE_HINTS`…) from them.
+
+- The format is the Zod schemas in `lib/schemas/taxonomy.ts`. After changing one, run
+  `npx tsx bin/export-taxonomy-schemas.ts`: `vocabularies.py` validates each file
+  against the exported `taxonomy/schemas/*.schema.json`, and fails on a bad edit.
+  Checks between files (a rule naming an unknown doc type) run in the site's tests and
+  build. The JSON Schema step only bridges the languages until the importer is ported.
+- A series' `docTypes` give each kind of document in it a `slug` (`spt-article`,
+  `national-camera-guide`): that is the document key the derivations are keyed by and
+  that filenames and IA identifiers contain, so **never rename one**.
+- The rules carry a `note` saying why they're in their order; keep it when moving one.
+- Makes come from `makes.json` (every make the site has, cameras and lenses); the models
+  still come from `taxonomy.json`'s pairs until product records replace them.
 
 ## States and derivation
 
@@ -111,8 +136,8 @@ State says where a row is; the date columns (`ArchiveUploaded`,
 
 - `identify --list N [--only S] [--product-type T]` (next `new` rows as JSON; one
   backup), `--brief` (agent instructions **generated from the vocabularies** —
-  `DOC_TYPES`, `DOC_TYPE_HINTS`, `PRODUCT_TYPES`, `SOURCES`; change them, the brief
-  follows), `<FileID> --set Col=Val … [--note TEXT]`.
+  the taxonomy files' doc types, series and product types with their `hint`s, and
+  `SOURCES`; change them, the brief follows), `<FileID> --set Col=Val … [--note TEXT]`.
 - `--set` writes key columns and the three overrides only, on `new`/`guessed` rows
   only; a non-blank value overwrites (agreed — old guesses are often wrong), a blank
   never clears. Sets `guessed`, re-derives, refreshes `DuplicateOf`. Unknown
@@ -140,7 +165,8 @@ State says where a row is; the date columns (`ArchiveUploaded`,
   slugs (`spt-article`, `ccm-issue`, `national-camera-lessons`): `doc_key()` rebuilds
   one from DocType + Series, `DOC_KEYS` maps it back, and `load_library()` splits old
   rows — so titles, paths and authors didn't change (checked across every row). Guesses
-  go through `DOC_GUESS_TABLE` (priority-ordered, combined keys) then split.
+  go through `DOC_GUESS_TABLE` (priority-ordered, built from
+  `taxonomy/doc-type-guesses.json`) then split.
 - **Article vs issue is decided by DocType** (`issue`, i.e. `PUBLICATION_ISSUE_TYPES`
   by key), never by whether IssueDate is set. Issue: title/filename lead with the date
   (`1976-05-spt-journal-may-june-1976.pdf` — sorts *and* reads). Article:
@@ -164,7 +190,7 @@ State says where a row is; the date columns (`ArchiveUploaded`,
 - **The National Camera repair course** (`course_lessons.py`) is DocType `lesson`,
   Series `national-camera` (it was `lessons`, then `national-camera-lessons`, both
   mapped on read). Its guess sits above `service-manual`/`repair-manual` in
-  `DOC_GUESS_TABLE` because the list is
+  `doc-type-guesses.json` because the list is
   priority-ordered and those filenames start `repair-course`. A lesson is about a
   lesson, not a camera, so three key columns of its own say which one: `Lesson`
   (`13`, `16-17`), `LessonPart` (`Study Procedures`, `Text`, …, both guessed from the
@@ -307,13 +333,10 @@ State says where a row is; the date columns (`ArchiveUploaded`,
 
 ## What's left
 
-1. `Vivitar-283-SPT` and `Vivitar-285-SPT` still share
-   `publications/spt-journal/spt-journal.pdf`: hand-fill their Manufacturer (Vivitar
-   isn't in `taxonomy.json`, so nothing can guess it).
-2. `verify-repo`, to catch link-stage changes to the site that were reverted.
-3. Duplicates by quality: "same scan" copies can differ in resolution (a settled
+1. `verify-repo`, to catch link-stage changes to the site that were reverted.
+2. Duplicates by quality: "same scan" copies can differ in resolution (a settled
    `duplicate` was 400 dpi vs the kept 96 dpi), but `_keep_rank` picks by state. Wanted:
    compare image resolution, keep or swap in the better copy — for a row on IA that
    means re-uploading its file, which `process` can't do yet. Settled duplicates'
    raw files are kept on disk until then (no `.duplicate` stubs).
-4. Optional: recognise accessory tokens (`DP-3`, finder) and multiple models per file.
+3. Optional: recognise accessory tokens (`DP-3`, finder) and multiple models per file.

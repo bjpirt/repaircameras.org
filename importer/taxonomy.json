@@ -1,19 +1,5 @@
 {
- "_comment": "Camera make/model taxonomy extracted from repaircameras.org site/cameras/*/*.md frontmatter. Regenerate with: python3 process_library.py rebuild-taxonomy --site <path>",
- "aliases": {
-  "voigtlander": "Voigtländer",
-  "voigtländer": "Voigtländer",
-  "fujica": "Fuji",
-  "fujifilm": "Fuji",
-  "fuji": "Fuji",
-  "koni omega": "Koni Omega",
-  "koniomega": "Koni Omega",
-  "zeiss ikon": "Zeiss Ikon",
-  "zeissikon": "Zeiss Ikon",
-  "nikkormat": "Nikon",
-  "nikkorex": "Nikon",
-  "nikonos": "Nikon"
- },
+ "_comment": "Camera make/model pairs from repaircameras.org frontmatter, for guessing models. Makes and their aliases are in taxonomy/makes.json. Regenerate: process_library.py rebuild-taxonomy --site <path>",
  "pairs": [
   [
    "Olympus",
