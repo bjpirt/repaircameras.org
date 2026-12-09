@@ -111,7 +111,7 @@ State says where a row is; the date columns (`ArchiveUploaded`,
 
 - Key columns (`GUESSED_KEY_COLUMNS`): ProductType, DocType, Source, Manufacturer,
   Model, IssueDate, CamerasCovered. Derived (`DERIVERS`): Category, Title, Author,
-  Description, Keywords, OutputPath — pure functions of the keys, in
+  Description, Keywords, OutputPath, IssueMonth, IssueLabel — pure functions of the keys, in
   `DERIVED_STATES`. Don't hand-edit a derived column; fix the key it comes from.
   `NewFilename` overrides the filename; `TitleOverride`, `AuthorOverride` and
   `DescriptionOverride` (`OVERRIDES`) override their column outright — the builder
@@ -196,6 +196,18 @@ State says where a row is; the date columns (`ArchiveUploaded`,
   path level; `digital-cameras` is only ever hand-set. `cameras` is mapped to
   `film-cameras` on read (frozen OutputPaths keep `cameras/`); `accessories` has no
   successor and stays until each row is reclassified.
+- **A row on IA's OutputPath names the PDF in its item** (one PDF per item). Linking
+  refuses a row where they disagree rather than guessing. To rename the PDF, set
+  **New filename** in a correction: the correct stage moves the file inside the item
+  (`pipeline/rename.py`: IA's copy, then delete with its derived files, as `ia move`
+  does), gives OutputPath the new file name (its folder stays), moves the staged copy (found by size, since stale
+  OutputPaths can be shared) and updates the descriptor. Checked against
+  `clashes.py` first. Without a New filename a correction never moves a file, and
+  the identifier never changes (archive.org can't rename an item); links straight
+  to the old PDF name break, the site's follow.
+- **`ArchiveSize`** (bytes of that PDF, as IA lists it) is set when a row is linked or
+  renamed. **`IssueMonth`/`IssueLabel`** (`1972-05`, `May-June`) are derived from
+  IssueDate for journal issues (`publication_fields`). The site reads these as stored.
 - **Author**: AuthorOverride, else `National Camera` for its documents
   (`DOCTYPE_AUTHORS`, by key), else Manufacturer for manuals, the series for publications,
   blank for articles/guides.
@@ -288,13 +300,15 @@ State says where a row is; the date columns (`ArchiveUploaded`,
 
 ## Linking the site (`pipeline/repo.py`)
 
-- Runs on `archived` rows. Writes `site/_data/ia/<stem>.json` + `.jpg`, links it from
+- Runs on `archived` rows. Writes `site/_data/ia/<stem>.json` + `.jpg` (the stem is
+  the identifier without its prefix, so a rename never moves it), links it from
   its pages' `relatedArchives`, then sets `RepoUpdated` and `State = processed`.
   The site's own PDFs (`site/files/`, listed in `relatedFiles`) are gone: every row
   with a `PublishedPath` is processed, and the column only names their descriptors. Changes are left uncommitted for you to review and commit
   (the plan is for `process` to commit them locally; it never pushes). Nothing yet re-checks the repo (a `verify-repo` would).
-- A correction to a `processed` row rewrites only its descriptor's text fields
-  (`refresh_descriptor`); a missing descriptor fails it, leaving the row `ready`.
+- A correction to a `processed` row rewrites only its descriptor's text fields, plus
+  `file`/`size` after a rename (`refresh_descriptor`); a missing descriptor fails it,
+  leaving the row `ready`.
 - Journal issues also get `publication`, `date`, `issue` (`publication_fields`);
   the id is the series slug. Missing `_data/publications/<id>.json` or no IssueDate
   means it builds but appears nowhere — both are reported.

@@ -5,12 +5,16 @@ For each archived row: write site/_data/ia/<stem>.json + .jpg (IA's thumbnail) a
 link it from its camera or lens page (site_pages.py). Changes are left uncommitted in the checkout for review.
 
 refresh_descriptor() is the correction path: a processed row corrected to fix its
-metadata gets its descriptor's title/description (and issue fields) rewritten.
+metadata gets its descriptor's title/description (and issue fields) rewritten, and
+its file name and size if the correction renamed its PDF.
+
+A row on IA has one PDF in its item, named as its OutputPath's file: that's how it
+was uploaded, and a correction that renames it updates both together. Linking
+refuses a row where the two disagree rather than guessing which file is ours.
 """
 
 import json
 import os
-import re
 
 import process_library as pl
 
@@ -24,10 +28,16 @@ IA_THUMB_URL = "https://archive.org/download/{id}/" + pl.IA_THUMB
 
 
 def descriptor_stem(row: dict) -> str:
-    """The descriptor's key. A never-published row falls back to OutputPath — the
-    same fallback build_archive_id uses, which keeps the stem matching the id."""
-    key_src = (row.get("PublishedPath") or "").strip() or pl.strip_output_root(row.get("OutputPath"))
-    return re.sub(r"\.pdf$", "", os.path.basename(key_src or ""), flags=re.I)
+    """The descriptor's key: the IA identifier without its prefix, so renaming
+    the PDF never moves it. A row not yet on IA falls back to the name
+    build_archive_id would give it."""
+    identifier = (row.get("ArchiveId") or "").strip() or pl.build_archive_id(row)
+    return identifier.removeprefix(pl.IA_ID_PREFIX)
+
+
+def output_file(row: dict) -> str:
+    """The name of the row's PDF: its OutputPath's file."""
+    return os.path.basename(pl.strip_output_root(row.get("OutputPath")))
 
 
 def text_fields(row: dict) -> dict:
@@ -39,22 +49,27 @@ def text_fields(row: dict) -> dict:
     return fields
 
 
-def remote_pdf(identifier: str, row: dict) -> dict:
-    """Our PDF in the item's own listing. Named from OutputPath at upload, which
-    may since have changed — so the listing is the truth. IA marks derived
-    files as "derivative"; ours is the "original"."""
+def original_pdfs(identifier: str) -> list:
+    """The PDFs uploaded to the item. IA marks the files it derives from them
+    "derivative"; ours are "original"."""
     from internetarchive import get_item
 
-    originals = [f for f in get_item(identifier).files
-                 if str(f.get("name", "")).lower().endswith(".pdf")
-                 and f.get("source") == "original"]
-    want = os.path.basename(pl.strip_output_root(row.get("OutputPath")))
+    return [f for f in get_item(identifier).files
+            if str(f.get("name", "")).lower().endswith(".pdf")
+            and f.get("source") == "original"]
+
+
+def remote_pdf(identifier: str, row: dict) -> dict:
+    """Our PDF in the item's own listing: the one named as OutputPath's file.
+    Anything else means the row and the item disagree, which a correction with
+    a New filename puts right, so say so rather than guess."""
+    originals = original_pdfs(identifier)
+    want = output_file(row)
     remote = next((f for f in originals if f.get("name") == want), None)
-    if remote is None and len(originals) == 1:
-        remote = originals[0]               # renamed since upload; trust the item
     if remote is None:
-        raise RuntimeError(f"can't tell which file on {identifier} is ours — expected "
-                           f"{want!r}, found {[f.get('name') for f in originals]}")
+        raise RuntimeError(f"{identifier} has no {want!r} (it has "
+                           f"{[f.get('name') for f in originals]}): set the row's New "
+                           "filename to the name it should have and correct it")
     return remote
 
 
@@ -126,6 +141,7 @@ def link(ctx):
             site_pages.write_actions(page_actions)
 
             # Only once every repo write above has succeeded.
+            row["ArchiveSize"] = str(descriptor["size"])
             row["RepoUpdated"] = ctx.today
             row["State"] = "processed"
             done += 1
@@ -174,7 +190,9 @@ def refresh_descriptor(ctx, row: dict) -> bool:
     path = descriptor_path(ctx, row, must_exist=True)
     with open(path, encoding="utf-8") as fh:
         descriptor = json.load(fh)
-    updated = {**descriptor, **text_fields(row)}
+    updated = {**descriptor, **text_fields(row), "file": output_file(row)}
+    if (row.get("ArchiveSize") or "").strip():
+        updated["size"] = int(row["ArchiveSize"])
     if updated == descriptor:
         return False
     for k in sorted(updated):

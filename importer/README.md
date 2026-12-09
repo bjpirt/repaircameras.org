@@ -462,6 +462,18 @@ can only stay `corrected` — the app won't confirm or set it aside, as that wou
 item on IA. The PDF already on IA keeps its embedded metadata; `--force-upload --only …` replaces
 the file too.
 
+#### Renaming a published document's PDF
+
+A published row's OutputPath is the name of the PDF in its archive.org item. To
+rename that PDF (say an old upload's name doesn't follow the naming rules), Reopen the
+row, set its **New filename** and save. The next `process` moves the file to that name
+inside the item, sets OutputPath and the staged copy under `processed-files/` to match,
+and updates the site's descriptor. The item's identifier, and so its page and the
+site's file page, stay the same; only links straight to the old PDF name stop working.
+A name another row already has is refused. Corrections without a New filename never
+rename anything, and `process` refuses to link a row whose item holds a differently
+named PDF — the message says to set a New filename.
+
 #### Withdrawing a published document
 
 When a better copy of a `processed` document is published (a cleaner scan of the same

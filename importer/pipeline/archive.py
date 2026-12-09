@@ -19,7 +19,7 @@ import datetime as dt
 import clashes
 import process_library as pl
 
-from . import repo
+from . import rename, repo
 
 # An item IA still doesn't have this long after upload almost certainly didn't
 # stick; younger than this, "missing" is normally just IA being slow.
@@ -127,14 +127,23 @@ def correct(ctx):
         ctx.progress.item(n, identifier)
         back_to = settled_state(row)
         try:
+            # A New filename renames the PDF in the item; checked before anything
+            # is sent, so a clash or an ambiguous item leaves the row untouched.
+            step = rename.plan(identifier, row)
+            if step:
+                taken = rename.clash(row, step["output_path"], ctx.rows)
+                if taken:
+                    raise RuntimeError("; ".join(taken) + " — choose another New filename")
             patch, live = metadata_patch(identifier, row)
             if patch:
                 print(f"  {'would update' if ctx.dry_run else 'update'} {identifier}")
                 for k in sorted(patch):
                     print(f"         {k}: {live.get(k.lower())!r} -> {patch[k]!r}"
                           + ("   (remove)" if patch[k] == "" else ""))
-            else:
+            elif not step:
                 print(f"  ok     {identifier}: IA already matches")
+            else:
+                print(f"  rename {identifier}")
             # The site follows IA, never leads it: check its descriptor is there
             # first, but write it only once IA has taken the patch.
             linked = back_to == "processed"
@@ -142,15 +151,20 @@ def correct(ctx):
                 repo.descriptor_path(ctx, row, must_exist=True)
             if patch and not ctx.dry_run:
                 send_patch(identifier, patch)
-            if linked and not repo.refresh_descriptor(ctx, row):   # writes nothing on a dry run
+            # On a dry run the row is left as it is, so show the descriptor as
+            # the rename would leave it.
+            shown = row
+            if step:
+                shown = {**row, **rename.apply(ctx, identifier, row, step)}
+            if linked and not repo.refresh_descriptor(ctx, shown):   # writes nothing on a dry run
                 print(f"         site: {repo.descriptor_name(row)} already matches")
         except Exception as exc:                        # noqa: BLE001
             # Left corrected, so the next run tries again.
             print(f"  FAILED {identifier}: {exc}")
             failed += 1
             continue
-        sent += bool(patch)
-        unchanged += not patch
+        sent += bool(patch or step)
+        unchanged += not (patch or step)
         print(f"         {'would return' if ctx.dry_run else 'returned'} to {back_to}")
         if not ctx.dry_run:
             row["State"] = back_to
