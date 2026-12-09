@@ -18,16 +18,18 @@ def test_guide_is_blank_without_override():
     assert author(DocType="repair-guide", Manufacturer="Minolta") == ""
 
 
-@pytest.mark.parametrize("doctype", ["national-camera-guide", "national-camera-article",
-                                     "national-camera-lessons"])
-def test_national_camera_wrote_its_own(doctype):
-    assert author(DocType=doctype, Manufacturer="Norita") == "National Camera"
+@pytest.mark.parametrize("doctype, series", [("guide", "national-camera"),
+                                             ("article", "national-camera"),
+                                             ("lesson", "national-camera"),
+                                             ("lesson", "")])
+def test_national_camera_wrote_its_own(doctype, series):
+    assert author(DocType=doctype, Series=series, Manufacturer="Norita") == "National Camera"
 
 
 def test_override_wins_over_everything():
     assert author(DocType="service-manual", Manufacturer="Nikon",
                   AuthorOverride=" Mel Parker Jones ") == "Mel Parker Jones"
-    assert author(DocType="national-camera-lessons", AuthorOverride="Someone") == "Someone"
+    assert author(DocType="lesson", AuthorOverride="Someone") == "Someone"
 
 
 # --- Title / Description overrides: the same say-so as AuthorOverride --------- #
@@ -55,6 +57,6 @@ def test_title_override_never_changes_the_filename():
 
 
 def test_title_override_beats_a_course_lesson_title():
-    row = make_row("x", "x.pdf", "guessed", DocType="national-camera-lessons", Lesson="13",
+    row = make_row("x", "x.pdf", "guessed", DocType="lesson", Lesson="13",
                    LessonPart="Text", TitleOverride="My Title")
     assert pl.build_title(row) == "My Title"

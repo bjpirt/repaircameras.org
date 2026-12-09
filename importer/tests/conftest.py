@@ -99,7 +99,7 @@ def sample_rows():
                  Description="Parts List for the Kodak Retina IIIc"),
         make_row("aaa000000008", "s3/broken.pdf", "error", Notes="encrypted"),
         make_row("aaa000000009", "s3/Camera-Craftsman-May-June-1960.pdf", "new",
-                 DocType="ccm-issue", IssueDate="1960-0506", Pages="3"),
+                 DocType="issue", Series="camera-craftsman", IssueDate="1960-0506", Pages="3"),
     ]
     for row in rows:
         if row["State"] in ("new", "guessed"):

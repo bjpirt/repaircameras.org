@@ -40,28 +40,28 @@ def test_an_invalid_file_names_itself_and_the_problem(taxonomy_copy):
     assert "1: 'hint' is a required property" in message
 
 
-def test_series_documents_keep_their_keys():
-    """The series' document slugs are what the derivation tables, filenames and IA
-    identifiers are keyed by, so they mustn't drift."""
-    assert pl.DOC_KEYS == {
-        "spt-journal": ("issue", "spt-journal"),
-        "spt-article": ("article", "spt-journal"),
-        "spt-service-notes": ("issue", "spt-service-notes"),
-        "ccm-issue": ("issue", "camera-craftsman"),
-        "ccm-article": ("article", "camera-craftsman"),
-        "national-camera-lessons": ("lesson", "national-camera"),
+def test_series_documents():
+    assert pl.SERIES_DOCS == {
+        "spt-journal-issue": ("issue", "spt-journal"),
+        "spt-journal-article": ("article", "spt-journal"),
+        "spt-service-notes-issue": ("issue", "spt-service-notes"),
+        "camera-craftsman-issue": ("issue", "camera-craftsman"),
+        "camera-craftsman-article": ("article", "camera-craftsman"),
+        "national-camera-lesson": ("lesson", "national-camera"),
         "national-camera-guide": ("guide", "national-camera"),
         "national-camera-article": ("article", "national-camera"),
     }
-    assert pl.PUBLICATION_ISSUE_TYPES == {"spt-journal", "spt-service-notes", "ccm-issue"}
+    assert pl.PUBLICATION_ISSUE_TYPES == {"spt-journal-issue", "spt-service-notes-issue",
+                                          "camera-craftsman-issue"}
+    assert pl.doctype_display("national-camera-guide") == "National Camera Guide"
 
 
 def test_a_series_category_overrides_its_doc_types():
     # A National Camera guide is course material, filed with the manuals; a guide
-    # on its own is an article.
+    # on its own is an article. A periodical's documents are publications.
     assert pl.doctype_to_category("national-camera-guide") == "manuals"
     assert pl.doctype_to_category("guide") == "articles"
-    assert pl.doctype_to_category("spt-article") == "publications"
+    assert pl.doctype_to_category("spt-journal-article") == "publications"
 
 
 def test_makes_are_guessed_with_their_aliases():

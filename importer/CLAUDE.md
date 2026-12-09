@@ -72,7 +72,7 @@ Product types (with their site section), doc types, series, makes with their
 aliases, topics, and the rules for guessing a product type and a doc type from a
 filename live in `taxonomy/*.json` at the repo root, shared with the site. **To add
 or change one, edit the JSON** — the brief, the app, guessing and derivation follow.
-`process_library.py` builds its tables (`PRODUCT_TYPES`, `DOC_TYPES`, `DOC_KEYS`,
+`process_library.py` builds its tables (`PRODUCT_TYPES`, `DOC_TYPES`, `SERIES_DOCS`,
 `CATEGORY_MAP`, `PUBLICATION_*`, `DOCTYPE_AUTHORS`, `PRODUCT_TYPE_HINTS`…) from them.
 
 - The format is the Zod schemas in `lib/schemas/taxonomy.ts`. After changing one, run
@@ -80,9 +80,12 @@ or change one, edit the JSON** — the brief, the app, guessing and derivation f
   against the exported `taxonomy/schemas/*.schema.json`, and fails on a bad edit.
   Checks between files (a rule naming an unknown doc type) run in the site's tests and
   build. The JSON Schema step only bridges the languages until the importer is ported.
-- A series' `docTypes` give each kind of document in it a `slug` (`spt-article`,
-  `national-camera-guide`): that is the document key the derivations are keyed by and
-  that filenames and IA identifiers contain, so **never rename one**.
+- A series is a `periodical` (its documents are publications, filed by journal) or a
+  `course`, and lists the doc types it has. Its `importer` block holds the wording and
+  folder only the importer uses, kept to match what's already published.
+- **Never rename a series or doc type slug**: they're stored in library.json, and a
+  National Camera guide's or article's key (`national-camera-guide`) is in its
+  filename and IA identifier.
 - The rules carry a `note` saying why they're in their order; keep it when moving one.
 - Makes come from `makes.json` (every make the site has, cameras and lenses); the models
   still come from `taxonomy.json`'s pairs until product records replace them.
@@ -161,12 +164,12 @@ State says where a row is; the date columns (`ArchiveUploaded`,
 - **DocType says what a document is; Series whose it is.** DocType is the kind
   (`service-manual`, `article`, `issue`, `lesson`…); Series is blank or the
   publication/course (`spt-journal`, `spt-service-notes`, `camera-craftsman`,
-  `national-camera`). The derivation tables are still keyed by the old combined
-  slugs (`spt-article`, `ccm-issue`, `national-camera-lessons`): `doc_key()` rebuilds
-  one from DocType + Series, `DOC_KEYS` maps it back, and `load_library()` splits old
-  rows — so titles, paths and authors didn't change (checked across every row). Guesses
-  go through `DOC_GUESS_TABLE` (priority-ordered, built from
-  `taxonomy/doc-type-guesses.json`) then split.
+  `national-camera`). The derivation tables are keyed by a document key
+  (`doc_key()`): the DocType, or `<series>-<doctype>` when the series lists that
+  DocType (`spt-journal-article`); a pair it doesn't list counts as no series. Keywords
+  carry DocType and Series as separate words, and IA's `documenttype` is the plain
+  DocType ("Article"), since `series` is its own field. Guesses go through
+  `DOC_GUESS_TABLE` (priority-ordered, built from `taxonomy/doc-type-guesses.json`).
 - **Article vs issue is decided by DocType** (`issue`, i.e. `PUBLICATION_ISSUE_TYPES`
   by key), never by whether IssueDate is set. Issue: title/filename lead with the date
   (`1976-05-spt-journal-may-june-1976.pdf` — sorts *and* reads). Article:
@@ -188,8 +191,7 @@ State says where a row is; the date columns (`ArchiveUploaded`,
   (`DOCTYPE_AUTHORS`, by key), else Manufacturer for manuals, the series for publications,
   blank for articles/guides.
 - **The National Camera repair course** (`course_lessons.py`) is DocType `lesson`,
-  Series `national-camera` (it was `lessons`, then `national-camera-lessons`, both
-  mapped on read). Its guess sits above `service-manual`/`repair-manual` in
+  Series `national-camera`. Its guess sits above `service-manual`/`repair-manual` in
   `doc-type-guesses.json` because the list is
   priority-ordered and those filenames start `repair-course`. A lesson is about a
   lesson, not a camera, so three key columns of its own say which one: `Lesson`

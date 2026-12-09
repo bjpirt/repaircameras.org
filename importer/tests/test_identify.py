@@ -59,7 +59,7 @@ def test_refuses_reviewed_rows(state):
 
 
 def test_issue_date_normalised():
-    row = make_row("x1", "a.pdf", "new", DocType="ccm-issue")
+    row = make_row("x1", "a.pdf", "new", DocType="issue", Series="camera-craftsman")
     identify.apply_answer(row, {"IssueDate": "November-December 1957"})
     assert row["IssueDate"] == "1957-1112"
 

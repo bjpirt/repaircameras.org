@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { DocTypeSchema, taxonomyProblems, type Taxonomy } from "./taxonomy";
+import { DocTypeSchema, SeriesSchema, taxonomyProblems, type Taxonomy } from "./taxonomy";
 
 const minimal = (): Taxonomy => ({
   "product-types": [{ slug: "film-cameras", label: "Film cameras", section: "cameras" }],
@@ -10,9 +10,11 @@ const minimal = (): Taxonomy => ({
   ],
   series: [{
     slug: "spt-journal",
-    display: "SPT Journal",
+    title: "SPT Journal",
+    kind: "periodical",
     hint: "the SPT Journal",
-    docTypes: [{ docType: "issue", slug: "spt-journal", display: "SPT Journal" }],
+    docTypes: ["issue"],
+    importer: { folder: "spt-journal", issueProse: "the SPT Journal" },
   }],
   "doc-type-guesses": { rules: [{ docType: "article", keywords: ["article"] }] },
   makes: [{ name: "Fuji", aliases: ["Fujica"] }],
@@ -30,6 +32,20 @@ describe("DocTypeSchema", () => {
   });
 });
 
+describe("SeriesSchema", () => {
+  it("requires a periodical to say how the importer files it", () => {
+    const series = { slug: "x", title: "X", kind: "periodical", hint: "x", docTypes: ["issue"] };
+    expect(SeriesSchema.safeParse(series).success).toBe(false);
+    expect(SeriesSchema.safeParse({ ...series, importer: { folder: "x", issueProse: "X" } }).success).toBe(true);
+  });
+
+  it("doesn't let a course carry a periodical's filing", () => {
+    const course = { slug: "x", title: "X", kind: "course", hint: "x", docTypes: ["lesson"] };
+    expect(SeriesSchema.safeParse(course).success).toBe(true);
+    expect(SeriesSchema.safeParse({ ...course, importer: { folder: "x", issueProse: "X" } }).success).toBe(false);
+  });
+});
+
 describe("taxonomyProblems", () => {
   it("finds nothing wrong with consistent files", () => {
     expect(taxonomyProblems(minimal())).toEqual([]);
@@ -43,11 +59,13 @@ describe("taxonomyProblems", () => {
       { docType: "issue", series: "ccm", keywords: ["ccm"] },
     );
     taxonomy["product-type-guesses"].fallback = "cameras";
-    taxonomy.series[0].docTypes.push({ docType: "lesson", slug: "spt-lesson", display: "SPT Lesson" });
+    taxonomy.series[0].docTypes.push("lesson");
+    taxonomy.series[0].categories = { guide: "manuals" };
 
     expect(taxonomyProblems(taxonomy)).toEqual([
       "product-type-guesses names unknown product type cameras",
       "series spt-journal names unknown doc type lesson",
+      "series spt-journal has a category for guide, which it doesn't list",
       "doc-type-guesses names unknown doc type manual",
       "doc-type-guesses: series spt-journal has no doc type article",
       "doc-type-guesses names unknown series ccm",
@@ -57,12 +75,19 @@ describe("taxonomyProblems", () => {
   it("reports slugs and make names used twice, whatever their case", () => {
     const taxonomy = minimal();
     taxonomy.makes.push({ name: "FUJICA" });
-    taxonomy.series[0].docTypes.push({ docType: "issue", slug: "article", display: "Again" });
+    // A doc type whose slug is the key the importer gives a series document
+    taxonomy["doc-types"].push({ slug: "spt-journal-issue", display: "SPT Issue", hint: "x" });
 
     expect(taxonomyProblems(taxonomy)).toEqual([
-      "document slug article is listed twice",
+      "document key spt-journal-issue is listed twice",
       "make or alias fujica is listed twice",
-      "spt-journal doc type issue is listed twice",
     ]);
+  });
+
+  it("reports a doc type a series lists twice", () => {
+    const taxonomy = minimal();
+    taxonomy.series[0].docTypes = ["issue", "article", "issue"];
+
+    expect(taxonomyProblems(taxonomy)).toContain("spt-journal doc type issue is listed twice");
   });
 });

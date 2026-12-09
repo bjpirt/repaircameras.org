@@ -1,90 +1,62 @@
 [
   {
     "slug": "spt-journal",
-    "display": "SPT Journal",
+    "title": "SPT Journal",
+    "kind": "periodical",
     "hint": "the SPT Journal (Society of Photo-Technologists): its issues and articles",
-    "publication": {
-      "folder": "spt-journal",
-      "issueProse": "the SPT Journal"
-    },
     "docTypes": [
-      {
-        "docType": "issue",
-        "slug": "spt-journal",
-        "display": "SPT Journal"
-      },
-      {
-        "docType": "article",
-        "slug": "spt-article",
-        "display": "SPT Journal Article",
-        "titleSuffix": "SPT Article",
-        "prose": "SPT Journal"
-      }
-    ]
+      "issue",
+      "article"
+    ],
+    "importer": {
+      "folder": "spt-journal",
+      "issueProse": "the SPT Journal",
+      "articleProse": "SPT Journal",
+      "articleTitleSuffix": "SPT Article"
+    }
   },
   {
     "slug": "spt-service-notes",
-    "display": "SPT Service Notes",
+    "title": "SPT Service Notes",
+    "kind": "periodical",
     "hint": "SPT Service Notes — whole issues of SPT's other periodical",
-    "publication": {
+    "docTypes": [
+      "issue"
+    ],
+    "importer": {
       "folder": "spt-journal",
       "issueProse": "SPT Service Notes"
-    },
-    "docTypes": [
-      {
-        "docType": "issue",
-        "slug": "spt-service-notes",
-        "display": "SPT Service Notes"
-      }
-    ]
+    }
   },
   {
     "slug": "camera-craftsman",
-    "display": "Camera Craftsman",
+    "title": "Camera Craftsman",
+    "kind": "periodical",
     "hint": "Camera Craftsman magazine: its issues and articles",
-    "publication": {
-      "folder": "camera-craftsman-magazine",
-      "issueProse": "Camera Craftsman"
-    },
     "docTypes": [
-      {
-        "docType": "issue",
-        "slug": "ccm-issue",
-        "display": "Camera Craftsman Issue"
-      },
-      {
-        "docType": "article",
-        "slug": "ccm-article",
-        "display": "Camera Craftsman Article",
-        "titleSuffix": "CCM Article",
-        "prose": "Camera Craftsman Magazine"
-      }
-    ]
+      "issue",
+      "article"
+    ],
+    "importer": {
+      "folder": "camera-craftsman-magazine",
+      "issueProse": "Camera Craftsman",
+      "articleProse": "Camera Craftsman Magazine",
+      "articleTitleSuffix": "CCM Article"
+    }
   },
   {
     "slug": "national-camera",
-    "display": "National Camera",
+    "title": "National Camera",
+    "kind": "course",
     "hint": "National Camera (NatCam): the repair course's lessons, and its guides and articles",
-    "author": "National Camera",
     "docTypes": [
-      {
-        "docType": "lesson",
-        "slug": "national-camera-lessons",
-        "display": "National Camera Lesson",
-        "category": "manuals"
-      },
-      {
-        "docType": "guide",
-        "slug": "national-camera-guide",
-        "display": "National Camera Guide",
-        "category": "manuals"
-      },
-      {
-        "docType": "article",
-        "slug": "national-camera-article",
-        "display": "National Camera Article",
-        "category": "articles"
-      }
-    ]
+      "lesson",
+      "guide",
+      "article"
+    ],
+    "author": "National Camera",
+    "categories": {
+      "guide": "manuals"
+    }
   }
 ]
