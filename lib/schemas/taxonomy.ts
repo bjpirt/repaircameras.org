@@ -61,43 +61,50 @@ export const DocTypeSchema = z.strictObject({
 });
 export const DocTypesSchema = z.array(DocTypeSchema);
 
-// taxonomy/series.json: the publications and courses a document can belong to
-export const SeriesDocTypeSchema = z.strictObject({
-  docType: slug,
-  slug: slug.describe(
-    "Names this kind of document in the series: used in filenames and Internet Archive identifiers",
-  ),
-  display: z.string().min(1),
-  category: category.optional().describe("Overrides the doc type's category"),
-  titleSuffix: z
-    .string()
-    .min(1)
-    .optional()
-    .describe("An article's title is its subject followed by this ('Nikon FG SPT Article')"),
-  prose: z
-    .string()
-    .min(1)
-    .optional()
-    .describe("How an article's description names the publication ('SPT Journal article on …')"),
-});
-
-export const SeriesSchema = z.strictObject({
+// taxonomy/series.json: the periodicals and courses a document can belong to.
+// A document's DocType says what it is and its Series whose it is; a pair the
+// series doesn't list is treated as a document with no series.
+const seriesFields = {
   slug,
-  display: z.string().min(1),
+  title: z.string().min(1),
   hint: z.string().min(1).describe("How to recognise one, for the identify brief"),
-  publication: z
-    .object({
-      folder: slug.describe("Its folder under processed-files/publications/, which two series may share"),
-      issueProse: z
-        .string()
-        .min(1)
-        .describe("How an issue's description names it ('The May 1976 issue of the SPT Journal')"),
-    })
-    .optional()
-    .describe("Set for a periodical: its documents are publications, authored by the series"),
+  docTypes: z.array(slug).min(1).describe("The kinds of document the series has"),
   author: z.string().min(1).optional().describe("The author of every document in the series"),
-  docTypes: z.array(SeriesDocTypeSchema).min(1),
-});
+  categories: z
+    .record(slug, category)
+    .optional()
+    .describe("Overrides a doc type's category within the series"),
+};
+
+export const SeriesSchema = z.discriminatedUnion("kind", [
+  z.strictObject({
+    ...seriesFields,
+    kind: z.literal("periodical").describe("A journal or magazine: its documents are publications"),
+    importer: z
+      .strictObject({
+        folder: slug.describe("Its folder under processed-files/publications/, which two series may share"),
+        issueProse: z
+          .string()
+          .min(1)
+          .describe("How an issue's description names it ('The May 1976 issue of the SPT Journal')"),
+        articleProse: z
+          .string()
+          .min(1)
+          .optional()
+          .describe("How an article's description names it ('SPT Journal article on the Nikon FG')"),
+        articleTitleSuffix: z
+          .string()
+          .min(1)
+          .optional()
+          .describe("Follows an article's subject in its title ('Nikon FG SPT Article')"),
+      })
+      .describe("How the importer files and words its documents, matching what's already published"),
+  }),
+  z.strictObject({
+    ...seriesFields,
+    kind: z.literal("course").describe("A course: its documents are filed with manuals and articles"),
+  }),
+]);
 export const SeriesListSchema = z.array(SeriesSchema);
 
 // taxonomy/doc-type-guesses.json: guessing a doc type (and series) from a filename
@@ -169,9 +176,10 @@ export function taxonomyProblems(taxonomy: Taxonomy): string[] {
   duplicates("doc type", taxonomy["doc-types"].map((d) => d.slug));
   duplicates("series", taxonomy.series.map((s) => s.slug));
   duplicates("topic", taxonomy.topics.map((t) => t.slug));
+  // The importer names a series' kind of document {series}-{docType}
   duplicates(
-    "document slug",
-    [...docTypes, ...taxonomy.series.flatMap((s) => s.docTypes.map((d) => d.slug))],
+    "document key",
+    [...docTypes, ...taxonomy.series.flatMap((s) => s.docTypes.map((d) => `${s.slug}-${d}`))],
   );
   duplicates(
     "make or alias",
@@ -186,9 +194,12 @@ export function taxonomyProblems(taxonomy: Taxonomy): string[] {
   }
 
   for (const s of taxonomy.series) {
-    duplicates(`${s.slug} doc type`, s.docTypes.map((d) => d.docType));
+    duplicates(`${s.slug} doc type`, s.docTypes);
     for (const d of s.docTypes) {
-      if (!docTypes.has(d.docType)) problems.push(`series ${s.slug} names unknown doc type ${d.docType}`);
+      if (!docTypes.has(d)) problems.push(`series ${s.slug} names unknown doc type ${d}`);
+    }
+    for (const d of Object.keys(s.categories ?? {})) {
+      if (!s.docTypes.includes(d)) problems.push(`series ${s.slug} has a category for ${d}, which it doesn't list`);
     }
   }
 
@@ -199,7 +210,7 @@ export function taxonomyProblems(taxonomy: Taxonomy): string[] {
     if (rule.series) {
       const s = series.get(rule.series);
       if (!s) problems.push(`doc-type-guesses names unknown series ${rule.series}`);
-      else if (!s.docTypes.some((d) => d.docType === rule.docType)) {
+      else if (!s.docTypes.includes(rule.docType)) {
         problems.push(`doc-type-guesses: series ${rule.series} has no doc type ${rule.docType}`);
       }
     }

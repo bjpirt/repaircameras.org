@@ -567,8 +567,8 @@ an unknown value until the row is reclassified. An accessory's **Model is its ow
 `spt-journal`, `spt-service-notes`, `camera-craftsman` or `national-camera` (blank for
 everything else). An SPT article is DocType `article` + Series `spt-journal`; a Camera
 Craftsman issue is `issue` + `camera-craftsman`; a course lesson is `lesson` +
-`national-camera`. (They used to be one combined DocType — `spt-article`, `ccm-issue`,
-`national-camera-lessons` — and older rows are split on read with nothing derived changing.)
+`national-camera`. A series lists the doc types it has (`taxonomy/series.json`); any other
+pairing is treated as a document with no series.
 
 Guessing is **priority-ordered** (`taxonomy/doc-type-guesses.json`): the first rule whose keyword appears
 in the filename wins. The course lesson entry sits near the top because those files are

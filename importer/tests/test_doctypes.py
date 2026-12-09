@@ -12,7 +12,7 @@ from conftest import make_row
     ("Canon-AE1-TechNotes.pdf", "service-notes"),
     # Not ours: another publisher's ServiceNotes series stays where it was.
     ("Kodak-Supermatic-Shutter-USN-ServiceNotes1950.pdf", "service-manual"),
-    ("SPT-ServiceNotes-NovDec1971.pdf", "spt-service-notes"),
+    ("SPT-ServiceNotes-NovDec1971.pdf", "spt-service-notes-issue"),
     ("nikon-f3-service-manual.pdf", "service-manual"),
 ])
 def test_guess_doctype_service_notes(name, expected):
@@ -75,30 +75,25 @@ def test_old_cameras_value_is_mapped_on_read_but_not_accessories():
 
 # -- DocType + Series ----------------------------------------------------------------
 
-@pytest.mark.parametrize("old, doctype, series", [
-    ("spt-article", "article", "spt-journal"),
-    ("spt-journal", "issue", "spt-journal"),
-    ("spt-service-notes", "issue", "spt-service-notes"),
-    ("ccm-article", "article", "camera-craftsman"),
-    ("ccm-issue", "issue", "camera-craftsman"),
-    ("national-camera-lessons", "lesson", "national-camera"),
-    ("lessons", "lesson", "national-camera"),
-    ("national-camera-guide", "guide", "national-camera"),
-    ("national-camera-article", "article", "national-camera"),
+@pytest.mark.parametrize("doctype, series, key", [
+    ("article", "spt-journal", "spt-journal-article"),
+    ("issue", "spt-service-notes", "spt-service-notes-issue"),
+    ("guide", "national-camera", "national-camera-guide"),
+    # The course is the only one there is, so a lesson is in it whatever Series says.
+    ("lesson", "", "national-camera-lesson"),
+    # A pair the series doesn't list is a document with no series.
+    ("guide", "spt-journal", "guide"),
+    ("service-manual", "", "service-manual"),
 ])
-def test_old_combined_doctypes_split_on_read_and_derive_the_same(old, doctype, series):
-    fields = dict(Manufacturer="Nikon", Model="FG", IssueDate="1976-0506", Lesson="13")
-    before = make_row("aaa111111111", "a.pdf", "guessed", DocType=old, **fields)
-    after = dict(before)
-    pl.normalise_legacy_values(after)
-    assert (after["DocType"], after["Series"]) == (doctype, series)
-    key = "national-camera-lessons" if old == "lessons" else old
-    assert pl.doc_key(after) == key
-    pl.derive_row(after)
-    if old != "lessons":                 # "lessons" itself derives nothing special
-        pl.derive_row(before)
-        for col, _ in pl.DERIVERS:
-            assert after[col] == before[col], col
+def test_document_key(doctype, series, key):
+    row = make_row("aaa111111111", "a.pdf", "guessed", DocType=doctype, Series=series)
+    assert pl.doc_key(row) == key
+
+
+def test_series_keywords_name_the_doctype_and_series_apart():
+    row = make_row("aaa111111111", "a.pdf", "guessed", DocType="article", Series="spt-journal",
+                   ProductType="film-cameras", Manufacturer="Nikon", Model="FG")
+    assert pl.build_keywords(row) == "Nikon, Nikon FG, article, spt-journal, film-cameras, repaircameras.org"
 
 
 def test_guess_splits_series_from_doctype():
@@ -123,5 +118,6 @@ def test_ia_metadata_names_the_series():
     pl.derive_row(row)
     meta = pl.build_ia_metadata(row)
     assert meta["series"] == "SPT Journal"
-    assert meta["documenttype"] == "SPT Journal Article"
+    # The series is its own field, so the document type is just what it is.
+    assert meta["documenttype"] == "Article"
     assert row["Title"] == "Nikon FG SPT Article"

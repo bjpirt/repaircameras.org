@@ -19,10 +19,6 @@ import re
 
 DOCTYPE = "lesson"
 SERIES = "national-camera"
-# What the DocType was called before: "lessons", then "national-camera-lessons"
-# (now DocType "lesson" + Series "national-camera"). normalise_legacy_values()
-# maps both on read, so frozen rows move too.
-LEGACY_DOCTYPES = {"lessons"}
 # A branch of its own beside publications/, because a lesson has no make to file
 # it under — and a make is what <producttype>/<make>/ needs.
 OUTPUT_DIR = ("courses", "national-camera")
@@ -48,7 +44,7 @@ _SMALL_WORDS = {"of", "the", "and", "for", "in", "on", "to", "a"}
 
 
 def is_lesson(row: dict) -> bool:
-    return (row.get("DocType") or "").strip() in (DOCTYPE, "national-camera-lessons")
+    return (row.get("DocType") or "").strip() == DOCTYPE
 
 
 def _words(s: str) -> str:

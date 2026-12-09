@@ -208,104 +208,102 @@ CATEGORIES = ["manuals", "articles", "publications"]
 # Taxonomy: document types and series (taxonomy/doc-types.json, series.json)
 # --------------------------------------------------------------------------- #
 
-# Every derivation table below is keyed by a *document key*: a DocType, or for a
-# series' documents the slug the series gives that kind of document ("spt-article"
-# for an article in the SPT Journal). DocType used to carry those slugs itself;
-# keying by them is what kept titles, paths and authors unchanged when the Series
-# column was split out of DocType, and the slug still names the document in
-# filenames and IA identifiers.
+# Every derivation table below is keyed by a *document key*: the DocType, or for
+# a document in a series that lists its DocType, "<series>-<doctype>"
+# ("spt-journal-article"). A DocType + Series pair the series doesn't list is a
+# document with no series. The key is internal, except that it names a National
+# Camera guide or article in its filename (…-national-camera-guide.pdf).
 
+_SERIES = {s["slug"]: s for s in vocabularies.SERIES}
+_DOC_TYPE = {d["slug"]: d for d in vocabularies.DOC_TYPES}
 # The series a document can belong to, and how each is written for people.
-SERIES = [s["slug"] for s in vocabularies.SERIES]
-SERIES_DISPLAY = {s["slug"]: s["display"] for s in vocabularies.SERIES}
-# Each series document key -> (DocType, Series). Read old rows through
-# normalise_legacy_values(); derive through doc_key(), the way back.
-DOC_KEYS = {d["slug"]: (d["docType"], s["slug"])
-            for s in vocabularies.SERIES for d in s["docTypes"]}
-_KEY_OF = {pair: key for key, pair in DOC_KEYS.items()}
+SERIES = list(_SERIES)
+SERIES_DISPLAY = {slug: s["title"] for slug, s in _SERIES.items()}
+
+
+def series_key(doctype: str, series: str) -> str:
+    """The document key for a DocType in a Series (blank for none)."""
+    if doctype in _SERIES.get(series, {}).get("docTypes", []):
+        return f"{series}-{doctype}"
+    return doctype
 
 
 def doc_key(row: dict) -> str:
-    """The row's document key: its DocType, or for a series document the combined
-    slug the derivation tables use ("article" + "spt-journal" -> "spt-article").
-    A lesson is the National Camera course's whatever Series says — the course
-    is the only one there is."""
+    """The row's document key. A lesson is the National Camera course's whatever
+    Series says — the course is the only one there is."""
     dt = (row.get("DocType") or "").strip()
-    if dt in DOC_KEYS:                       # an old row not yet normalised
-        return dt
     series = (row.get("Series") or "").strip()
-    key = _KEY_OF.get((dt, series))
-    if key:
-        return key
-    if dt == "lesson":
-        return "national-camera-lessons"
-    return dt
+    if dt == course_lessons.DOCTYPE:
+        series = course_lessons.SERIES
+    return series_key(dt, series)
+
+
+# Each series document key -> (DocType, Series).
+SERIES_DOCS = {series_key(dt, slug): (dt, slug)
+               for slug, s in _SERIES.items() for dt in s["docTypes"]}
 
 
 def split_doc_key(key: str):
     """(DocType, Series) for a document key."""
-    return DOC_KEYS.get(key, (key, ""))
+    return SERIES_DOCS.get(key, (key, ""))
 
 
 # What DocType says: what the document *is*, whoever published it — the vocabulary
 # the app and identify offer. (slug, display, keywords, requires_issue_date): the
 # keywords are the guess rules' that name the DocType alone.
-ISSUE_DOC_TYPES = [d["slug"] for d in vocabularies.DOC_TYPES if d.get("issue")]
-DOC_TYPES = [(d["slug"], d["display"],
+ISSUE_DOC_TYPES = [slug for slug, d in _DOC_TYPE.items() if d.get("issue")]
+DOC_TYPES = [(slug, d["display"],
               [kw for r in vocabularies.DOC_TYPE_GUESSES["rules"]
-               if r["docType"] == d["slug"] and not r.get("series") for kw in r["keywords"]],
-              d["slug"] in ISSUE_DOC_TYPES)
-             for d in vocabularies.DOC_TYPES]
-
-
-def _series_key(doctype: str, series: str) -> str:
-    """The document key for a DocType, in a series or not."""
-    return _KEY_OF.get((doctype, series), doctype) if series else doctype
-
+               if r["docType"] == slug and not r.get("series") for kw in r["keywords"]],
+              slug in ISSUE_DOC_TYPES)
+             for slug, d in _DOC_TYPE.items()]
+# Display names for document keys: the DocType's, or for a series document the
+# series' title and the DocType's ("National Camera Guide").
+DOC_DISPLAY = {**{slug: d["display"] for slug, d in _DOC_TYPE.items()},
+               **{key: f"{SERIES_DISPLAY[series]} {_DOC_TYPE[dt]['display']}"
+                  for key, (dt, series) in SERIES_DOCS.items()}}
 
 # How documents are guessed from filenames: (document key, display, [filename
 # keywords], requires_issue_date), first match wins — taxonomy/doc-type-guesses.json,
 # whose notes say why the rules are in their order. SPT Journal issues and SPT
 # Service Notes aren't in it: guess_doc_key() recognises them ahead of it.
-DOC_DISPLAY = {**{d["slug"]: d["display"] for d in vocabularies.DOC_TYPES},
-               **{d["slug"]: d["display"] for s in vocabularies.SERIES for d in s["docTypes"]}}
-DOC_GUESS_TABLE = [(_series_key(r["docType"], r.get("series", "")),
-                    DOC_DISPLAY[_series_key(r["docType"], r.get("series", ""))],
+DOC_GUESS_TABLE = [(series_key(r["docType"], r.get("series", "")),
+                    DOC_DISPLAY[series_key(r["docType"], r.get("series", ""))],
                     r["keywords"], r["docType"] in ISSUE_DOC_TYPES)
                    for r in vocabularies.DOC_TYPE_GUESSES["rules"]]
 
-_DOC_CATEGORY = {d["slug"]: d["category"] for d in vocabularies.DOC_TYPES if d.get("category")}
-# document key -> coarse Category (manuals/articles): the series' own category for
-# the document, else its DocType's. Publications are "publications" whatever this
-# says (doctype_to_category).
+_PERIODICAL_DOCS = {key: (dt, _SERIES[series]) for key, (dt, series) in SERIES_DOCS.items()
+                    if _SERIES[series]["kind"] == "periodical"}
+# document key -> coarse Category (manuals/articles): a course's own category for
+# the DocType, else the DocType's. A periodical's documents are "publications"
+# (doctype_to_category).
+_DOC_CATEGORY = {slug: d["category"] for slug, d in _DOC_TYPE.items() if d.get("category")}
 CATEGORY_MAP = {**_DOC_CATEGORY,
-                **{d["slug"]: d.get("category") or _DOC_CATEGORY[d["docType"]]
-                   for s in vocabularies.SERIES if not s.get("publication")
-                   for d in s["docTypes"]
-                   if d.get("category") or d["docType"] in _DOC_CATEGORY}}
-# publication document key -> its folder under publications/. Two series may share
+                **{key: _SERIES[series].get("categories", {}).get(dt) or _DOC_CATEGORY[dt]
+                   for key, (dt, series) in SERIES_DOCS.items()
+                   if key not in _PERIODICAL_DOCS
+                   and (dt in _DOC_CATEGORY or dt in _SERIES[series].get("categories", {}))}}
+# periodical document key -> its folder under publications/. Two series may share
 # a folder: SPT Service Notes sits with the SPT Journal, because its filenames lead
 # with the issue date, so the two runs sort together.
-PUBLICATION_TITLE = {d["slug"]: s["publication"]["folder"]
-                     for s in vocabularies.SERIES if s.get("publication")
-                     for d in s["docTypes"]}
+PUBLICATION_TITLE = {key: s["importer"]["folder"] for key, (_dt, s) in _PERIODICAL_DOCS.items()}
 # The issue keys — a whole number of the periodical. Everything else in
 # PUBLICATION_TITLE is an article *inside* one. This is the split the titles,
 # descriptions and filenames hang off, and it's the DocType that decides it:
 # earlier this keyed off whether IssueDate was set, which got it wrong for the
 # two dated issues that also name the camera they cover.
-PUBLICATION_ISSUE_TYPES = {key for key, (dt, _s) in DOC_KEYS.items()
-                           if key in PUBLICATION_TITLE and dt in ISSUE_DOC_TYPES}
+PUBLICATION_ISSUE_TYPES = {key for key, (dt, _s) in _PERIODICAL_DOCS.items()
+                           if dt in ISSUE_DOC_TYPES}
 # publication key -> (name, slug, prose) of its series. Keyed by document key
 # because two series can share one folder and must never be titled the same. An
 # issue is named by its series slug and described in the series' prose, which
 # carries its own article word ("of the SPT Journal" but "of SPT Service Notes");
 # an article by its folder and the series' plain name.
 PUBLICATION_SERIES = {
-    d["slug"]: ((s["display"], s["slug"], s["publication"]["issueProse"])
-                if d["slug"] in PUBLICATION_ISSUE_TYPES
-                else (s["display"], s["publication"]["folder"], s["display"]))
-    for s in vocabularies.SERIES if s.get("publication") for d in s["docTypes"]}
+    key: ((s["title"], s["slug"], s["importer"]["issueProse"])
+          if key in PUBLICATION_ISSUE_TYPES
+          else (s["title"], s["importer"]["folder"], s["title"]))
+    for key, (_dt, s) in _PERIODICAL_DOCS.items()}
 
 
 def publication_series(row: dict):
@@ -320,11 +318,12 @@ def publication_series(row: dict):
 # rewriting 60-odd of them. Its description names the journal in prose ("Camera
 # Craftsman Magazine article on the Minox B"), longer than the Author column's
 # "Camera Craftsman", again matching the imported descriptions.
-PUBLICATION_ARTICLE_SUFFIX = {d["slug"]: d["titleSuffix"]
-                              for s in vocabularies.SERIES for d in s["docTypes"]
-                              if d.get("titleSuffix")}
-PUBLICATION_PROSE = {d["slug"]: d["prose"]
-                     for s in vocabularies.SERIES for d in s["docTypes"] if d.get("prose")}
+_ARTICLES = {key: s["importer"] for key, (_dt, s) in _PERIODICAL_DOCS.items()
+             if key not in PUBLICATION_ISSUE_TYPES}
+PUBLICATION_ARTICLE_SUFFIX = {key: imp["articleTitleSuffix"] for key, imp in _ARTICLES.items()
+                              if imp.get("articleTitleSuffix")}
+PUBLICATION_PROSE = {key: imp["articleProse"] for key, imp in _ARTICLES.items()
+                     if imp.get("articleProse")}
 
 # --------------------------------------------------------------------------- #
 # Guessing helpers
@@ -369,9 +368,9 @@ def guess_doc_key(name: str):
     # anything merely containing the letters are left alone.
     if "spt" in n.split("-"):
         if "servicenotes" in n.replace("-", ""):
-            return "spt-service-notes", True
+            return series_key("issue", "spt-service-notes"), True
         if guess_issue_date(name):
-            return "spt-journal", True
+            return series_key("issue", "spt-journal"), True
     for slug, _disp, kws, needs_date in DOC_GUESS_TABLE:
         for kw in kws:
             if norm(kw) in n:
@@ -741,10 +740,11 @@ def build_keywords(row: dict) -> str:
     lesson = course_lessons.is_lesson(row)
     if lesson:
         parts.extend(course_lessons.keywords(row))
-    for key in (("DocType",) if lesson else ("DocType", "ProductType")):
-        v = doc_key(row) if key == "DocType" else (row.get(key) or "").strip()
-        if v:
-            parts.append(v)
+    # DocType and Series as separate words ("article, spt-journal"), as they are
+    # separate fields on the Internet Archive.
+    parts.extend(v for v in split_doc_key(doc_key(row)) if v)
+    if not lesson and (row.get("ProductType") or "").strip():
+        parts.append(row["ProductType"].strip())
     # expand "(make, model), (make, model)" pairs from CamerasCovered
     for mk, md in parse_cameras_covered(row.get("CamerasCovered", "")):
         parts.extend(_make_model_pair(mk, md))
@@ -777,8 +777,8 @@ def row_publication(row: dict) -> str:
 # Document keys whose author is fixed by their series, whatever camera they're
 # about: National Camera wrote its guides, articles and repair course (lessons);
 # the camera's maker didn't.
-DOCTYPE_AUTHORS = {d["slug"]: s["author"]
-                   for s in vocabularies.SERIES if s.get("author") for d in s["docTypes"]}
+DOCTYPE_AUTHORS = {key: _SERIES[series]["author"]
+                   for key, (_dt, series) in SERIES_DOCS.items() if _SERIES[series].get("author")}
 
 
 def build_author(row: dict) -> str:
@@ -1300,16 +1300,6 @@ def normalise_legacy_values(row: dict):
     # month name.
     if row.get("IssueDate"):
         row["IssueDate"] = issue_slug(row["IssueDate"]) or row["IssueDate"]
-    # The repair course's DocType was "lessons" before it was named for National
-    # Camera like its guides and articles.
-    if row.get("DocType") in course_lessons.LEGACY_DOCTYPES:
-        row["DocType"] = "national-camera-lessons"
-    # DocType used to carry the series too ("spt-article"); it's now DocType
-    # "article" + Series "spt-journal". doc_key() reproduces the old slug, so
-    # nothing derived from it changes.
-    if row.get("DocType") in DOC_KEYS:
-        row["DocType"], series = DOC_KEYS[row["DocType"]]
-        row["Series"] = row.get("Series") or series
     # "cameras" became "film-cameras" when the product types were split up. The
     # OutputPath of a frozen row keeps the old folder: it's what was staged and
     # uploaded, and moving it would orphan the IA item's name.
@@ -1756,7 +1746,7 @@ def apply_guesses(row: dict, name: str, path: str, force: bool) -> int:
     doctype, series = split_doc_key(slug)
     make, model = guess_make_model(name, path)
     # Neither a publication nor a course lesson is filed by product type.
-    lesson_key = slug == "national-camera-lessons"
+    lesson_key = doctype == course_lessons.DOCTYPE
     filed_by_type = slug not in PUBLICATION_TITLE and not lesson_key
     lesson, part = course_lessons.guess_lesson(name) if lesson_key else ("", "")
     guesses = {
@@ -2052,10 +2042,9 @@ def build_ia_metadata(row: dict) -> dict:
         "manufacturer": (row.get("Manufacturer") or "").strip(),
         "model": (row.get("Model") or "").strip(),
         "producttype": (row.get("ProductType") or "").strip(),
-        # Human-readable, via the curated display names in DOC_TYPES rather than a
-        # title-cased slug: that turns spt-article into "SPT Journal Article", not
-        # "Spt Article", and ccm-article into "Camera Craftsman Article".
-        "documenttype": doctype_display(doc_key(row)) if row.get("DocType") else "",
+        # The DocType's display name ("Article", "Service Manual"). The series is
+        # a field of its own, so it isn't repeated here.
+        "documenttype": doctype_display((row.get("DocType") or "").strip()) if row.get("DocType") else "",
         "series": SERIES_DISPLAY.get((row.get("Series") or "").strip(), ""),
         # Same value as `creator` above. `creator` is IA's standard attribution
         # field and is what the item page and search results display; `author`

@@ -74,6 +74,7 @@
   {
     "slug": "lesson",
     "display": "Lesson",
+    "category": "manuals",
     "hint": "a part of the National Camera repair course: a lesson's text, study procedures, assignment, vocabulary or supplement (filenames start 'repair-course-Lesson'), or one of its unnumbered course booklets"
   },
   {

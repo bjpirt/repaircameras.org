@@ -118,18 +118,8 @@ def test_process_needs_no_manufacturer_for_a_lesson():
 
 
 # --------------------------------------------------------------------------- #
-# The old slug, scan, identify
+# Scan, identify
 # --------------------------------------------------------------------------- #
-
-def test_legacy_lessons_slug_mapped_on_load(library):
-    s = pl.LibraryStore(pl.LIBRARY_PATH, pl.COLUMNS)
-    rows = s.load()
-    rows[0]["DocType"] = "lessons"
-    s.save(rows)
-    pl._STORE = None
-    r = next(r for r in pl.load_library() if r["FileID"] == rows[0]["FileID"])
-    assert r["DocType"] == LESSON
-
 
 def test_scan_guesses_lesson_columns(raw_pdfs, isolate_paths):
     path = isolate_paths["INCOMING"] / "s3" / "repair-course-Lesson-16-17-Study-Procedures.pdf"
