@@ -1,0 +1,31 @@
+[project]
+name = "camera-manual-import"
+version = "0.1.0"
+description = "Ingest, track and publish camera-repair manual PDFs"
+requires-python = ">=3.11"
+dependencies = [
+    # Perceptual fingerprint / content-dedup pass in `scan`. Needs poppler too
+    # (pdftoppm + pdfinfo): `brew install poppler`.
+    "pillow>=10.0",
+    # Used by `process` to tag and linearize the published PDF before it goes
+    # to the Internet Archive.
+    "pikepdf>=9.0",
+    # `process` uploads to the Internet Archive. Credentials are NOT stored here —
+    # run `ia configure` to write ~/.config/internetarchive/ia.ini.
+    "internetarchive>=4.0",
+]
+
+[tool.uv]
+package = false
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "pytest-playwright>=0.10.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["e2e: end-to-end browser tests (Playwright); slower"]
+# pytest-playwright's own base_url fixture trips a pytest deprecation; not ours.
+filterwarnings = ["ignore:Session-scoped fixtures defined as instance methods"]

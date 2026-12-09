@@ -1,0 +1,369 @@
+// Edit page: one record's PDF beside its fields. Prev/next walk the list the
+// table page was showing (its filter arrives in the URL). Confirming, or marking
+// a record later/out-of-scope/error/duplicate/multifile, saves and moves on to the next record still
+// in that list — so with "State = guessed" filtered, the list empties as you go.
+
+"use strict";
+
+const fileId = decodeURIComponent(location.pathname.split("/").pop());
+const filter = readFilter(location.search);
+let meta, view, list = [], dirty = false, previewTimer = null;
+// Reopened but not yet saved: the form is unlocked in the page only. Saving sends
+// the edits with the "correct" action; nothing reaches the server before that.
+let correcting = false;
+// The Title and Description fields show the current value. Until you type in
+// one it isn't an override: it follows the generated value, and saving leaves
+// its override as it was. `generated` is each value without any override (from
+// the preview).
+const SHOWN = { TitleOverride: "Title", DescriptionOverride: "Description" };
+let touched = new Set(), generated = {};
+
+// -- the form ------------------------------------------------------------------
+
+function fieldDefinitions() {
+  return [
+    { key: "ProductType", label: "Product type", options: meta.product_types },
+    { key: "DocType", label: "Doc type",
+      options: meta.doc_types.map(([slug, display]) => [slug, `${display} (${slug})`]) },
+    { key: "Series", label: "Series",
+      options: meta.series.map(([slug, display]) => [slug, `${display} (${slug})`]) },
+    { key: "Source", label: "Source", options: meta.sources },
+    { key: "Manufacturer", label: "Manufacturer", list: "makes" },
+    { key: "Model", label: "Model", list: "models" },
+    { key: "IssueDate", label: "Issue date", placeholder: "1975-0910",
+      onlyFor: meta.issue_doc_types },
+    { key: "Lesson", label: "Lesson", placeholder: "13, or 16-17",
+      onlyFor: meta.lesson_doc_types },
+    { key: "LessonPart", label: "Lesson part", placeholder: "Study Procedures",
+      onlyFor: meta.lesson_doc_types },
+    { key: "LessonTitle", label: "Lesson title", placeholder: "35mm Disassembly Technique",
+      onlyFor: meta.lesson_doc_types },
+    { key: "CamerasCovered", label: "Cameras covered", placeholder: "(Make, Model), (Make, Model)" },
+    { key: "TitleOverride", label: "Title (edit to override the generated one)",
+      placeholder: "blank = generated from the fields above" },
+    { key: "AuthorOverride", label: "Author (overrides the generated one)",
+      placeholder: "blank = manufacturer / journal" },
+    { key: "DescriptionOverride", label: "Description (edit to override the generated one)",
+      placeholder: "blank = generated from the fields above", textarea: true },
+    { key: "NewFilename", label: "New filename (overrides the generated one)" },
+    { key: "Notes", label: "Notes", textarea: true },
+    // uploaded/archived/processed/corrected are set by process or a correction,
+    // never picked by hand (the current one stays listed so the form shows it).
+    { key: "State", label: "State", noBlank: true,
+      options: meta.states.filter((s) => !meta.pipeline_states.includes(s) || s === view.row.State) },
+  ];
+}
+
+function selectHtml(def, value) {
+  const options = def.options.map((o) => (Array.isArray(o) ? o : [o, o]));
+  if (value && !options.some(([v]) => v === value)) options.push([value, `${value} (not in list)`]);
+  const blank = def.noBlank ? "" : '<option value=""></option>';
+  return `<select name="${def.key}" id="f-${def.key}">${blank}` + options.map(([v, label]) =>
+    `<option value="${escapeHtml(v)}"${v === value ? " selected" : ""}>${escapeHtml(label)}</option>`
+  ).join("") + "</select>";
+}
+
+function buildForm(row) {
+  const html = fieldDefinitions().map((def) => {
+    const value = row[def.key] || "";
+    let control;
+    if (def.options) control = selectHtml(def, value);
+    else if (def.textarea) control = `<textarea name="${def.key}" id="f-${def.key}" rows="3">${escapeHtml(value)}</textarea>`;
+    else control = `<input name="${def.key}" id="f-${def.key}" value="${escapeHtml(value)}"` +
+      (def.list ? ` list="${def.list}"` : "") +
+      (def.placeholder ? ` placeholder="${escapeHtml(def.placeholder)}"` : "") + ">";
+    return `<label for="f-${def.key}">${escapeHtml(def.label)}</label>${control}`;
+  }).join("");
+  form_only = fieldDefinitions().filter((d) => d.onlyFor);
+  const makes = meta.makes.map((m) => `<option value="${escapeHtml(m)}">`).join("");
+  const form = document.getElementById("form");
+  form.innerHTML = html + `<datalist id="makes">${makes}</datalist><datalist id="models"></datalist>`;
+  updateModelList();
+  showTypeFields();
+  form.addEventListener("input", (e) => {
+    dirty = true;
+    if (e.target.name === "DocType") showTypeFields();
+    if (e.target.name in SHOWN) touched.add(e.target.name);
+    if (e.target.name === "Manufacturer") updateModelList();
+    schedulePreview();
+  });
+  form.addEventListener("submit", (e) => e.preventDefault());
+}
+
+// Fields that only mean something for one kind of document (a journal issue's
+// date, a course lesson's number…) show only for that DocType — or when they
+// already hold a value, so a changed DocType never hides something to clear.
+let form_only = [];
+function showTypeFields() {
+  const docType = document.getElementById("f-DocType").value;
+  for (const def of form_only) {
+    const input = document.getElementById(`f-${def.key}`);
+    const show = def.onlyFor.includes(docType) || input.value.trim() !== "";
+    input.hidden = !show;
+    document.querySelector(`label[for="f-${def.key}"]`).hidden = !show;
+  }
+}
+
+function updateModelList() {
+  const make = document.getElementById("f-Manufacturer").value;
+  const models = meta.models_by_make[make] || [];
+  document.getElementById("models").innerHTML =
+    models.map((m) => `<option value="${escapeHtml(m)}">`).join("");
+}
+
+function formValues() {
+  const values = {};
+  for (const el of document.getElementById("form").elements) {
+    if (el.name) values[el.name] = el.value;
+  }
+  for (const key in SHOWN) values[key] = overrideValue(key, values[key]);
+  return values;
+}
+
+// What to save as an override: unchanged unless you edited the field, and no
+// override at all if you edited it back to the value it would have anyway.
+function overrideValue(key, shown) {
+  const saved = view.row[key] || "";
+  if (!touched.has(key)) return saved;
+  const typed = shown.trim();
+  const plain = generated[SHOWN[key]];
+  if (plain !== undefined && typed === plain.trim()) return "";
+  return typed;
+}
+
+// Fill the shown fields: an override as saved, else the current value.
+function showCurrent(values) {
+  for (const [key, col] of Object.entries(SHOWN)) {
+    if (touched.has(key)) continue;
+    document.getElementById(`f-${key}`).value = view.row[key] || values[col] || "";
+  }
+}
+
+// -- showing the record --------------------------------------------------------
+
+function showRecord() {
+  const row = view.row;
+  document.title = basename(row.RawPath);
+  document.getElementById("filename").textContent = row.RawPath;
+  document.getElementById("state").textContent = row.State;
+  const archiveLink = document.getElementById("archive-link");
+  archiveLink.hidden = !view.archive_url;
+  archiveLink.href = view.archive_url || "#";
+  document.getElementById("pdf").src = `/pdf/${encodeURIComponent(fileId)}`;
+
+  const banner = document.getElementById("banner");
+  banner.hidden = !view.claude_note;
+  document.getElementById("banner-text").textContent = "Claude: " + view.claude_note;
+  document.getElementById("banner-mark-error").hidden = !/suggests error/i.test(view.claude_note);
+  document.getElementById("banner-mark-out-of-scope").hidden =
+    !/suggests out-of-scope/i.test(view.claude_note);
+
+  // The State options depend on the record's state (see fieldDefinitions).
+  const stateDef = fieldDefinitions().find((d) => d.key === "State");
+  document.getElementById("f-State").outerHTML = selectHtml(stateDef, row.State);
+
+  touched = new Set();
+  showCurrent(row);
+
+  const locked = view.read_only && !correcting;
+  document.getElementById("readonly").hidden = !locked;
+  document.getElementById("readonly-state").textContent = row.State;
+  document.getElementById("correcting").hidden = !correcting;
+  document.getElementById("corrected").hidden = !view.returns_to || correcting;
+  document.getElementById("returns-to").textContent = view.returns_to;
+  for (const el of document.querySelectorAll("#form [name], .actions button, #banner button")) {
+    el.disabled = locked;
+  }
+  // A record on the Internet Archive can only be saved as a correction: its State
+  // is the server's to set, and it can't be confirmed or set aside.
+  if (correcting || view.returns_to) {
+    for (const el of document.querySelectorAll(".actions button, #banner button, #f-State")) {
+      el.disabled = el.dataset.action !== "save";
+    }
+  }
+  document.getElementById("frozen").hidden = view.derives;
+  showDuplicates();
+  showPublished();
+}
+
+// Records already on the Archive for the same camera, each a page-1 thumbnail
+// that opens the compare page: this record on the left, the published one right.
+function showPublished() {
+  const published = view.published || [];
+  document.getElementById("published-none").hidden = published.length > 0;
+  document.getElementById("published-list").innerHTML = published.map((p) => `
+    <a class="thumb" href="${compareUrl(fileId, p.FileID, filter)}"
+       title="Compare with ${escapeHtml(p.RawPath)}">
+      <img src="/thumb/${encodeURIComponent(p.FileID)}" alt="" loading="lazy"
+           onerror="this.replaceWith(Object.assign(document.createElement('div'),
+             {className: 'nothumb', textContent: 'no preview'}))">
+      <span class="caption">${escapeHtml(p.Title || basename(p.RawPath))}</span>
+      <span class="muted">${escapeHtml(p.DocType)} · ${escapeHtml(p.Pages)} pp · ${escapeHtml(p.State)}</span>
+    </a>`).join("");
+}
+
+function showDuplicates() {
+  const dups = view.duplicates || [];
+  document.getElementById("dups").hidden = dups.length === 0;
+  document.getElementById("dup-list").innerHTML = dups.map((d) => `
+    <li><a href="${compareUrl(fileId, d.FileID, filter)}">Compare</a>
+      ${escapeHtml(d.RawPath)}
+      <span class="level ${escapeHtml(d.level)}" title="${escapeHtml(d.reason)}">${escapeHtml(d.level)}</span>
+      <span class="muted">· ${escapeHtml(d.Pages)} pp · ${escapeHtml(d.State)}
+      ${d.Title ? "· " + escapeHtml(d.Title) : ""}</span></li>`).join("");
+}
+
+function showNav() {
+  const i = list.findIndex((r) => r.FileID === fileId);
+  document.getElementById("position").textContent = i >= 0 ? `${i + 1} of ${list.length}` : "not in list";
+  document.getElementById("remaining").textContent = String(list.length);
+  document.getElementById("prev").disabled = i <= 0;
+  document.getElementById("next").disabled = i < 0 || i >= list.length - 1;
+  document.getElementById("back").href = "/" + filterQuery(filter);
+}
+
+function showPreview(result) {
+  if (result.generated) generated = result.generated;
+  showCurrent(result.derived);
+  document.getElementById("preview").innerHTML = meta.derived.map((col) =>
+    `<dt>${escapeHtml(col)}</dt><dd data-col="${col}">${escapeHtml(result.derived[col]) || "—"}</dd>`
+  ).join("");
+  showMessages(result.warnings);
+}
+
+function showMessages(warnings, extra) {
+  const parts = (warnings || []).map((w) => `<div class="warning">${escapeHtml(w)}</div>`);
+  if (extra) parts.unshift(`<div class="${extra.kind}">${escapeHtml(extra.text)}</div>`);
+  document.getElementById("messages").innerHTML = parts.join("");
+}
+
+function schedulePreview() {
+  clearTimeout(previewTimer);
+  previewTimer = setTimeout(refreshPreview, 250);
+}
+
+async function refreshPreview() {
+  if (view.read_only && !correcting) {
+    showPreview({ derived: view.row, warnings: [] });
+    return;
+  }
+  try {
+    showPreview(await api(`/api/preview/${encodeURIComponent(fileId)}`, { fields: formValues() }));
+  } catch (e) {
+    showMessages([], { kind: "error", text: e.message });
+  }
+}
+
+// -- saving and moving on ------------------------------------------------------
+
+async function loadList() {
+  list = applyFilter(await api("/api/rows"), filter);
+}
+
+function go(id) {
+  location.href = `/edit/${encodeURIComponent(id)}${filterQuery(filter)}`;
+}
+
+function goTable() {
+  location.href = "/" + filterQuery(filter);
+}
+
+function step(offset) {
+  if (dirty && !confirm("Discard unsaved changes?")) return;
+  const i = list.findIndex((r) => r.FileID === fileId);
+  const target = list[i + offset];
+  if (i >= 0 && target) go(target.FileID);
+}
+
+async function save(action) {
+  if (view.read_only && !correcting) return;
+  if (correcting) action = action === "save" ? "correct" : action;
+  let result;
+  try {
+    result = await api(`/api/row/${encodeURIComponent(fileId)}`, { fields: formValues(), action });
+  } catch (e) {
+    showMessages([], { kind: "error", text: "Not saved: " + e.message });
+    return;
+  }
+  dirty = false;
+  if (action === "save" || action === "correct") {
+    correcting = false;
+    view = result;
+    showRecord();
+    await loadList();
+    showNav();
+    await refreshPreview();
+    showMessages(result.warnings, { kind: "saved", text: "Saved." });
+    return;
+  }
+  await moveOnFrom(list);
+}
+
+// Reopen only unlocks the form; the record changes when (if) you save.
+async function reopen() {
+  correcting = true;
+  showRecord();
+  await refreshPreview();
+  showMessages([]);
+}
+
+function cancelCorrection() {
+  correcting = false;
+  dirty = false;
+  for (const el of document.getElementById("form").elements) {
+    if (el.name) el.value = view.row[el.name] || "";
+  }
+  updateModelList();
+  showTypeFields();
+  showRecord();
+  refreshPreview();
+}
+
+// After confirm/error/…: the next record after this one in the list as it was,
+// that's still in the list now. With nothing left, back to the (now shorter) table.
+async function moveOnFrom(before) {
+  const i = before.findIndex((r) => r.FileID === fileId);
+  await loadList();
+  const still = new Set(list.map((r) => r.FileID));
+  still.delete(fileId);
+  const after = before.slice(i + 1).find((r) => still.has(r.FileID));
+  const next = after || list.find((r) => still.has(r.FileID));
+  if (next) go(next.FileID);
+  else goTable();
+}
+
+// -- wiring --------------------------------------------------------------------
+
+function bindControls() {
+  for (const button of document.querySelectorAll(".actions button")) {
+    button.addEventListener("click", () => save(button.dataset.action));
+  }
+  document.getElementById("banner-mark-error").addEventListener("click", () => save("error"));
+  document.getElementById("banner-mark-out-of-scope").addEventListener("click", () => save("out-of-scope"));
+  document.getElementById("reopen").addEventListener("click", reopen);
+  document.getElementById("cancel-correction").addEventListener("click", cancelCorrection);
+  document.getElementById("prev").addEventListener("click", () => step(-1));
+  document.getElementById("next").addEventListener("click", () => step(1));
+  document.addEventListener("keydown", (e) => {
+    const mod = e.ctrlKey || e.metaKey;
+    if (mod && e.key === "Enter") { e.preventDefault(); save("confirm"); }
+    else if (mod && e.key.toLowerCase() === "s") { e.preventDefault(); save("save"); }
+    else if (e.altKey && e.key === "ArrowDown") { e.preventDefault(); step(1); }
+    else if (e.altKey && e.key === "ArrowUp") { e.preventDefault(); step(-1); }
+  });
+}
+
+async function init() {
+  [meta, view] = await Promise.all([
+    api("/api/meta"), api(`/api/row/${encodeURIComponent(fileId)}`),
+  ]);
+  buildForm(view.row);
+  showRecord();
+  bindControls();
+  await loadList();
+  showNav();
+  await refreshPreview();
+  document.body.dataset.ready = "1";      // for tests: everything has loaded
+}
+
+init().catch((e) => showMessages([], { kind: "error", text: "Failed to load: " + e.message }));

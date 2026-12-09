@@ -1,0 +1,15 @@
+__pycache__
+.venv
+.DS_Store
+fingerprint-cache.json
+library-backups
+.~lock.*
+compression-comparison
+library.json.lock
+# find_duplicates.py results: absolute paths, regenerate per machine
+page-duplicates.json
+page-fingerprint-cache.json
+# per-machine settings for `process` (repo_path)
+config.json
+# the library app's page-1 thumbnails (library_app/thumbs.py)
+thumbnail-cache

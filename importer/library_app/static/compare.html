@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Compare</title>
+  <link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+  <header>
+    <a id="back" href="/">← Library</a>
+    <h1>Duplicate?</h1>
+    <div class="pager">
+      <button id="page-prev" title="Previous page (←)">◀</button>
+      <label>page <input id="page" type="number" min="1" value="1"></label>
+      <button id="page-next" title="Next page (→)">▶</button>
+      <label class="muted" title="Right-hand page = left page + this, for a scan with an extra cover">
+        right offset <input id="offset" type="number" value="0"></label>
+    </div>
+    <div class="nav">
+      <button id="distinct">Not duplicates</button>
+    </div>
+  </header>
+  <div id="confidence" class="relation"></div>
+  <div id="relation" class="relation muted" hidden></div>
+  <div id="messages"></div>
+  <div class="compare">
+    <div class="pane" data-side="a">
+      <iframe id="pdf-a" title="Left PDF"></iframe>
+      <div class="info">
+        <dl id="info-a"></dl>
+        <button id="keep-a" class="primary">Keep this one</button>
+        <a id="edit-a" href="#">edit</a>
+      </div>
+    </div>
+    <div class="pane" data-side="b">
+      <iframe id="pdf-b" title="Right PDF"></iframe>
+      <div class="info">
+        <dl id="info-b"></dl>
+        <button id="keep-b" class="primary">Keep this one</button>
+        <a id="edit-b" href="#">edit</a>
+      </div>
+    </div>
+  </div>
+  <script src="/static/common.js"></script>
+  <script src="/static/compare.js"></script>
+</body>
+</html>

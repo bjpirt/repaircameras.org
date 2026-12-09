@@ -1,0 +1,131 @@
+"""
+The order `process` runs its stages in, and the Context they share.
+
+Every stage picks its own rows by State (plus --only), so a run moves each row
+as far as it can: a file uploaded this run is checked for a thumbnail in the
+same run (normally not there yet — IA takes an hour or more), and one whose
+thumbnail appeared since last time is linked on the site.
+"""
+
+import argparse
+import datetime as dt
+import os
+from collections import Counter
+from dataclasses import dataclass, field
+
+import process_library as pl
+
+from . import archive, config, repo, upload
+from .progress import Progress
+
+# The columns --only searches, so one needle finds a row at any stage.
+ONLY_COLUMNS = ("RawPath", "PublishedPath", "ArchiveId", "OutputPath")
+PIPELINE_STATES = ("ready",) + pl.ON_ARCHIVE_STATES
+
+
+@dataclass
+class Context:
+    args: argparse.Namespace
+    rows: list
+    repo_root: str
+    progress: Progress
+    today: str = field(default_factory=lambda: dt.date.today().isoformat())
+
+    @property
+    def dry_run(self) -> bool:
+        return bool(getattr(self.args, "dry_run", False))
+
+    def select(self, *states) -> list:
+        """Rows in any of `states` that match --only."""
+        needle = (getattr(self.args, "only", None) or "").lower()
+        return [r for r in self.rows if r.get("State") in states
+                and (not needle or needle in " ".join(r.get(c) or "" for c in ONLY_COLUMNS).lower())]
+
+    def save(self):
+        """Record progress now — every stage saves per row, so a crash or a Stop
+        loses at most the row in hand."""
+        if not self.dry_run:
+            pl.save_library(self.rows)
+
+
+def section(title: str):
+    print(f"\n== {title} ==")
+
+
+def run(args) -> int:
+    progress = Progress(enabled=getattr(args, "status_lines", False))
+    try:
+        repo_root = config.repo_root(args.repo)
+    except config.ConfigError as exc:
+        print(f"process: {exc}")
+        return 1
+    if not repo_root:
+        print("process: where is the repaircameras.org checkout? Set repo_path in "
+              f"{config.CONFIG_PATH} or pass --repo.")
+        return 1
+    if not os.path.isdir(os.path.join(repo_root, pl.REPO_FILES_SUBDIR)):
+        print(f"process: {repo_root} doesn't look like the repaircameras.org checkout "
+              f"(no {pl.REPO_FILES_SUBDIR}/)")
+        return 1
+
+    uses_ia = not args.skip_upload
+    if uses_ia and not args.dry_run:
+        ok, why = pl.ia_credentials_ok()
+        if not ok:
+            print(f"process: {why}")
+            print("         (or pass --skip-upload to stop after copy+tag)")
+            return 1
+
+    if not args.dry_run and os.path.exists(pl.LIBRARY_PATH):
+        print(f"process: library backed up to {pl.backup_library('process')}")
+
+    if args.no_scan:
+        pass
+    elif args.dry_run:
+        print("process: --dry-run — not scanning raw-files/")
+    else:
+        progress.stage("scan", "Scanning raw-files/")
+        section("scan")
+        pl.cmd_scan(argparse.Namespace(force_refresh=False, no_prune=False,
+                                       no_fingerprint=args.no_fingerprint,
+                                       settle_duplicates=False, dry_run=False,
+                                       prefer=None))
+
+    ctx = Context(args, pl.load_library(), repo_root, progress)
+    progress.stage("reconcile", "Checking staged files")
+    reconcile(ctx)
+
+    if uses_ia:
+        if args.adopt:
+            section("adopt — ready rows already on the Internet Archive")
+            archive.adopt(ctx)
+        section("correct — corrected rows → Internet Archive")
+        archive.correct(ctx)
+    section("upload — ready → uploaded")
+    upload.run(ctx)
+    if uses_ia:
+        section("check — uploaded → archived")
+        archive.check(ctx)
+        section("link — archived → processed")
+        repo.link(ctx)
+
+    progress.stage("done", "Finished")
+    counts = Counter(r.get("State") for r in ctx.rows)
+    print("\nprocess: now " + " · ".join(f"{counts[s]} {s}" for s in PIPELINE_STATES))
+    if args.dry_run:
+        print("         DRY RUN — nothing written, uploaded or sent.")
+    return 0
+
+
+def reconcile(ctx: Context):
+    """Runs over EVERY frozen row, not just the ones about to be worked on: rows
+    already uploaded aren't in any later work list, so a stale path on one of
+    them would otherwise never be corrected."""
+    changed, moved, failed = pl.reconcile_output_paths(ctx.rows, dry_run=ctx.dry_run)
+    if changed or moved or failed:
+        verb = "would correct" if ctx.dry_run else "corrected"
+        print(f"process: {verb} {changed} stale OutputPath(s), "
+              f"{'would move' if ctx.dry_run else 'moved'} {moved} staged file(s)"
+              + (f", {failed} move(s) failed" if failed else ""))
+    if changed:
+        ctx.save()

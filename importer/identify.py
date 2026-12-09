@@ -1,0 +1,559 @@
+"""
+identify.py — Claude identifies `new` rows: the `process_library.py identify` command.
+
+Three operations, all driven by the `/identify` Claude Code skill
+(.claude/skills/identify/SKILL.md):
+
+  identify --list N        the next N `new` rows, as JSON for the agents to work on
+                           (takes one library backup first: a batch of writes follows)
+  identify --brief         the agents' instructions, generated from the pipeline's own
+                           vocabularies so they can never drift from the code
+  identify ID --set C=V …  write Claude's answer for one row: overwrite the key
+                           columns, set State = guessed, re-derive Title etc., save
+  identify --answers FILE  the same for many rows in one save (a JSON list of
+                           {"FileID", "set": {col: value}, "note"})
+
+`--quick` (driven by `/quick-identify`) is the filename-only variant: `--list`
+gives just names (no pdfinfo) and skips rows already answered that way, `--brief`
+says to judge from the name alone, and an answer touches only `new` rows and
+leaves them `new` — marked `claude: from filename …` in Notes so the full
+`/identify` and the reviewer know the values are unread guesses.
+
+Each agent saves row by row through `--set`, so partial work survives and several
+agents can write at once (library_store merges concurrent saves).
+
+The rules for writing an answer (apply_answer):
+  * only the key columns (GUESSED_KEY_COLUMNS) and the overrides (TitleOverride,
+    AuthorOverride, DescriptionOverride) can be set;
+  * a non-blank value overwrites; a blank one never clears a cell;
+  * only rows still `new` or `guessed` are touched — never one you've reviewed;
+  * values outside the controlled vocabularies are written but warned about,
+    matching how the old spreadsheet dropdowns behaved;
+  * Claude's note replaces any earlier `claude: …` segment in Notes, keeping the
+    others (dup:, content-dup of, your own).
+"""
+
+import json
+import os
+import random
+import subprocess
+
+import duplicates
+import process_library as pl
+
+IDENTIFIABLE_STATES = ("new", "guessed")
+# A filename-only answer never touches a row Claude has read (guessed), and
+# leaves the row `new` so /identify still reads the PDF.
+QUICK_STATES = ("new",)
+QUICK_NOTE = "from filename"
+# What an answer may write: the key columns, plus the overrides — the author when
+# the document names one (derivation can't know it; see build_author), and a
+# title/description when the generated wording would misdescribe the document.
+SETTABLE = pl.GUESSED_KEY_COLUMNS + list(pl.OVERRIDES.values())
+NOTE_PREFIX = "claude: "
+NOTE_SEPARATOR = " | "
+
+# What each DocType means, for the brief. Every DOC_TYPES slug must have one
+# (a test enforces it), so adding a DocType forces a decision about how Claude
+# should recognise it.
+DOC_TYPE_HINTS = {
+    "service-notes": "a repairer's own notes on one camera or lens: hand-drawn or typed sheets "
+                     "of tips, access, adjustments and fixes (e.g. Rick Oleson's, signed "
+                     "'R. Oleson'), not a full manual. Set AuthorOverride to the repairer",
+    "service-bulletin": "a short manufacturer bulletin: a change, a fix, a design update",
+    "service-manual": "the manufacturer's service/repair procedures",
+    "repair-guide": "a walkthrough: disassembly, assembly, CLA, teardown",
+    "repair-manual": "a repair manual, often third-party, or service + parts combined",
+    "parts-list": "a parts catalogue or list with part numbers",
+    "adjustment-guide": "adjustment/calibration values and procedures only",
+    "installation-guide": "instructions for fitting something: a focusing screen, a seal kit",
+    "guide": "a general guide or tutorial that isn't a repair procedure",
+    "article": "an article — in a journal or magazine (set Series) or standalone",
+    "wiring-diagram": "wiring diagrams",
+    "exploded-diagram": "exploded drawings without a parts catalogue",
+    "lesson": "a part of the National Camera repair course: a lesson's text, study "
+              "procedures, assignment, vocabulary or supplement (filenames start "
+              "'repair-course-Lesson'), or one of its unnumbered course booklets",
+    "issue": "a whole issue of a journal or magazine (set Series and IssueDate)",
+}
+# What each Series means, for the brief (a test enforces one per SERIES entry).
+SERIES_HINTS = {
+    "spt-journal": "the SPT Journal (Society of Photo-Technologists): its issues and articles",
+    "spt-service-notes": "SPT Service Notes — whole issues of SPT's other periodical",
+    "camera-craftsman": "Camera Craftsman magazine: its issues and articles",
+    "national-camera": "National Camera (NatCam): the repair course's lessons, and its guides "
+                       "and articles",
+}
+
+
+class IdentifyError(Exception):
+    """A request that can't be applied; the message says why."""
+
+
+# --------------------------------------------------------------------------- #
+# Writing an answer
+# --------------------------------------------------------------------------- #
+
+def parse_assignments(items) -> dict:
+    """["Model=67II", "Notes=x=y"] -> {"Model": "67II", ...}; only the first '='
+    splits, so values may contain '='."""
+    values = {}
+    for item in items or []:
+        col, sep, value = item.partition("=")
+        if not sep:
+            raise IdentifyError(f"expected COLUMN=VALUE, got {item!r}")
+        values[col.strip()] = value.strip()
+    unknown = [c for c in values if c not in SETTABLE]
+    if unknown:
+        raise IdentifyError(f"can't set {', '.join(unknown)} "
+                            f"(settable: {', '.join(SETTABLE)})")
+    return values
+
+
+def vocabulary_warnings(values: dict) -> list:
+    """Human-readable warnings for values outside the controlled vocabularies."""
+    allowed = {
+        "ProductType": pl.PRODUCT_TYPES,
+        "DocType": [slug for slug, *_ in pl.DOC_TYPES],
+        "Series": pl.SERIES,
+        "Source": pl.SOURCES,
+    }
+    warnings = []
+    for col, options in allowed.items():
+        v = values.get(col, "")
+        if v and v not in options:
+            warnings.append(f"{col} {v!r} is not one of: {', '.join(options)}")
+    make = values.get("Manufacturer", "")
+    tax = pl._taxonomy()
+    if make and tax.ok and make not in tax.models_by_make:
+        warnings.append(f"Manufacturer {make!r} is not in taxonomy.json (new make?)")
+    issue = values.get("IssueDate", "")
+    if issue and not pl.parse_issue_date(issue)[0]:
+        warnings.append(f"IssueDate {issue!r} isn't a date (expected e.g. 1975-0910)")
+    return warnings
+
+
+def with_note(notes: str, text: str) -> str:
+    """Notes with Claude's segment replaced by `text` (or removed if blank)."""
+    segments = [s for s in (notes or "").split(NOTE_SEPARATOR)
+                if s.strip() and not s.strip().startswith(NOTE_PREFIX.strip())]
+    if text.strip():
+        segments.append(NOTE_PREFIX + text.strip())
+    return NOTE_SEPARATOR.join(segments)
+
+
+def quick_note(note: str = None) -> str:
+    """Claude's note for a filename-only answer: always carries the marker."""
+    return QUICK_NOTE + (f": {note.strip()}" if note and note.strip() else "")
+
+
+def is_quick_answered(row: dict) -> bool:
+    return any(s.strip().startswith(NOTE_PREFIX + QUICK_NOTE)
+               for s in (row.get("Notes") or "").split(NOTE_SEPARATOR))
+
+
+def apply_answer(row: dict, values: dict, note: str = None, quick: bool = False) -> dict:
+    """Write Claude's answer into `row` in place. Returns {column: (before, after)}
+    for everything that changed, derived columns included. `quick` (a filename-only
+    answer) works on `new` rows only and leaves them `new`."""
+    state = row.get("State", "")
+    allowed = QUICK_STATES if quick else IDENTIFIABLE_STATES
+    if state not in allowed:
+        raise IdentifyError(f"{row['FileID']} is {state!r}; identify{' --quick' if quick else ''} "
+                            f"only touches {' / '.join(allowed)} rows")
+    if quick:
+        note = quick_note(note)
+    elif note is None and is_quick_answered(row):
+        note = ""                    # read now: the filename-guess marker no longer applies
+    before = dict(row)
+    for col, value in values.items():
+        if not value:
+            continue                              # a blank never clears a cell
+        if col == "IssueDate":
+            value = pl.issue_slug(value) or value
+        row[col] = value
+    if note is not None:
+        row["Notes"] = with_note(row.get("Notes", ""), note)
+    if not quick:
+        row["State"] = "guessed"
+    pl.derive_row(row)
+    return {c: (before.get(c, ""), row[c]) for c in row if before.get(c, "") != row[c]}
+
+
+def set_answer(file_id: str, values: dict, note: str = None, quick: bool = False) -> dict:
+    """Load the library, apply the answer to one row, save. Returns the changes."""
+    rows = pl.load_library()
+    row = next((r for r in rows if r["FileID"] == file_id), None)
+    if row is None:
+        raise IdentifyError(f"no row with FileID {file_id}")
+    changes = apply_answer(row, values, note, quick)
+    duplicates.refresh(rows)              # a new make/model can match an existing row
+    pl.save_library(rows)
+    return changes
+
+
+def read_answers(path: str) -> list:
+    """An answers file: a JSON list of {"FileID", "set": {col: value}, "note"}.
+    Validated whole before anything is written."""
+    try:
+        with open(path, encoding="utf-8") as f:
+            data = json.load(f)
+    except (OSError, ValueError) as e:
+        raise IdentifyError(f"can't read answers from {path}: {e}")
+    if not isinstance(data, list):
+        raise IdentifyError(f"{path}: expected a JSON list of answers")
+    answers = []
+    for i, item in enumerate(data):
+        if not isinstance(item, dict) or not item.get("FileID") \
+                or not isinstance(item.get("set", {}), dict):
+            raise IdentifyError(f"{path}: answer {i} needs a FileID and a \"set\" object")
+        # JSON null means "no value", like an omitted key — never the text "None".
+        values = parse_assignments(f"{k}={'' if v is None else v}"
+                                   for k, v in item.get("set", {}).items())
+        answers.append((item["FileID"], values, item.get("note")))
+    return answers
+
+
+def set_answers(answers: list, quick: bool = False) -> tuple:
+    """Apply many answers with one load and one save. A row that can't take its
+    answer (gone, or no longer in an identifiable state) is skipped, not fatal:
+    returns (saved FileIDs, {FileID: reason})."""
+    rows = pl.load_library()
+    by_id = {r["FileID"]: r for r in rows}
+    saved, skipped = [], {}
+    for file_id, values, note in answers:
+        row = by_id.get(file_id)
+        if row is None:
+            skipped[file_id] = "no row with this FileID"
+            continue
+        try:
+            apply_answer(row, values, note, quick)
+        except IdentifyError as e:
+            skipped[file_id] = str(e)
+            continue
+        saved.append(file_id)
+    if saved:
+        duplicates.refresh(rows)
+        pl.save_library(rows)
+    return saved, skipped
+
+
+# --------------------------------------------------------------------------- #
+# Listing work
+# --------------------------------------------------------------------------- #
+
+def pdf_info(path: str) -> dict:
+    """Title/Subject from the PDF's own Info dictionary, when it has them."""
+    try:
+        out = subprocess.run(["pdfinfo", path], capture_output=True, text=True,
+                             timeout=30, errors="replace").stdout
+    except (OSError, subprocess.SubprocessError):
+        return {}
+    info = {}
+    for line in out.splitlines():
+        key, _, value = line.partition(":")
+        if key in ("Title", "Subject") and value.strip():
+            info[key] = value.strip()
+    return info
+
+
+def rows_to_identify(rows, limit: int, only: str = None, product_type: str = None,
+                     quick: bool = False, exclude: str = None,
+                     no_duplicates: bool = False) -> list:
+    """The next `limit` new rows, in RawPath order so batches are predictable.
+
+    `product_type` matches the row's *current* ProductType, which on a new row is
+    only the filename guess — so it narrows the batch, it doesn't vouch for it.
+    `quick` leaves out rows already answered from their filename, so a
+    /quick-identify run resumes where it stopped. `exclude` leaves out rows whose
+    filename contains it (case ignored), e.g. a repairer's notes to do separately.
+    `no_duplicates` leaves out rows with a suspected duplicate (DuplicateOf), which
+    may well be set aside rather than needing reading.
+    """
+    todo = [r for r in rows if r.get("State") == "new"
+            and not (quick and is_quick_answered(r))
+            and not (no_duplicates and r.get("DuplicateOf"))
+            and not (exclude and exclude.lower()
+                     in os.path.basename(r.get("RawPath", "")).lower())
+            and (not only or only.lower() in r.get("RawPath", "").lower())
+            and (not product_type or r.get("ProductType", "") == product_type)]
+    return sorted(todo, key=lambda r: r["RawPath"])[:limit]
+
+
+def work_item(row: dict) -> dict:
+    path = os.path.join(pl.INCOMING, row["RawPath"])
+    return {
+        "FileID": row["FileID"],
+        "RawPath": row["RawPath"],
+        "path": path,
+        "Pages": row.get("Pages", ""),
+        "current": {c: row.get(c, "") for c in SETTABLE},
+        "pdf_info": pdf_info(path),
+    }
+
+
+def quick_work_item(row: dict) -> dict:
+    """Just the name and the current guesses: all a filename-only answer uses,
+    kept small because a run lists thousands."""
+    return {
+        "FileID": row["FileID"],
+        "RawPath": row["RawPath"],
+        "current": {c: row[c] for c in SETTABLE if row.get(c)},
+    }
+
+
+# --------------------------------------------------------------------------- #
+# The brief
+# --------------------------------------------------------------------------- #
+
+def example_rows(rows, n: int = 25, seed: int = 7) -> list:
+    """Reviewed rows to show as examples — at most 3 per DocType, so the
+    examples cover the vocabulary rather than repeating service manuals."""
+    reviewed = [r for r in rows if r.get("State") in ("ready",) + pl.ON_ARCHIVE_STATES
+                and r.get("Manufacturer")]
+    random.Random(seed).shuffle(reviewed)
+    picked, per_type = [], {}
+    for r in reviewed:
+        dt = r.get("DocType", "")
+        if per_type.get(dt, 0) >= 3:
+            continue
+        per_type[dt] = per_type.get(dt, 0) + 1
+        picked.append(r)
+        if len(picked) >= n:
+            break
+    return picked
+
+
+QUICK_INTRO = """# Identifying camera-repair PDFs from their filenames
+
+For each row you're given, work out what the document is **from its path alone**
+— the filename and the folders above it — and write your answers into the
+library. Don't open the PDFs: these are first guesses that leave the row `new`,
+so `/identify` still reads every document later and a human reviews it after
+that. The current values are the pipeline's own filename guesses: keep what's
+right, fix what's wrong, fill what's blank.
+"""
+
+QUICK_READING = """## Reading a path
+- A folder is often the make (`Nikon/…`), sometimes a collection or uploader
+  (`s3-upload/learncamerarepair.com/…`): use it only when it is clearly a make.
+- Filenames are written every which way: `Nikon Afs VR70 300F45G`,
+  `EF200MMF18 600MMF4`, `nikonos+II++`. Expand them into house style (below)
+  when you're confident what they mean; leave the field out when you aren't.
+- Descriptive words name the DocType: `service manual`, `repair manual`, `parts
+  list`, `exploded`, `wiring`; `repair article (Camera Craftsman)` → `article` with
+  Series `camera-craftsman`.
+  No such word: leave DocType out rather than guess.
+- Copy suffixes (`(2)`, `copy`) and scan numbers mean nothing.
+- Only set what the name supports. An empty answer (no `set`) is fine and still
+  marks the row as looked at.
+"""
+
+QUICK_OUT_OF_SCOPE = """## Out of scope
+Only repair documents are published. When the name says it's something else —
+`instructions`, `owner's manual`, `user manual`, `brochure`, `price list` —
+still fill what you can, and start the note with `suggests out-of-scope: owner's
+manual` (or `brochure`, …).
+"""
+
+QUICK_WRITING = """## Writing your answers
+Write a JSON file of answers, then apply it — every 50 rows or so, so your
+progress is saved as you go:
+```
+[
+ {{"FileID": "1a2b3c4d5e6f",
+   "set": {{"ProductType": "lenses", "DocType": "repair-manual", "Manufacturer": "Nikon",
+           "Model": "AF-S VR 70-300mm f/4.5-5.6G"}},
+   "note": "lens-headline"}},
+ {{"FileID": "…", "set": {{}}}}
+]
+```
+```
+uv run python process_library.py identify --quick --answers <file.json>
+```
+- Columns you may set: {settable}. Omit any you have no value for (a blank never
+  clears anything).
+- `note` is optional: one short line for the reviewer — flags (`lens-headline`,
+  `new-make`, `suggests out-of-scope: …`) and anything you're unsure of. The
+  command marks every answer `from filename` by itself.
+- It prints a warning for values outside the vocabularies (fine if you're sure;
+  fix typos) and skips rows that are no longer `new` — just carry on.
+"""
+
+
+def build_brief(rows, quick: bool = False) -> str:
+    doc_types = "\n".join(
+        f"  - `{slug}` ({display}): {DOC_TYPE_HINTS.get(slug, '')}"
+        for slug, display, *_ in pl.DOC_TYPES)
+    series = "\n".join(f"  - `{slug}` ({pl.SERIES_DISPLAY[slug]}): {SERIES_HINTS.get(slug, '')}"
+                       for slug in pl.SERIES)
+    examples = "\n".join(
+        f"  - `{os.path.basename(r['RawPath'])}` → "
+        + json.dumps({c: r[c] for c in SETTABLE if r.get(c)}, ensure_ascii=False)
+        for r in example_rows(rows))
+    intro = QUICK_INTRO if quick else """# Identifying camera-repair PDFs
+
+For each row you're given, work out what the document is and write your answer
+into the library with one command. The current values are filename guesses: often
+wrong or blank, so trust the document, not them.
+"""
+    reading = QUICK_READING if quick else """## Reading a document
+- `pdftotext -f 1 -l 3 -layout "<path>" -` (most files are scans with no text layer).
+- Render page 1 and look at it:
+  `pdftoppm -f 1 -l 1 -singlefile -png -scale-to 800 "<path>" <scratch>/<FileID>-p1`
+- When page 1 isn't enough (blank cover, contents page), render up to 4 more pages.
+"""
+    out_of_scope = QUICK_OUT_OF_SCOPE if quick else """## Out of scope
+Only repair documents are published. An owner's/instruction manual, a sales
+brochure or a price list: still answer as best you can, and start the note with
+`suggests out-of-scope: owner's manual` (or `brochure`, `price list`, …). A file
+you can't open or read: start it with `suggests error: unreadable`. The reviewer
+marks either.
+"""
+    writing = (QUICK_WRITING.format(settable=", ".join(SETTABLE)) if quick else """## Writing your answer — immediately after each document
+```
+uv run python process_library.py identify <FileID> \\
+    --set ProductType=film-cameras DocType=service-manual Source=official \\
+          Manufacturer=Pentax Model=67II \\
+    --note "low confidence: Source"
+```
+- Quote values with spaces: `Model="EOS 1N RS"`. Omit a field you have no value for
+  (a blank never clears anything).
+- `--note` is one short line for the human reviewer: flags (`lens-headline`,
+  `new-make`, `multiple-documents`, `suggests out-of-scope: …`, `suggests error: …`) and any field you're
+  unsure of. Omit it when there's nothing to say.
+- A warning about vocabulary is fine to accept if you're sure; fix typos.
+""")
+    return f"""{intro}
+{reading}
+## Fields
+- **ProductType**: one of {', '.join(f'`{p}`' for p in pl.PRODUCT_TYPES)} —
+  the kind of equipment the document is about. A journal *article* (DocType `article`
+  with a Series) takes the type of what it's about, like any other document; leave it
+  unset only for a whole issue. `digital-cameras` only for a digital body,
+  `cine-cameras` for movie cameras (a cine *projector* is `projectors`). `shutters`
+  is a leaf shutter as a unit (Compur, Prontor, Copal, Seikosha) — Manufacturer is
+  the shutter's maker; a camera manual that covers its shutter stays a camera.
+  `camera-accessories`: motor drives, winders, finders, backs, bellows, grips.
+  `darkroom`: enlargers, processors, timers. `tools`: collimators, testers.
+- **DocType**: what the document *is*, whoever published it:
+{doc_types}
+- **Series**: only for a document that belongs to one of these publications or
+  courses — leave it out otherwise:
+{series}
+- **Source**: {' or '.join(f'`{s}`' for s in pl.SOURCES)} (made by the camera's
+  manufacturer or its service organisation, or not); leave unset if you can't tell.
+- **Manufacturer**: the make, spelled as in `taxonomy.json` (`pairs`, and `aliases`
+  e.g. Fujica→Fuji, Nikkormat→Nikon). A make not in it is fine; mention it in the note.
+- **Model**: house style, as printed: `OM-1`, `EOS 1N RS`, `KR-10M`, `67II`.
+  - Several bodies: the headline body as Model plus all of them in CamerasCovered,
+    or Model `Various` + CamerasCovered when there's no headline body.
+  - Anything that isn't a camera body or lens (motor drive, finder, flash, meter,
+    shutter, projector…): Model = its OWN designation as printed (`MD-3`, `DP-3`,
+    `SB-600`, `Compur 1`), never the body it fits; the bodies it fits go in
+    CamerasCovered. Note `standalone-accessory` when it fits no particular body.
+  - Lens: ProductType `lenses`, Model = the lens designation as printed, e.g.
+    `EF 135mm f/2.8 SF`, `AF-S 28-70mm f/2.8D IF`. Note `lens-headline`.
+- **IssueDate**: only for a whole issue (DocType `issue`): `YYYY-MM`, or
+  `YYYY-MMMM` for a two-month issue (November–December 1957 = `1957-1112`).
+- **Lesson / LessonPart / LessonTitle**: only for DocType `lesson` (Series
+  `national-camera`).
+  `Lesson` is the number (`13`, or `16-17` for a double lesson; blank for an
+  unnumbered course booklet). `LessonPart` is which part of the lesson the file is
+  (`Text`, `Study Procedures`, `Assignment`, `Vocabulary`, `Supplement`, or what
+  it says, e.g. `Instamatic 100 Supplement`). `LessonTitle` is the lesson's subject
+  as printed (`35mm Disassembly Technique`) — often only on the lesson's text, so
+  write it when the page names it. Leave ProductType unset; set Manufacturer/Model
+  only when the part is about one camera.
+- **CamerasCovered**: `(Make, Model), (Make, Model)` when it covers several bodies.
+- **AuthorOverride**: only when the document names who wrote it and that isn't the
+  camera's manufacturer or a journal — a guide or article by a person or a third
+  party (`Mel Parker Jones`, `Daniel R. Mitchell`, `Rangefinderforum`). Write the
+  name as printed. Otherwise omit it: the author is generated from the make or the
+  publication.
+- **TitleOverride / DescriptionOverride**: rarely. The title and description are
+  generated from the fields above (`Nikon F3 Repair Manual`, `Repair Manual for the
+  Nikon F3`), which keeps the library consistent — so fix a field rather than
+  override. Set one only when the generated text would misdescribe the document
+  even with every field right: it's in another language (`Nikon F3 Repair Manual
+  (Russian)`), it's an update or supplement to another manual, or it covers
+  something the fields can't express. Write the full title/description, in the
+  same style as the generated one, and say why in the note.
+
+{out_of_scope}
+{writing}
+## Reviewed examples (filename → values)
+{examples}
+"""
+
+
+# --------------------------------------------------------------------------- #
+# Command
+# --------------------------------------------------------------------------- #
+
+def add_arguments(parser):
+    parser.add_argument("file_id", nargs="?", help="row to write an answer for (with --set)")
+    parser.add_argument("--set", nargs="+", metavar="COLUMN=VALUE", dest="assignments",
+                        help=f"values for: {', '.join(SETTABLE)}")
+    parser.add_argument("--note", help="one line for the reviewer; replaces Claude's "
+                                       "earlier note in Notes")
+    parser.add_argument("--list", type=int, metavar="N",
+                        help="print the next N new rows as JSON (takes a backup)")
+    parser.add_argument("--only", help="with --list: only rows whose RawPath contains this")
+    parser.add_argument("--exclude", metavar="S",
+                        help="with --list: leave out rows whose filename contains this "
+                             "(case ignored)")
+    parser.add_argument("--no-duplicates", action="store_true",
+                        help="with --list: leave out rows with a suspected duplicate "
+                             "(DuplicateOf)")
+    parser.add_argument("--product-type", choices=pl.PRODUCT_TYPES,
+                        help="with --list: only rows whose (guessed) ProductType is this")
+    parser.add_argument("--brief", action="store_true",
+                        help="print the instructions for the identifying agents")
+    parser.add_argument("--answers", metavar="FILE",
+                        help='write many answers in one save: a JSON list of '
+                             '{"FileID", "set": {column: value}, "note"}')
+    parser.add_argument("--quick", action="store_true",
+                        help="filename only (/quick-identify): --list gives names and skips "
+                             "rows already answered so, --brief says not to open the PDFs, "
+                             "and --set/--answers touch new rows only and leave them new")
+
+
+def run(args) -> int:
+    try:
+        if args.brief:
+            print(build_brief(pl.load_library(), quick=args.quick))
+            return 0
+        if args.list is not None:
+            rows = pl.load_library()
+            todo = rows_to_identify(rows, args.list, args.only, args.product_type, args.quick,
+                                    args.exclude, args.no_duplicates)
+            if todo:
+                pl.backup_library("pre-quick-identify" if args.quick else "pre-identify")
+            item = quick_work_item if args.quick else work_item
+            print(json.dumps([item(r) for r in todo], indent=1, ensure_ascii=False))
+            return 0
+        if args.answers:
+            answers = read_answers(args.answers)
+            for file_id, values, _ in answers:
+                for warning in vocabulary_warnings(values):
+                    print(f"identify: warning: {file_id}: {warning}")
+            saved, skipped = set_answers(answers, quick=args.quick)
+            for file_id, reason in skipped.items():
+                print(f"identify: skipped {file_id}: {reason}")
+            print(f"identify: {len(saved)} saved, {len(skipped)} skipped")
+            return 0
+        if args.file_id and (args.assignments or args.note is not None):
+            values = parse_assignments(args.assignments)
+            for warning in vocabulary_warnings(values):
+                print(f"identify: warning: {warning}")
+            changes = set_answer(args.file_id, values, args.note, quick=args.quick)
+            print(f"identify: {args.file_id} saved")
+            for col, (old, new) in changes.items():
+                print(f"  {col}: {old!r} -> {new!r}")
+            return 0
+    except IdentifyError as e:
+        print(f"identify: {e}")
+        return 1
+    print("identify: give --list N, --brief, --answers FILE, or FILEID --set COLUMN=VALUE …")
+    return 1

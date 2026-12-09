@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Library</title>
+  <link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+  <header>
+    <h1>Library</h1>
+    <input id="search" type="search" placeholder="Search everything…" autofocus>
+    <span id="count" class="muted"></span>
+    <button id="process-start" class="primary process-button"
+      title="Scan for new files, upload ready ones, check uploads for thumbnails, link archived ones on the site">Process files</button>
+  </header>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr class="labels" id="labels"></tr>
+        <tr class="filters" id="filters"></tr>
+      </thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </div>
+  <section id="process" class="process" hidden>
+    <div class="process-head">
+      <strong>Process files</strong>
+      <span id="process-status" class="process-status"></span>
+      <span id="process-result" class="muted"></span>
+      <button id="process-stop" class="danger">Stop</button>
+      <button id="process-close" title="Hide the log (a run keeps going)">Close</button>
+    </div>
+    <pre id="process-log" class="process-log"></pre>
+  </section>
+  <script src="/static/common.js"></script>
+  <script src="/static/table.js"></script>
+  <script src="/static/process.js"></script>
+</body>
+</html>

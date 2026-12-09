@@ -1,0 +1,1755 @@
+{
+ "_comment": "Camera make/model taxonomy extracted from repaircameras.org site/cameras/*/*.md frontmatter. Regenerate with: python3 process_library.py rebuild-taxonomy --site <path>",
+ "aliases": {
+  "voigtlander": "Voigtländer",
+  "voigtländer": "Voigtländer",
+  "fujica": "Fuji",
+  "fujifilm": "Fuji",
+  "fuji": "Fuji",
+  "koni omega": "Koni Omega",
+  "koniomega": "Koni Omega",
+  "zeiss ikon": "Zeiss Ikon",
+  "zeissikon": "Zeiss Ikon",
+  "nikkormat": "Nikon",
+  "nikkorex": "Nikon",
+  "nikonos": "Nikon"
+ },
+ "pairs": [
+  [
+   "Olympus",
+   "Mju-ii"
+  ],
+  [
+   "Olympus",
+   "OM-10"
+  ],
+  [
+   "Olympus",
+   "OM-20"
+  ],
+  [
+   "Olympus",
+   "OM707"
+  ],
+  [
+   "Olympus",
+   "OM-PC"
+  ],
+  [
+   "Olympus",
+   "OM-4Ti"
+  ],
+  [
+   "Olympus",
+   "OM-2"
+  ],
+  [
+   "Olympus",
+   "Pen FT"
+  ],
+  [
+   "Olympus",
+   "35 DC"
+  ],
+  [
+   "Olympus",
+   "IS-3"
+  ],
+  [
+   "Olympus",
+   "35ED"
+  ],
+  [
+   "Olympus",
+   "XA"
+  ],
+  [
+   "Olympus",
+   "OM-2n"
+  ],
+  [
+   "Olympus",
+   "OM2000"
+  ],
+  [
+   "Olympus",
+   "OM-1"
+  ],
+  [
+   "Olympus",
+   "OM-2 Spot Program"
+  ],
+  [
+   "Olympus",
+   "OM-4"
+  ],
+  [
+   "Fuji",
+   "GW690"
+  ],
+  [
+   "Fuji",
+   "GW690-III"
+  ],
+  [
+   "Fuji",
+   "Gw690ii"
+  ],
+  [
+   "Fuji",
+   "Fujica AZ-1"
+  ],
+  [
+   "Fuji",
+   "Fujica ST801"
+  ],
+  [
+   "Fuji",
+   "Fujica AX-3"
+  ],
+  [
+   "Fuji",
+   "Fujica STX-1"
+  ],
+  [
+   "Fuji",
+   "Fujica ST-705"
+  ],
+  [
+   "Fuji",
+   "Fujica ST701"
+  ],
+  [
+   "Fuji",
+   "Fujica DL-100"
+  ],
+  [
+   "Fuji",
+   "GX680"
+  ],
+  [
+   "Fuji",
+   "Fujica AX-1"
+  ],
+  [
+   "Fuji",
+   "Fujica G690"
+  ],
+  [
+   "Fuji",
+   "Fujica AX-5"
+  ],
+  [
+   "Fuji",
+   "Fujica ST605"
+  ],
+  [
+   "Fuji",
+   "Fujica GS645"
+  ],
+  [
+   "Voigtländer",
+   "Vito C"
+  ],
+  [
+   "Voigtlander",
+   "Bessamatic"
+  ],
+  [
+   "KMZ",
+   "Horizon"
+  ],
+  [
+   "Koni Omega",
+   "Rapid"
+  ],
+  [
+   "Nikon",
+   "F55"
+  ],
+  [
+   "Nikon",
+   "Nikkormat FT"
+  ],
+  [
+   "Nikon",
+   "Nikkormat EL"
+  ],
+  [
+   "Nikon",
+   "F"
+  ],
+  [
+   "Nikon",
+   "FM2 / FM2n"
+  ],
+  [
+   "Nikon",
+   "Nikonos-II"
+  ],
+  [
+   "Nikon",
+   "F65"
+  ],
+  [
+   "Nikon",
+   "Nikkorex F"
+  ],
+  [
+   "Nikon",
+   "N4004"
+  ],
+  [
+   "Nikon",
+   "Nikonos IV-A"
+  ],
+  [
+   "Nikon",
+   "F50"
+  ],
+  [
+   "Nikon",
+   "FE10"
+  ],
+  [
+   "Nikon",
+   "Nikonos-III"
+  ],
+  [
+   "Nikon",
+   "F70"
+  ],
+  [
+   "Nikon",
+   "F60"
+  ],
+  [
+   "Nikon",
+   "FG-20"
+  ],
+  [
+   "Nikon",
+   "Pronea S"
+  ],
+  [
+   "Nikon",
+   "FA"
+  ],
+  [
+   "Nikon",
+   "F801"
+  ],
+  [
+   "Nikon",
+   "F6"
+  ],
+  [
+   "Nikon",
+   "FE"
+  ],
+  [
+   "Nikon",
+   "F401"
+  ],
+  [
+   "Nikon",
+   "F2"
+  ],
+  [
+   "Nikon",
+   "F3"
+  ],
+  [
+   "Nikon",
+   "F501"
+  ],
+  [
+   "Nikon",
+   "FM3A"
+  ],
+  [
+   "Nikon",
+   "FG"
+  ],
+  [
+   "Nikon",
+   "Nikonos V"
+  ],
+  [
+   "Nikon",
+   "28Ti"
+  ],
+  [
+   "Nikon",
+   "Nikkormat FT2"
+  ],
+  [
+   "Nikon",
+   "F601"
+  ],
+  [
+   "Nikon",
+   "F4"
+  ],
+  [
+   "Nikon",
+   "FM10"
+  ],
+  [
+   "Nikon",
+   "F5"
+  ],
+  [
+   "Nikon",
+   "F90X"
+  ],
+  [
+   "Nikon",
+   "FM"
+  ],
+  [
+   "Nikon",
+   "F100"
+  ],
+  [
+   "Nikon",
+   "EM"
+  ],
+  [
+   "Nikon",
+   "F80"
+  ],
+  [
+   "Nikon",
+   "F401s"
+  ],
+  [
+   "Nikon",
+   "FE2"
+  ],
+  [
+   "Nikon",
+   "F90"
+  ],
+  [
+   "Nikon",
+   "Nikkormat FTn"
+  ],
+  [
+   "Nikon",
+   "35Ti"
+  ],
+  [
+   "Nikon",
+   "N6006"
+  ],
+  [
+   "Nikon",
+   "SP"
+  ],
+  [
+   "Nikon",
+   "Nikkormat FS"
+  ],
+  [
+   "FED",
+   "Micron 2"
+  ],
+  [
+   "Graflex",
+   "RB Series B"
+  ],
+  [
+   "Graflex",
+   "Miniature Speed Graphic"
+  ],
+  [
+   "Graflex",
+   "Graphic View"
+  ],
+  [
+   "Graflex",
+   "Leaf Shutter"
+  ],
+  [
+   "Graflex",
+   "XL"
+  ],
+  [
+   "Graflex",
+   "Super Graphic"
+  ],
+  [
+   "Graflex",
+   "22"
+  ],
+  [
+   "Graflex",
+   "3A"
+  ],
+  [
+   "Graflex",
+   "Grafmatic 45 Sheet Film Holder"
+  ],
+  [
+   "Graflex",
+   "1, 2 and 3 Shutters"
+  ],
+  [
+   "Graflex",
+   "1000 Shutter"
+  ],
+  [
+   "Graflex",
+   "Super Graphic Version 1"
+  ],
+  [
+   "Graflex",
+   "Graphic 35"
+  ],
+  [
+   "Graflex",
+   "1, 2 and 3 Shutters"
+  ],
+  [
+   "Graflex",
+   "Roll Film Holder"
+  ],
+  [
+   "Graflex",
+   "Grafmatic 23 Sheet Film Holder"
+  ],
+  [
+   "Graflex",
+   "3x4 Anniversary Speed Graphic"
+  ],
+  [
+   "Graflex",
+   "Rangefinder"
+  ],
+  [
+   "Graflex",
+   "Century Graphic"
+  ],
+  [
+   "Graflex",
+   "Anniversary Speed Graphic"
+  ],
+  [
+   "Agfa",
+   "Silette Pronto"
+  ],
+  [
+   "Agfa",
+   "Karat"
+  ],
+  [
+   "Agfa",
+   "Ambiflex"
+  ],
+  [
+   "Agfa",
+   "Optima 1"
+  ],
+  [
+   "Agfa",
+   "Colorflex"
+  ],
+  [
+   "Wollensak",
+   "Alphax Shutter"
+  ],
+  [
+   "Wollensak",
+   "Rapax Shutters"
+  ],
+  [
+   "Argus",
+   "C3"
+  ],
+  [
+   "Argus",
+   "C4"
+  ],
+  [
+   "Linhof",
+   "Super Technika"
+  ],
+  [
+   "Linhof",
+   "Technica V"
+  ],
+  [
+   "Ricoh",
+   "XF-30"
+  ],
+  [
+   "Ricoh",
+   "KR-10"
+  ],
+  [
+   "Ricoh",
+   "XR-1"
+  ],
+  [
+   "Ricoh",
+   "XR-6"
+  ],
+  [
+   "Ricoh",
+   "KR-10M"
+  ],
+  [
+   "Ricoh",
+   "XR-7"
+  ],
+  [
+   "Konica",
+   "Auto S3"
+  ],
+  [
+   "Konica",
+   "FS-1"
+  ],
+  [
+   "Konica",
+   "FT-1"
+  ],
+  [
+   "Konica",
+   "T3"
+  ],
+  [
+   "Konica",
+   "Autoreflex T3"
+  ],
+  [
+   "Konica",
+   "Autoreflex T"
+  ],
+  [
+   "Konica",
+   "C35"
+  ],
+  [
+   "Konica",
+   "Koni-Omega"
+  ],
+  [
+   "Zeiss Ikon",
+   "Contessa Matic E"
+  ],
+  [
+   "Zeiss Ikon",
+   "Contaflex"
+  ],
+  [
+   "Zeiss Ikon",
+   "Ikoflex Ic"
+  ],
+  [
+   "Zeiss Ikon",
+   "Contaflex Rapid"
+  ],
+  [
+   "Zeiss Ikon",
+   "Ikoflex Favorit"
+  ],
+  [
+   "Zeiss Ikon",
+   "Ikoflex Ib"
+  ],
+  [
+   "Zeiss Ikon",
+   "Contaflex Super B"
+  ],
+  [
+   "Zeiss Ikon",
+   "Contessa"
+  ],
+  [
+   "Zeiss Ikon",
+   "Contaflex Prima"
+  ],
+  [
+   "Zeiss Ikon",
+   "Contax IIa"
+  ],
+  [
+   "Zeiss Ikon",
+   "Contaflex Super"
+  ],
+  [
+   "Zeiss Ikon",
+   "Contax IIIa"
+  ],
+  [
+   "Zeiss Ikon",
+   "Contessa Matic"
+  ],
+  [
+   "Norita",
+   "66"
+  ],
+  [
+   "Pentacon",
+   "Six"
+  ],
+  [
+   "Pentacon",
+   "Exakta RTL 1000"
+  ],
+  [
+   "Edixa",
+   "Reflex"
+  ],
+  [
+   "Contax",
+   "RTS-II"
+  ],
+  [
+   "Contax",
+   "S2"
+  ],
+  [
+   "Contax",
+   "AX"
+  ],
+  [
+   "Contax",
+   "G2"
+  ],
+  [
+   "Contax",
+   "T2"
+  ],
+  [
+   "Contax",
+   "167MT"
+  ],
+  [
+   "Contax",
+   "RX"
+  ],
+  [
+   "Contax",
+   "645"
+  ],
+  [
+   "Contax",
+   "RTS III"
+  ],
+  [
+   "Contax",
+   "TVS III"
+  ],
+  [
+   "Contax",
+   "159 MM"
+  ],
+  [
+   "Contax",
+   "RTS"
+  ],
+  [
+   "Contax",
+   "G1"
+  ],
+  [
+   "Contax",
+   "139"
+  ],
+  [
+   "Contax",
+   "Aria"
+  ],
+  [
+   "Contax",
+   "TVS"
+  ],
+  [
+   "Contax",
+   "Rangefinder"
+  ],
+  [
+   "Topcon",
+   "Super DM"
+  ],
+  [
+   "Topcon",
+   "Super D"
+  ],
+  [
+   "Topcon",
+   "IC-1 Auto"
+  ],
+  [
+   "Prontor",
+   "Press Shutter"
+  ],
+  [
+   "Prontor",
+   "Compur No. 0"
+  ],
+  [
+   "Prontor",
+   "S"
+  ],
+  [
+   "Prontor",
+   "Compur No. 3 Shutter"
+  ],
+  [
+   "Prontor",
+   "compur rapid shutter"
+  ],
+  [
+   "Prontor",
+   "Synchro Compur Shutter"
+  ],
+  [
+   "Prontor",
+   "Compur Size No. 1 Shutter"
+  ],
+  [
+   "Zorki",
+   "4"
+  ],
+  [
+   "Minox",
+   "B"
+  ],
+  [
+   "Minox",
+   "35 GL"
+  ],
+  [
+   "Minox",
+   "35 PL"
+  ],
+  [
+   "Minox",
+   "FC 35"
+  ],
+  [
+   "Minox",
+   "35 GT"
+  ],
+  [
+   "Minox",
+   "35 EL"
+  ],
+  [
+   "Minox",
+   "EC"
+  ],
+  [
+   "Minox",
+   "35 PE"
+  ],
+  [
+   "Minox",
+   "110 S"
+  ],
+  [
+   "Minox",
+   "LX"
+  ],
+  [
+   "Minox",
+   "TC35"
+  ],
+  [
+   "Minox",
+   "35 ML"
+  ],
+  [
+   "Miranda",
+   "Auto Sensorex EE"
+  ],
+  [
+   "Miranda",
+   "Sensorex"
+  ],
+  [
+   "Canon",
+   "E-F"
+  ],
+  [
+   "Canon",
+   "FTb"
+  ],
+  [
+   "Canon",
+   "Rangefinder IVS2"
+  ],
+  [
+   "Canon",
+   "AL-1"
+  ],
+  [
+   "Canon",
+   "Canonet"
+  ],
+  [
+   "Canon",
+   "AT-1"
+  ],
+  [
+   "Canon",
+   "7s"
+  ],
+  [
+   "Canon",
+   "EOS 1N RS"
+  ],
+  [
+   "Canon",
+   "EOS 500N"
+  ],
+  [
+   "Canon",
+   "T50"
+  ],
+  [
+   "Canon",
+   "P"
+  ],
+  [
+   "Canon",
+   "Canonet Giii"
+  ],
+  [
+   "Canon",
+   "T70"
+  ],
+  [
+   "Canon",
+   "Canonet QL"
+  ],
+  [
+   "Canon",
+   "EOS 850"
+  ],
+  [
+   "Canon",
+   "AE-1 Program"
+  ],
+  [
+   "Canon",
+   "Sureshot Supreme"
+  ],
+  [
+   "Canon",
+   "New F1"
+  ],
+  [
+   "Canon",
+   "EOS 50"
+  ],
+  [
+   "Canon",
+   "FX"
+  ],
+  [
+   "Canon",
+   "EOS 650"
+  ],
+  [
+   "Canon",
+   "A-1"
+  ],
+  [
+   "Canon",
+   "Canonet QL"
+  ],
+  [
+   "Canon",
+   "EOS 620"
+  ],
+  [
+   "Canon",
+   "AE-1"
+  ],
+  [
+   "Canon",
+   "EOS A2"
+  ],
+  [
+   "Canon",
+   "Demi"
+  ],
+  [
+   "Canon",
+   "T90"
+  ],
+  [
+   "Canon",
+   "Dial 35"
+  ],
+  [
+   "Canon",
+   "EOS 7"
+  ],
+  [
+   "Canon",
+   "EOS 3"
+  ],
+  [
+   "Canon",
+   "7"
+  ],
+  [
+   "Canon",
+   "EOS 1V"
+  ],
+  [
+   "Canon",
+   "Demi EE 28"
+  ],
+  [
+   "Canon",
+   "VI"
+  ],
+  [
+   "Canon",
+   "F-1"
+  ],
+  [
+   "Ilex",
+   "Universal Leaf Shutter"
+  ],
+  [
+   "Polaroid",
+   "100"
+  ],
+  [
+   "Polaroid",
+   "SX70"
+  ],
+  [
+   "Polaroid",
+   "636"
+  ],
+  [
+   "Polaroid",
+   "300"
+  ],
+  [
+   "Polaroid",
+   "MP4 Shutter"
+  ],
+  [
+   "Polaroid",
+   "200"
+  ],
+  [
+   "Seiko",
+   "#0 Shutter"
+  ],
+  [
+   "Nord",
+   "Automatic SLR"
+  ],
+  [
+   "Kiev",
+   "19"
+  ],
+  [
+   "Kiev",
+   "4"
+  ],
+  [
+   "Kiev",
+   "60 TTL"
+  ],
+  [
+   "Kiev",
+   "17"
+  ],
+  [
+   "Kiev",
+   "4a"
+  ],
+  [
+   "Kiev",
+   "20"
+  ],
+  [
+   "Kiev",
+   "30"
+  ],
+  [
+   "Kiev",
+   "15"
+  ],
+  [
+   "Kiev",
+   "6C"
+  ],
+  [
+   "Kiev",
+   "6C TTL"
+  ],
+  [
+   "Kiev",
+   "88"
+  ],
+  [
+   "Copal",
+   "Square S Shutter"
+  ],
+  [
+   "Copal",
+   "No 0. Shutter"
+  ],
+  [
+   "Copal",
+   "No. 3 Shutter"
+  ],
+  [
+   "Copal",
+   "No. 1 Shutter"
+  ],
+  [
+   "Copal",
+   "SVE Shutter"
+  ],
+  [
+   "Bronica",
+   "ETR-C"
+  ],
+  [
+   "Bronica",
+   "C"
+  ],
+  [
+   "Bronica",
+   "S2"
+  ],
+  [
+   "Bronica",
+   "ETR"
+  ],
+  [
+   "Bronica",
+   "ETRS"
+  ],
+  [
+   "Bronica",
+   "ETRSi"
+  ],
+  [
+   "Praktica",
+   "EE2"
+  ],
+  [
+   "Praktica",
+   "L"
+  ],
+  [
+   "Praktica",
+   "IV"
+  ],
+  [
+   "Praktica",
+   "B100"
+  ],
+  [
+   "Bolsey",
+   "B"
+  ],
+  [
+   "Minolta",
+   "5000"
+  ],
+  [
+   "Minolta",
+   "Himatic 9"
+  ],
+  [
+   "Minolta",
+   "XG-M"
+  ],
+  [
+   "Minolta",
+   "7000"
+  ],
+  [
+   "Minolta",
+   "SR-7"
+  ],
+  [
+   "Minolta",
+   "Dynax 5"
+  ],
+  [
+   "Minolta",
+   "SR-T MC"
+  ],
+  [
+   "Minolta",
+   "110 Zoom"
+  ],
+  [
+   "Minolta",
+   "Maxxum 7"
+  ],
+  [
+   "Minolta",
+   "16"
+  ],
+  [
+   "Minolta",
+   "XD11"
+  ],
+  [
+   "Minolta",
+   "Dynax 303si"
+  ],
+  [
+   "Minolta",
+   "Hi-Matic AF2-M"
+  ],
+  [
+   "Minolta",
+   "SR-T 102"
+  ],
+  [
+   "Minolta",
+   "Hi-Matic F"
+  ],
+  [
+   "Minolta",
+   "A2"
+  ],
+  [
+   "Minolta",
+   "X-700"
+  ],
+  [
+   "Minolta",
+   "XD7"
+  ],
+  [
+   "Minolta",
+   "SR-T 100"
+  ],
+  [
+   "Minolta",
+   "Hi-Matic E"
+  ],
+  [
+   "Minolta",
+   "X-1"
+  ],
+  [
+   "Minolta",
+   "XG-E"
+  ],
+  [
+   "Minolta",
+   "XE"
+  ],
+  [
+   "Minolta",
+   "XG-A"
+  ],
+  [
+   "Minolta",
+   "Autocord"
+  ],
+  [
+   "Minolta",
+   "X-500"
+  ],
+  [
+   "Minolta",
+   "SR-T 101"
+  ],
+  [
+   "Minolta",
+   "Himatic G"
+  ],
+  [
+   "Minolta",
+   "Dynax 500si"
+  ],
+  [
+   "Minolta",
+   "X-300"
+  ],
+  [
+   "Minolta",
+   "A"
+  ],
+  [
+   "Minolta",
+   "SR-1"
+  ],
+  [
+   "Minolta",
+   "9000"
+  ],
+  [
+   "Leica",
+   "Leicaflex"
+  ],
+  [
+   "Leica",
+   "iii"
+  ],
+  [
+   "Leica",
+   "iiif"
+  ],
+  [
+   "Leica",
+   "iiig"
+  ],
+  [
+   "Leica",
+   "M5"
+  ],
+  [
+   "Leica",
+   "M2"
+  ],
+  [
+   "Leica",
+   "M7"
+  ],
+  [
+   "Leica",
+   "M3"
+  ],
+  [
+   "Leica",
+   "CL"
+  ],
+  [
+   "Petri",
+   "Color 35"
+  ],
+  [
+   "Petri",
+   "7s"
+  ],
+  [
+   "Petri",
+   "Racer"
+  ],
+  [
+   "Yashica",
+   "TL Electro X"
+  ],
+  [
+   "Yashica",
+   "Dental Eye II"
+  ],
+  [
+   "Yashica",
+   "TL Super"
+  ],
+  [
+   "Yashica",
+   "FX-1"
+  ],
+  [
+   "Yashica",
+   "T4 Super"
+  ],
+  [
+   "Yashica",
+   "D TLR"
+  ],
+  [
+   "Yashica",
+   "Mat-124G TLR"
+  ],
+  [
+   "Yashica",
+   "T2"
+  ],
+  [
+   "Yashica",
+   "FR I"
+  ],
+  [
+   "Yashica",
+   "Dental Eye 3"
+  ],
+  [
+   "Yashica",
+   "FX-3 Super"
+  ],
+  [
+   "Yashica",
+   "FR II"
+  ],
+  [
+   "Yashica",
+   "FX-7"
+  ],
+  [
+   "Yashica",
+   "FX-3"
+  ],
+  [
+   "Yashica",
+   "Mat EM TLR"
+  ],
+  [
+   "Yashica",
+   "FX-2"
+  ],
+  [
+   "Yashica",
+   "T4"
+  ],
+  [
+   "Yashica",
+   "FX-D Quartz"
+  ],
+  [
+   "Yashica",
+   "FX-103"
+  ],
+  [
+   "Yashica",
+   "270 Auto Focus"
+  ],
+  [
+   "Yashica",
+   "300 Auto Focus"
+  ],
+  [
+   "Yashica",
+   "Electro 35"
+  ],
+  [
+   "Yashica",
+   "107"
+  ],
+  [
+   "Hasselblad",
+   "203"
+  ],
+  [
+   "Hasselblad",
+   "500C"
+  ],
+  [
+   "Hasselblad",
+   "202"
+  ],
+  [
+   "Hasselblad",
+   "555eld"
+  ],
+  [
+   "Hasselblad",
+   "903swc"
+  ],
+  [
+   "Hasselblad",
+   "1600F"
+  ],
+  [
+   "Hasselblad",
+   "500cm"
+  ],
+  [
+   "Hasselblad",
+   "503cw"
+  ],
+  [
+   "Hasselblad",
+   "201"
+  ],
+  [
+   "Hasselblad",
+   "205"
+  ],
+  [
+   "Rollei",
+   "camera 35"
+  ],
+  [
+   "Rollei",
+   "SL35"
+  ],
+  [
+   "Rollei",
+   "Rolleiflex TLR"
+  ],
+  [
+   "Rollei",
+   "Rolleiflex SL 66"
+  ],
+  [
+   "Rollei",
+   "35S"
+  ],
+  [
+   "Rollei",
+   "XF35"
+  ],
+  [
+   "Rollei",
+   "SL35 E"
+  ],
+  [
+   "Rollei",
+   "B35"
+  ],
+  [
+   "Rollei",
+   "35"
+  ],
+  [
+   "Rollei",
+   "35 LED"
+  ],
+  [
+   "Calumet",
+   "8X10 View Camera"
+  ],
+  [
+   "Pentax",
+   "MZ-5"
+  ],
+  [
+   "Pentax",
+   "ES"
+  ],
+  [
+   "Pentax",
+   "Spotmatic SP"
+  ],
+  [
+   "Pentax",
+   "Z-70p"
+  ],
+  [
+   "Pentax",
+   "ESII"
+  ],
+  [
+   "Pentax",
+   "SV"
+  ],
+  [
+   "Pentax",
+   "KM"
+  ],
+  [
+   "Pentax",
+   "Auto 110"
+  ],
+  [
+   "Pentax",
+   "Spotmatic SP 500"
+  ],
+  [
+   "Pentax",
+   "645N"
+  ],
+  [
+   "Pentax",
+   "6x7"
+  ],
+  [
+   "Pentax",
+   "67"
+  ],
+  [
+   "Pentax",
+   "P3"
+  ],
+  [
+   "Pentax",
+   "H3V"
+  ],
+  [
+   "Pentax",
+   "S3"
+  ],
+  [
+   "Pentax",
+   "MZ-M"
+  ],
+  [
+   "Pentax",
+   "645"
+  ],
+  [
+   "Pentax",
+   "KX"
+  ],
+  [
+   "Pentax",
+   "Program Plus"
+  ],
+  [
+   "Pentax",
+   "Spotmatic SP 1000"
+  ],
+  [
+   "Pentax",
+   "ME"
+  ],
+  [
+   "Pentax",
+   "67II"
+  ],
+  [
+   "Pentax",
+   "MX"
+  ],
+  [
+   "Pentax",
+   "K2"
+  ],
+  [
+   "Pentax",
+   "K1000"
+  ],
+  [
+   "Pentax",
+   "LX"
+  ],
+  [
+   "Pentax",
+   "MZ-S"
+  ],
+  [
+   "Pentax",
+   "Spotmatic SP F"
+  ],
+  [
+   "Pentax",
+   "Super Program"
+  ],
+  [
+   "Pentax",
+   "MZ-10"
+  ],
+  [
+   "Pentax",
+   "Spotmatic"
+  ],
+  [
+   "Pentax",
+   "Spotmatic SP II"
+  ],
+  [
+   "Pentax",
+   "ME Super"
+  ],
+  [
+   "Pentax",
+   "MZ-50"
+  ],
+  [
+   "Pentax",
+   "P30"
+  ],
+  [
+   "Ihagee",
+   "Exakta"
+  ],
+  [
+   "Ihagee",
+   "Exa 1"
+  ],
+  [
+   "Zenit",
+   "E"
+  ],
+  [
+   "Seagull",
+   "4A"
+  ],
+  [
+   "Kodak",
+   "Instamatic 100"
+  ],
+  [
+   "Kodak",
+   "Synchro Rapid 800 Shutter"
+  ],
+  [
+   "Kodak",
+   "Retina Reflex"
+  ],
+  [
+   "Kodak",
+   "Retina IIIs"
+  ],
+  [
+   "Kodak",
+   "Retina Reflex III"
+  ],
+  [
+   "Kodak",
+   "Flash Supermatic Shutter"
+  ],
+  [
+   "Kodak",
+   "Medalist II"
+  ],
+  [
+   "Kodak",
+   "Kodamatic Shutters"
+  ],
+  [
+   "Kodak",
+   "Supermatic Shutters"
+  ],
+  [
+   "Kodak",
+   "Retina Reflex IV"
+  ],
+  [
+   "Kodak",
+   "Retina"
+  ],
+  [
+   "Kodak",
+   "Retina Reflex S"
+  ],
+  [
+   "Kodak",
+   "Retinette 1B"
+  ],
+  [
+   "Kodak",
+   "Ektra"
+  ],
+  [
+   "Kodak",
+   "Chevron"
+  ],
+  [
+   "Kodak",
+   "Retina IIIc"
+  ],
+  [
+   "Kodak",
+   "Synchro 300 Shutter"
+  ],
+  [
+   "Kodak",
+   "Retina IIc"
+  ],
+  [
+   "Kodak",
+   "Stereo Camera"
+  ],
+  [
+   "Kodak",
+   "Medalist"
+  ],
+  [
+   "Kodak",
+   "35"
+  ],
+  [
+   "Kodak",
+   "Signet 80"
+  ],
+  [
+   "Chinon",
+   "CP-7m"
+  ],
+  [
+   "Chinon",
+   "CP-5"
+  ],
+  [
+   "Viewmaster",
+   "Personal Stereo Camera"
+  ],
+  [
+   "Mamiya",
+   "RZ67"
+  ],
+  [
+   "Mamiya",
+   "RB67"
+  ],
+  [
+   "Mamiya",
+   "1000dtl"
+  ],
+  [
+   "Mamiya",
+   "M645"
+  ],
+  [
+   "Mamiya",
+   "DSX"
+  ],
+  [
+   "Mamiya",
+   "C220"
+  ],
+  [
+   "Mamiya",
+   "Press Super 23"
+  ],
+  [
+   "Mamiya",
+   "Seiko Shutter"
+  ],
+  [
+   "Mamiya",
+   "M645 Super"
+  ],
+  [
+   "Mamiya",
+   "C330"
+  ],
+  [
+   "Mamiya",
+   "Seikosha Shutter"
+  ],
+  [
+   "Mamiya",
+   "ZM Quartz"
+  ],
+  [
+   "Mamiya",
+   "MSX"
+  ],
+  [
+   "Mamiya",
+   "ZE"
+  ],
+  [
+   "Mamiya",
+   "Seiko 791, 870, 871 Shutters"
+  ],
+  [
+   "Mamiya",
+   "500dtl"
+  ],
+  [
+   "Mamiya",
+   "500TL"
+  ],
+  [
+   "Mamiya",
+   "1000TL"
+  ],
+  [
+   "Mamiya",
+   "645 Pro"
+  ],
+  [
+   "Mamiya",
+   "7"
+  ]
+ ]
+}
