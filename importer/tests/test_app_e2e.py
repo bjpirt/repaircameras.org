@@ -407,6 +407,33 @@ def test_reopen_a_record_on_the_archive(page, base):
     assert row["ArchiveId"]
 
 
+def test_withdraw_and_restore_a_processed_record(page, base):
+    open_edit(page, base, "aaa000000007", "")
+    page.once("dialog", lambda d: d.accept("replaced by a better scan"))
+    page.click("#withdraw")
+    expect(page.locator("#messages .saved")).to_have_text("Withdrawn.")
+    expect(page.locator("#withdrawn")).to_be_visible()
+    expect(page.locator("#readonly")).to_be_hidden()
+    expect(page.locator("#f-Model")).to_be_disabled()
+    row = read_library()["aaa000000007"]
+    assert row["State"] == "withdrawn"
+    assert row["Notes"].endswith("withdrawn: replaced by a better scan")
+    page.click("#restore")
+    expect(page.locator("#messages .saved")).to_have_text("Restored.")
+    expect(page.locator("#readonly")).to_be_visible()
+    expect(page.locator("#withdraw")).to_be_visible()
+    assert read_library()["aaa000000007"]["State"] == "processed"
+
+
+def test_withdrawing_needs_a_reason(page, base):
+    open_edit(page, base, "aaa000000007", "")
+    before = read_library()["aaa000000007"]
+    page.once("dialog", lambda d: d.dismiss())
+    page.click("#withdraw")
+    expect(page.locator("#withdrawn")).to_be_hidden()
+    assert read_library()["aaa000000007"] == before
+
+
 def test_link_to_the_item_on_the_archive(page, base):
     open_edit(page, base, "aaa000000007", "")
     link = page.locator("#archive-link")

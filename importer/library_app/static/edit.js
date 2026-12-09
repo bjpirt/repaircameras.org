@@ -166,7 +166,10 @@ function showRecord() {
   showCurrent(row);
 
   const locked = view.read_only && !correcting;
-  document.getElementById("readonly").hidden = !locked;
+  document.getElementById("readonly").hidden = !locked || view.withdrawn;
+  document.getElementById("withdrawn").hidden = !view.withdrawn;
+  document.getElementById("reopen").hidden = !view.correctable;
+  document.getElementById("withdraw").hidden = !view.withdrawable;
   document.getElementById("readonly-state").textContent = row.State;
   document.getElementById("correcting").hidden = !correcting;
   document.getElementById("corrected").hidden = !view.returns_to || correcting;
@@ -174,6 +177,8 @@ function showRecord() {
   for (const el of document.querySelectorAll("#form [name], .actions button, #banner button")) {
     el.disabled = locked;
   }
+  document.getElementById("withdraw").disabled = false;
+  document.getElementById("restore").disabled = false;
   // A record on the Internet Archive can only be saved as a correction: its State
   // is the server's to set, and it can't be confirmed or set aside.
   if (correcting || view.returns_to) {
@@ -299,6 +304,29 @@ async function save(action) {
   await moveOnFrom(list);
 }
 
+// Withdraw keeps a processed record on the Archive but off the site; the reason
+// (which copy replaced it) goes in Notes. Restore puts it back.
+async function withdrawOrRestore(action) {
+  const fields = {};
+  if (action === "withdraw") {
+    const why = prompt("Withdraw: which copy replaces it, and why?");
+    if (!why || !why.trim()) return;
+    const notes = view.row.Notes ? `${view.row.Notes} | ` : "";
+    fields.Notes = `${notes}withdrawn: ${why.trim()}`;
+  }
+  try {
+    view = await api(`/api/row/${encodeURIComponent(fileId)}`, { fields, action });
+  } catch (e) {
+    showMessages([], { kind: "error", text: "Not saved: " + e.message });
+    return;
+  }
+  showRecord();
+  await loadList();
+  showNav();
+  await refreshPreview();
+  showMessages([], { kind: "saved", text: action === "withdraw" ? "Withdrawn." : "Restored." });
+}
+
 // Reopen only unlocks the form; the record changes when (if) you save.
 async function reopen() {
   correcting = true;
@@ -341,6 +369,8 @@ function bindControls() {
   document.getElementById("banner-mark-error").addEventListener("click", () => save("error"));
   document.getElementById("banner-mark-out-of-scope").addEventListener("click", () => save("out-of-scope"));
   document.getElementById("reopen").addEventListener("click", reopen);
+  document.getElementById("withdraw").addEventListener("click", () => withdrawOrRestore("withdraw"));
+  document.getElementById("restore").addEventListener("click", () => withdrawOrRestore("restore"));
   document.getElementById("cancel-correction").addEventListener("click", cancelCorrection);
   document.getElementById("prev").addEventListener("click", () => step(-1));
   document.getElementById("next").addEventListener("click", () => step(1));

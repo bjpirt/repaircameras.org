@@ -17,7 +17,7 @@ confirmed second is stopped, and NewFilename fixes it.
 
 import process_library as pl
 
-CLAIMING_STATES = ("ready",) + pl.ON_ARCHIVE_STATES
+CLAIMING_STATES = ("ready",) + pl.HAS_ARCHIVE_ITEM_STATES
 SET_ASIDE_STATES = ("error", "out-of-scope", "duplicate", "multifile")
 
 

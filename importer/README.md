@@ -66,6 +66,7 @@ them to `ready`; from there **`process` does the rest**, one step per state:
 | `archived` | IA has the thumbnail | the next `process` links it on the site → `processed` |
 | `processed` | the site points at the IA copy | nothing — the published ledger |
 | `corrected` | one of those three, edited in the app since | the next `process` sends the changes to IA (and the site) and returns it to where it was |
+| `withdrawn` | on IA, but a better copy has replaced it on the site | nothing — the app's **Restore** puts it back (see "Withdrawing a published document") |
 
 `uploaded`, `archived` and `processed` are read-only in the app, and only `process` sets
 them. To change one's metadata, **Reopen** it and save — that makes it `corrected` (see
@@ -460,6 +461,16 @@ If sending fails the row stays `corrected` and the next run tries again. Until t
 can only stay `corrected` — the app won't confirm or set it aside, as that would strand an
 item on IA. The PDF already on IA keeps its embedded metadata; `--force-upload --only …` replaces
 the file too.
+
+#### Withdrawing a published document
+
+When a better copy of a `processed` document is published (a cleaner scan of the same
+parts list, say), the old one stays on the Archive but shouldn't be on the site. Open it
+in the app and click **Withdraw**: it asks why — name the copy that replaces it — and
+saves that to Notes with State `withdrawn`. A withdrawn row is read-only, `process`
+never picks it up, it's never pruned, and no other row can take its IA identifier.
+**Restore** returns it to `processed`. Withdrawing doesn't change the site yet: remove the
+document's `site/_data/ia/<stem>.json` and its page listings by hand.
 
 Rows not yet uploaded need nothing — `process` sends the current metadata when it uploads.
 
@@ -947,8 +958,10 @@ the PDF. Since scan only guesses into *blank* key columns, the next scan keeps t
      they already hold a value.
    - `ready` rows can be edited but keep their Title/Description (they're frozen);
      rows on the Archive (`uploaded`, `archived`, `processed`) are read-only, with a
-     **Reopen to correct** button (see "Changing metadata after upload"). The State
-     dropdown never offers those, or `corrected` — `process` and Save set them.
+     **Reopen to correct** button (see "Changing metadata after upload"); a `processed`
+     one also has **Withdraw** (see "Withdrawing a published document"). The State
+     dropdown never offers those, `corrected` or `withdrawn` — `process`, Save and
+     Withdraw set them.
 4. **Suspected duplicates.** Filter the table on **Duplicate of? = yes** (with State =
    guessed if you like), or on a level — `certain`, `probable`, `possible` (see "How sure a
    duplicate is"); each link shows its level. Each link in that column opens the **compare page**: the two PDFs
