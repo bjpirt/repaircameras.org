@@ -115,6 +115,10 @@ COLUMNS = [
     "TitleOverride", "DescriptionOverride",
     # --- script-owned tail, shaded grey ---------------------------------- #
     "Keywords", "OutputPath",
+    # An issue of a journal: the month that places it in its run ("1972-05", or
+    # "1975" for an annual index) and its label within the year ("May-June").
+    # Derived from IssueDate; the site reads them as they are.
+    "IssueMonth", "IssueLabel",
     # already live on repaircameras.org: the site-relative path of the published
     # copy, or blank if this file has never been published. Set by
     # backfill_from_lookup.py; non-blank means "don't re-publish, this is a reprocess".
@@ -128,6 +132,9 @@ COLUMNS = [
     # State says where a row is; these dates are the record of when, and what a
     # corrected row is returned to once process has sent it (pipeline/archive.py).
     "ArchiveId", "ArchiveUploaded", "ArchiveVerified", "ArchiveThumbnail",
+    # bytes of our PDF in the item, as IA lists it; set when the row is linked
+    # and when a correction renames the file. The PDF's name is OutputPath's.
+    "ArchiveSize",
     # date `process` swapped the repo's own PDF for an IA link entry: ArchiveId
     # says the file is on the Archive, RepoUpdated says the site points at it.
     "RepoUpdated",
@@ -1092,6 +1099,8 @@ DERIVERS = [
     ("Description", build_description),
     ("Keywords", build_keywords),
     ("OutputPath", build_output_path),
+    ("IssueMonth", lambda row: publication_fields(row).get("date", "")),
+    ("IssueLabel", lambda row: publication_fields(row).get("issue", "")),
 ]
 
 

@@ -396,6 +396,130 @@ def test_failed_correction_stays_corrected(ia, configured):
     assert row_n1()["State"] == "corrected" and ia.patches == []
 
 
+# -- renaming a published PDF (pipeline/rename.py) ---------------------------------
+
+OLD = "nikon-f3-guide.pdf"
+NEW = "nikon-f3-repair-manual.pdf"
+
+
+@pytest.fixture
+def moves(ia, monkeypatch):
+    """IA moving a file within an item: the fake renames it in place."""
+    from pipeline import rename
+    done = []
+
+    def move(identifier, old, new):
+        done.append((identifier, old, new))
+        for f in ia.items[identifier]["files"]:
+            if f["name"] == old:
+                f["name"] = new
+    monkeypatch.setattr(rename, "move_on_archive", move)
+    return done
+
+
+def published(configured, ia, file=OLD, size=10, **kw):
+    """A processed row whose item holds `file`, with its descriptor and the
+    row's OutputPath still naming the old file."""
+    row = nikon("processed", ArchiveId=ID, ArchiveThumbnail="2026-11-20",
+                RepoUpdated="2026-11-21", OutputPath=f"cameras/Nikon/{OLD}", **kw)
+    ia.add(ID, file, size, thumb=True, metadata=pl.build_ia_metadata(row))
+    descriptor = configured / "site/_data/ia" / f"{STEM}.json"
+    descriptor.write_text(json.dumps({"identifier": ID, "file": file, "title": row["Title"],
+                                      "description": row["Description"], "size": size}))
+    return row, descriptor
+
+
+def test_a_new_filename_renames_the_pdf_in_its_item(ia, configured, moves):
+    row, descriptor = published(configured, ia)
+    staged = stage_file(row, b"x" * 10)
+    row.update(State="corrected", NewFilename="nikon-f3-repair-manual")
+    save(row)
+    process()
+    r = row_n1()
+    assert moves == [(ID, OLD, NEW)]
+    assert (r["State"], r["OutputPath"], r["ArchiveSize"], r["ArchiveId"]) == \
+        ("processed", f"cameras/Nikon/{NEW}", "10", ID)          # only the file name changes
+    assert not os.path.exists(staged)
+    assert os.path.isfile(os.path.join(pl.PROCESSED, "cameras/Nikon", NEW))
+    data = json.loads(descriptor.read_text())         # same descriptor, new file name
+    assert (data["file"], data["size"]) == (NEW, 10)
+    assert ia.patches == []                           # the metadata already matched
+
+
+def test_without_a_new_filename_a_mismatch_is_refused(ia, configured, moves, capsys):
+    row, descriptor = published(configured, ia)
+    row.update(State="corrected", TitleOverride="Retitled")
+    pl.derive_row(row)
+    save(row)
+    before = descriptor.read_text()
+    process()
+    assert row_n1()["State"] == "corrected" and moves == [] and ia.patches == []
+    assert descriptor.read_text() == before
+    assert "set its New filename" in capsys.readouterr().out
+
+
+def test_a_rename_never_takes_another_rows_path(ia, configured, moves, capsys):
+    row, _ = published(configured, ia)
+    other = make_row("n2", "o.pdf", "processed", ArchiveId="repaircameras-other",
+                     OutputPath=f"cameras/Nikon/{NEW}")
+    row.update(State="corrected", NewFilename="nikon-f3-repair-manual")
+    save(row, other)
+    process()
+    assert row_n1()["State"] == "corrected" and moves == []
+    out = capsys.readouterr().out
+    assert "choose another New filename" in out, out
+
+
+def test_a_dry_run_renames_nothing(ia, configured, moves, capsys):
+    row, _ = published(configured, ia)
+    row.update(State="corrected", NewFilename="nikon-f3-repair-manual")
+    save(row)
+    process("--dry-run")
+    assert moves == [] and row_n1()["OutputPath"] == f"cameras/Nikon/{OLD}"
+    out = capsys.readouterr().out
+    assert f"would rename {OLD} -> {NEW}" in out
+    assert f"file: '{OLD}' -> '{NEW}'" in out               # the descriptor as it would be
+
+
+def test_a_correction_with_an_unchanged_new_filename_moves_nothing(ia, configured, moves):
+    row = nikon("processed", ArchiveId=ID, ArchiveThumbnail="2026-11-20",
+                RepoUpdated="2026-11-21", NewFilename=STEM, OutputPath=f"cameras/Nikon/{STEM}.pdf")
+    ia.add(ID, f"{STEM}.pdf", 10, thumb=True, metadata=pl.build_ia_metadata(row))
+    (configured / "site/_data/ia" / f"{STEM}.json").write_text(json.dumps(
+        {"identifier": ID, "file": f"{STEM}.pdf", "title": row["Title"],
+         "description": row["Description"], "size": 10}))
+    staged = stage_file(row)
+    row.update(State="corrected", TitleOverride="Retitled")
+    save(row)
+    process()
+    assert moves == [] and os.path.isfile(staged)
+    assert row_n1()["OutputPath"] == f"cameras/Nikon/{STEM}.pdf"
+
+
+def test_a_shared_staged_path_moves_only_the_copy_of_the_right_size(ia, configured, moves):
+    row, _ = published(configured, ia, size=10)
+    staged = stage_file(row, b"y" * 7)                # another row's copy at the same path
+    row.update(State="corrected", NewFilename="nikon-f3-repair-manual")
+    save(row)
+    process()
+    assert os.path.isfile(staged) and row_n1()["State"] == "processed"
+
+
+def test_linking_refuses_an_item_whose_pdf_isnt_the_rows(ia, configured, capsys):
+    save(nikon("archived", ArchiveId=ID, ArchiveThumbnail="2026-11-20"))
+    ia.add(ID, OLD, 10, thumb=True)
+    process()
+    assert row_n1()["State"] == "archived"
+    assert "set the row's New filename" in capsys.readouterr().out
+
+
+def test_linking_records_the_size(ia, configured):
+    save(nikon("archived", ArchiveId=ID, ArchiveThumbnail="2026-11-20"))
+    ia.add(ID, f"{STEM}.pdf", 1234, thumb=True)
+    process()
+    assert (row_n1()["State"], row_n1()["ArchiveSize"]) == ("processed", "1234")
+
+
 @pytest.mark.parametrize("dates,state", [({}, "uploaded"),
                                          ({"ArchiveThumbnail": "d"}, "archived"),
                                          ({"ArchiveThumbnail": "d", "RepoUpdated": "d"},
@@ -500,3 +624,39 @@ def test_describe_and_parse():
     assert progress.parse("plain log line") is None
     assert progress.parse(progress.PREFIX + "{broken") is None
     assert progress.parse(progress.PREFIX + '{"stage": "x"}') == {"stage": "x"}
+
+
+def test_moving_a_file_copies_it_within_the_item_then_deletes_the_old(monkeypatch):
+    import internetarchive
+    from pipeline import rename
+    sent, deleted = [], []
+
+    class File:
+        metadata = {"source": "original"}
+
+        def delete(self, cascade_delete=None, headers=None):
+            deleted.append((cascade_delete, headers))
+            return Response(204)
+
+    class Item:
+        def get_file(self, name):
+            return File()
+
+    class Session:
+        protocol, access_key, secret_key = "https:", "k", "s"
+
+        def get_item(self, identifier):
+            return Item()
+
+        def send(self, prepared):
+            sent.append(prepared)
+            return Response(200)
+
+    monkeypatch.setattr(internetarchive, "get_session", lambda: Session())
+    rename.move_on_archive(ID, "old name.pdf", "new.pdf")
+    (request,) = sent
+    assert request.method == "PUT"
+    assert request.url == f"https://s3.us.archive.org/{ID}/new.pdf"
+    assert request.headers["x-amz-copy-source"] == f"/{ID}/old%20name.pdf"
+    assert request.headers["x-amz-metadata-directive"] == "COPY"
+    assert deleted == [(True, {"x-archive-keep-old-version": "1"})]
