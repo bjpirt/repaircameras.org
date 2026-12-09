@@ -3,8 +3,9 @@ layout: item.11ty.tsx
 tags:
   - cameras
 manufacturer: Graflex
-model: 1, 2 and 3 Shutters
+model: Super Graphic
 relatedLinks:
 relatedArchives:
-  - graflex-1-2-3-shutters-service-manual
+  - graflex-super-graphic-service-manual
+  - graflex-super-graphic-parts-list
 ---

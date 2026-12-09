@@ -7,4 +7,5 @@ model: Sekor C
 relatedLinks:
 relatedArchives:
   - mamiya-sekor-c-service-manual
+  - mamiya-various-service-manual
 ---
