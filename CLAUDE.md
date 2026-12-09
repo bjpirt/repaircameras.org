@@ -94,6 +94,8 @@ These data files are available globally in all templates as `ia`, `links` and `p
 
 A missing thumbnail doesn't fail the build: it logs a warning and the page shows `site/static/img/file-placeholder.svg` (see `lib/thumbnails.ts`).
 
+**Redirects**: when a page moves, add its old and new URL to `site/_data/redirects.json`. `site/redirects.11ty.js` writes a page at the old URL that refreshes to the new one (`lib/redirects.ts`). The sitemap leaves these pages out.
+
 **Content index**: `site/contentIndex.11ty.js` publishes `/admin/content-index.json`, a summary of every manufacturer, camera, lens, IA file, link and publication built by `lib/contentIndex.ts`. The admin uses it to search content without reading hundreds of files from GitHub.
 
 ### Build Configuration
