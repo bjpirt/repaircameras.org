@@ -2,7 +2,7 @@
 layout: item.11ty.tsx
 tags:
   - cameras
-manufacturer: Voigtlander
+manufacturer: Voigtländer
 model: Bessamatic
 relatedLinks:
 relatedArchives:
