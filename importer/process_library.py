@@ -157,6 +157,11 @@ GUESSED_KEY_COLUMNS = ["ProductType", "DocType", "Series", "Source", "Manufactur
 # Those four are ON_ARCHIVE_STATES: their metadata is on IA, so nothing
 # re-derives them, scan and prune leave them alone, and the app edits them only
 # as a correction. Only `process` sets uploaded/archived/processed.
+#   withdrawn  — on IA but kept off the site: a processed row replaced by a
+#                better copy (Notes say which). Set and undone only with the app's
+#                Withdraw / Restore. process never selects it; like the four above
+#                it's never pruned and keeps its IA identifier, so no other row
+#                can take it. Before cutover, remove its site descriptor by hand.
 # The rest are sidings: a row parked in one is never picked up, since scan only
 # touches "new" and process only acts on "ready" onwards.
 #   guessed    — Claude has identified it (`identify`); you review it in the app
@@ -174,9 +179,12 @@ GUESSED_KEY_COLUMNS = ["ProductType", "DocType", "Series", "Source", "Manufactur
 #                their own files from a separate folder under raw-files/, each
 #                getting its own FileID and a single clean DocType.
 STATES = ["new", "guessed", "later", "ready", "uploaded", "archived", "processed",
-          "corrected", "error", "out-of-scope", "duplicate", "multifile"]
+          "corrected", "withdrawn", "error", "out-of-scope", "duplicate", "multifile"]
 CORRECTED = "corrected"
+WITHDRAWN = "withdrawn"
 ON_ARCHIVE_STATES = ("uploaded", "archived", "processed", CORRECTED)
+# Rows with an item on IA, whether or not the site shows it
+HAS_ARCHIVE_ITEM_STATES = ON_ARCHIVE_STATES + (WITHDRAWN,)
 # The Recompute tick. Blank means no, so the dropdown only has to offer the two
 # words; anything a person might plausibly type for "yes" is accepted on read
 # (see recompute_ticked) rather than silently ignored.
@@ -1480,7 +1488,7 @@ def cmd_scan(args):
         fid = row.get("FileID")
         if fid in seen_ids:
             kept.append(row)
-        elif row.get("State") in ON_ARCHIVE_STATES:
+        elif row.get("State") in HAS_ARCHIVE_ITEM_STATES:
             note = row.get("Notes", "")
             if "raw removed from incoming" not in note:
                 row["Notes"] = (note + " | " if note else "") + "raw removed from incoming"

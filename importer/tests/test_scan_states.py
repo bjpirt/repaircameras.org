@@ -77,3 +77,18 @@ def test_later_rows_derived_but_never_reguessed(raw_pdfs):
     row = row_for(raw_pdfs, "found/canon_camera_ae1.pdf")
     assert (row["State"], row["Model"], row["Manufacturer"]) == ("later", "AE-1 Program", "")
     assert row["Title"] == "AE-1 Program Service Manual"      # derived from the edit
+
+
+def test_withdrawn_row_kept_when_file_removed(raw_pdfs):
+    from library_store import LibraryStore
+    fid = raw_pdfs["s3/Kodak-Retina-IIIc.pdf"]
+    store = LibraryStore(pl.LIBRARY_PATH, pl.COLUMNS)
+    rows = store.load()
+    next(r for r in rows if r["FileID"] == fid)["State"] = "withdrawn"
+    store.save(rows)
+    pl._STORE = None
+    os.unlink(os.path.join(pl.INCOMING, "s3/Kodak-Retina-IIIc.pdf"))
+    scan()
+    row = read_library()[fid]
+    assert row["State"] == "withdrawn"
+    assert "raw removed from incoming" in row["Notes"]

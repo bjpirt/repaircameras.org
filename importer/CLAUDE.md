@@ -106,6 +106,7 @@ State says where a row is; the date columns (`ArchiveUploaded`,
 | `ready` | nothing — every column frozen, derived ones included |
 | `uploaded`, `archived`, `processed` | nothing — set only by `process`; read-only in the app |
 | `corrected` | nothing — on IA, edited in the app since; `process` sends it. With the three above, `ON_ARCHIVE_STATES` |
+| `withdrawn` | nothing — on IA but kept off the site: a processed row replaced by a better copy. Never pruned, keeps its IA identifier |
 | `error` / `out-of-scope` / `duplicate` / `multifile` | nothing — sidings set by hand. `out-of-scope` = a fine file that isn't a repair document (owner's manual, brochure); `error` = something wrong with the file |
 
 - Key columns (`GUESSED_KEY_COLUMNS`): ProductType, DocType, Source, Manufacturer,
@@ -131,7 +132,15 @@ State says where a row is; the date columns (`ArchiveUploaded`,
   linked, and returns it to `settled_state()` (from the dates). Until then the app keeps
   it `corrected` — setting it aside would strand an IA item. The State dropdown never
   offers `ON_ARCHIVE_STATES`; the server refuses them by hand.
-- Prune: a row whose file left `raw-files/` is dropped, except `ON_ARCHIVE_STATES` (flagged).
+- **`withdrawn`** (`HAS_ARCHIVE_ITEM_STATES` = `ON_ARCHIVE_STATES` + it): a `processed`
+  row whose IA item stays but which the site no longer shows, because a better copy
+  replaced it (the Kodak Retina IIIs parts list `-2`). Only the app's **Withdraw**
+  (processed rows only; the reason, naming the replacement, goes in Notes) and
+  **Restore** (back to `settled_state()`) move a row in or out; it's read-only
+  between. `process` never selects it, `clashes.py` still counts its identifier as
+  taken, and the product migration skips it. Withdrawing doesn't touch the site:
+  until the site reads library.json, remove its descriptor and page listing by hand.
+- Prune: a row whose file left `raw-files/` is dropped, except `HAS_ARCHIVE_ITEM_STATES` (flagged).
 - `scan` walks every PDF under `raw-files/` — there's no allow-list, so don't leave
   anything there you don't want a row for.
 

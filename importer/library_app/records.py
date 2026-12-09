@@ -42,13 +42,16 @@ EDITABLE = ["ProductType", "DocType", "Series", "Source", "Manufacturer", "Model
             "Notes", "State"]
 DERIVED = [col for col, _ in pl.DERIVERS]
 # On IA and not being corrected: only process changes these.
-READ_ONLY_STATES = tuple(s for s in pl.ON_ARCHIVE_STATES if s != pl.CORRECTED)
+READ_ONLY_STATES = tuple(s for s in pl.ON_ARCHIVE_STATES if s != pl.CORRECTED) + (pl.WITHDRAWN,)
 # Each save button: the State it sets (None keeps whatever the form says).
 # "correct" is the one action allowed on a read-only row: the edits plus
 # State = corrected.
 ACTIONS = {"save": None, "confirm": "ready", "later": "later", "error": "error",
            "out-of-scope": "out-of-scope", "duplicate": "duplicate",
-           "multifile": "multifile", "correct": pl.CORRECTED}
+           "multifile": "multifile", "correct": pl.CORRECTED,
+           # A processed row replaced by a better copy: kept on IA, off the site.
+           # Only Notes (the reason) is taken from the form. Restore undoes it.
+           "withdraw": pl.WITHDRAWN, "restore": None}
 # Columns the table page needs; the full row is fetched per record.
 TABLE_COLUMNS = ["FileID", "RawPath", "State", "ProductType", "DocType", "Source",
                  "Manufacturer", "Model", "Title", "ArchiveId", "Pages", "DuplicateOf",
@@ -103,6 +106,10 @@ def record_view(row: dict, rows=None) -> dict:
     view = {
         "row": row,
         "read_only": row.get("State") in READ_ONLY_STATES,
+        # A correction reopens a row on IA; a withdrawn one is restored first.
+        "correctable": row.get("State") in pl.ON_ARCHIVE_STATES,
+        "withdrawable": row.get("State") == "processed",
+        "withdrawn": row.get("State") == pl.WITHDRAWN,
         # A correction waiting for process: the state it will return to.
         "returns_to": settled_state(row) if row.get("State") == pl.CORRECTED else "",
         "derives": row.get("State") in pl.DERIVED_STATES,
@@ -163,7 +170,7 @@ def metadata(rows) -> dict:
         "issue_doc_types": pl.ISSUE_DOC_TYPES,
         "lesson_doc_types": [course_lessons.DOCTYPE],
         # Never offered in the State dropdown: process (or a correction) sets them.
-        "pipeline_states": list(pl.ON_ARCHIVE_STATES),
+        "pipeline_states": list(pl.HAS_ARCHIVE_ITEM_STATES),
         "product_types": pl.PRODUCT_TYPES,
         "doc_types": [[slug, display] for slug, display, *_ in pl.DOC_TYPES],
         "series": [[s, pl.SERIES_DISPLAY[s]] for s in pl.SERIES],
@@ -187,6 +194,8 @@ def apply_edit(row: dict, fields: dict, action: str = "save"):
         raise EditError(f"unknown action {action!r}")
     # A correction: the row is on IA, so its State is not the form's to change.
     correcting = row.get("State") in pl.ON_ARCHIVE_STATES
+    if action in ("withdraw", "restore"):
+        return _withdraw_or_restore(row, fields, action)
     if action == "correct" and not correcting:
         raise EditError(f"{row['FileID']} is {row.get('State')}: only a row on the "
                         "Internet Archive can be corrected")
@@ -220,6 +229,8 @@ def apply_edit(row: dict, fields: dict, action: str = "save"):
             raise EditError(f"unknown State {state!r}")
         if state in pl.ON_ARCHIVE_STATES:
             raise EditError(f"{state} is set by process, not by hand")
+        if state == pl.WITHDRAWN:
+            raise EditError("a row is withdrawn with the Withdraw button, once processed")
     row["State"] = state
 
     warnings += vocabulary_warnings(row)
@@ -230,6 +241,26 @@ def apply_edit(row: dict, fields: dict, action: str = "save"):
             if pl.override(row, col):
                 row[col] = pl.override(row, col)
     return warnings
+
+
+def _withdraw_or_restore(row: dict, fields: dict, action: str) -> list:
+    """Withdraw a processed row (State withdrawn, the reason in Notes), or
+    restore a withdrawn one to where its dates say it was."""
+    state = row.get("State")
+    if action == "withdraw":
+        if state != "processed":
+            raise EditError(f"{row['FileID']} is {state}: only a processed row can be "
+                            "withdrawn", status=409)
+        if not isinstance(fields, dict) or not str(fields.get("Notes") or "").strip():
+            raise EditError("say why in Notes: which copy replaces it")
+        row["Notes"] = str(fields["Notes"]).strip()
+        row["State"] = pl.WITHDRAWN
+    else:
+        if state != pl.WITHDRAWN:
+            raise EditError(f"{row['FileID']} is {state}: only a withdrawn row can be "
+                            "restored", status=409)
+        row["State"] = settled_state(row)
+    return []
 
 
 def vocabulary_warnings(row: dict) -> list:

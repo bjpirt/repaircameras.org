@@ -35,6 +35,12 @@
         <div>This record is <b id="readonly-state"></b>, so it's read-only: its metadata is
           already on the Internet Archive.</div>
         <button id="reopen" title="Unlock the form to correct it. Nothing changes until you save.">Reopen to correct</button>
+        <button id="withdraw" title="Replaced by a better copy: keep it on the Internet Archive but off the site" hidden>Withdraw</button>
+      </div>
+      <div id="withdrawn" class="banner" hidden>
+        <div>Withdrawn: it stays on the Internet Archive but not on the site. Notes say
+          what replaced it.</div>
+        <button id="restore" title="Put it back on the site">Restore</button>
       </div>
       <div id="correcting" class="banner" hidden>
         <div>Correcting: edit and save. Nothing changes until you save; the next Process

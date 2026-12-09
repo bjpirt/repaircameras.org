@@ -247,3 +247,60 @@ def test_preview_reports_the_title_without_its_override():
 def test_a_frozen_rows_generated_title_is_its_saved_one():
     row = archived_row()
     assert records.preview(row, {}, [row])["generated"]["Title"] == "Hand title"
+
+
+# --- Withdrawn: on IA, kept off the site ------------------------------------ #
+
+def processed_row(state="processed", **kw):
+    return make_row("p1", "a.pdf", state, Model="M3", ArchiveId="repaircameras-x",
+                    ArchiveThumbnail="2026-11-20", RepoUpdated="2026-11-21", **kw)
+
+
+def test_withdraw_a_processed_row_with_its_reason():
+    row = processed_row(Notes="earlier")
+    records.apply_edit(row, {"Notes": "earlier | withdrawn: replaced by p2", "Model": "X"}, "withdraw")
+    assert (row["State"], row["Notes"], row["Model"]) == ("withdrawn", "earlier | withdrawn: replaced by p2", "M3")
+    view = records.record_view(row)
+    assert view["read_only"] and view["withdrawn"]
+    assert not view["correctable"] and not view["withdrawable"]
+
+
+def test_withdraw_needs_a_reason():
+    with pytest.raises(records.EditError, match="say why"):
+        records.apply_edit(processed_row(), {"Notes": " "}, "withdraw")
+
+
+@pytest.mark.parametrize("state", ["guessed", "ready", "uploaded", "archived", "corrected"])
+def test_only_a_processed_row_can_be_withdrawn(state):
+    row = make_row("p1", "a.pdf", state, ArchiveId="repaircameras-x")
+    with pytest.raises(records.EditError, match="only a processed row"):
+        records.apply_edit(row, {"Notes": "why"}, "withdraw")
+    assert row["State"] == state
+
+
+def test_a_withdrawn_row_is_read_only_and_cannot_be_corrected():
+    row = processed_row("withdrawn")
+    for action in ("save", "correct"):
+        with pytest.raises(records.EditError):
+            records.apply_edit(row, {"Model": "M2"}, action)
+    assert (row["State"], row["Model"]) == ("withdrawn", "M3")
+
+
+def test_restore_returns_it_to_where_its_dates_say():
+    row = processed_row("withdrawn")
+    records.apply_edit(row, {}, "restore")
+    assert row["State"] == "processed"
+    with pytest.raises(records.EditError, match="only a withdrawn row"):
+        records.apply_edit(row, {}, "restore")
+
+
+def test_withdrawn_cannot_be_picked_by_hand_or_offered():
+    with pytest.raises(records.EditError, match="Withdraw button"):
+        records.apply_edit(guessed(), {"State": "withdrawn"}, "save")
+    assert "withdrawn" in records.metadata([])["pipeline_states"]
+
+
+def test_a_withdrawn_row_keeps_its_identifier_from_others():
+    import clashes
+    mine = make_row("n1", "b.pdf", "ready", ArchiveId="repaircameras-x")
+    assert clashes.clashes(mine, [processed_row("withdrawn"), mine])
