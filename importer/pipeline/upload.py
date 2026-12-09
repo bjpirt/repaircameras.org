@@ -1,9 +1,8 @@
 """
 ready → uploaded: compress if needed, tag the PDF from the library, upload it.
 
-Sources, in order of preference: the repo's published copy (already compressed),
-else the file already staged at OutputPath, else the raw scan, put through
-compression on the way — which stages the smaller of the compressed copy and the
+Sources, in order of preference: the file already staged at OutputPath, else the
+raw scan, put through compression on the way — which stages the smaller of the compressed copy and the
 cleaned original (compress_to). A raw scan never goes up without that step.
 
 ArchiveId and ArchiveUploaded are saved the moment IA accepts a file, so a crash
@@ -35,7 +34,6 @@ def candidates(ctx) -> list:
 
 def run(ctx):
     args, progress = ctx.args, ctx.progress
-    repo_files = os.path.join(ctx.repo_root, pl.REPO_FILES_SUBDIR)
     todo = candidates(ctx)
 
     # Incomplete rows are held back BEFORE --limit: they'd otherwise eat slots and
@@ -76,16 +74,11 @@ def run(ctx):
         print("upload: nothing to upload.")
         return
 
-    # A row with no published copy and nothing staged has to be compressed on the
-    # way through. That costs minutes per file, so say so up front, and resolve
-    # the compressor now rather than failing on the first such row.
+    # A row with nothing staged has to be compressed on the way through. That costs
+    # minutes per file, so say so up front, and resolve the compressor now rather
+    # than failing on the first such row.
     compress_exe, compress_opts = None, pl.compress_options(args)
-    def has_compressed_copy(r):
-        published = (r.get("PublishedPath") or "").strip()
-        return ((published and os.path.isfile(os.path.join(repo_files, published)))
-                or os.path.isfile(pl.resolve_output_path(r)))
-
-    will_compress = [r for r in todo if not has_compressed_copy(r)]
+    will_compress = [r for r in todo if not os.path.isfile(pl.resolve_output_path(r))]
     if will_compress and not args.no_compress:
         compress_exe, why = pl.find_pdfcompress()
         if not compress_exe and not ctx.dry_run:
@@ -112,13 +105,8 @@ def run(ctx):
             continue
 
         raw_src = os.path.join(pl.INCOMING, (row.get("RawPath") or "").strip())
-        repo_src = os.path.join(repo_files, published) if published else ""
         to_compress = None
-        if repo_src and os.path.isfile(repo_src):
-            src, origin = repo_src, published
-        elif os.path.isfile(dst):
-            # Linking deletes the repo's PDF, so for anything already on the site
-            # the staged copy is the only source left (--force-upload needs it).
+        if os.path.isfile(dst):
             src, origin = dst, os.path.relpath(dst, pl.MANUALS_ROOT) + " (already staged)"
         elif args.no_compress:
             print(f"  skip  {label}\n        needs compressing, and --no-compress was given")
@@ -128,7 +116,7 @@ def run(ctx):
             src, origin = dst, f"{row.get('RawPath')} (raw — compressing)"
             to_compress = raw_src
         else:
-            print(f"  skip  {label}\n        no published or staged copy, and the raw "
+            print(f"  skip  {label}\n        no staged copy, and the raw "
                   f"file is missing: {raw_src}")
             skipped += 1
             continue

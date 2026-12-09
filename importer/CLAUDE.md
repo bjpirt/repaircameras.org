@@ -213,8 +213,7 @@ State says where a row is; the date columns (`ArchiveUploaded`,
 - `--status-lines` prints `@@status {json}` lines (`progress.py`) between the report
   lines; `library_app/jobs.py` splits them from the log. Keep the report itself readable
   — the app shows it verbatim.
-- Sources in order: the repo's published copy (`<repo>/site/files/<PublishedPath>`,
-  already compressed), else the staged file at `OutputPath`, else the raw scan,
+- Sources in order: the staged file at `OutputPath`, else the raw scan,
   **compressed on the way through** — and `compress_to` stages the **smaller** of the
   compressed copy and the cleaned source (agreed: pdfCompress can grow a compact
   Distiller PDF). Never the raw file itself: it may still be encrypted.
@@ -278,10 +277,10 @@ State says where a row is; the date columns (`ArchiveUploaded`,
 
 ## Linking the site (`pipeline/repo.py`)
 
-- Runs on `archived` rows. Writes `site/_data/ia/<stem>.json` + `.jpg`, deletes
-  `site/files/<PublishedPath>`, moves `relatedFiles: <make>/<stem>` to
-  `relatedArchives: <stem>` on every page, then sets `RepoUpdated` and
-  `State = processed`. Changes are left uncommitted for you to review and commit
+- Runs on `archived` rows. Writes `site/_data/ia/<stem>.json` + `.jpg`, links it from
+  its pages' `relatedArchives`, then sets `RepoUpdated` and `State = processed`.
+  The site's own PDFs (`site/files/`, listed in `relatedFiles`) are gone: every row
+  with a `PublishedPath` is processed, and the column only names their descriptors. Changes are left uncommitted for you to review and commit
   (the plan is for `process` to commit them locally; it never pushes). Nothing yet re-checks the repo (a `verify-repo` would).
 - A correction to a `processed` row rewrites only its descriptor's text fields
   (`refresh_descriptor`); a missing descriptor fails it, leaving the row `ready`.

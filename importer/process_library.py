@@ -68,11 +68,9 @@ PROCESSED = os.path.join(REPO_ROOT, "processed-files")
 # "processed-files/cameras/...". Earlier versions baked the root in; these are the
 # prefixes stripped off on load so old sheets self-heal.
 LEGACY_OUTPUT_ROOTS = ("processed-files", "processed")
-# Where the published PDFs live inside the repaircameras.org checkout. PublishedPath
-# is relative to this, so <repo>/site/files/<PublishedPath> is the compressed source.
-REPO_FILES_SUBDIR = os.path.join("site", "files")
-# Camera pages: their frontmatter lists relatedFiles / relatedArchives, which is
-# what has to be repointed when a PDF is replaced by an IA link.
+# PublishedPath is where a row's PDF sat under the site's retired site/files/ before
+# it moved to IA. Every such row is processed; the column stays because it names
+# their site descriptors (pipeline/repo.py descriptor_stem).
 # The library: one JSON file, the source of truth. See library_store.py for the
 # format and for how concurrent writers are kept from undoing each other.
 LIBRARY_PATH = os.path.join(MANUALS_ROOT, "library.json")
@@ -1876,8 +1874,7 @@ def tag_pdf(src: str, dst: str, row: dict):
 # Compression
 # --------------------------------------------------------------------------- #
 
-# The 413 rows with a PublishedPath already have a compressed copy in the repo —
-# that's what `process` reads. Everything else is a raw scan, and has to be
+# A row with nothing staged at its OutputPath is a raw scan, and has to be
 # compressed before it's worth uploading.
 #
 # The compressor is a separate project (~/Documents/personal/projects/pdfCompress).
