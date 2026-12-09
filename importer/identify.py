@@ -40,6 +40,7 @@ import subprocess
 
 import duplicates
 import process_library as pl
+import vocabularies
 
 IDENTIFIABLE_STATES = ("new", "guessed")
 # A filename-only answer never touches a row Claude has read (guessed), and
@@ -53,37 +54,11 @@ SETTABLE = pl.GUESSED_KEY_COLUMNS + list(pl.OVERRIDES.values())
 NOTE_PREFIX = "claude: "
 NOTE_SEPARATOR = " | "
 
-# What each DocType means, for the brief. Every DOC_TYPES slug must have one
-# (a test enforces it), so adding a DocType forces a decision about how Claude
-# should recognise it.
-DOC_TYPE_HINTS = {
-    "service-notes": "a repairer's own notes on one camera or lens: hand-drawn or typed sheets "
-                     "of tips, access, adjustments and fixes (e.g. Rick Oleson's, signed "
-                     "'R. Oleson'), not a full manual. Set AuthorOverride to the repairer",
-    "service-bulletin": "a short manufacturer bulletin: a change, a fix, a design update",
-    "service-manual": "the manufacturer's service/repair procedures",
-    "repair-guide": "a walkthrough: disassembly, assembly, CLA, teardown",
-    "repair-manual": "a repair manual, often third-party, or service + parts combined",
-    "parts-list": "a parts catalogue or list with part numbers",
-    "adjustment-guide": "adjustment/calibration values and procedures only",
-    "installation-guide": "instructions for fitting something: a focusing screen, a seal kit",
-    "guide": "a general guide or tutorial that isn't a repair procedure",
-    "article": "an article — in a journal or magazine (set Series) or standalone",
-    "wiring-diagram": "wiring diagrams",
-    "exploded-diagram": "exploded drawings without a parts catalogue",
-    "lesson": "a part of the National Camera repair course: a lesson's text, study "
-              "procedures, assignment, vocabulary or supplement (filenames start "
-              "'repair-course-Lesson'), or one of its unnumbered course booklets",
-    "issue": "a whole issue of a journal or magazine (set Series and IssueDate)",
-}
-# What each Series means, for the brief (a test enforces one per SERIES entry).
-SERIES_HINTS = {
-    "spt-journal": "the SPT Journal (Society of Photo-Technologists): its issues and articles",
-    "spt-service-notes": "SPT Service Notes — whole issues of SPT's other periodical",
-    "camera-craftsman": "Camera Craftsman magazine: its issues and articles",
-    "national-camera": "National Camera (NatCam): the repair course's lessons, and its guides "
-                       "and articles",
-}
+# What each DocType and Series means, for the brief: the `hint` each one has in
+# taxonomy/doc-types.json and series.json (the schema requires one), so adding a
+# DocType forces a decision about how Claude should recognise it.
+DOC_TYPE_HINTS = {d["slug"]: d["hint"] for d in vocabularies.DOC_TYPES}
+SERIES_HINTS = {s["slug"]: s["hint"] for s in vocabularies.SERIES}
 
 
 class IdentifyError(Exception):

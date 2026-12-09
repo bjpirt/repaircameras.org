@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "rules": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "productType": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+          },
+          "pattern": {
+            "type": "string",
+            "minLength": 1,
+            "description": "A regular expression over the lower-cased filename with spaces and underscores turned into '-'"
+          },
+          "note": {
+            "description": "Why the entry is as it is, for whoever edits it next",
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "productType",
+          "pattern"
+        ],
+        "additionalProperties": false
+      },
+      "description": "Tried in order; the first rule that matches wins"
+    },
+    "fallback": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+      "description": "The product type when no rule matches"
+    }
+  },
+  "required": [
+    "rules",
+    "fallback"
+  ],
+  "additionalProperties": false
+}

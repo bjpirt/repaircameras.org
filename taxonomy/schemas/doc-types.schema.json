@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "slug": {
+        "type": "string",
+        "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+      },
+      "display": {
+        "type": "string",
+        "minLength": 1
+      },
+      "category": {
+        "type": "string",
+        "enum": [
+          "manuals",
+          "articles"
+        ],
+        "description": "The coarse category a document of this kind belongs to"
+      },
+      "issue": {
+        "description": "A whole issue of a periodical, identified by its issue date",
+        "type": "boolean",
+        "const": true
+      },
+      "hint": {
+        "type": "string",
+        "minLength": 1,
+        "description": "How to recognise one, for the identify brief"
+      }
+    },
+    "required": [
+      "slug",
+      "display",
+      "hint"
+    ],
+    "additionalProperties": false
+  }
+}

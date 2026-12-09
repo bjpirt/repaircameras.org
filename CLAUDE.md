@@ -88,6 +88,8 @@ The site uses Eleventy's global data system (`site/_data/`) to load files and ex
 
 These data files are available globally in all templates as `ia`, `links` and `publications` objects, each keyed by its JSON file name.
 
+**Shared vocabularies**: `taxonomy/*.json` holds the vocabularies the site and the importer share: product types (with their site section), doc types, series, makes with their aliases, topics, and the importer's rules for guessing a product type and doc type from a filename. `lib/schemas/taxonomy.ts` defines their format with Zod and checks the files against each other. `site/_data/taxonomy.js` validates them at build time, so a bad file fails the build. After changing a schema, run `npx tsx bin/export-taxonomy-schemas.ts` to rewrite `taxonomy/schemas/*.schema.json`, which the importer (Python) validates against. A test fails while those files are out of date.
+
 `npx tsx bin/check-links.ts` (run in CI) checks every camera and lens page only lists files and links that exist, and warns about files no page lists.
 
 A missing thumbnail doesn't fail the build: it logs a warning and the page shows `site/static/img/file-placeholder.svg` (see `lib/thumbnails.ts`).

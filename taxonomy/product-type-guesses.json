@@ -1,0 +1,53 @@
+{
+  "rules": [
+    {
+      "productType": "tools",
+      "pattern": "collimator|shutter-?tester|tester",
+      "note": "Above shutters: a 'shutter tester' is a tool."
+    },
+    {
+      "productType": "meters",
+      "pattern": "(light|flash|spot|exposure)-?meter|meter(s)?\\b|lunasix|luna-?pro|sekonic|gossen",
+      "note": "Above flashes: a 'flashmeter' is a meter."
+    },
+    {
+      "productType": "shutters",
+      "pattern": "shutter|compur|prontor|copal|seikosha",
+      "note": "Above flashes: Kodak's 'Flash Supermatic' is a shutter."
+    },
+    {
+      "productType": "flashes",
+      "pattern": "flash|strobe|strobonar|speedlite|speedlight|sunpak|\\bmetz\\b|monolite|bowens|godox|\\bt32\\b|\\bf280\\b|\\bsb-?\\d"
+    },
+    {
+      "productType": "projectors",
+      "pattern": "projector|kodascope|carousel|ektagraphic|pageant|slide-?viewer"
+    },
+    {
+      "productType": "darkroom",
+      "pattern": "enlarger|darkroom|\\bjobo\\b|processor|multigrade"
+    },
+    {
+      "productType": "scanners-printers",
+      "pattern": "scanner|coolscan|printer|\\bepson\\b|minilab",
+      "note": "Not 'stylus': Epson's printers carry 'epson' anyway, and Olympus made Stylus cameras."
+    },
+    {
+      "productType": "cine-cameras",
+      "pattern": "super-?8|single-?8|\\bcine\\b|movie|bolex|beaulieu|camcorder"
+    },
+    {
+      "productType": "camera-accessories",
+      "pattern": "winder|motor-?drive|bellows|grip|data-?back|intervalometer|photomic|prism-?finder"
+    },
+    {
+      "productType": "lenses",
+      "pattern": "\\d+\\s*-?\\s*\\d*\\s*mm"
+    },
+    {
+      "productType": "lenses",
+      "pattern": "lens|lenses|nikkor|fujinon|rokkor|zuiko|sekor|biotar|sonnar|planar|tessar|summicron|summilux|elmar|distagon|zoom|telephoto|fisheye"
+    }
+  ],
+  "fallback": "film-cameras"
+}

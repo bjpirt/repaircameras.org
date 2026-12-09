@@ -1,0 +1,85 @@
+[
+  {
+    "slug": "service-notes",
+    "display": "Service Notes",
+    "category": "articles",
+    "hint": "a repairer's own notes on one camera or lens: hand-drawn or typed sheets of tips, access, adjustments and fixes (e.g. Rick Oleson's, signed 'R. Oleson'), not a full manual. Set AuthorOverride to the repairer"
+  },
+  {
+    "slug": "service-bulletin",
+    "display": "Service Bulletin",
+    "category": "manuals",
+    "hint": "a short manufacturer bulletin: a change, a fix, a design update"
+  },
+  {
+    "slug": "service-manual",
+    "display": "Service Manual",
+    "category": "manuals",
+    "hint": "the manufacturer's service/repair procedures"
+  },
+  {
+    "slug": "repair-guide",
+    "display": "Repair Guide",
+    "category": "articles",
+    "hint": "a walkthrough: disassembly, assembly, CLA, teardown"
+  },
+  {
+    "slug": "repair-manual",
+    "display": "Repair Manual",
+    "category": "manuals",
+    "hint": "a repair manual, often third-party, or service + parts combined"
+  },
+  {
+    "slug": "parts-list",
+    "display": "Parts List",
+    "category": "manuals",
+    "hint": "a parts catalogue or list with part numbers"
+  },
+  {
+    "slug": "adjustment-guide",
+    "display": "Adjustment Guide",
+    "category": "manuals",
+    "hint": "adjustment/calibration values and procedures only"
+  },
+  {
+    "slug": "installation-guide",
+    "display": "Installation Guide",
+    "category": "articles",
+    "hint": "instructions for fitting something: a focusing screen, a seal kit"
+  },
+  {
+    "slug": "guide",
+    "display": "Guide",
+    "category": "articles",
+    "hint": "a general guide or tutorial that isn't a repair procedure"
+  },
+  {
+    "slug": "article",
+    "display": "Article",
+    "category": "articles",
+    "hint": "an article — in a journal or magazine (set Series) or standalone"
+  },
+  {
+    "slug": "wiring-diagram",
+    "display": "Wiring Diagram",
+    "category": "manuals",
+    "hint": "wiring diagrams"
+  },
+  {
+    "slug": "exploded-diagram",
+    "display": "Exploded Diagram",
+    "category": "manuals",
+    "hint": "exploded drawings without a parts catalogue"
+  },
+  {
+    "slug": "lesson",
+    "display": "Lesson",
+    "hint": "a part of the National Camera repair course: a lesson's text, study procedures, assignment, vocabulary or supplement (filenames start 'repair-course-Lesson'), or one of its unnumbered course booklets"
+  },
+  {
+    "slug": "issue",
+    "display": "Issue",
+    "issue": true,
+    "hint": "a whole issue of a journal or magazine (set Series and IssueDate)"
+  }
+]

@@ -13,6 +13,9 @@ dependencies = [
     # `process` uploads to the Internet Archive. Credentials are NOT stored here —
     # run `ia configure` to write ~/.config/internetarchive/ia.ini.
     "internetarchive>=4.0",
+    # Validates the shared vocabularies in ../taxonomy/ against the JSON Schemas
+    # exported from the site's Zod schemas (lib/schemas/taxonomy.ts).
+    "jsonschema>=4.23",
 ]
 
 [tool.uv]
