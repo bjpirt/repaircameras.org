@@ -3,7 +3,15 @@ node_modules
 _local
 incoming-camera-manuals
 .claude
+# …except the repo's own skills (/identify, /quick-identify for importer/)
+!/.claude/
+/.claude/*
+!/.claude/skills/
 files_comp
 import
 .DS_Store
 site/admin
+
+# The importer's PDFs (see importer/CLAUDE.md): local only, never committed
+/raw-files/
+/processed-files/

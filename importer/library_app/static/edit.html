@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Edit record</title>
+  <link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+  <header>
+    <a id="back" href="/">← Library</a>
+    <h1 id="filename"></h1>
+    <span id="state" class="state"></span>
+    <a id="archive-link" href="#" target="_blank" rel="noopener" hidden>View on Internet Archive ↗</a>
+    <div class="nav">
+      <span class="muted"><span id="position"></span> · <span id="remaining"></span> in list</span>
+      <button id="prev" title="Previous (Alt+↑)">↑ Prev</button>
+      <button id="next" title="Next (Alt+↓)">↓ Next</button>
+    </div>
+  </header>
+  <div class="edit">
+    <iframe id="pdf" title="PDF"></iframe>
+    <aside class="published">
+      <h3>Published for this camera</h3>
+      <p id="published-none" class="muted" hidden>Nothing on the Archive for this make and model yet.</p>
+      <div id="published-list"></div>
+    </aside>
+    <div class="side">
+      <div id="banner" class="banner" hidden>
+        <div id="banner-text"></div>
+        <button id="banner-mark-out-of-scope" hidden>Mark out of scope</button>
+        <button id="banner-mark-error" class="danger" hidden>Mark error</button>
+      </div>
+      <div id="readonly" class="banner" hidden>
+        <div>This record is <b id="readonly-state"></b>, so it's read-only: its metadata is
+          already on the Internet Archive.</div>
+        <button id="reopen" title="Unlock the form to correct it. Nothing changes until you save.">Reopen to correct</button>
+      </div>
+      <div id="correcting" class="banner" hidden>
+        <div>Correcting: edit and save. Nothing changes until you save; the next Process
+          Files then sends the changes to the Internet Archive.</div>
+        <button id="cancel-correction">Cancel</button>
+      </div>
+      <div id="corrected" class="banner" hidden>
+        Correction saved. The next Process Files sends it to the Internet Archive and
+        returns the record to <b id="returns-to"></b>.
+      </div>
+      <div id="dups" class="dups" hidden>
+        <h3>Possible duplicates</h3>
+        <ul id="dup-list"></ul>
+      </div>
+      <form id="form" autocomplete="off"></form>
+      <div class="actions">
+        <button id="save" data-action="save" title="Ctrl+S">Save</button>
+        <button id="confirm" data-action="confirm" class="primary" title="Ctrl+Enter">Confirm → ready</button>
+        <button data-action="later" title="Park it and move on; filter State = later to come back">Later</button>
+        <button data-action="out-of-scope" title="Not a repair document: owner's manual, brochure…">Out of scope</button>
+        <button data-action="error" class="danger">Error</button>
+        <button data-action="duplicate">Duplicate</button>
+        <button data-action="multifile">Multifile</button>
+      </div>
+      <div id="messages"></div>
+      <h3>Preview <span id="frozen" class="muted" hidden>(frozen — ready rows keep these)</span></h3>
+      <dl id="preview" class="preview"></dl>
+      <p class="muted">
+        <kbd>Ctrl</kbd>+<kbd>Enter</kbd> confirm &amp; next ·
+        <kbd>Ctrl</kbd>+<kbd>S</kbd> save ·
+        <kbd>Alt</kbd>+<kbd>↓</kbd>/<kbd>↑</kbd> next/prev
+      </p>
+    </div>
+  </div>
+  <script src="/static/common.js"></script>
+  <script src="/static/edit.js"></script>
+</body>
+</html>

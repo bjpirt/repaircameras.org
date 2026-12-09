@@ -1,0 +1,249 @@
+"""library_app.records: the editing rules, without HTTP."""
+
+import pytest
+
+import process_library as pl
+from conftest import make_row
+from library_app import records
+
+
+def guessed(**kw):
+    row = make_row("g1", "a.pdf", "guessed", ProductType="film-cameras", DocType="repair-manual",
+                   Manufacturer="Nikon", Model="F3", **kw)
+    pl.derive_row(row)
+    return row
+
+
+def test_save_keeps_state_and_rederives():
+    row = guessed()
+    records.apply_edit(row, {"Model": "F3HP"}, "save")
+    assert row["State"] == "guessed"
+    assert row["Title"] == "Nikon F3HP Repair Manual"
+
+
+@pytest.mark.parametrize("action,state", [("confirm", "ready"), ("later", "later"), ("error", "error"),
+                                          ("out-of-scope", "out-of-scope"),
+                                          ("duplicate", "duplicate"), ("multifile", "multifile")])
+def test_actions_set_state(action, state):
+    row = guessed()
+    records.apply_edit(row, {}, action)
+    assert row["State"] == state
+
+
+def test_later_row_still_derives_on_edit():
+    row = guessed()
+    records.apply_edit(row, {}, "later")
+    records.apply_edit(row, {"Model": "FM2"}, "save")
+    assert (row["State"], row["Title"]) == ("later", "Nikon FM2 Repair Manual")
+
+
+def test_confirm_derives_before_freezing():
+    row = guessed()
+    records.apply_edit(row, {"Model": "F4"}, "confirm")
+    assert (row["State"], row["Title"]) == ("ready", "Nikon F4 Repair Manual")
+
+
+def test_ready_rows_keep_hand_written_derived_columns():
+    row = make_row("r1", "a.pdf", "ready", Manufacturer="Leica", Model="M3",
+                   DocType="service-manual", Title="Leica M3 (hand)", Description="Hand")
+    records.apply_edit(row, {"Model": "M2"}, "save")
+    assert (row["Model"], row["Title"], row["Description"]) == ("M2", "Leica M3 (hand)", "Hand")
+
+
+@pytest.mark.parametrize("state", ["uploaded", "archived", "processed"])
+def test_rows_on_the_archive_are_read_only(state):
+    row = make_row("p1", "a.pdf", state, Model="M3", ArchiveId="repaircameras-x")
+    with pytest.raises(records.EditError) as e:
+        records.apply_edit(row, {"Model": "M2"}, "save")
+    assert e.value.status == 409 and row["Model"] == "M3"
+    assert records.record_view(row)["read_only"]
+
+
+@pytest.mark.parametrize("state", ["uploaded", "archived", "processed"])
+def test_cannot_set_an_archive_state_by_hand(state):
+    with pytest.raises(records.EditError) as e:
+        records.apply_edit(guessed(), {"State": state}, "save")
+    assert "set by process" in str(e.value)
+
+
+def archived_row(**kw):
+    return make_row("p1", "a.pdf", "archived", Model="M3", ArchiveId="repaircameras-x",
+                    ArchiveThumbnail="2026-11-20", Title="Hand title", **kw)
+
+
+def test_correct_applies_the_edits_and_marks_it_corrected():
+    row = archived_row()
+    records.apply_edit(row, {"TitleOverride": "Corrected", "State": "archived"}, "correct")
+    assert (row["State"], row["ArchiveId"], row["Title"]) == \
+        ("corrected", "repaircameras-x", "Corrected")
+    view = records.record_view(row)
+    assert not view["read_only"] and view["returns_to"] == "archived"
+    records.apply_edit(row, {"Notes": "again", "State": "corrected"}, "save")   # editable still
+    assert row["Notes"] == "again" and row["State"] == "corrected"
+
+
+def test_only_rows_on_the_archive_can_be_corrected():
+    with pytest.raises(records.EditError):
+        records.apply_edit(guessed(), {}, "correct")
+
+
+@pytest.mark.parametrize("action", ["confirm", "later", "error", "out-of-scope", "duplicate",
+                                    "multifile"])
+def test_a_corrected_row_cannot_be_set_aside(action):
+    row = make_row("p1", "a.pdf", "corrected", ArchiveId="repaircameras-x", RepoUpdated="d")
+    with pytest.raises(records.EditError) as e:
+        records.apply_edit(row, {}, action)
+    assert e.value.status == 409 and row["State"] == "corrected"
+    records.apply_edit(row, {"State": "guessed"}, "save")       # the form's State is ignored
+    assert row["State"] == "corrected"
+
+
+def test_corrected_cannot_be_picked_by_hand():
+    with pytest.raises(records.EditError) as e:
+        records.apply_edit(guessed(), {"State": "corrected"}, "save")
+    assert "set by process" in str(e.value)
+
+
+def test_preview_of_a_read_only_row_previews_the_correction():
+    row = archived_row()
+    result = records.preview(row, {"TitleOverride": "New"}, [row])
+    assert result["derived"]["Title"] == "New" and row["Title"] == "Hand title"
+
+
+def test_cannot_set_unknown_state():
+    with pytest.raises(records.EditError):
+        records.apply_edit(guessed(), {"State": "bogus"}, "save")
+    with pytest.raises(records.EditError):
+        records.apply_edit(guessed(), {}, "explode")
+
+
+def test_only_editable_columns_change():
+    row = guessed(ArchiveId="")
+    records.apply_edit(row, {"FileID": "hacked", "ArchiveId": "x", "Title": "Mine",
+                             "Model": "F2"}, "save")
+    assert row["FileID"] == "g1" and row["ArchiveId"] == ""
+    assert row["Title"] == "Nikon F2 Repair Manual"            # derived, not taken from input
+
+
+def test_values_trimmed_and_issue_date_normalised():
+    row = make_row("i1", "a.pdf", "guessed", DocType="issue", Series="camera-craftsman")
+    warnings = records.apply_edit(row, {"IssueDate": " May-June 1960 ", "Model": "  x "}, "save")
+    assert row["IssueDate"] == "1960-0506" and row["Model"] == "x" and warnings == []
+    warnings = records.apply_edit(row, {"IssueDate": "someday"}, "save")
+    assert any("IssueDate" in w for w in warnings)
+
+
+def test_unknown_vocabulary_warns_but_saves():
+    row = guessed()
+    warnings = records.apply_edit(row, {"DocType": "brochure"}, "save")
+    assert row["DocType"] == "brochure" and any("DocType" in w for w in warnings)
+
+
+def test_preview_does_not_change_row_and_flags_clash():
+    row = guessed()
+    other = guessed()
+    other["FileID"] = "g2"
+    before = dict(row)
+    result = records.preview(row, {"Model": "F3HP"}, [row, other])
+    assert row == before
+    assert result["derived"]["Title"] == "Nikon F3HP Repair Manual"
+    result = records.preview(row, {}, [row, other])
+    assert any("also g2 (guessed)'s" in w for w in result["warnings"])
+
+
+def test_cannot_confirm_onto_another_rows_file(monkeypatch):
+    published = guessed()
+    published.update(FileID="p1", State="processed",
+                     ArchiveId="repaircameras-nikon-f3-repair-manual")
+    mine = guessed()
+    monkeypatch.setattr(records, "open_library", lambda: (FakeStore(), [published, mine]))
+    with pytest.raises(records.EditError) as e:
+        records.save_edit("g1", {}, "confirm")
+    assert e.value.status == 409 and "New filename" in str(e.value)
+    view = records.save_edit("g1", {"NewFilename": "nikon-f3-repair-manual-2"}, "confirm")
+    assert view["row"]["State"] == "ready"
+
+
+class FakeStore:
+    def save(self, rows):
+        pass
+
+
+def test_claude_note():
+    assert records.claude_note("dup: x | claude: suggests error: brochure") == \
+        "suggests error: brochure"
+    assert records.claude_note("dup: x") == ""
+
+
+def test_pdf_path_stays_inside_incoming(app_library):
+    with pytest.raises(records.EditError):
+        records.pdf_path(make_row("x", "../library.json"))
+    with pytest.raises(records.EditError):
+        records.pdf_path(make_row("x", "missing.pdf"))
+    assert records.pdf_path(make_row("x", "s3/Nikon-F3-Repair.pdf")).endswith(".pdf")
+
+
+def test_metadata_lists_vocabularies(app_library):
+    _store, rows = records.open_library()
+    meta = records.metadata(rows)
+    assert "guessed" in meta["states"]
+    assert ["service-manual", "Service Manual"] in meta["doc_types"]
+    assert "Leica" in meta["makes"] and "M3" in meta["models_by_make"]["Leica"]
+
+
+def test_author_override_wins_and_is_kept():
+    row = guessed()
+    records.apply_edit(row, {"DocType": "repair-guide", "Source": "third-party"}, "save")
+    assert row["Author"] == ""                                   # a guide: blank by default
+    records.apply_edit(row, {"AuthorOverride": "Mel Parker Jones"}, "save")
+    assert row["Author"] == "Mel Parker Jones"
+    records.apply_edit(row, {"Model": "F4"}, "save")             # re-derivation keeps it
+    assert row["Author"] == "Mel Parker Jones"
+    records.apply_edit(row, {"AuthorOverride": ""}, "save")      # blank = generated again
+    assert row["Author"] == ""
+
+
+def test_author_override_reaches_a_frozen_row():
+    row = make_row("r1", "a.pdf", "ready", Manufacturer="Leica", Model="M3",
+                   DocType="repair-guide", Title="Leica M3 (hand)", Author="")
+    records.apply_edit(row, {"AuthorOverride": "Dan Mitchell"}, "save")
+    assert (row["Author"], row["Title"]) == ("Dan Mitchell", "Leica M3 (hand)")
+
+
+def test_title_and_description_overrides_follow_edits_and_clear():
+    row = guessed()
+    records.apply_edit(row, {"TitleOverride": "Nikon F3 Manual (Russian)",
+                             "DescriptionOverride": "In Russian"}, "save")
+    assert (row["Title"], row["Description"]) == ("Nikon F3 Manual (Russian)", "In Russian")
+    records.apply_edit(row, {"Model": "F4"}, "save")             # re-derivation keeps them
+    assert row["Title"] == "Nikon F3 Manual (Russian)"
+    records.apply_edit(row, {"TitleOverride": "", "DescriptionOverride": ""}, "save")
+    assert (row["Title"], row["Description"]) == ("Nikon F4 Repair Manual",
+                                                  "Repair Manual for the Nikon F4")
+
+
+def test_title_and_description_overrides_reach_a_frozen_row():
+    row = make_row("r1", "a.pdf", "ready", Manufacturer="Leica", Model="M3",
+                   DocType="service-manual", Title="Leica M3 (hand)", Description="Hand")
+    records.apply_edit(row, {"TitleOverride": "Leica M3 Service Manual (German)"}, "save")
+    assert (row["Title"], row["Description"]) == ("Leica M3 Service Manual (German)", "Hand")
+    records.apply_edit(row, {"DescriptionOverride": "German edition"}, "save")
+    assert row["Description"] == "German edition"
+
+
+def test_preview_shows_a_title_override():
+    row = guessed()
+    out = records.preview(row, {"TitleOverride": "Custom"}, [row])
+    assert out["derived"]["Title"] == "Custom" and row["Title"] == "Nikon F3 Repair Manual"
+
+
+def test_preview_reports_the_title_without_its_override():
+    row = guessed()
+    result = records.preview(row, {"TitleOverride": "Mine"}, [row])
+    assert result["derived"]["Title"] == "Mine"
+    assert result["generated"]["Title"] == "Nikon F3 Repair Manual"
+
+
+def test_a_frozen_rows_generated_title_is_its_saved_one():
+    row = archived_row()
+    assert records.preview(row, {}, [row])["generated"]["Title"] == "Hand title"

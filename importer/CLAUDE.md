@@ -1,0 +1,319 @@
+# CLAUDE.md — camera-manual import pipeline
+
+Ingests raw camera-repair PDFs from `raw-files/`, tracks them in `library.json`, and
+compresses, tags, uploads them to the Internet Archive (IA) and links them from the
+repaircameras.org site. `process` (or the app's Process files button) does everything
+after review in one idempotent pass. `README.md` has every command and flag; this file is the rules
+and the decisions behind them.
+
+Setup: `uv sync`, then prefix everything with `uv run`. Tests: `uv run pytest`
+(`-m "not e2e"` skips the Playwright ones). This is `importer/` in the
+repaircameras.org repo: code, `library.json` and caches live here (`MANUALS_ROOT`),
+the PDFs at the repo root — `raw-files/` (`INCOMING`) and `processed-files/`
+(`PROCESSED`), both gitignored, 60+ GB, never committed. `INCOMING`, `PROCESSED`,
+`LIBRARY_PATH`, `BACKUP_DIR` are separate constants so tests can redirect each.
+
+## library.json is the source of truth
+
+- Rows are keyed by `FileID` (short SHA-256 of the raw bytes), so they survive
+  renames and byte-identical duplicates collapse to one row.
+- Format (`library_store.py`): JSON array sorted by FileID, every `COLUMNS` key in
+  order, every value a string, `indent=1` — so a diff is one line per changed field.
+- **Merge-on-save**: `save()` takes a `flock`, re-reads the file and applies only
+  this process's changes since its `load()`, then renames a temp file into place.
+  That's what lets scan/process, parallel agents and the app write at once. Never
+  write the file any other way. (It replaced `library.xlsx` for exactly this, plus
+  readable diffs.)
+- `tests/conftest.py` fails the session if the real `library.json` changes.
+
+**ALWAYS back up before anything that rewrites it** (`scan`, a one-off):
+
+```sh
+cp library.json "library-backups/$(date +%Y-%m-%d-%H%M%S)-<what-comes-next>.json"
+```
+
+Name it for the change *about* to happen. `identify --list`, `recompute`, `process` and
+the app back up for themselves (`backup_library()`). Backups are gitignored.
+
+## Files
+
+- `process_library.py` — the pipeline CLI. Already too long: put new logic in its own
+  module (as below), and prefer a flag on an existing command to a new subcommand.
+- `pipeline/` — the `process` command, a module per stage: `run.py` (order, `Context`,
+  reconcile), `upload.py`, `archive.py` (adopt/correct/check/rederive), `repo.py`
+  (linking the site) with `site_pages.py` (the site pages it writes), `pdf_repair.py`
+  (cleans a PDF before compressing/tagging), `config.py` (`config.json`: `repo_path`),
+  `progress.py` (`@@status` lines). It imports `process_library`; the reverse only
+  lazily, inside functions (`cmd_process`, compression and tagging use `pdf_repair`).
+- `library_store.py` — format and merge-on-save. `identify.py` — the `identify`
+  command (the repo-root `.claude/skills/identify/` drives it). `duplicates.py` — `DuplicateOf`.
+  `clashes.py` — two rows
+  sharing an OutputPath or IA identifier (see process). `course_lessons.py` — the
+  National Camera repair course's guessing and naming. `find_duplicates.py` —
+  standalone page-level duplicate finder. `archive_queue.py` — where our items sit in
+  IA's derive queue (scrapes a page with login cookies; layout changes break it).
+- `library_app/` — stdlib-only browser app (`uv run python -m library_app`):
+  `records.py` editing rules, `compare.py` duplicate decisions, `jobs.py` the Process
+  files run (a `process --status-lines` subprocess), `server.py` routes only, `static/`
+  pages.
+- `taxonomy.json` (make/model vocabulary, from `rebuild-taxonomy`), fingerprint caches,
+  `page-duplicates.json` (gitignored; absolute paths).
+- One-off scripts (the xlsx→JSON migration, backfills, the pipeline-state migration)
+  were deleted once run; they're in git history. Delete new one-offs once they've done
+  their job too.
+
+## States and derivation
+
+`new → guessed → ready → uploaded → archived → processed`. `scan` adds rows (`new`),
+`/identify` fills them (`guessed`), you confirm in the app (`ready`), then `process` moves
+each row as far as it can: uploads (`uploaded`), sees IA's thumbnail (`archived`), links
+the site (`processed`); a row edited since is `corrected` until `process` sends it.
+State says where a row is; the date columns (`ArchiveUploaded`,
+`ArchiveVerified`, `ArchiveThumbnail`, `RepoUpdated`) record when.
+
+| State | What scan does |
+| --- | --- |
+| `new` | fills **blank** key columns by guessing, recomputes derived columns |
+| `guessed`, `later` | recomputes derived columns, **never guesses** — Claude's/your values stand. `later` = parked by you; `identify` skips it |
+| `ready` | nothing — every column frozen, derived ones included |
+| `uploaded`, `archived`, `processed` | nothing — set only by `process`; read-only in the app |
+| `corrected` | nothing — on IA, edited in the app since; `process` sends it. With the three above, `ON_ARCHIVE_STATES` |
+| `error` / `out-of-scope` / `duplicate` / `multifile` | nothing — sidings set by hand. `out-of-scope` = a fine file that isn't a repair document (owner's manual, brochure); `error` = something wrong with the file |
+
+- Key columns (`GUESSED_KEY_COLUMNS`): ProductType, DocType, Source, Manufacturer,
+  Model, IssueDate, CamerasCovered. Derived (`DERIVERS`): Category, Title, Author,
+  Description, Keywords, OutputPath — pure functions of the keys, in
+  `DERIVED_STATES`. Don't hand-edit a derived column; fix the key it comes from.
+  `NewFilename` overrides the filename; `TitleOverride`, `AuthorOverride` and
+  `DescriptionOverride` (`OVERRIDES`) override their column outright — the builder
+  returns them, and the app copies them into a frozen row. They never change the
+  filename or IA identifier.
+- Freezing at `ready` is deliberate: most published rows carry hand-written
+  Titles/Descriptions that regeneration would lose ("(Russian)", "updates to…").
+  Never re-derive frozen rows wholesale.
+- **`Recompute`** (`yes`) + `recompute` re-derives one frozen row, any state but
+  `processed`, and re-guesses blank keys. The tick is consumed by the run.
+  `--force-refresh` also overwrites non-blank keys with filename guesses — use with
+  `--only` and `--dry-run`. Neither touches IA; a correction via `process` does.
+- **`ON_ARCHIVE_STATES` are never re-derived, by any flag.** Their metadata is on IA
+  (and the site). To change one: **Reopen** in the app (unlocks the form only — nothing
+  saved, Cancel undoes it), edit, Save → the edits + State `corrected` in one request
+  (the `correct` action). `corrected` is editable; the app's `READ_ONLY_STATES` are the
+  other three. `process` sends only the changed fields, rewrites the site descriptor if
+  linked, and returns it to `settled_state()` (from the dates). Until then the app keeps
+  it `corrected` — setting it aside would strand an IA item. The State dropdown never
+  offers `ON_ARCHIVE_STATES`; the server refuses them by hand.
+- Prune: a row whose file left `raw-files/` is dropped, except `ON_ARCHIVE_STATES` (flagged).
+- `scan` walks every PDF under `raw-files/` — there's no allow-list, so don't leave
+  anything there you don't want a row for.
+
+## Claude identifies, you review
+
+- `identify --list N [--only S] [--product-type T]` (next `new` rows as JSON; one
+  backup), `--brief` (agent instructions **generated from the vocabularies** —
+  `DOC_TYPES`, `DOC_TYPE_HINTS`, `PRODUCT_TYPES`, `SOURCES`; change them, the brief
+  follows), `<FileID> --set Col=Val … [--note TEXT]`.
+- `--set` writes key columns and the three overrides only, on `new`/`guessed` rows
+  only; a non-blank value overwrites (agreed — old guesses are often wrong), a blank
+  never clears. Sets `guessed`, re-derives, refreshes `DuplicateOf`. Unknown
+  vocabulary is written with a warning (a new make is legitimate).
+- Claude's note is one `claude: …` segment of Notes, replaced on re-identify; other
+  segments are kept. Non-repair documents get `claude: suggests out-of-scope: …`,
+  unreadable files `claude: suggests error: …`; both still go to `guessed`, and the app
+  offers **Mark out of scope** / **Mark error** to match.
+- Lenses: ProductType `lenses`, Model = the lens designation. Anything else that
+  isn't a body (motor drive, flash, shutter…): Model = its own name, the bodies it
+  fits in CamerasCovered — Model = body made it collide with the body's manual.
+- The app re-derives on save only for `DERIVED_STATES` rows; `ON_ARCHIVE_STATES` are
+  read-only (409) apart from the `correct` action. Confirm/Later/Error/etc. save and open the next record still in the
+  filtered list.
+
+## Conventions that are settled (don't re-litigate)
+
+- **IssueDate** is numeric so it sorts: `1975-0910` = Sept–Oct 1975. Every separator
+  was tried and rejected (ISO misreading, `/` and `|` illegal, `_` collapsed to `-`).
+  `load_library()` normalises older forms.
+- **DocType says what a document is; Series whose it is.** DocType is the kind
+  (`service-manual`, `article`, `issue`, `lesson`…); Series is blank or the
+  publication/course (`spt-journal`, `spt-service-notes`, `camera-craftsman`,
+  `national-camera`). The derivation tables are still keyed by the old combined
+  slugs (`spt-article`, `ccm-issue`, `national-camera-lessons`): `doc_key()` rebuilds
+  one from DocType + Series, `DOC_KEYS` maps it back, and `load_library()` splits old
+  rows — so titles, paths and authors didn't change (checked across every row). Guesses
+  go through `DOC_GUESS_TABLE` (priority-ordered, combined keys) then split.
+- **Article vs issue is decided by DocType** (`issue`, i.e. `PUBLICATION_ISSUE_TYPES`
+  by key), never by whether IssueDate is set. Issue: title/filename lead with the date
+  (`1976-05-spt-journal-may-june-1976.pdf` — sorts *and* reads). Article:
+  `nikon-fg-spt-journal.pdf`, title `Nikon FG SPT Article` (short suffixes on purpose
+  — they match the published titles). SPT Journal and Service Notes share one folder
+  but are separate series (`PUBLICATION_SERIES`, keyed by document key).
+- **`Model = Various`** means "see CamerasCovered"; a specific Model always wins as
+  the headline.
+- **OutputPath** is relative to `processed-files/`:
+  `<producttype>/<manufacturer>/<file>`, `publications/<publication>/<file>`, or
+  `courses/national-camera/<file>` for the repair course.
+  Category is deliberately not a path level. ProductType (`PRODUCT_TYPES`) is the kind
+  of equipment — film/digital/cine cameras, lenses, shutters, flashes, meters,
+  camera-accessories, projectors, darkroom, scanners-printers, tools — and the top
+  path level; `digital-cameras` is only ever hand-set. `cameras` is mapped to
+  `film-cameras` on read (frozen OutputPaths keep `cameras/`); `accessories` has no
+  successor and stays until each row is reclassified.
+- **Author**: AuthorOverride, else `National Camera` for its documents
+  (`DOCTYPE_AUTHORS`, by key), else Manufacturer for manuals, the series for publications,
+  blank for articles/guides.
+- **The National Camera repair course** (`course_lessons.py`) is DocType `lesson`,
+  Series `national-camera` (it was `lessons`, then `national-camera-lessons`, both
+  mapped on read). Its guess sits above `service-manual`/`repair-manual` in
+  `DOC_GUESS_TABLE` because the list is
+  priority-ordered and those filenames start `repair-course`. A lesson is about a
+  lesson, not a camera, so three key columns of its own say which one: `Lesson`
+  (`13`, `16-17`), `LessonPart` (`Study Procedures`, `Text`, …, both guessed from the
+  filename) and `LessonTitle` (the printed subject, which only `identify` or you can
+  fill). Title `National Camera Lesson 13: 35mm Disassembly Technique (Study
+  Procedures)`; filename `national-camera-lesson-13-study-procedures.pdf`, the number
+  zero-padded so it sorts. The course is named in the stem because the stem is also
+  the IA identifier. No Manufacturer is needed (`REQUIRED_FOR_COURSE_LESSON`), and
+  ProductType is ignored. Unnumbered course booklets use the same DocType with
+  `Lesson` blank and are told apart by `LessonTitle`.
+
+## process
+
+- One pass, stages in order (`pipeline/run.py`): backup, scan (`--no-scan`), reconcile,
+  [adopt], correct, upload, check, link. Each stage selects its own rows by State +
+  `--only`, and saves per row, so a Stop or crash loses at most the row in hand.
+  `--limit` counts uploads only. `--dry-run` doesn't scan and writes nothing.
+- The repo comes from `--repo`, else `repo_path` in gitignored `config.json` (relative to
+  this folder; `..`, the repo this lives in). Tests redirect `config.CONFIG_PATH`.
+- `--status-lines` prints `@@status {json}` lines (`progress.py`) between the report
+  lines; `library_app/jobs.py` splits them from the log. Keep the report itself readable
+  — the app shows it verbatim.
+- Sources in order: the repo's published copy (`<repo>/site/files/<PublishedPath>`,
+  already compressed), else the staged file at `OutputPath`, else the raw scan,
+  **compressed on the way through** — and `compress_to` stages the **smaller** of the
+  compressed copy and the cleaned source (agreed: pdfCompress can grow a compact
+  Distiller PDF). Never the raw file itself: it may still be encrypted.
+- **No two rows share a staged file or IA item** (`clashes.py`): a row whose OutputPath
+  or identifier another `ready`/on-IA row has is held back by upload and never adopted,
+  and the app refuses to make it `ready` (409, "set a New filename"). Both come from the
+  filename, so Manufacturer + Model + DocType alone collide easily (accessories with
+  Model = body, `Various`, unknown makes). Without it, upload reuses the other row's
+  staged PDF, replaces a published item's file and overwrites its site descriptor.
+- `REQUIRED_FOR_PROCESS` holds back incomplete rows (an issue needs only Title and
+  Description). Held-back and already-uploaded rows are excluded **before** `--limit`.
+- `reconcile_output_paths()` runs first over every frozen row **without an ArchiveId**,
+  moving staged files whose OutputPath changed (found by basename). Rows on IA are
+  skipped: their OutputPath is the uploaded name, and keys a never-published row's
+  site descriptor. `_prune_empty_dirs` walks
+  `topdown=False` and **must not be wrapped in `sorted()`**, or nothing is pruned.
+- **Compression** shells out to the separate `pdfCompress` project
+  (`find_pdfcompress()`; never imported). Output goes via a temp dir — it drops a
+  `_work/` dir beside its output, and a crash mustn't leave a truncated PDF at
+  OutputPath. The source is copied in as `source.pdf` because pdfcompress globs its
+  input (`[6i]` breaks it). A staged file is reused, never recompressed — that's
+  what makes runs resumable. Defaults 300 dpi mono / 200 dpi colour (measured);
+  **never grayscale by default** (colour plates matter); don't use
+  `--verify-compression` on bilevel work (its SSIM fails legible line art).
+- **pdfCompress's split/join (pdfseparate → pdfunite) breaks on two things in the
+  scans**, so `pipeline/pdf_repair.py` strips them from the copy it's given: encryption (owner
+  password with an empty user password — opens without a prompt, but pdfunite refuses
+  to merge it) and an `/AcroForm` without real fields (pdfunite copies a form from any
+  input but the first with stale references; IA then rejects the upload as "Syntax
+  error detected in pdf data" — poppler's `Can't get Fields array` — though qpdf calls
+  it fine). `tag_pdf` drops such a form too, so already-staged files heal on re-run.
+  To check a file the way IA does: `pdftotext f.pdf /dev/null` must print nothing.
+- PDF metadata (`PDF_METADATA`) via pikepdf XMP with `set_pikepdf_as_editor=False`,
+  saved linearized.
+
+## Internet Archive
+
+- Credentials only via `ia configure`, checked before any row is touched.
+- One item per PDF, identifier `repaircameras-<stem>` (the prefix avoids collisions
+  across all of archive.org), collection `opensource`. Custom lowercase fields
+  `manufacturer, model, producttype, documenttype, series, author`; blanks dropped.
+- **No link back to repaircameras.org** — the site links to IA, not the reverse.
+- `ArchiveId` (+ `ArchiveUploaded`) is saved immediately after each upload, so a crash
+  never re-uploads.
+- **Upload acceptance ≠ indexing.** `verify=True` (Content-MD5) proves IA got the
+  bytes; that's what records `ArchiveId` and sets `uploaded`. Never check the file
+  listing at upload time — indexing takes an hour+. The check stage stamps
+  `ArchiveVerified` / `ArchiveThumbnail` later and needs both (file listed + thumbnail)
+  for `archived`. `--adopt` (runs before upload) recovers uploads missing from the library.
+- Uploads send `x-archive-interactive-priority: 1` (otherwise the derive queues for
+  days). **Uploads only** — IA warns against mixing it across transactions, so
+  corrections and rederives don't.
+- IA never says how long to wait. 503 SlowDown is retried; an **"appears to be spam"**
+  rejection is not retryable, so `process` stops the batch — use smaller `--limit`.
+- Stuck thumbnails are **reported only** (with age since upload); `--rederive` re-submits
+  them (agreed: never automatic). A completed-without-thumbnail derive needs
+  `remove_derived`; items with a task queued/running are skipped. A correction sends only
+  changed fields and clears `IA_RETIRED_FIELDS`, but **never `collection`/`mediatype`**
+  (`UPLOAD_ONLY_FIELDS`): IA's curators move items (e.g. into `manuals`) and a patch that
+  would take one out of a collection is refused ("Not authorized to remove collection(s)").
+
+## Linking the site (`pipeline/repo.py`)
+
+- Runs on `archived` rows. Writes `site/_data/ia/<stem>.json` + `.jpg`, deletes
+  `site/files/<PublishedPath>`, moves `relatedFiles: <make>/<stem>` to
+  `relatedArchives: <stem>` on every page, then sets `RepoUpdated` and
+  `State = processed`. Changes are left uncommitted for you to review and commit
+  (the plan is for `process` to commit them locally; it never pushes). Nothing yet re-checks the repo (a `verify-repo` would).
+- A correction to a `processed` row rewrites only its descriptor's text fields
+  (`refresh_descriptor`); a missing descriptor fails it, leaving the row `ready`.
+- Journal issues also get `publication`, `date`, `issue` (`publication_fields`);
+  the id is the series slug. Missing `_data/publications/<id>.json` or no IssueDate
+  means it builds but appears nowhere — both are reported.
+- **Page linking** (`pipeline/site_pages.py`): targets are the headline (Manufacturer +
+  Model) plus every CamerasCovered pair. **Only the headline may create a page**
+  (and the make's `index.md`) — covered names are prose and don't slug reliably, so
+  a missing one is reported. `Model = Various` is never a headline.
+- Sections (`SECTION_BY_TYPE`): `lenses` → `site/lenses/<make>/`, `shutters` →
+  `site/shutters/<make>/` (the site still needs its own index/nav for it), everything
+  else → `site/cameras/<make>/`; an existing page in any section is used first (some old
+  lens pages live under cameras). Lens slugs drop the aperture `/`
+  (`f/1.4` → `f1-4`). Lens indexes carry `itemCollection: lenses` / `itemLabel: Lens`.
+- Pages are edited **as lines, never parsed and re-dumped** — they're hand-written
+  and a YAML round-trip would rewrite them. `add_related_archive` is idempotent.
+
+## Duplicates
+
+- `DuplicateOf` (`duplicates.refresh`, run by scan, identify and every app save):
+  recomputed for `new`/`guessed`/`later` rows, cleared on set-aside rows, frozen on
+  `ready`/`processed`. Sources: `page-duplicates.json` from `find_duplicates.py`
+  (listed first — proof of the same scan; overlaps count only if ≥ half the smaller
+  file), then make + model + page count within 10% (min 2 pages).
+- Settled on the compare page: keep one (the other → `duplicate`) or "not
+  duplicates" (a `not-dup:` Notes segment). A row on IA (incl. `corrected`) is never set aside.
+- **Levels** (`duplicates.confidence`, computed on read, never stored): `certain` = page
+  check `identical`, equal pages, ≥95% matched; `probable` = ≥90% of the smaller file;
+  `possible` = anything less, incl. metadata only. **Only `certain` is ever settled
+  automatically** (`scan --settle-duplicates [--prefer FOLDER]`; preview with `--dry-run`), and only
+  `new`/`guessed` rows are set aside. **Rotated pages are deliberately not matched**
+  (agreed) — a rotated fold-out lowers the share, so the pair asks.
+- **Pixels can't match two different scans of one manual** — not dHash, NCC, higher
+  DPI, nor OCR (all measured). Only metadata bridges them. Don't add another image
+  fingerprint or OCR expecting otherwise.
+- `scan`'s fingerprint hashes the **middle** page (covers share templates), gated on
+  page count; bump `FP_VERSION` when the hash changes, and never compare v1 with v2.
+- `find_duplicates.py` hashes every page at a fixed 30 DPI and assembles runs. What's
+  load-bearing: excluding pages whose hash appears in many documents (blanks and
+  templates cause nearly all false hits), and runs bridging `MAX_GAP` pages.
+
+## Gotchas
+
+- **`scan --force-refresh` clobbers hand/backfilled key columns** on every `new` row.
+  Prefer `Recompute` ticks + `recompute --force-refresh --only … --dry-run`.
+- Fingerprinting 1000+ files is slow but cached and resumable.
+- Adding a DocType reclassifies nothing by itself — guesses fill blanks only.
+
+## What's left
+
+1. `Vivitar-283-SPT` and `Vivitar-285-SPT` still share
+   `publications/spt-journal/spt-journal.pdf`: hand-fill their Manufacturer (Vivitar
+   isn't in `taxonomy.json`, so nothing can guess it).
+2. `verify-repo`, to catch link-stage changes to the site that were reverted.
+3. Duplicates by quality: "same scan" copies can differ in resolution (a settled
+   `duplicate` was 400 dpi vs the kept 96 dpi), but `_keep_rank` picks by state. Wanted:
+   compare image resolution, keep or swap in the better copy — for a row on IA that
+   means re-uploading its file, which `process` can't do yet. Settled duplicates'
+   raw files are kept on disk until then (no `.duplicate` stubs).
+4. Optional: recognise accessory tokens (`DP-3`, finder) and multiple models per file.

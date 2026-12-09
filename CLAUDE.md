@@ -234,6 +234,20 @@ The build fails while `identifier` or `file` is blank, so the pull request can't
 2. Add matching thumbnail as `site/_data/links/{id}.jpg`
 3. Reference in camera frontmatter `relatedLinks` array using the ID
 
+## Importer (`importer/`)
+
+`importer/` is the Python pipeline that ingests camera-repair PDFs, tracks them in
+`importer/library.json`, uploads them to the Internet Archive and links them from the
+site (`site/_data/ia/`, `relatedArchives`). It's its own uv project with its own
+[CLAUDE.md](importer/CLAUDE.md) and [README](importer/README.md): read those before
+touching it, and run its commands from `importer/` (`uv sync`, `uv run pytest`).
+Its Claude skills, `/identify` and `/quick-identify`, are in `.claude/skills/` here
+at the root so they load from a session started at the repo root.
+
+Its PDFs live at the repo root in `raw-files/` and `processed-files/` — 60+ GB,
+gitignored, local only. Never commit them, and keep Eleventy's input to `site/` so the
+build never walks them.
+
 ## Testing
 
 - **Every feature must have tests.** Write unit tests for all new functionality — reducers, services, components, and utilities.

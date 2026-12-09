@@ -1,0 +1,39 @@
+name: Importer CI
+
+on:
+  pull_request:
+    paths:
+      - "importer/**"
+      - ".github/workflows/importer-ci.yml"
+  push:
+    branches:
+      - main
+    paths:
+      - "importer/**"
+      - ".github/workflows/importer-ci.yml"
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: importer
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install poppler
+        run: sudo apt-get update && sudo apt-get install -y poppler-utils
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+          cache-dependency-glob: importer/uv.lock
+
+      - name: Install dependencies
+        run: uv sync --frozen
+
+      # The e2e tests drive the library app in a browser (Playwright); they run locally.
+      - name: Run tests
+        run: uv run pytest -m "not e2e"
