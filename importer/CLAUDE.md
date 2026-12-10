@@ -203,7 +203,9 @@ State says where a row is; the date columns (`ArchiveUploaded`,
   (`pipeline/rename.py`: IA's copy, then delete with its derived files, as `ia move`
   does), gives OutputPath that name (its folder stays), moves the staged copy (found
   by size, since stale OutputPaths can be shared) and updates the descriptor. Checked
-  against `clashes.py` first. The name can't be chosen: a New filename on a published
+  against `clashes.py` first. Both requests time out (`rename.TIMEOUT`); a move cut
+  short after the copy (the same file under both names) is finished by the next run,
+  which only deletes the old name. The name can't be chosen: a New filename on a published
   row must be the identifier's (the app and the correct stage refuse any other), and
   archive.org can't rename an item, so another name needs a new item. Links straight
   to the old PDF name break; the site's follow.

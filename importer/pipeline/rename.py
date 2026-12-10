@@ -38,6 +38,14 @@ def plan(identifier: str, row: dict) -> dict | None:
     originals = repo.original_pdfs(identifier)
     names = [f.get("name") for f in originals]
     ours = [f for f in originals if f.get("name") in (wanted, repo.output_file(row))]
+    if len(ours) == 2 and len({f.get("size") for f in ours}) == 1:
+        # A move cut short between IA's copy and the delete: the same file under
+        # both names. Finishing it only deletes the old one.
+        old = next(f for f in ours if f.get("name") != wanted)
+        output_path = os.path.join(os.path.dirname(pl.strip_output_root(row.get("OutputPath"))),
+                                   wanted)
+        return {"from": old["name"], "to": wanted, "size": int(old.get("size") or 0),
+                "output_path": output_path, "copied": True}
     current = ours[0] if len(ours) == 1 else (originals[0] if len(originals) == 1 else None)
     if current is None:
         raise RuntimeError(f"can't tell which PDF on {identifier} is ours: it has {names}")
@@ -55,13 +63,37 @@ def clash(row: dict, output_path: str, rows) -> list:
     return clashes.clashes({**row, "OutputPath": output_path}, rows)
 
 
-def move_on_archive(identifier: str, old: str, new: str):
-    """Move `old` to `new` within the item, keeping its file metadata."""
+# Seconds to connect, and to wait for IA's answer: its copy normally answers in
+# seconds, and without a limit a request it never answers hangs the run.
+TIMEOUT = (30, 300)
+
+
+def move_on_archive(identifier: str, old: str, new: str, copied: bool = False):
+    """Move `old` to `new` within the item, keeping its file metadata. With
+    `copied`, `new` is already there (an earlier move was cut short): only
+    delete `old`."""
     import internetarchive as ia
     from internetarchive import get_session
 
     session = get_session()
     item = session.get_item(identifier)
+    if not copied:
+        _copy(session, item, identifier, old, new)
+    # File.delete takes no timeout, so the same request is sent here.
+    request = ia.iarequest.S3Request(
+        url=f"{session.protocol}//s3.us.archive.org/{quote(identifier)}/{quote(old)}",
+        method="DELETE", headers={"x-archive-cascade-delete": "1",
+                                  "x-archive-keep-old-version": "1"},
+        access_key=session.access_key, secret_key=session.secret_key)
+    resp = session.send(session.prepare_request(request), timeout=TIMEOUT)
+    if resp.status_code not in (200, 204):
+        raise RuntimeError(f"{new!r} is there but deleting {old!r} failed: HTTP "
+                           f"{resp.status_code} — the next process finishes the move")
+
+
+def _copy(session, item, identifier, old, new):
+    import internetarchive as ia
+
     source = item.get_file(old)
     headers = {"x-amz-copy-source": f"/{quote(identifier)}/{quote(old)}",
                "x-amz-metadata-directive": "COPY",
@@ -70,14 +102,10 @@ def move_on_archive(identifier: str, old: str, new: str):
         url=f"{session.protocol}//s3.us.archive.org/{quote(identifier)}/{quote(new)}",
         method="PUT", headers=headers, file_metadata=source.metadata, queue_derive=True,
         access_key=session.access_key, secret_key=session.secret_key)
-    resp = session.send(request.prepare())
+    resp = session.send(request.prepare(), timeout=TIMEOUT)
     if resp.status_code != 200:
         raise RuntimeError(f"copying {old!r} to {new!r} failed: HTTP {resp.status_code} "
                            f"{resp.text[:200]}")
-    resp = source.delete(cascade_delete=True, headers={"x-archive-keep-old-version": "1"})
-    if resp.status_code not in (200, 204):
-        raise RuntimeError(f"{new!r} is there but deleting {old!r} failed: HTTP "
-                           f"{resp.status_code} — delete it on archive.org")
 
 
 def staged_copy(row: dict, old_name: str, size: int) -> str:
@@ -95,7 +123,10 @@ def apply(ctx, identifier: str, row: dict, step: dict) -> dict:
     """Rename on IA, then the row and its staged copy. Prints what it does and
     returns the row's new values (not applied to it on a dry run)."""
     changes = {"OutputPath": step["output_path"], "ArchiveSize": str(step["size"])}
-    if step["from"] != step["to"]:
+    if step.get("copied"):
+        print(f"         {'would finish' if ctx.dry_run else 'finish'} renaming "
+              f"{step['from']} -> {step['to']}: delete {step['from']}")
+    elif step["from"] != step["to"]:
         verb = "would rename" if ctx.dry_run else "rename"
         print(f"         {verb} {step['from']} -> {step['to']} in the item")
     else:
@@ -109,7 +140,7 @@ def apply(ctx, identifier: str, row: dict, step: dict) -> dict:
     if ctx.dry_run:
         return changes
     if step["from"] != step["to"]:
-        move_on_archive(identifier, step["from"], step["to"])
+        move_on_archive(identifier, step["from"], step["to"], copied=bool(step.get("copied")))
     row.update(changes)
     if staged and staged != target:
         os.makedirs(os.path.dirname(target), exist_ok=True)
