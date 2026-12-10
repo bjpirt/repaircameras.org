@@ -1,5 +1,5 @@
 ---
-model: Grafmatic 45
+model: M645 Super AE Prism Finder
 productType: camera-accessories
 ---
 
