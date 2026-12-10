@@ -18,7 +18,7 @@ A correction needs nothing here: the site reads the corrected row itself.
 
 A row on IA has one PDF in its item, named as its OutputPath's file: that's how it
 was uploaded, and a correction that renames it updates both together. Linking
-refuses a row where the two disagree rather than guessing which file is ours.
+refuses a row where the two disagree rather than assuming which file is ours.
 """
 
 import os

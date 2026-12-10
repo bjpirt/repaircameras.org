@@ -325,7 +325,7 @@ def reclassify(repo_root: str, row: dict, dry_run: bool = False):
 
 
 def make_model_pairs(repo_root: str, skip_types=("lenses",)) -> list:
-    """[make name, model] for every product record, for guessing models from
+    """[make name, model] for every product record, for identifying models from
     filenames. Lenses are left out: their designations ("50mm f/1.4") would
     match all over the place."""
     registry = Registry(repo_root)

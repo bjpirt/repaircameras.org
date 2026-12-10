@@ -55,7 +55,7 @@ def _words(s: str) -> str:
                     for i, w in enumerate(words))
 
 
-def guess_lesson(name: str):
+def identify_lesson(name: str):
     """'repair-course-Lesson-16-17-Study-Procedures.pdf' -> ('16-17', 'Study Procedures').
     ('', '') when the filename names no lesson number."""
     stem = os.path.splitext(os.path.basename(name or ""))[0]

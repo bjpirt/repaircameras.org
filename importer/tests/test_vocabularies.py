@@ -19,8 +19,8 @@ def taxonomy_copy(tmp_path):
 
 
 def test_every_file_loads():
-    for name in ["product-types", "product-type-guesses", "doc-types",
-                 "doc-type-guesses", "topics"]:
+    for name in ["product-types", "product-type-identification", "doc-types",
+                 "doc-type-identification", "topics"]:
         vocabularies.load(name)
 
 
@@ -100,7 +100,7 @@ def test_a_series_category_overrides_its_doc_types():
     assert pl.doctype_to_category("spt-journal-article") == "publications"
 
 
-def test_makes_are_guessed_with_their_aliases():
+def test_makes_are_identified_with_their_aliases():
     tax = pl.Taxonomy([["Fuji", "ST801"]], makes=[{"name": "Fuji", "aliases": ["Fujica"]},
                                                {"name": "Sigma"}])
     assert tax.find_make("fujica st801 service manual") == "Fuji"
@@ -108,9 +108,9 @@ def test_makes_are_guessed_with_their_aliases():
     assert tax.find_make("vivitar 283 flash") == ""
 
 
-def test_makes_without_camera_pages_are_guessed():
-    # Lens makers have make records, though no models are guessed for them.
-    assert pl.guess_make_model("Sigma-SA7n-Parts.pdf", "")[0] == "Sigma"
+def test_makes_without_camera_pages_are_identified():
+    # Lens makers have make records, though no models are identified for them.
+    assert pl.identify_make_model("Sigma-SA7n-Parts.pdf", "")[0] == "Sigma"
 
 
 @pytest.mark.parametrize("name, expected", [
@@ -120,5 +120,5 @@ def test_makes_without_camera_pages_are_guessed():
     ("Nikon-50mm-f14.pdf", "lenses"),
     ("Pentax-MX-service.pdf", "film-cameras"),
 ])
-def test_product_type_guesses(name, expected):
-    assert pl.guess_product_type(name) == expected
+def test_product_type_identification(name, expected):
+    assert pl.identify_product_type(name) == expected

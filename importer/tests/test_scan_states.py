@@ -1,4 +1,4 @@
-"""scan's treatment of the guessed and later states: derived, never re-guessed, prunable."""
+"""scan's treatment of the guessed and later states: derived, never re-identified, prunable."""
 
 import os
 
@@ -17,8 +17,8 @@ def row_for(ids, raw_path):
     return read_library()[ids[raw_path]]
 
 
-def test_guessed_key_columns_not_reguessed(raw_pdfs):
-    # canon_camera_ae1 would guess Model "AE-1"; Claude said otherwise.
+def test_identified_key_columns_not_reidentified(raw_pdfs):
+    # canon_camera_ae1 would identify Model "AE-1"; Claude said otherwise.
     fid = raw_pdfs["found/canon_camera_ae1.pdf"]
     rows = pl.load_library()
     row = next(r for r in rows if r["FileID"] == fid)
@@ -51,7 +51,7 @@ def test_ready_rows_stay_frozen(raw_pdfs):
     assert before["Description"] == "Hand-written description"
 
 
-def test_new_rows_still_guessed_and_derived(raw_pdfs):
+def test_new_rows_still_identified_and_derived(raw_pdfs):
     scan()
     row = row_for(raw_pdfs, "s3/Nikon-F3-Repair.pdf")
     assert row["State"] == "new"
@@ -66,7 +66,7 @@ def test_guessed_row_pruned_when_file_removed(raw_pdfs):
     assert raw_pdfs["s3/Kodak-Retina-IIIc.pdf"] in rows    # processed rows are kept
 
 
-def test_later_rows_derived_but_never_reguessed(raw_pdfs):
+def test_later_rows_derived_but_never_reidentified(raw_pdfs):
     fid = raw_pdfs["found/canon_camera_ae1.pdf"]
     rows = pl.load_library()
     row = next(r for r in rows if r["FileID"] == fid)

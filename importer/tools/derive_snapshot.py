@@ -1,5 +1,5 @@
 """Dump every library.json row's derived values, IA metadata, required fields and
-filename guesses as JSON, for a before/after diff of a change that must not alter them.
+values identified from filenames as JSON, for a before/after diff of a change that must not alter them.
 
     uv run python tools/derive_snapshot.py OUT.json [LIBRARY.json]
 
@@ -28,8 +28,8 @@ def snapshot(rows):
         g = {c: "" for c in pl.COLUMNS}
         g.update(FileID="x", RawPath=r["RawPath"], State="new")
         name = r["RawPath"].split("/")[-1]
-        pl.apply_guesses(g, name, r["RawPath"], True)
-        d["guess"] = {k: g[k] for k in pl.GUESSED_KEY_COLUMNS}
+        pl.apply_identification(g, name, r["RawPath"], True)
+        d["identified"] = {k: g[k] for k in pl.IDENTIFIED_KEY_COLUMNS}
         out[r["FileID"]] = d
     return out
 

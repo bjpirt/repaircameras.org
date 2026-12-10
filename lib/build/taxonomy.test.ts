@@ -43,12 +43,12 @@ describe("readTaxonomy", () => {
   it("reports files that disagree with each other", async () => {
     const dir = copyTaxonomy();
     fs.writeFileSync(
-      Path.join(dir, "doc-type-guesses.json"),
+      Path.join(dir, "doc-type-identification.json"),
       JSON.stringify({ rules: [{ docType: "brochure", keywords: ["brochure"] }] }),
     );
 
     await expect(readTaxonomy(dir)).rejects.toThrow(
-      `${dir} is inconsistent: doc-type-guesses names unknown doc type brochure`,
+      `${dir} is inconsistent: doc-type-identification names unknown doc type brochure`,
     );
   });
 });

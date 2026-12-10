@@ -5,7 +5,7 @@ description: First-pass identify every `new` library row from its filename and f
 
 # /quick-identify — fill `new` rows from their filenames
 
-Cheap first guesses for a big import: Claude reads only each row's path
+Cheap first identification for a big import: Claude reads only each row's path
 (`Nikon/Nikon Afs VR70 300F45G - repair manual.pdf`), never the PDF, and writes
 what the name supports. Rows **stay `new`**, so `/identify` still reads every
 document later; each answer is marked `claude: from filename …` in Notes, which is
@@ -55,10 +55,10 @@ answer already: say so and stop.
   Spawn the agents **in a single message**: `general-purpose` type, `model:
   "sonnet"` (it's name parsing, not document reading). Prompt:
 
-  > You are making first guesses about camera-repair PDFs from their filenames.
+  > You are identifying camera-repair PDFs from their filenames alone, as a first pass.
   > Read the brief at `<scratchpad>/quick-brief.md` first and follow it exactly —
   > don't open the PDFs. Work from the `importer/` folder. Your rows are in
-  > `<scratchpad>/quick-slice-K.json` (FileID, RawPath, current guesses). Work
+  > `<scratchpad>/quick-slice-K.json` (FileID, RawPath, current values). Work
   > through them in chunks of 50: write each chunk's answers to
   > `<scratchpad>/quick-answers-K-<chunk>.json` and apply it with
   > `uv run python process_library.py identify --quick --answers <that file>`

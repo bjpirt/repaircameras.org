@@ -42,7 +42,7 @@ function readFolder<T>(dir: string, schema: Parameters<typeof parseEntry>[0]) {
 
 // Reads every record, failing with the file and the problem if one is invalid,
 // names a make or product type that doesn't exist, or gives a make a name or alias
-// another make has (whatever its case), since the importer guesses makes by them
+// another make has (whatever its case), since the importer identifies makes by them
 export function readRecords(dir: string, taxonomy: Taxonomy): Records {
   const makes = Object.fromEntries(
     readFolder<MakeRecord>(Path.join(dir, "makes"), MakeRecordSchema).map((m) => [m.id, m]),

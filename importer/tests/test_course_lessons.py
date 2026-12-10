@@ -1,4 +1,4 @@
-"""The National Camera repair course: guessing, derivation, the legacy slug, and the
+"""The National Camera repair course: identifying, derivation, the legacy slug, and the
 lesson columns through scan, identify and the app."""
 
 import json
@@ -22,7 +22,7 @@ def lesson_row(**fields):
 
 
 # --------------------------------------------------------------------------- #
-# guess_lesson — every filename shape the library actually has
+# identify_lesson — every filename shape the library actually has
 # --------------------------------------------------------------------------- #
 
 @pytest.mark.parametrize("name,expected", [
@@ -40,13 +40,13 @@ def lesson_row(**fields):
     ("repair-course-Lesson-15-ProntorSVS.pdf", ("15", "ProntorSVS")),
     ("NatCam-ReplicateParts.pdf", ("", "")),
 ])
-def test_guess_lesson(name, expected):
-    assert course_lessons.guess_lesson(name) == expected
+def test_identify_lesson(name, expected):
+    assert course_lessons.identify_lesson(name) == expected
 
 
 def test_lesson_doctype_outranks_service_and_repair():
-    assert pl.guess_doctype("repair-course-Lesson-9-compur-servicesheet.pdf")[0] == LESSON
-    assert pl.guess_doctype("repair-course-Lesson-4-text.pdf")[0] == LESSON
+    assert pl.identify_doctype("repair-course-Lesson-9-compur-servicesheet.pdf")[0] == LESSON
+    assert pl.identify_doctype("repair-course-Lesson-4-text.pdf")[0] == LESSON
 
 
 # --------------------------------------------------------------------------- #
@@ -121,7 +121,7 @@ def test_process_needs_no_manufacturer_for_a_lesson():
 # Scan, identify
 # --------------------------------------------------------------------------- #
 
-def test_scan_guesses_lesson_columns(raw_pdfs, isolate_paths):
+def test_scan_identifies_lesson_columns(raw_pdfs, isolate_paths):
     path = isolate_paths["INCOMING"] / "s3" / "repair-course-Lesson-16-17-Study-Procedures.pdf"
     write_text_pdf(str(path), ["lesson page"])
     with pytest.raises(SystemExit) as e:
