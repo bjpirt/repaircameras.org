@@ -113,15 +113,21 @@ def table_rows(rows) -> list:
     probable / possible} for each FileID in DuplicateOf."""
     rated = duplicates.all_levels(rows)
     records = registry()
-    return [{**{c: r.get(c, "") for c in TABLE_COLUMNS}, **product(r, records),
-             "DuplicateLevels": {oid: v["level"]
-                                 for oid, v in rated.get(r["FileID"], {}).items()}}
-            for r in rows]
+    return [table_row(r, rated.get(r["FileID"], {}), records) for r in rows]
+
+
+def table_row(row: dict, rated: dict, records=None) -> dict:
+    """One record as the table shows it. `rated` is its suspects' levels
+    (duplicates.levels). The edit page uses it to tell whether a record it has
+    just saved still matches the table's filter."""
+    return {**{c: row.get(c, "") for c in TABLE_COLUMNS}, **product(row, records),
+            "DuplicateLevels": {oid: v["level"] for oid, v in rated.items()}}
 
 
 def record_view(row: dict, rows=None) -> dict:
     """The full row plus what the edit page needs to know about it. With `rows`,
     also a short summary of each suspected duplicate (from DuplicateOf)."""
+    records = registry()
     view = {
         "row": row,
         "read_only": row.get("State") in READ_ONLY_STATES,
@@ -132,7 +138,7 @@ def record_view(row: dict, rows=None) -> dict:
         # A correction waiting for process: the state it will return to.
         "returns_to": settled_state(row) if row.get("State") == pl.CORRECTED else "",
         "derives": row.get("State") in pl.DERIVED_STATES,
-        "product": product(row),
+        "product": product(row, records),
         # What the filename suggests a new product's type is, for "Add a product"
         "identified_type": pl.identify_product_type(os.path.basename(row.get("RawPath") or "")),
         "claude_note": claude_note(row.get("Notes", "")),
@@ -145,6 +151,7 @@ def record_view(row: dict, rows=None) -> dict:
         rated = duplicates.levels(row, rows)
         view["duplicates"] = [{**summary(by_id[i]), **rated[i]}
                               for i in duplicates.suspected(row) if i in by_id]
+        view["table_row"] = table_row(row, rated, records)
     return view
 
 

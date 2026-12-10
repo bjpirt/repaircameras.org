@@ -82,6 +82,15 @@ def test_row(base):
     assert get_json(base, "/api/row/nope")[0] == 404
 
 
+def test_row_carries_its_table_row(base):
+    """The edit page checks a saved record against the table's filter with it."""
+    table = {r["FileID"]: r for r in get_json(base, "/api/rows")[1]}
+    for file_id in ("aaa000000004", "aaa000000007"):
+        assert get_json(base, f"/api/row/{file_id}")[1]["table_row"] == table[file_id]
+    saved = post_json(base, "/api/row/aaa000000004", {"fields": {}, "action": "later"})[1]
+    assert saved["table_row"]["State"] == "later"
+
+
 def test_meta(base):
     status, meta = get_json(base, "/api/meta")
     assert status == 200 and meta["states"] == pl.STATES and "Nikon" in meta["makes"]

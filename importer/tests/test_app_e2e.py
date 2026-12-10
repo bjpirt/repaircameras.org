@@ -105,6 +105,34 @@ def test_work_through_guessed_until_empty(page, base):
     assert set(states.values()) == {"ready"}
 
 
+def test_edit_page_steps_through_the_tables_list_without_fetching_every_record(page, base):
+    page.goto(base + "/" + GUESSED + "&sort=Model&dir=desc")
+    expect(page.locator("#rows tr")).to_have_count(3)
+    fetched = []
+    page.on("request", lambda r: fetched.append(r.url))
+    page.click("#rows tr:first-child a")                    # X-700, then OM-1, then AE-1
+    expect(page.locator("body[data-ready='1']")).to_have_count(1)
+    expect(page.locator("#position")).to_have_text("1 of 3")
+    page.click("#next")
+    expect(page).to_have_url(re.compile(r"/edit/aaa000000005"))
+    expect(page.locator("body[data-ready='1']")).to_have_count(1)
+    page.click("#confirm")                                  # leaves the list, on to AE-1
+    expect(page).to_have_url(re.compile(r"/edit/aaa000000003"))
+    expect(page.locator("#position")).to_have_text("2 of 2")
+    expect(page.locator("body[data-ready='1']")).to_have_count(1)
+    assert not [u for u in fetched if u.endswith("/api/rows")]
+
+
+def test_saving_drops_a_record_that_no_longer_matches(page, base):
+    open_edit(page, base, "aaa000000003")
+    expect(page.locator("#position")).to_have_text("1 of 3")
+    page.select_option("#f-State", "later")
+    page.click("#save")
+    expect(page.locator("#messages .saved")).to_have_text("Saved.")
+    expect(page.locator("#position")).to_have_text("not in list")
+    expect(page.locator("#remaining")).to_have_text("2")
+
+
 def test_later_parks_a_record_and_moves_on(page, base):
     open_edit(page, base, "aaa000000003")
     page.click("button[data-action='later']")
