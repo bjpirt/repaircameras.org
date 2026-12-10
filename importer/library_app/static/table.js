@@ -1,6 +1,6 @@
 // Table page: every record, filtered and sorted in the browser. The filter
 // lives in the URL, and each row links to its edit page carrying the same
-// filter, so next/prev there walk this exact list.
+// filter, so next/prev there walk this exact list (kept in sessionStorage).
 
 "use strict";
 
@@ -83,6 +83,7 @@ function render() {
     th.innerHTML = escapeHtml(col.label) + `<span class="arrow">${arrow}</span>`;
   }
   const shown = applyFilter(allRows, filter);
+  storeList(filter, shown.map((r) => r.FileID));
   const query = filterQuery(filter);
   const byId = new Map(allRows.map((r) => [r.FileID, r]));
   const dupLinks = (r) => ratedSuspects(r).map(([id, level]) =>

@@ -1,5 +1,7 @@
 // Edit page: one record's PDF beside its fields. Prev/next walk the list the
-// table page was showing (its filter arrives in the URL). Confirming, or marking
+// table page was showing (its filter arrives in the URL, its FileIDs in
+// sessionStorage; opened any other way, the page fetches the records and filters
+// them itself). Confirming, or marking
 // a record later/out-of-scope/error/duplicate/multifile, saves and moves on to the next record still
 // in that list — so with "State = guessed" filtered, the list empties as you go.
 
@@ -284,7 +286,7 @@ function showDuplicates() {
 }
 
 function showNav() {
-  const i = list.findIndex((r) => r.FileID === fileId);
+  const i = list.indexOf(fileId);
   document.getElementById("position").textContent = i >= 0 ? `${i + 1} of ${list.length}` : "not in list";
   document.getElementById("remaining").textContent = String(list.length);
   document.getElementById("prev").disabled = i <= 0;
@@ -358,8 +360,22 @@ async function refreshPreview() {
 
 // -- saving and moving on ------------------------------------------------------
 
+// The list's FileIDs: the table's, or worked out here when there isn't one.
 async function loadList() {
-  list = applyFilter(await api("/api/rows"), filter);
+  list = storedList(filter);
+  if (!list) {
+    list = applyFilter(await api("/api/rows"), filter).map((r) => r.FileID);
+    storeList(filter, list);
+  }
+}
+
+// After a save: this record leaves the list if it no longer matches the filter.
+// Other records are only re-checked when the table is next loaded.
+function updateList() {
+  if (view.table_row && !matches(view.table_row, filter) && list.includes(fileId)) {
+    list = list.filter((id) => id !== fileId);
+    storeList(filter, list);
+  }
 }
 
 function go(id) {
@@ -372,9 +388,9 @@ function goTable() {
 
 function step(offset) {
   if (dirty && !confirm("Discard unsaved changes?")) return;
-  const i = list.findIndex((r) => r.FileID === fileId);
+  const i = list.indexOf(fileId);
   const target = list[i + offset];
-  if (i >= 0 && target) go(target.FileID);
+  if (i >= 0 && target) go(target);
 }
 
 async function save(action) {
@@ -392,13 +408,14 @@ async function save(action) {
     correcting = false;
     view = result;
     showRecord();
-    await loadList();
+    updateList();
     showNav();
     await refreshPreview();
     showMessages(result.warnings, { kind: "saved", text: "Saved." });
     return;
   }
-  await moveOnFrom(list);
+  view = result;
+  moveOn();
 }
 
 // Withdraw keeps a processed record on the Archive but off the site; the reason
@@ -418,7 +435,7 @@ async function withdrawOrRestore(action) {
     return;
   }
   showRecord();
-  await loadList();
+  updateList();
   showNav();
   await refreshPreview();
   showMessages([], { kind: "saved", text: action === "withdraw" ? "Withdrawn." : "Restored." });
@@ -443,16 +460,14 @@ function cancelCorrection() {
   refreshPreview();
 }
 
-// After confirm/error/…: the next record after this one in the list as it was,
-// that's still in the list now. With nothing left, back to the (now shorter) table.
-async function moveOnFrom(before) {
-  const i = before.findIndex((r) => r.FileID === fileId);
-  await loadList();
-  const still = new Set(list.map((r) => r.FileID));
-  still.delete(fileId);
-  const after = before.slice(i + 1).find((r) => still.has(r.FileID));
-  const next = after || list.find((r) => still.has(r.FileID));
-  if (next) go(next.FileID);
+// After confirm/error/…: the next record after this one in the list, or the
+// first at the end. With nothing left, back to the (now shorter) table.
+function moveOn() {
+  const after = list.slice(list.indexOf(fileId) + 1);
+  updateList();
+  const next = after.find((id) => list.includes(id) && id !== fileId)
+    || list.find((id) => id !== fileId);
+  if (next) go(next);
   else goTable();
 }
 

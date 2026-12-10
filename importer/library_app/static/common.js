@@ -117,6 +117,29 @@ function applyFilter(rows, filter) {
     });
 }
 
+// The FileIDs the table showed for a filter, in its order, kept for the tab's
+// session so the edit page can step through them without fetching every record.
+function listKey(filter) {
+  return "list" + filterQuery(filter);
+}
+
+function storeList(filter, ids) {
+  try {
+    sessionStorage.setItem(listKey(filter), JSON.stringify(ids));
+  } catch (e) {
+    // Storage full or blocked: the edit page fetches the list instead.
+  }
+}
+
+function storedList(filter) {
+  try {
+    const ids = JSON.parse(sessionStorage.getItem(listKey(filter)));
+    return Array.isArray(ids) ? ids : null;
+  } catch (e) {
+    return null;
+  }
+}
+
 async function api(path, body) {
   const options = body === undefined ? {} : {
     method: "POST",

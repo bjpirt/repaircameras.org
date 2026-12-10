@@ -177,7 +177,10 @@ State says where a row is; the date columns (`ArchiveUploaded`,
   unidentified, the make in Claude's note (`make: Contax`).
 - The app re-derives on save only for `DERIVED_STATES` rows; `ON_ARCHIVE_STATES` are
   read-only (409) apart from the `correct` action. Confirm/Later/Error/etc. save and open the next record still in the
-  filtered list.
+  filtered list. That list is the table's FileIDs, kept in `sessionStorage` per filter, so
+  the edit page never fetches every record (it does only when opened without the table).
+  A saved record leaves it once its `table_row` stops matching the filter; other records
+  are re-checked when the table next loads.
 
 ## Conventions that are settled (don't re-litigate)
 
