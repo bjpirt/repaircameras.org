@@ -82,7 +82,7 @@ troubleshooting:
 
 The site uses Eleventy's global data system (`site/_data/`) to load files and external links. Each JSON data file is validated against its schema in `lib/schemas/`, and an invalid file fails the build with an error naming it.
 
-- **`ia.js`**: Reads `site/_data/ia/{id}.json` (Internet Archive files, validated by `IaEntrySchema`) with an optional `{id}.jpg` thumbnail. Entries whose `identifier` or `file` is blank are waiting for upload (see "Files shared by contributors" below) and fail the build
+- **`ia.js`**: Reads the published rows of `importer/library.json` (State `processed` or `corrected`, validated by `LibraryRowSchema`) through `lib/documents.ts`, which only reads the values the importer stored, with an optional `site/_data/ia/{id}.jpg` thumbnail. The `site/_data/ia/{id}.json` descriptors are no longer read; they're retired with the rest of phase 3
 - **`links.js`**: Reads JSON files from `site/_data/links/` (validated by `LinkEntrySchema`), pairs with corresponding JPG thumbnails, processes images for display
 - **`publications.js`**: Reads JSON files from `site/_data/publications/` (validated by `PublicationEntrySchema`), one per publication (e.g. a journal). Issues are not listed here — they are `site/_data/ia/` entries tagged with `publication` and `date`, joined at render time by `lib/publications.ts`
 
