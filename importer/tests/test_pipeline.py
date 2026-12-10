@@ -430,7 +430,7 @@ def published(configured, ia, file=OLD, size=10, **kw):
 def test_a_correction_names_the_pdf_after_its_item(ia, configured, moves):
     row = published(configured, ia)
     staged = stage_file(row, b"x" * 10)
-    row.update(State="corrected")                     # no New filename needed
+    row.update(State="corrected")                     # no Filename needed
     save(row)
     process()
     r = row_n1()

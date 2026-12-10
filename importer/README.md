@@ -202,9 +202,13 @@ run doesn't scan, and writes, uploads and sends nothing.
 
 Files are staged at `processed-files/<type>/<manufacturer>/<file>` — e.g.
 `film-cameras/Nikon/nikon-f4-parts-list.pdf` (files staged before the product types were
-split keep `cameras/`). Publications group by journal instead:
-`publications/spt-journal/nikon-f4-spt-journal.pdf` for an article about a camera,
-`publications/spt-journal/spt-journal-may-june-1976.pdf` for a whole issue.
+split keep `cameras/`). **The filename is the title**, so a Title override renames the file
+too ("Nikon F3 Manual (Russian)" → `nikon-f3-manual-russian.pdf`). The edit page's
+**Filename** field shows it and follows the title; type over it to choose another name.
+Publications group by journal instead: `publications/spt-journal/nikon-f4-spt-article.pdf`
+for an article about a camera. Journal issues and course lessons keep names built to sort
+instead of their titles: `publications/spt-journal/1976-05-spt-journal-may-june-1976.pdf`
+for a whole issue, `national-camera-lesson-02-assignment.pdf` for a lesson.
 
 Flags: `--repo`, `--no-scan`, `--no-fingerprint`, `--skip-upload`, `--force-upload`
 (re-upload a row already on IA), `--adopt`, `--rederive`, `--allow-incomplete`, `--dry-run`,
@@ -228,8 +232,8 @@ it's legitimately blank on some documents.
 
 **Rows that would share a file or an Archive item with another row are held back too.**
 The staged file (`processed-files/<OutputPath>`) and the IA identifier
-(`repaircameras-<filename>`) both come from the filename, which comes from the first
-product's make and model and the DocType — so two F2 repair manuals get the same one. Uploading the second would send the first's PDF, replace a published
+(`repaircameras-<filename>`) both come from the filename, which comes from the title — so two
+F2 repair manuals get the same one. Uploading the second would send the first's PDF, replace a published
 item's file, and put two documents on one site page. So a row whose OutputPath or identifier
 another `ready` or on-Archive row already has is skipped (and never adopted), and the app
 won't let you confirm it:
@@ -238,11 +242,11 @@ won't let you confirm it:
 upload: holding back 1 row(s) whose file or IA item another row already has:
            f2-gdrive/MD-1 repair manual and parts list.pdf
              OutputPath accessories/Nikon/nikon-f2-repair-manual.pdf is also 381c18fec057 (processed)'s
-         Give each a New filename in the app.
+         Give each a different Filename in the app.
 ```
 
 Guessed rows may share a name for now (the edit page's preview warns); whichever is
-confirmed second is stopped. Give it a **New filename**.
+confirmed second is stopped. Give it a different **Filename**.
 
 **A whole issue of a journal needs only `Title` and `Description`.** It has no main
 product — it carries articles on a dozen bodies, all of them covered in `Products` — and
@@ -459,12 +463,12 @@ the file too.
 An archive.org item's identifier is `repaircameras-` plus its PDF's name, so a
 published PDF is always named after its item: `repaircameras-nikon-f3-repair-manual`
 holds `nikon-f3-repair-manual.pdf`. Some old uploads hold a PDF under another name. To
-put one right, Reopen the row and save it (no New filename needed): the next `process`
+put one right, Reopen the row and save it (leave the Filename as it is): the next `process`
 moves the file to the item's name inside the item, sets OutputPath and the staged copy
 under `processed-files/` to match. Only links
 straight to the old PDF name stop working.
 
-The name can't be chosen: a New filename on a published row can only be the item's.
+The name can't be chosen: the Filename on a published row can only be the item's.
 archive.org can't rename an item, so a document whose identifier is wrong needs a new
 item. `process` refuses to link a row whose item holds a differently named PDF, and the
 message says to correct the row.
@@ -565,7 +569,8 @@ Like `NewFilename`, an override is never overwritten.
 **`TitleOverride`** and **`DescriptionOverride`** do the same for the Title and
 Description, for when the generated wording doesn't fit even with every key column right
 (`Nikon F3 Service Manual (Russian)`, an update to another manual). Blank means
-"generate it". They never change the filename or the Internet Archive identifier. The edit
+"generate it". A Title override also renames the file (and so the Internet Archive
+identifier of a row not yet uploaded), unless the Filename field says otherwise. The edit
 page has a field for each, and saving one on a frozen `ready` row copies it straight
 in. `/identify` agents may set them too, but only when the generated text would
 misdescribe the document.

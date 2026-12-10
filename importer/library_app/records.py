@@ -257,7 +257,7 @@ def apply_edit(row: dict, fields: dict, action: str = "save", records=None,
     if correcting and row.get("NewFilename") and row.get("ArchiveId"):
         wanted = wanted_file(row["ArchiveId"])
         if pl.normalise_filename(row["NewFilename"]) != wanted:
-            raise EditError(f"a published PDF is named after its item: New filename can only "
+            raise EditError(f"a published PDF is named after its item: the Filename can only "
                             f"be {wanted.removesuffix('.pdf')!r} (another name needs a new item)")
     if correcting:
         state = pl.CORRECTED
@@ -437,7 +437,7 @@ def preview(row: dict, fields: dict, rows) -> dict:
     warnings += notes
     # Any other live row, not just those with a claim: worth knowing early.
     for why in clashes.clashes(draft, rows, among=None):
-        warnings.append(f"{why} — set a New filename")
+        warnings.append(f"{why} — give it a different Filename")
     return {"derived": {c: draft.get(c, "") for c in DERIVED},
             "generated": generated(row, draft),
             "derives": row.get("State") in pl.DERIVED_STATES,
@@ -446,16 +446,28 @@ def preview(row: dict, fields: dict, rows) -> dict:
             "warnings": warnings}
 
 
+def filename_stem(path: str) -> str:
+    """`film-cameras/Nikon/nikon-f3-repair-manual.pdf` -> `nikon-f3-repair-manual`:
+    a filename as the edit page's Filename field shows it."""
+    return os.path.splitext(os.path.basename(path or ""))[0]
+
+
 def generated(row: dict, draft: dict) -> dict:
     """Each overridable column as it would be WITHOUT its override: what the
     edit page's Title field compares against to tell an edit from the default.
-    A row that derives builds it from the draft's keys; a frozen row's is its
-    saved value, since nothing would regenerate it."""
+    `Filename` is the filename without a NewFilename (from the title, which
+    keeps its own override). A row that derives builds them from the draft's
+    keys; a frozen row's are its saved values, since nothing would regenerate them."""
     if row.get("State") not in pl.DERIVED_STATES:
-        return {col: row.get(col, "") for col in pl.OVERRIDES}
+        return {**{col: row.get(col, "") for col in pl.OVERRIDES},
+                "Filename": filename_stem(row.get("OutputPath"))}
+    records = registry()
     plain = {**draft, **{o: "" for o in pl.OVERRIDES.values()}}
-    pl.derive_row(plain, cols=list(pl.OVERRIDES), registry=registry())
-    return {col: plain.get(col, "") for col in pl.OVERRIDES}
+    pl.derive_row(plain, cols=list(pl.OVERRIDES), registry=records)
+    unnamed = {**draft, "NewFilename": ""}
+    pl.derive_row(unnamed, cols=["OutputPath"], registry=records)
+    return {**{col: plain.get(col, "") for col in pl.OVERRIDES},
+            "Filename": filename_stem(unnamed["OutputPath"])}
 
 
 def save_edit(file_id: str, fields: dict, action: str) -> dict:
@@ -468,7 +480,7 @@ def save_edit(file_id: str, fields: dict, action: str) -> dict:
         taken = clashes.clashes(draft, rows)
         if taken:
             raise EditError("can't be ready: " + "; ".join(taken)
-                            + " — set a New filename first", status=409)
+                            + " — give it a different Filename first", status=409)
     row.update(draft)
     duplicates.refresh(rows)              # a changed make/model/state moves the suggestions
     store.save(rows)

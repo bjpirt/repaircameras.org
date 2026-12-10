@@ -49,11 +49,30 @@ def test_blank_overrides_generate_as_before():
     assert pl.build_description(row) == "Service Manual for the Nikon F3"
 
 
-def test_title_override_never_changes_the_filename():
-    kw = dict(DocType="service-manual", Manufacturer="Nikon",  Model="F3", ProductType="film-cameras")
+def test_the_filename_follows_the_title():
+    kw = dict(DocType="service-manual", Manufacturer="Nikon", Model="F3")
     plain = make_row("x", "x.pdf", "guessed", **kw)
-    overridden = make_row("x", "x.pdf", "guessed", TitleOverride="Something Else", **kw)
-    assert pl.build_output_path(plain) == pl.build_output_path(overridden)
+    assert pl.build_output_path(plain) == "film-cameras/Nikon/nikon-f3-service-manual.pdf"
+    overridden = make_row("x", "x.pdf", "guessed", TitleOverride="Nikon F3 Manual (Russian)", **kw)
+    assert pl.build_output_path(overridden) == "film-cameras/Nikon/nikon-f3-manual-russian.pdf"
+    named = make_row("x", "x.pdf", "guessed", TitleOverride="Nikon F3 Manual (Russian)",
+                     NewFilename="nikon-f3-ru", **kw)
+    assert pl.build_output_path(named) == "film-cameras/Nikon/nikon-f3-ru.pdf"
+
+
+def test_an_article_is_named_after_its_title():
+    row = make_row("x", "x.pdf", "guessed", DocType="article", Series="spt-journal",
+                   Manufacturer="Nikon", Model="FE")
+    assert pl.auto_filename(row) == pl.sanitize_component(pl.build_title(row)) + ".pdf"
+
+
+def test_issues_and_lessons_keep_names_that_sort():
+    issue = make_row("x", "x.pdf", "guessed", DocType="issue", Series="spt-journal",
+                     IssueDate="1980-1112")
+    assert pl.auto_filename(issue) == "1980-11-spt-journal-november-december-1980.pdf"
+    lesson = make_row("x", "x.pdf", "guessed", DocType="lesson", Series="national-camera",
+                      Lesson="2", LessonPart="Assignment", LessonTitle="The Camera")
+    assert pl.auto_filename(lesson).startswith("national-camera-lesson-02")
 
 
 def test_title_override_beats_a_course_lesson_title():

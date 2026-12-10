@@ -60,7 +60,7 @@ def run(ctx):
         for row, why in clashing:
             label = (row.get("PublishedPath") or row.get("RawPath") or "").strip()
             print(f"           {label}\n             " + "\n             ".join(why))
-        print("         Give each a New filename in the app.")
+        print("         Give each a different Filename in the app.")
     if incomplete:
         print(f"upload: holding back {len(incomplete)} row(s) with incomplete metadata "
               "(not counted against --limit):")

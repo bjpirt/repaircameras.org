@@ -117,8 +117,9 @@ COLUMNS = [
     # wins over derivation and is never overwritten; blank means "generate it".
     "AuthorOverride",
     # The same say-so for the Title and Description, when the generated wording
-    # doesn't fit the document ("(Russian)", "updates to…"). They never touch the
-    # filename or the IA identifier — those come from the key columns/NewFilename.
+    # doesn't fit the document ("(Russian)", "updates to…"). The filename follows
+    # the title, so a TitleOverride renames the file too (auto_filename), unless
+    # NewFilename says otherwise.
     "TitleOverride", "DescriptionOverride",
     # --- script-owned tail, shaded grey ---------------------------------- #
     "Keywords", "OutputPath",
@@ -1009,16 +1010,13 @@ def resolve_output_path(row: dict) -> str:
 
 
 def auto_filename(row: dict) -> str:
-    slug = doc_key(row)
+    """The generated filename: the row's title (TitleOverride included), so the
+    file says what the document is called — "Nikon F3 Repair Manual" ->
+    nikon-f3-repair-manual.pdf. Journal issues and course lessons keep names
+    built to sort instead. NewFilename, when set, wins (build_output_path)."""
     if course_lessons.is_lesson(row):
         return course_lessons.filename_stem(row) + ".pdf"
-    if slug in PUBLICATION_TITLE:
-        _name, series, _prose = publication_series(row)
-        series = sanitize_component(series or row_publication(row) or "publication")
-        # Same split as the title, and without one or the other every
-        # publication row lands on `publications/spt-journal/spt-journal.pdf`
-        # and they overwrite each other — 25 of them did.
-        #
+    if is_publication_issue(row):
         # An issue leads with a sortable numeric date, so a directory listing of
         # a run of the periodical is in publication order; the series name
         # follows, which is what keeps two series sharing this folder apart;
@@ -1027,18 +1025,17 @@ def auto_filename(row: dict) -> str:
         # to October, `september-october-1975` says so but can't sort:
         #
         #     1975-09-spt-journal-september-october-1975.pdf
-        if is_publication_issue(row):
-            issue = row.get("IssueDate")
-            stem = "-".join(x for x in (issue_date_iso(issue) or issue_slug(issue),
-                                        series, issue_name_slug(issue)) if x)
-        else:
-            stem = "-".join(x for x in (sanitize_component(publication_article_subject(row)),
-                                        series) if x)
+        _name, series, _prose = publication_series(row)
+        series = sanitize_component(series or row_publication(row) or "publication")
+        issue = row.get("IssueDate")
+        stem = "-".join(x for x in (issue_date_iso(issue) or issue_slug(issue),
+                                    series, issue_name_slug(issue)) if x)
         return (stem or series) + ".pdf"
-    make, model, _type = row_product(row)
-    bits = [make, model, slug]
-    stem = "-".join(sanitize_component(b) for b in bits if b and b.strip())
-    return (stem or "document") + ".pdf"
+    # A row that still derives has its title built now; a frozen one (ready)
+    # keeps the title it was saved with, which may have been written by hand.
+    title = (build_title(row) if row.get("State") in DERIVED_STATES or not row.get("Title")
+             else row["Title"])
+    return (sanitize_component(title) or "document") + ".pdf"
 
 
 # --------------------------------------------------------------------------- #
