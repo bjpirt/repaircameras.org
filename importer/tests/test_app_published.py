@@ -27,10 +27,9 @@ def test_published_for_camera_matches_make_and_model_loosely():
     assert [r["FileID"] for r in records.published_for_camera(this, rows)] == ["p2", "p1"]
 
 
-@pytest.mark.parametrize("model", ["Various", ""])
-def test_no_camera_no_published(model):
-    this = make_row("me", "a.pdf", "new", Manufacturer="Kodak", Model=model)
-    rows = [this, make_row("p", "b.pdf", "processed", Manufacturer="Kodak", Model=model)]
+def test_no_product_no_published():
+    this = make_row("me", "a.pdf", "new")
+    rows = [this, make_row("p", "b.pdf", "processed")]
     assert records.published_for_camera(this, rows) == []
 
 

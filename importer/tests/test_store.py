@@ -242,8 +242,8 @@ def test_save_library_reports_conflicts(library, capsys):
     rows = pl.load_library()
     other = pl.LibraryStore(pl.LIBRARY_PATH, pl.COLUMNS)
     o = other.load()
-    o[0]["Model"] = "theirs"
+    o[0]["Products"] = "nikon/f3"
     other.save(o)
-    rows[0]["Model"] = "ours"
+    rows[0]["Products"] = "nikon/f2"
     pl.save_library(rows)
     assert "also changed elsewhere" in capsys.readouterr().out

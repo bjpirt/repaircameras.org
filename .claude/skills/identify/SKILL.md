@@ -22,12 +22,12 @@ Everything happens through `process_library.py identify`, which keeps the rules
 - **Skip suspected duplicates** — add `nodups` to either mode: pass `--no-duplicates`
   to every `--list`, leaving out rows with a DuplicateOf (they may be set aside rather
   than needing reading).
-- **Only one product type** — add `type=film-cameras` (or any other ProductType:
+- **Only one product type** — add `type=film-cameras` (or any other product type:
   `lenses`, `shutters`, `flashes`, …) to either mode: pass `--product-type <type>` to every
-  `--list`. It matches the row's current ProductType, which on a `new` row is the
-  filename identification, so agents still correct it as usual — a "lens" that turns out to
-  be a camera gets `ProductType=film-cameras` written like any other fix. When the
-  filtered list comes back `[]`, that type has no `new` rows left: stop.
+  `--list`. It matches the type of the row's current first product, so it only finds rows
+  that already have one (from `scan` or `/quick-identify`); agents still correct it as
+  usual — a "lens" that turns out to be a camera gets the camera's id or proposal in
+  `Products`. When the filtered list comes back `[]`, that type has no `new` rows left: stop.
 
 ### The usage check (limit mode only)
 
@@ -81,7 +81,7 @@ slice inlined:
 > For each row, in order: read the document, then **immediately** run the
 > `identify <FileID> --set …` command from the brief before moving on, so your
 > progress is saved. Never edit library.json or any repo file directly. When done,
-> reply with one line per row: FileID, the Model you wrote, and the note (if any).
+> reply with one line per row: FileID, the Products you wrote, and the note (if any).
 
 ## 3. Report
 

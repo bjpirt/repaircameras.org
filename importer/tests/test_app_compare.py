@@ -71,7 +71,7 @@ def test_bad_decisions(dup_library):
 
 
 def test_edit_save_refreshes_suggestions(dup_library):
-    records.save_edit("aaa000000005", {"Model": "M2"}, "save")
+    records.save_edit("aaa000000005", {"Products": "(Leica, M2, film-cameras)"}, "save")
     assert read_library()["aaa000000005"]["DuplicateOf"] == ""
 
 
@@ -90,7 +90,7 @@ def test_compare_page(base):
 
 def test_api_compare_and_decide(base):
     status, view = get_json(base, "/api/compare/aaa000000005/aaa000000006")
-    assert status == 200 and view["b"]["row"]["Model"] == "M3"
+    assert status == 200 and view["b"]["row"]["Products"] == "(Leica, M3, film-cameras)"
     status, view = post_json(base, "/api/compare/aaa000000005/aaa000000006",
                              {"decision": "keep-a"})
     assert status == 200 and view["b"]["row"]["State"] == "duplicate"

@@ -13,10 +13,8 @@ For a processed row it expects:
   * no other published row with the same OutputPath
   * its thumbnail, site/_data/ia/<stem>.jpg (the site shows a placeholder
     without one)
-  * a record in data/products/ for every id in Products (the site's build
-    fails without one)
-  * its headline product of the row's ProductType: the product's record decides
-    where it's listed, so a disagreement means one of them is wrong
+  * a record in data/products/ for every id in Products and RelatedProducts
+    (the site's build fails without one), and no proposal left unmade
 """
 
 import os
@@ -62,11 +60,6 @@ def _row_problems(ctx, row, identifier, by_path):
     for proposal in site_records.proposals(row):
         yield (f"proposes {site_records.format_entry(proposal)}, which has no record yet: "
                "correct the row to make it")
-    wanted = site_records.headline_fields(row, site_records.Registry(ctx.repo_root))
-    head = site_records.headline_entry(row)
-    if wanted.get("ProductType") and wanted["ProductType"] != site_records.product_type(row):
-        yield (f"ProductType {site_records.product_type(row)}, but its product {head} is "
-               f"{wanted['ProductType']}: correct the row to move it")
 
 
 def report(ctx) -> int:

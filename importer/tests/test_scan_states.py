@@ -18,26 +18,26 @@ def row_for(ids, raw_path):
 
 
 def test_identified_key_columns_not_reidentified(raw_pdfs):
-    # canon_camera_ae1 would identify Model "AE-1"; Claude said otherwise.
+    # canon_camera_ae1 would identify the AE-1; Claude said otherwise.
     fid = raw_pdfs["found/canon_camera_ae1.pdf"]
     rows = pl.load_library()
     row = next(r for r in rows if r["FileID"] == fid)
-    row["Model"] = "AE-1 Program"
-    row["Manufacturer"] = ""            # even a blank isn't filled for guessed rows
+    row["Products"] = "(Canon, AE-1 Program, film-cameras)"
+    row["DocType"] = ""                 # even a blank isn't filled for guessed rows
     pl.save_library(rows)
     pl._STORE = None
     scan()
     row = row_for(raw_pdfs, "found/canon_camera_ae1.pdf")
     assert row["State"] == "guessed"
-    assert row["Model"] == "AE-1 Program"
-    assert row["Manufacturer"] == ""
+    assert row["Products"] == "(Canon, AE-1 Program, film-cameras)"
+    assert row["DocType"] == ""
 
 
 def test_guessed_derived_columns_follow_key_edits(raw_pdfs):
     fid = raw_pdfs["found/olympus_om1.pdf"]
     rows = pl.load_library()
     row = next(r for r in rows if r["FileID"] == fid)
-    row["Model"] = "OM-1n"
+    row["Products"] = "(Olympus, OM-1n, film-cameras)"
     pl.save_library(rows)
     pl._STORE = None
     scan()
@@ -70,13 +70,13 @@ def test_later_rows_derived_but_never_reidentified(raw_pdfs):
     fid = raw_pdfs["found/canon_camera_ae1.pdf"]
     rows = pl.load_library()
     row = next(r for r in rows if r["FileID"] == fid)
-    row.update(State="later", Model="AE-1 Program", Manufacturer="")
+    row.update(State="later", Products="(Canon, AE-1 Program, film-cameras)")
     pl.save_library(rows)
     pl._STORE = None
     scan()
     row = row_for(raw_pdfs, "found/canon_camera_ae1.pdf")
-    assert (row["State"], row["Model"], row["Manufacturer"]) == ("later", "AE-1 Program", "")
-    assert row["Title"] == "AE-1 Program Service Manual"      # derived from the edit
+    assert (row["State"], row["Products"]) == ("later", "(Canon, AE-1 Program, film-cameras)")
+    assert row["Title"] == "Canon AE-1 Program Service Manual"    # derived from the edit
 
 
 def test_withdrawn_row_kept_when_file_removed(raw_pdfs):

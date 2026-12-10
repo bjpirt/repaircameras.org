@@ -20,7 +20,7 @@ Design notes:
     SHA-256 of the raw bytes, so rows survive renames/moves and duplicates collapse.
   * Derivation is REACTIVE, not a one-shot pass. The derived columns are pure
     functions of the key columns, so every scan recomputes them: correct a
-    Manufacturer by hand and the Author/Keywords/OutputPath follow on the next
+    row's Products by hand and the Author/Keywords/OutputPath follow on the next
     run. There is no separate "enrich" step; scan does it.
   * The State column is what decides ownership. Only "new" rows are touched;
     move a row to "ready" and scan leaves every one of its columns alone from
@@ -91,12 +91,12 @@ COLUMNS = [
     # "still to do" rather than "done once, long ago".
     "Recompute",
     # key columns — identified in run 1, you correct
-    "ProductType", "DocType",
+    "DocType",
     # which publication or course a document belongs to (SPT Journal, Camera
     # Craftsman, National Camera…) — blank for most. DocType says what it is
     # (article, issue, lesson), Series whose it is.
     "Series",
-    "Source", "Manufacturer", "Model",
+    "Source",
     "IssueDate",
     # National Camera course lessons only (course_lessons.py): which lesson, which
     # part of it, and what it's about — the three things that tell 45 make-less
@@ -106,8 +106,8 @@ COLUMNS = [
     # first, and those it's useful for without covering them (a motor drive's
     # bodies). Ids of records in data/products/<make>/<model>.md, or proposals
     # "(Make, Model, product-type)" made into records when the row is made ready.
-    # The headline's record sets Manufacturer, Model and ProductType
-    # (pipeline/site_records.py).
+    # The headline is what the document is about: its make, model and type are
+    # read from it (row_product), never stored (pipeline/site_records.py).
     "Products", "RelatedProducts",
     # content you review and edit
     "Title", "Author", "Description",
@@ -154,9 +154,8 @@ COLUMNS = [
     # free text, last so it doesn't push the script-owned block around
     "Notes",
 ]
-IDENTIFIED_KEY_COLUMNS = ["ProductType", "DocType", "Series", "Source", "Manufacturer",
-                          "Model", "IssueDate", "Lesson", "LessonPart", "LessonTitle",
-                          "Products", "RelatedProducts"]
+IDENTIFIED_KEY_COLUMNS = ["DocType", "Series", "Source", "IssueDate", "Lesson", "LessonPart",
+                          "LessonTitle", "Products", "RelatedProducts"]
 
 # Controlled vocabularies (the browser app offers these as dropdowns).
 # new -> guessed -> ready -> uploaded -> archived -> processed is the path through
@@ -219,11 +218,6 @@ RECOMPUTE_TRUE = {"yes", "y", "true", "1", "x", "✓", "✔", "tick", "ticked"}
 # in RelatedProducts — Model = the body made titles and filenames collide with the
 # body's own manual.
 PRODUCT_TYPES = [p["slug"] for p in vocabularies.PRODUCT_TYPES]
-# Older values, mapped on read (normalise_legacy_values). "accessories" has no
-# single successor — it was split six ways — so it's left as it is until each row
-# is reclassified, and the app shows it as an unknown value.
-LEGACY_PRODUCT_TYPES = {old: p["slug"] for p in vocabularies.PRODUCT_TYPES
-                        for old in p.get("legacySlugs", [])}
 SOURCES = ["official", "third-party"]
 CATEGORIES = ["manuals", "articles", "publications"]
 
@@ -713,6 +707,14 @@ def sanitize_component(s: str) -> str:
 SITE_KEYWORD = "repaircameras.org"
 
 
+def row_product(row: dict) -> tuple:
+    """(make, model, product type) of what the row is about: its headline
+    product's (site_records.product_of). Blank for an issue, a lesson or a row
+    whose product isn't identified yet."""
+    from pipeline import site_records
+    return site_records.product_of(row)
+
+
 def _make_model_pair(make: str, model: str):
     """[make, "make model"] — the model is never emitted on its own, because a
     bare "F2" or "AE-1" is useless as a search term without the make attached."""
@@ -725,17 +727,16 @@ def _make_model_pair(make: str, model: str):
 
 
 def build_keywords(row: dict) -> str:
-    parts = _make_model_pair(row.get("Manufacturer"), row.get("Model"))
-    # A lesson's ProductType is left over from identifying the filename, not something it's
-    # filed under — the course has a branch of its own.
+    make, model, ptype = row_product(row)
+    parts = _make_model_pair(make, model)
     lesson = course_lessons.is_lesson(row)
     if lesson:
         parts.extend(course_lessons.keywords(row))
     # DocType and Series as separate words ("article, spt-journal"), as they are
     # separate fields on the Internet Archive.
     parts.extend(v for v in split_doc_key(doc_key(row)) if v)
-    if not lesson and (row.get("ProductType") or "").strip():
-        parts.append(row["ProductType"].strip())
+    if ptype:
+        parts.append(ptype)
     # and each other product it covers
     for mk, md in _covered(row):
         parts.extend(_make_model_pair(mk, md))
@@ -787,7 +788,7 @@ def build_author(row: dict) -> str:
         # folder but wasn't published by the SPT Journal.
         return publication_series(row)[0]
     if cat == "manuals":
-        return (row.get("Manufacturer") or "").strip()
+        return row_product(row)[0]
     return ""
 
 
@@ -806,18 +807,10 @@ def join_and(items) -> str:
 
 
 def publication_subject(row: dict) -> str:
-    """What a journal article is *about* — "Nikon FG". Blank for a whole issue,
-    which is what tells the title and description builders which of the two they
-    are looking at.
-
-    Model "Various" is a sheet convention meaning "several bodies, listed in
-    Products", so the list is used rather than the literal word — without
-    this the title reads "Yashica Various SPT Article".
-    """
-    make = (row.get("Manufacturer") or "").strip()
-    model = (row.get("Model") or "").strip()
-    if model.lower() == "various":
-        model = join_and([md for _mk, md in _covered(row)])
+    """What a journal article is *about* — "Nikon FG", its headline product.
+    Blank for a whole issue, which is what tells the title and description
+    builders which of the two they are looking at."""
+    make, model, _type = row_product(row)
     return " ".join(x for x in (make, model) if x).strip()
 
 
@@ -833,10 +826,7 @@ def is_publication_issue(row: dict) -> bool:
 def issue_covered(row: dict):
     """Every camera an issue carries an article on, as ["Nikon Nikkormat EL", …].
 
-    An issue covers several bodies, which its Products lists, so that's the
-    primary source here — unlike an article, which is about one camera and reads
-    Manufacturer/Model. Those two are the fallback for a row that names a single
-    camera without filling the list in.
+    An issue has no headline, so every product in its Products is one it covers.
     """
     cams = [" ".join(x for x in (mk, md) if x).strip() for mk, md in _covered(row)]
     cams = [c for c in cams if c]
@@ -881,11 +871,8 @@ def publication_article_subject(row: dict) -> str:
     """The camera a row should be *titled* for — blank unless it really is a
     standalone article about one.
 
-    A whole issue is titled for its date even when a Manufacturer/Model has been
-    filled in: that's a note about what the issue covers, not what the document
-    is. Two dated SPT rows carry both, and titling them for the camera would
-    leave them indistinguishable from the standalone article on the same body.
-    The camera isn't lost — build_description still names it.
+    A whole issue is titled for its date: the products it covers are a note
+    about what's in it, which build_description names.
     """
     return "" if not is_publication_article(row) else publication_subject(row)
 
@@ -912,8 +899,7 @@ def build_description(row: dict) -> str:
         # the one make/model a supplement names.
         return course_lessons.build_description(row, join_and(issue_covered(row)))
     dt_disp = doctype_display(doc_key(row))
-    make = (row.get("Manufacturer") or "").strip()
-    model = (row.get("Model") or "").strip()
+    make, model, _type = row_product(row)
     subject = " ".join(x for x in (make, model) if x).strip()
     if row_category(row) == "publications":
         issue = (row.get("IssueDate") or "").strip()
@@ -959,9 +945,8 @@ def build_title(row: dict) -> str:
         base = " ".join(x for x in (name, issue_display(row.get("IssueDate"))) if x).strip()
         if base:
             return base
-    bits = [(row.get("Manufacturer") or "").strip(),
-            (row.get("Model") or "").strip(),
-            doctype_display(doc_key(row)) if row.get("DocType") else ""]
+    make, model, _type = row_product(row)
+    bits = [make, model, doctype_display(doc_key(row)) if row.get("DocType") else ""]
     return " ".join(b for b in bits if b).strip()
 
 
@@ -975,7 +960,7 @@ def normalise_filename(name: str) -> str:
 
     Applied to every output filename, whether generated or typed into
     NewFilename. sanitize_component() preserves case, so auto_filename would
-    otherwise inherit the Manufacturer/Model capitalisation and emit
+    otherwise inherit the make and model's capitalisation and emit
     `Fuji-Fujica-ST605-service-manual.pdf`. The name reaches the Internet
     Archive as the file's name inside the item, where it can't be renamed, so
     it has to be right before the upload rather than tidied afterwards.
@@ -1002,9 +987,9 @@ def build_output_path(row: dict) -> str:
         return os.path.join("publications", pub, fname)
     if course_lessons.is_lesson(row):
         return os.path.join(*course_lessons.OUTPUT_DIR, fname)
-    prod = sanitize_component(row.get("ProductType") or "film-cameras")
-    make = sanitize_component(row.get("Manufacturer") or "_unknown")
-    return os.path.join(prod, make, fname)
+    make, _model, ptype = row_product(row)
+    return os.path.join(sanitize_component(ptype or "film-cameras"),
+                        sanitize_component(make or "_unknown"), fname)
 
 
 def strip_output_root(rel: str) -> str:
@@ -1050,7 +1035,8 @@ def auto_filename(row: dict) -> str:
             stem = "-".join(x for x in (sanitize_component(publication_article_subject(row)),
                                         series) if x)
         return (stem or series) + ".pdf"
-    bits = [row.get("Manufacturer", ""), row.get("Model", ""), slug]
+    make, model, _type = row_product(row)
+    bits = [make, model, slug]
     stem = "-".join(sanitize_component(b) for b in bits if b and b.strip())
     return (stem or "document") + ".pdf"
 
@@ -1059,7 +1045,7 @@ def auto_filename(row: dict) -> str:
 # Reactive derivation
 # --------------------------------------------------------------------------- #
 
-# Recomputed from the key columns on EVERY scan. Correct a Manufacturer by
+# Recomputed from the key columns on EVERY scan. Correct a row's Products by
 # hand and these follow on the next run — so don't hand-edit them, edit the key
 # column instead and let it propagate.
 DERIVERS = [
@@ -1078,13 +1064,13 @@ def derive_row(row: dict, cols=None, registry=None) -> list:
     caller is responsible for only passing rows the script still owns (State
     "new", or a row explicitly ticked for `recompute`). `cols` restricts which
     derived columns are rebuilt; None means all of them. Returns the names of the
-    columns that changed. `registry` is the records the headline is read from
+    columns that changed. `registry` is the records the products are read from
     (site_records.default_registry() when None)."""
+    from pipeline import site_records
+    if registry is not None:
+        with site_records.using(registry):
+            return derive_row(row, cols)
     changed = []
-    if cols is None:
-        # The headline's record owns these three; the text below is built on them.
-        from pipeline import site_records
-        changed += site_records.apply_headline(row, registry)
     for col, fn in DERIVERS:
         if cols is not None and col not in cols:
             continue
@@ -1291,11 +1277,6 @@ def normalise_legacy_values(row: dict):
     # month name.
     if row.get("IssueDate"):
         row["IssueDate"] = issue_slug(row["IssueDate"]) or row["IssueDate"]
-    # "cameras" became "film-cameras" when the product types were split up. The
-    # OutputPath of a frozen row keeps the old folder: it's what was staged and
-    # uploaded, and moving it would orphan the IA item's name.
-    if row.get("ProductType") in LEGACY_PRODUCT_TYPES:
-        row["ProductType"] = LEGACY_PRODUCT_TYPES[row["ProductType"]]
 
 
 def save_library(rows):
@@ -1736,22 +1717,19 @@ def apply_identification(row: dict, name: str, path: str, force: bool) -> int:
     slug, needs_date = identify_doc_key(name)
     doctype, series = split_doc_key(slug)
     make, model = identify_make_model(name, path)
-    # Neither a publication nor a course lesson is filed by product type.
     lesson_key = doctype == course_lessons.DOCTYPE
-    filed_by_type = slug not in PUBLICATION_TITLE and not lesson_key
+    # An issue or a lesson has no headline product
+    has_product = slug not in PUBLICATION_ISSUE_TYPES and not lesson_key
     lesson, part = course_lessons.identify_lesson(name) if lesson_key else ("", "")
     from pipeline import site_records
     product = site_records.default_registry().resolve(make, model) if model else None
     identified = {
         # Only a model with a record is identified (identify_make_model reads the
-        # records), so the headline is its id.
-        "Products": (product or "") if slug not in PUBLICATION_ISSUE_TYPES and not lesson_key else "",
+        # records), so the headline is its id. A make alone identifies nothing.
+        "Products": (product or "") if has_product else "",
         "DocType": doctype,
         "Series": series,
-        "ProductType": identify_product_type(name) if filed_by_type else "",
         "Source": identify_source(slug),
-        "Manufacturer": make,
-        "Model": model,
         # Publications only: a month+year in any other filename is unlikely to
         # be an issue number. It's what separates one journal issue from the
         # next in the title and the output path, so a blank one collides.
@@ -1780,29 +1758,24 @@ def apply_identification(row: dict, name: str, path: str, force: bool) -> int:
 # A row must have these before `process` will touch it. Each one ends up baked
 # into something awkward to change afterwards:
 #   Title, Description  -> the PDF's own metadata and the IA item's title/description
-#   Manufacturer        -> the output path, and the IA `manufacturer` field
-#   ProductType         -> the top level of the output path
+#   Products            -> its headline gives the output path (<type>/<make>/) and
+#                          the IA `manufacturer`, `model` and `producttype` fields
 #   DocType             -> the IA `documenttype`, and drives Source and the category
-# Model is NOT required: it's legitimately blank on documents covering several
-# bodies, where the list lives in Products instead. Author is not required
-# either — build_author leaves it blank for articles by design.
-REQUIRED_FOR_PROCESS = ["Title", "Description", "Manufacturer", "ProductType", "DocType"]
+# Author is not required: build_author leaves it blank for articles by design.
+REQUIRED_FOR_PROCESS = ["Title", "Description", "Products", "DocType"]
 
 # A whole issue of a journal needs only those first two. Not a relaxation of the
 # rule above so much as the same rule applied to a different kind of document:
-# none of the other three has a value to be missing. An issue carries articles on
-# a dozen bodies from as many makes, so there is no one Manufacturer — Products
-# lists them, and issue_covered() reads it for the description.
-# ProductType is blank on every publication by design (identify_key_columns() sets it
-# to "" for anything in PUBLICATION_TITLE), and neither column is a path level
-# here: build_output_path() sends publications to publications/<journal>/ instead.
+# an issue carries articles on a dozen bodies from as many makes, so it has no
+# headline product (Products, when set, lists what it covers for the description),
+# and build_output_path() sends publications to publications/<journal>/.
 # DocType isn't listed because it can't be blank — it's what identified the row as
 # an issue in the first place.
 REQUIRED_FOR_PUBLICATION_ISSUE = ["Title", "Description"]
 
 
 # A course lesson likewise: it's about a lesson, not a camera, so there is no
-# Manufacturer to be missing, and build_output_path() files it under courses/
+# headline product to be missing, and build_output_path() files it under courses/
 # rather than <producttype>/<make>/.
 REQUIRED_FOR_COURSE_LESSON = ["Title", "Description"]
 
@@ -2035,9 +2008,9 @@ def build_ia_metadata(row: dict) -> dict:
         # creator, mediatype…) — and IA lowercases keys on storage anyway. These
         # give each facet its own queryable field rather than leaving them all
         # flattened into `subject`.
-        "manufacturer": (row.get("Manufacturer") or "").strip(),
-        "model": (row.get("Model") or "").strip(),
-        "producttype": (row.get("ProductType") or "").strip(),
+        "manufacturer": row_product(row)[0],
+        "model": row_product(row)[1],
+        "producttype": row_product(row)[2],
         # The DocType's display name ("Article", "Service Manual"). The series is
         # a field of its own, so it isn't repeated here.
         "documenttype": doctype_display((row.get("DocType") or "").strip()) if row.get("DocType") else "",
@@ -2237,7 +2210,8 @@ def _prune_empty_dirs(root):
 def reconcile_output_paths(rows, dry_run=False):
     """Recompute OutputPath on frozen rows and move any staged file to match.
 
-    Needed because OutputPath is derived from DocType/ProductType/Manufacturer,
+    Needed because OutputPath is derived from DocType and the headline product's
+    type and make,
     but derivation only reaches rows in `new` — so a correction to a `ready` row
     leaves its path pointing at the old classification (files stranded under
     `_unclassified/`, or under `lenses/` when they're cameras).

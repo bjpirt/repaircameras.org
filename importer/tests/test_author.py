@@ -11,11 +11,11 @@ def author(**kw):
 
 
 def test_manual_is_by_its_manufacturer():
-    assert author(DocType="service-manual", Manufacturer="Nikon") == "Nikon"
+    assert author(DocType="service-manual", Manufacturer="Nikon", Model="X") == "Nikon"
 
 
 def test_guide_is_blank_without_override():
-    assert author(DocType="repair-guide", Manufacturer="Minolta") == ""
+    assert author(DocType="repair-guide", Manufacturer="Minolta", Model="X") == ""
 
 
 @pytest.mark.parametrize("doctype, series", [("guide", "national-camera"),
@@ -23,11 +23,11 @@ def test_guide_is_blank_without_override():
                                              ("lesson", "national-camera"),
                                              ("lesson", "")])
 def test_national_camera_wrote_its_own(doctype, series):
-    assert author(DocType=doctype, Series=series, Manufacturer="Norita") == "National Camera"
+    assert author(DocType=doctype, Series=series, Manufacturer="Norita", Model="X") == "National Camera"
 
 
 def test_override_wins_over_everything():
-    assert author(DocType="service-manual", Manufacturer="Nikon",
+    assert author(DocType="service-manual", Manufacturer="Nikon", Model="X",
                   AuthorOverride=" Mel Parker Jones ") == "Mel Parker Jones"
     assert author(DocType="lesson", AuthorOverride="Someone") == "Someone"
 
@@ -50,7 +50,7 @@ def test_blank_overrides_generate_as_before():
 
 
 def test_title_override_never_changes_the_filename():
-    kw = dict(DocType="service-manual", Manufacturer="Nikon", Model="F3", ProductType="film-cameras")
+    kw = dict(DocType="service-manual", Manufacturer="Nikon",  Model="F3", ProductType="film-cameras")
     plain = make_row("x", "x.pdf", "guessed", **kw)
     overridden = make_row("x", "x.pdf", "guessed", TitleOverride="Something Else", **kw)
     assert pl.build_output_path(plain) == pl.build_output_path(overridden)

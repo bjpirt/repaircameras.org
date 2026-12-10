@@ -62,7 +62,19 @@ def isolate_paths(tmp_path, monkeypatch):
 # Sample library
 # --------------------------------------------------------------------------- #
 
+def about(make, model, ptype="film-cameras"):
+    """A Products proposal: what a row about this product lists."""
+    return f"({make}, {model}, {ptype})"
+
+
 def make_row(file_id, raw_path, state="new", **fields):
+    """A row with every column. Manufacturer=, Model= and ProductType= (the
+    columns the library used to have) are shorthand for a Products that leads
+    with that product, as a proposal, unless Products is given."""
+    make, model = fields.pop("Manufacturer", ""), fields.pop("Model", "")
+    ptype = fields.pop("ProductType", "") or "film-cameras"
+    if make and model and "Products" not in fields:
+        fields["Products"] = about(make, model, ptype)
     row = {c: "" for c in pl.COLUMNS}
     row.update(FileID=file_id, RawPath=raw_path, State=state, **fields)
     return row
@@ -223,8 +235,8 @@ def make_duplicate_pairs():
     store = pl.LibraryStore(pl.LIBRARY_PATH, pl.COLUMNS)
     rows = store.load()
     by_id = {r["FileID"]: r for r in rows}
-    by_id["aaa000000003"].update(Manufacturer="Kodak", Model="Retina IIIc")
-    by_id["aaa000000005"].update(Manufacturer="Leica", Model="M3")
+    by_id["aaa000000003"].update(Products=about("Kodak", "Retina IIIc"))
+    by_id["aaa000000005"].update(Products=about("Leica", "M3"))
     duplicates.refresh(rows)
     store.save(rows)
     pl._STORE = None
