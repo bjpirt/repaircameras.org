@@ -438,10 +438,10 @@ def preview(row: dict, fields: dict, rows) -> dict:
     warnings += notes
     # The headline owns these: say so when what's typed gives way to it.
     head = site_records.headline_entry(draft)
+    typed = fields if isinstance(fields, dict) else {}
     for col in ("Manufacturer", "Model", "ProductType"):
-        typed = str(fields.get(col, row.get(col)) or "").strip() if isinstance(fields, dict) \
-            else (row.get(col) or "")
-        if head is not None and typed != (draft.get(col) or ""):
+        if head is not None and col in typed and \
+                str(typed[col] or "").strip() != (draft.get(col) or ""):
             warnings.append(f"{col} comes from the headline, {site_records.format_entry(head)}: "
                             f"it will be {draft.get(col)!r}. Change the first product (or its "
                             "type) instead, or set Model to Various if there's no headline")

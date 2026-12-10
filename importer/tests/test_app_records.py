@@ -404,6 +404,9 @@ def test_preview_says_the_headline_owns_make_model_and_type(checkout):
     result = records.preview(row, {"Products": "nikon/f2", "Model": "F2AS"}, [row])
     assert any("Model comes from the headline, nikon/f2: it will be 'F2'" in w
                for w in result["warnings"])
+    # Changing the headline itself isn't typing over it
+    result = records.preview(row, {"Products": "nikon/f2"}, [row])
+    assert not any("comes from the headline" in w for w in result["warnings"])
 
 
 def test_adding_finding_and_retyping_products(checkout):
