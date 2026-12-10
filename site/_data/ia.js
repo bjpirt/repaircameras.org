@@ -1,18 +1,18 @@
-import { readJsonEntries } from "../../lib/build/readEntries.ts";
+import { readLibrary } from "../../lib/build/library.ts";
 import { generateThumbnail } from "../../lib/build/thumbnail.ts";
-import { parseIaEntry } from "../../lib/schemas/iaEntry.ts";
+import { publishedDocuments } from "../../lib/documents.ts";
 import { toIaFile } from "../../lib/iaFile.ts";
 
-const IA_DIR = "site/_data/ia";
+// Each document's thumbnail, keyed by its id
+const THUMBNAIL_DIR = "site/_data/ia";
 
-// Files hosted on the Internet Archive, keyed by id (the JSON file's name).
-// Invalid entries and ones still waiting for their upload fail the build.
+// Files hosted on the Internet Archive, keyed by id: the published rows of
+// importer/library.json, read as the importer stored them
 const ia = async () => {
   const output = {};
 
-  for (const { id, raw } of await readJsonEntries(IA_DIR)) {
-    const entry = parseIaEntry(id, raw);
-    const thumbnail = await generateThumbnail(`${IA_DIR}/${id}.jpg`, {
+  for (const { id, entry } of publishedDocuments(readLibrary())) {
+    const thumbnail = await generateThumbnail(`${THUMBNAIL_DIR}/${id}.jpg`, {
       outputDir: "_site/img/ia",
       urlPath: "/img/ia/",
     });
