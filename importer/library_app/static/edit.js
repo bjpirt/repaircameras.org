@@ -11,11 +11,12 @@ let meta, view, list = [], dirty = false, previewTimer = null;
 // Reopened but not yet saved: the form is unlocked in the page only. Saving sends
 // the edits with the "correct" action; nothing reaches the server before that.
 let correcting = false;
-// The Title and Description fields show the current value. Until you type in
-// one it isn't an override: it follows the generated value, and saving leaves
-// its override as it was. `generated` is each value without any override (from
-// the preview).
-const SHOWN = { TitleOverride: "Title", DescriptionOverride: "Description" };
+// The Title, Description and Filename fields show the current value. Until you
+// type in one it isn't an override: it follows the generated value, and saving
+// leaves its override as it was. `generated` is each value without any override
+// (from the preview). The filename is generated from the title.
+const SHOWN = { TitleOverride: "Title", DescriptionOverride: "Description",
+                NewFilename: "Filename" };
 let touched = new Set(), generated = {};
 
 // -- the form ------------------------------------------------------------------
@@ -45,7 +46,7 @@ function fieldDefinitions() {
       placeholder: "blank = manufacturer / journal" },
     { key: "DescriptionOverride", label: "Description (edit to override the generated one)",
       placeholder: "blank = generated from the fields above", textarea: true },
-    { key: "NewFilename", label: "New filename (overrides the generated one)" },
+    { key: "NewFilename", label: "Filename (from the title; edit to override it)" },
     { key: "Notes", label: "Notes", textarea: true },
     // uploaded/archived/processed/corrected are set by process or a correction,
     // never picked by hand (the current one stays listed so the form shows it).
@@ -177,15 +178,28 @@ function overrideValue(key, shown) {
   if (!touched.has(key)) return saved;
   const typed = shown.trim();
   const plain = generated[SHOWN[key]];
-  if (plain !== undefined && typed === plain.trim()) return "";
+  if (plain !== undefined && comparable(key, typed) === comparable(key, plain)) return "";
   return typed;
+}
+
+// A filename is stored lowercase with ".pdf", so "Nikon-F3.pdf" typed over the
+// generated nikon-f3 isn't a change.
+function comparable(key, value) {
+  const v = value.trim();
+  return key === "NewFilename" ? v.toLowerCase().replace(/\.pdf$/, "") : v;
+}
+
+// A shown column's current value; the filename is the last part of OutputPath.
+function currentValue(values, col) {
+  if (col === "Filename") return (values.OutputPath || "").split("/").pop().replace(/\.pdf$/i, "");
+  return values[col] || "";
 }
 
 // Fill the shown fields: an override as saved, else the current value.
 function showCurrent(values) {
   for (const [key, col] of Object.entries(SHOWN)) {
     if (touched.has(key)) continue;
-    document.getElementById(`f-${key}`).value = view.row[key] || values[col] || "";
+    document.getElementById(`f-${key}`).value = view.row[key] || currentValue(values, col);
   }
 }
 

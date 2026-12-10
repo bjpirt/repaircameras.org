@@ -286,6 +286,31 @@ def test_title_field_shows_the_title_without_making_it_an_override(page, base):
     assert (row["Title"], row["TitleOverride"]) == ("Canon A-1 Service Manual", "")
 
 
+def test_filename_field_follows_the_title_until_edited(page, base):
+    open_edit(page, base, "aaa000000003")
+    filename = page.locator("#f-NewFilename")
+    expect(filename).to_have_value("canon-ae-1-service-manual")
+    page.fill("#f-TitleOverride", "Canon AE-1 Manual (Japanese)")
+    expect(filename).to_have_value("canon-ae-1-manual-japanese")      # untouched: follows
+    page.click("#save")
+    expect(page.locator("#messages .saved")).to_have_text("Saved.")
+    row = read_library()["aaa000000003"]
+    assert row["NewFilename"] == ""
+    assert row["OutputPath"].endswith("/canon-ae-1-manual-japanese.pdf")
+    open_edit(page, base, "aaa000000003")
+    page.fill("#f-NewFilename", "Canon-AE-1-Manual-Japanese.pdf")      # same name: no override
+    page.click("#save")
+    expect(page.locator("#messages .saved")).to_have_text("Saved.")
+    assert read_library()["aaa000000003"]["NewFilename"] == ""
+    open_edit(page, base, "aaa000000003")
+    page.fill("#f-NewFilename", "canon-ae1-jp")
+    expect(page.locator("#preview dd[data-col='OutputPath']")).to_contain_text("canon-ae1-jp.pdf")
+    page.click("#save")
+    expect(page.locator("#messages .saved")).to_have_text("Saved.")
+    row = read_library()["aaa000000003"]
+    assert row["NewFilename"] == "canon-ae1-jp" and row["OutputPath"].endswith("/canon-ae1-jp.pdf")
+
+
 def test_editing_the_title_back_to_the_generated_one_saves_no_override(page, base):
     open_edit(page, base, "aaa000000003")
     page.fill("#f-TitleOverride", "Something else")

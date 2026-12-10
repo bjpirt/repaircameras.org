@@ -169,7 +169,7 @@ def test_cannot_confirm_onto_another_rows_file(monkeypatch):
     monkeypatch.setattr(records, "open_library", lambda: (FakeStore(), [published, mine]))
     with pytest.raises(records.EditError) as e:
         records.save_edit("g1", {}, "confirm")
-    assert e.value.status == 409 and "New filename" in str(e.value)
+    assert e.value.status == 409 and "different Filename" in str(e.value)
     view = records.save_edit("g1", {"NewFilename": "nikon-f3-repair-manual-2"}, "confirm")
     assert view["row"]["State"] == "ready"
 
@@ -239,6 +239,18 @@ def test_title_and_description_overrides_reach_a_frozen_row():
     assert (row["Title"], row["Description"]) == ("Leica M3 Service Manual (German)", "Hand")
     records.apply_edit(row, {"DescriptionOverride": "German edition"}, "save")
     assert row["Description"] == "German edition"
+
+
+def test_preview_gives_the_filename_the_title_makes():
+    row = guessed()
+    out = records.preview(row, {"TitleOverride": "Nikon F3 Manual (Russian)",
+                                "NewFilename": "mine"}, [row])
+    assert out["generated"]["Filename"] == "nikon-f3-manual-russian"   # without NewFilename
+    assert out["derived"]["OutputPath"].endswith("/mine.pdf")
+    frozen = make_row("r1", "a.pdf", "ready", Products=about("Leica", "M3"),
+                      OutputPath="film-cameras/Leica/leica-m3-service-manual.pdf")
+    assert records.preview(frozen, {}, [frozen])["generated"]["Filename"] == \
+        "leica-m3-service-manual"
 
 
 def test_preview_shows_a_title_override():

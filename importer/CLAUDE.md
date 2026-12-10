@@ -123,8 +123,12 @@ State says where a row is; the date columns (`ArchiveUploaded`,
   `DERIVED_STATES`. Don't hand-edit a derived column; fix the key it comes from.
   `NewFilename` overrides the filename; `TitleOverride`, `AuthorOverride` and
   `DescriptionOverride` (`OVERRIDES`) override their column outright — the builder
-  returns them, and the app copies them into a frozen row. They never change the
-  filename or IA identifier.
+  returns them, and the app copies them into a frozen row.
+- **The filename is the title** (`auto_filename`): "Nikon F3 Manual (Russian)" ->
+  `nikon-f3-manual-russian.pdf`, so a TitleOverride renames the file too. A frozen row
+  uses its stored Title. Journal issues and course lessons keep names built to sort
+  (date first; zero-padded lesson number). `NewFilename` overrides it; the app's Filename
+  field shows the current name and saves an override only when edited to something else.
 - Freezing at `ready` is deliberate: most published rows carry hand-written
   Titles/Descriptions that regeneration would lose ("(Russian)", "updates to…").
   Never re-derive frozen rows wholesale.
@@ -216,7 +220,7 @@ State says where a row is; the date columns (`ArchiveUploaded`,
   by size, since stale OutputPaths can be shared). Checked
   against `clashes.py` first. Both requests time out (`rename.TIMEOUT`); a move cut
   short after the copy (the same file under both names) is finished by the next run,
-  which only deletes the old name. The name can't be chosen: a New filename on a published
+  which only deletes the old name. The name can't be chosen: the Filename on a published
   row must be the identifier's (the app and the correct stage refuse any other), and
   archive.org can't rename an item, so another name needs a new item. Links straight
   to the old PDF name break; the site's follow.
@@ -263,9 +267,9 @@ State says where a row is; the date columns (`ArchiveUploaded`,
   Distiller PDF). Never the raw file itself: it may still be encrypted.
 - **No two rows share a staged file or IA item** (`clashes.py`): a row whose OutputPath
   or identifier another `ready`/on-IA row has is held back by upload and never adopted,
-  and the app refuses to make it `ready` (409, "set a New filename"). Both come from the
-  filename, so make + model + DocType alone collide easily (two manuals for one
-  product). Without it, upload reuses the other row's
+  and the app refuses to make it `ready` (409, "give it a different Filename"). Both come from the
+  filename, i.e. the title, so they collide easily (two manuals for one product, or a
+  new article on a camera with a published one). Without it, upload reuses the other row's
   staged PDF and replaces a published item's file.
 - `REQUIRED_FOR_PROCESS` holds back incomplete rows (an issue needs only Title and
   Description). Held-back and already-uploaded rows are excluded **before** `--limit`.

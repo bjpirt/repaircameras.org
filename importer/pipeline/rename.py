@@ -9,7 +9,7 @@ PDF to that name inside the item (IA's copy, then delete with its derived files,
 as `ia move` does), gives OutputPath that file name (its folder stays) and moves
 the staged copy under processed-files/ to match.
 
-The name can't be chosen: a New filename on a published row must be the
+The name can't be chosen: the Filename on a published row must be the
 identifier's. archive.org can't rename an item, so a document that needs another
 name needs a new item.
 """
@@ -33,7 +33,7 @@ def plan(identifier: str, row: dict) -> dict | None:
     wanted = wanted_file(identifier)
     new = (row.get("NewFilename") or "").strip()
     if new and pl.normalise_filename(new) != wanted:
-        raise RuntimeError(f"New filename {new!r}: a published PDF is named after its item, "
+        raise RuntimeError(f"Filename {new!r}: a published PDF is named after its item, "
                            f"{wanted!r} (another name needs a new item)")
     originals = repo.original_pdfs(identifier)
     names = [f.get("name") for f in originals]
