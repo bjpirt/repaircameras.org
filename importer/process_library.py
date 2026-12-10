@@ -102,6 +102,11 @@ COLUMNS = [
     # course files apart.
     "Lesson", "LessonPart", "LessonTitle",
     "CamerasCovered",
+    # Ids of the products the document is about ("nikon/md-3, nikon/f2"), the
+    # headline first: what links it from the site's product pages. Records live in
+    # data/products/<make>/<model>.md. Set from the product migration for now
+    # (tools/set_products.py).
+    "Products",
     # content you review and edit
     "Title", "Author", "Description",
     "NewFilename",

@@ -62,6 +62,9 @@ the app back up for themselves (`backup_library()`). Backups are gitignored.
 - `tools/derive_snapshot.py OUT.json [LIBRARY.json]` dumps every row's derived columns,
   IA metadata and filename guesses. Snapshot a saved copy of library.json before and
   after a change that mustn't alter them, and diff the two.
+- `tools/set_products.py DOCUMENT-PRODUCTS.json` fills the `Products` column (product
+  ids, headline first, `", "`-separated; records in the repo's `data/products/`) from
+  the product migration. Re-run at cutover; nothing else writes Products yet.
 - One-off scripts (the xlsx→JSON migration, backfills, the pipeline-state migration)
   were deleted once run; they're in git history. Delete new one-offs once they've done
   their job too.
