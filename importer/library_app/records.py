@@ -214,14 +214,15 @@ def metadata(rows) -> dict:
 
 def registry():
     """The repo's make and product records, or None when the app can't find
-    the checkout (config.json's repo_path, as process uses)."""
+    the checkout (config.json's repo_path, as process uses). Read again only
+    when a record file changes (site_records.current_registry)."""
     try:
         root = config.repo_root()
     except config.ConfigError:
         return None
     if not root or not os.path.isdir(os.path.join(root, site_records.PRODUCTS_DIR)):
         return None
-    return site_records.Registry(root)
+    return site_records.current_registry(root)
 
 
 def apply_edit(row: dict, fields: dict, action: str = "save", records=None,
@@ -287,7 +288,7 @@ def apply_edit(row: dict, fields: dict, action: str = "save", records=None,
             except ValueError as e:
                 raise EditError(f"can't make the proposed product: {e}")
             warnings += [f"made {path}" for path in made]
-            records = site_records.Registry(records.repo_root)
+            records = site_records.current_registry(records.repo_root)
     warnings += vocabulary_warnings(row)
     if derives:
         pl.derive_row(row, registry=records)

@@ -153,6 +153,19 @@ def test_a_row_is_about_its_first_product(tmp_path):
     assert sr.covered_names(r, reg) == [("Nikon", "F2"), ("Nikon", "MD-3")]
 
 
+def test_current_registry_is_read_again_only_when_a_record_changes(tmp_path):
+    root = str(records(tmp_path))
+    first = sr.current_registry(root)
+    assert sr.current_registry(root) is first
+    write(tmp_path / "data/products/nikon/fm.md", "---\nmodel: FM\nproductType: film-cameras\n---\n")
+    added = sr.current_registry(root)
+    assert added is not first and added.resolve("Nikon", "FM") == "nikon/fm"
+    write(tmp_path / "data/products/nikon/fm.md", "---\nmodel: FM2\nproductType: film-cameras\n---\n")
+    assert sr.current_registry(root).names("nikon/fm") == ("Nikon", "FM2")
+    (tmp_path / "data/makes/voigtlander.md").unlink()
+    assert "voigtlander" not in sr.current_registry(root).makes
+
+
 def test_using_reads_rows_from_other_records(tmp_path):
     reg = sr.Registry(str(records(tmp_path)))
     with sr.using(reg):

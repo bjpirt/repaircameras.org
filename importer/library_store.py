@@ -25,6 +25,10 @@ How concurrent writes stay safe — merge-on-save:
 If both sides changed the same field, this process's value wins and the
 conflict is reported, so nothing is lost silently.
 
+Reads are cached in the process by the file's identity (inode, size, mtime,
+ctime): every write replaces the file, so a changed file is always read again.
+The library app reads it on every request, which is what this is for.
+
 This module knows nothing about cameras or the pipeline: rows are plain dicts of
 strings keyed by an id column, and the column list is passed in.
 """
@@ -34,6 +38,7 @@ import json
 import os
 import shutil
 import tempfile
+import threading
 import time
 from contextlib import contextmanager
 from dataclasses import dataclass, field
@@ -101,6 +106,11 @@ def merge(baseline: RowsById, ours: RowsById, disk: RowsById) -> MergeResult:
 # The store
 # --------------------------------------------------------------------------- #
 
+# {(path, columns): (file stamp, rows)}: the last read of each library file.
+_READ_CACHE = {}
+_READ_LOCK = threading.Lock()
+
+
 class LibraryStore:
     """One JSON library file. `load()` then `save(rows)`; see the module docstring."""
 
@@ -121,11 +131,23 @@ class LibraryStore:
         return [dict(r) for r in rows]
 
     def _read(self) -> list:
-        if not os.path.exists(self.path):
+        """The file's rows, normalised. The list and its dicts may be shared with
+        other readers (the read cache), so callers copy before changing them."""
+        try:
+            st = os.stat(self.path)
+        except FileNotFoundError:
             return []
+        key = (os.path.abspath(self.path), tuple(self.columns))
+        stamp = (st.st_ino, st.st_size, st.st_mtime_ns, st.st_ctime_ns)
+        with _READ_LOCK:
+            cached = _READ_CACHE.get(key)
+        if cached and cached[0] == stamp:
+            return cached[1]
         with open(self.path, encoding="utf-8") as f:
-            data = json.load(f)
-        return [self._normalise(r) for r in data]
+            rows = [self._normalise(r) for r in json.load(f)]
+        with _READ_LOCK:
+            _READ_CACHE[key] = (stamp, rows)
+        return rows
 
     def _normalise(self, row: Row) -> Row:
         """Every column, in column order, as a string. Unknown keys are dropped."""
