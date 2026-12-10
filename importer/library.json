@@ -4874,8 +4874,8 @@
   "ArchiveThumbnail": "2026-12-03",
   "ArchiveSize": "14360081",
   "RepoUpdated": "2026-12-03",
-  "Pages": "",
-  "Fingerprint": "",
+  "Pages": "88",
+  "Fingerprint": "5573590534024331272",
   "DuplicateOf": "",
   "Notes": "Adopted 2026-12-10: the archive.org item is a contributor's (uploaded 2026-12-03), so process can't send corrections to it"
  },
@@ -144002,9 +144002,9 @@
  {
   "FileID": "e09e01b5f501",
   "RawPath": "f2-gdrive/Data Exchange Nikon DP-1 Meter.pdf",
-  "State": "processed",
+  "State": "corrected",
   "Recompute": "",
-  "ProductType": "meters",
+  "ProductType": "camera-accessories",
   "DocType": "article",
   "Series": "camera-craftsman",
   "Source": "third-party",
