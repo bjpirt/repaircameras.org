@@ -14,12 +14,13 @@ const row = (fields: Partial<LibraryRow> = {}): LibraryRow => ({
   IssueMonth: "",
   IssueLabel: "",
   Products: "nikon/f2",
+  RelatedProducts: "",
   ...fields,
 });
 
 describe("publishedDocuments", () => {
   it("reads a published row as its file entry and products", () => {
-    expect(publishedDocuments([row({ Products: "nikon/md-3, nikon/f2" })])).toEqual([{
+    expect(publishedDocuments([row({ Products: "nikon/md-3", RelatedProducts: "nikon/f2, nikon/f3" })])).toEqual([{
       id: "nikon-f2-repair-manual",
       entry: {
         identifier: "repaircameras-nikon-f2-repair-manual",
@@ -28,7 +29,8 @@ describe("publishedDocuments", () => {
         description: "Repair manual for the Nikon F2",
         size: 1234,
       },
-      products: ["nikon/md-3", "nikon/f2"],
+      products: ["nikon/md-3"],
+      related: ["nikon/f2", "nikon/f3"],
     }]);
   });
 

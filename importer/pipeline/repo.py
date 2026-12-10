@@ -6,11 +6,10 @@ the repo's data/ (lib/catalog.ts), so linking writes no page or descriptor. For
 each archived row it:
 
   * checks the item holds the row's PDF (remote_pdf) and records its size
-  * writes the records for its headline product (and make) if it's new: the
-    first id in Products, when it's the one Manufacturer + Model name
-    (site_records.create_headline)
-  * checks every other id in Products has a record in data/products/: one
-    that doesn't would fail the site's build, so the row waits
+  * makes any product the row still proposes, "(Make, Model, type)", into a
+    record (site_records.realise_proposals; normally done when it was confirmed)
+  * checks every id in Products and RelatedProducts has a record in
+    data/products/: one that doesn't would fail the site's build, so the row waits
   * fetches IA's thumbnail to site/_data/ia/<stem>.jpg
   * sets RepoUpdated and State = processed
 
@@ -93,12 +92,12 @@ def link(ctx):
         ctx.progress.item(n, stem)
         try:
             remote = remote_pdf(identifier, row)
-            # Checked before the headline's record is written, so a row that
-            # waits leaves nothing behind.
-            created = site_records.create_headline(repo_root, row, dry_run=True)
-            missing = site_records.unmade_products(repo_root, row)
+            # Checked before any record is written, so a row that waits leaves
+            # nothing behind.
+            created = site_records.realise_proposals(repo_root, dict(row), dry_run=True)
+            missing = site_records.missing_products(repo_root, row)
             if missing:
-                raise RuntimeError(f"Products names {', '.join(missing)}, with no record in "
+                raise RuntimeError(f"{', '.join(missing)} listed, with no record in "
                                    f"{site_records.PRODUCTS_DIR}/: add it, or correct the row")
             size = int(remote.get("size") or 0)
             print(f"  {'would link' if ctx.dry_run else 'link'}  {stem}  "
@@ -106,7 +105,9 @@ def link(ctx):
             print(f"        + {REPO_IA_SUBDIR}/{stem}.jpg   (IA thumbnail)")
             for path in created:
                 print(f"        + {path}   (new record)")
-            products = site_records.product_ids(row)
+            products = [e if isinstance(e, str) else site_records.format_entry(e)
+                        for e in site_records.parse_entries(row.get("Products"))]
+            related = site_records.product_ids(row, "RelatedProducts")
             # An issue reaches the site through its series; without the series'
             # record or an issue month it appears nowhere, so say so.
             issue = pl.publication_fields(row)
@@ -121,7 +122,8 @@ def link(ctx):
                     undated.append(stem)
                     print("        ! no IssueMonth, so the site can't place it in its run")
             elif products:
-                print(f"        · listed on {', '.join(products)}")
+                print(f"        · listed on {', '.join(products)}"
+                      + (f"; related to {', '.join(related)}" if related else ""))
             else:
                 unlisted.append(stem)
                 print("        ! no Products: no product page lists it")
@@ -136,7 +138,7 @@ def link(ctx):
                 raise RuntimeError("IA returned an empty thumbnail")
             with open(thumbnail_path(repo_root, row), "wb") as fh:
                 fh.write(resp.content)
-            site_records.create_headline(repo_root, row)
+            site_records.realise_proposals(repo_root, row)
 
             # Only once the thumbnail is written.
             row["ArchiveSize"] = str(size)

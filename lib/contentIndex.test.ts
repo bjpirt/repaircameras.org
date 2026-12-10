@@ -47,7 +47,7 @@ const records = {
 
 const sources = (overrides: Partial<ContentSources> = {}): ContentSources => ({
   catalog: buildCatalog(records, productTypes, [
-    { id: "md-3-manual", products: ["nikon/md-3", "nikon/f2"], entry: { identifier: "repaircameras-md-3-manual", file: "md-3-manual.pdf", title: "MD-3" } },
+    { id: "md-3-manual", products: ["nikon/md-3"], related: ["nikon/f2"], entry: { identifier: "repaircameras-md-3-manual", file: "md-3-manual.pdf", title: "MD-3" } },
   ]),
   productTypes,
   ia: {},
@@ -81,7 +81,8 @@ describe("buildContentIndex", () => {
       productType: "film-cameras",
       aliases: [],
       relatedLinks: ["f2-video"],
-      documents: ["md-3-manual"],
+      documents: [],
+      related: ["md-3-manual"],
     });
   });
 
@@ -112,7 +113,8 @@ describe("buildContentIndex", () => {
             { identifier: "repaircameras-manual", file: "manual.pdf", title: "Nikon MD-3 Manual", description: "Service manual" },
             NO_THUMBNAIL,
           ),
-          products: ["nikon/md-3", "nikon/f2"],
+          products: ["nikon/md-3"],
+          related: ["nikon/f2"],
         },
       },
     }));
@@ -125,7 +127,8 @@ describe("buildContentIndex", () => {
         title: "Nikon MD-3 Manual",
         description: "Service manual",
         hasThumbnail: false,
-        products: ["nikon/md-3", "nikon/f2"],
+        products: ["nikon/md-3"],
+        related: ["nikon/f2"],
       },
       {
         id: "issue",
@@ -137,6 +140,7 @@ describe("buildContentIndex", () => {
         issue: "May-June",
         hasThumbnail: true,
         products: [],
+        related: [],
       },
     ]);
   });

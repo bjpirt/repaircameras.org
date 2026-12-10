@@ -136,12 +136,12 @@ def correct(ctx):
                 if taken:
                     raise RuntimeError("; ".join(taken)
                                        + " — the row that has it needs looking at first")
-            # The site lists a processed row on its Products' pages, and fails
+            # The site lists a processed row on its products' pages, and fails
             # to build if one has no record, so that's checked before IA is. A
-            # new headline gets its record (create_headline), so it's not missing.
-            missing = site_records.unmade_products(ctx.repo_root, row)
+            # proposal is made a record below, so it's not missing.
+            missing = site_records.missing_products(ctx.repo_root, row)
             if missing:
-                raise RuntimeError(f"Products names {', '.join(missing)}, with no record "
+                raise RuntimeError(f"{', '.join(missing)} listed, with no record "
                                    f"in {site_records.PRODUCTS_DIR}/")
             patch, live = metadata_patch(identifier, row)
             if patch:
@@ -159,17 +159,8 @@ def correct(ctx):
                 send_patch(identifier, patch)
             if step:
                 rename.apply(ctx, identifier, row, step)      # changes nothing on a dry run
-            for path in site_records.create_headline(ctx.repo_root, row, dry_run=ctx.dry_run):
+            for path in site_records.realise_proposals(ctx.repo_root, row, dry_run=ctx.dry_run):
                 print(f"         site: {'would write' if ctx.dry_run else 'write'} {path}")
-            # Changing a row's product type reclassifies its headline product (and
-            # so every document listing it). Only a correction that changes it on
-            # IA does: correcting anything else leaves the product alone.
-            if "producttype" in patch:
-                moved = site_records.reclassify(ctx.repo_root, row, dry_run=ctx.dry_run)
-                if moved:
-                    print(f"         site: {'would make' if ctx.dry_run else 'make'} "
-                          f"{moved[0]} a {site_records.product_type(row)} product "
-                          f"(was {moved[1]})")
         except Exception as exc:                        # noqa: BLE001
             # Left corrected, so the next run tries again.
             print(f"  FAILED {identifier}: {exc}")

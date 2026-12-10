@@ -28,11 +28,25 @@ export const data = {
   },
 };
 
-// The products whose pages list this file, so a manual page links back into the site
-const usedBy = (iaFile: IaFile, catalog: Catalog): ProductPage[] =>
+// The products whose pages list this file, so a manual page links back into the
+// site: those it covers, or those it's related to
+const usedBy = (iaFile: IaFile, catalog: Catalog, list: "documents" | "related"): ProductPage[] =>
   Object.values(catalog.products)
-    .filter((p) => p.documents.includes(iaFile.id))
+    .filter((p) => p[list].includes(iaFile.id))
     .sort((a, b) => a.title.localeCompare(b.title, undefined, { numeric: true }));
+
+const productList = (heading: string, products: ProductPage[]) => (
+  <div class="iaUsedBy">
+    <h3>{heading}</h3>
+    <ul>
+      {products.map((product) => (
+        <li>
+          <a href={product.url}>{product.title}</a>
+        </li>
+      ))}
+    </ul>
+  </div>
+);
 
 const readerFacade = (iaFile: IaFile) => {
   return (
@@ -63,7 +77,8 @@ export function iaFiles({
   page,
   collections: { all: allPages },
 }: ViewProps): JSX.Element {
-  const products = usedBy(iaFile, catalog);
+  const products = usedBy(iaFile, catalog, "documents");
+  const related = usedBy(iaFile, catalog, "related");
 
   return (
     <MainTemplate
@@ -96,18 +111,8 @@ export function iaFiles({
           .
         </p>
 
-        {products.length > 0 ? (
-          <div class="iaUsedBy">
-            <h3>What this file covers</h3>
-            <ul>
-              {products.map((product) => (
-                <li>
-                  <a href={product.url}>{product.title}</a>
-                </li>
-              ))}
-            </ul>
-          </div>
-        ) : undefined}
+        {products.length > 0 ? productList("What this file covers", products) : undefined}
+        {related.length > 0 ? productList("Also useful for", related) : undefined}
       </div>
     </MainTemplate>
   );

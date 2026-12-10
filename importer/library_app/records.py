@@ -25,11 +25,12 @@ Editing rules:
     aside would strand an IA item.
   * Values outside a vocabulary are allowed with a warning (a new make is
     legitimate); an unknown State is refused.
-  * Products (the site's product ids, headline first) is worked out from the
-    make, model and cameras covered against the repo's records
-    (pipeline/site_records.py) when a row is confirmed or corrected with it
-    blank; typing it overrides that. A headline with no record yet gets a new
-    id, and `process` writes its record when the row goes live.
+  * Products (what the document covers, headline first) and RelatedProducts
+    (what it's useful for) hold product ids, or proposals "(Make, Model, type)"
+    for products with no record (pipeline/site_records.py). Confirming (or
+    correcting) a row with Products blank fills it from the typed Manufacturer +
+    Model; then each proposal is made a record and its id put in its place. The
+    headline's record sets Manufacturer, Model and ProductType.
 """
 
 import os
@@ -44,9 +45,9 @@ from pipeline.rename import wanted_file
 from library_store import LibraryStore
 
 EDITABLE = ["ProductType", "DocType", "Series", "Source", "Manufacturer", "Model", "IssueDate",
-            "Lesson", "LessonPart", "LessonTitle", "CamerasCovered",
+            "Lesson", "LessonPart", "LessonTitle",
             "TitleOverride", "AuthorOverride", "DescriptionOverride", "NewFilename",
-            "Products", "Notes", "State"]
+            "Products", "RelatedProducts", "Notes", "State"]
 DERIVED = [col for col, _ in pl.DERIVERS]
 # On IA and not being corrected: only process changes these.
 READ_ONLY_STATES = tuple(s for s in pl.ON_ARCHIVE_STATES if s != pl.CORRECTED) + (pl.WITHDRAWN,)
@@ -206,10 +207,13 @@ def registry():
     return site_records.Registry(root)
 
 
-def apply_edit(row: dict, fields: dict, action: str = "save", records=None):
+def apply_edit(row: dict, fields: dict, action: str = "save", records=None,
+               create: bool = True):
     """Apply a form submission to `row` in place. Returns warnings (a list of str).
     Raises EditError when the edit can't be made at all. `records` (a
-    site_records.Registry) fills a blank Products on confirm and correct."""
+    site_records.Registry) gives the headline's make, model and type, and on
+    confirm and correct fills a blank Products and, with `create`, makes its
+    proposals records."""
     if action not in ACTIONS:
         raise EditError(f"unknown action {action!r}")
     # A correction: the row is on IA, so its State is not the form's to change.
@@ -239,8 +243,8 @@ def apply_edit(row: dict, fields: dict, action: str = "save", records=None):
                 value = pl.issue_slug(value)
             else:
                 warnings.append(f"IssueDate {value!r} isn't a date (e.g. 1975-0910)")
-        if col == "Products":
-            value = normalise_products(value)
+        if col in site_records.LISTS:
+            value = normalise_products(value, col)
         row[col] = value
 
     if correcting and row.get("NewFilename") and row.get("ArchiveId"):
@@ -260,11 +264,21 @@ def apply_edit(row: dict, fields: dict, action: str = "save", records=None):
             raise EditError("a row is withdrawn with the Withdraw button, once processed")
     row["State"] = state
 
-    if records is not None and state in ("ready", pl.CORRECTED) and not row.get("Products"):
-        row["Products"] = site_records.join_products(records.suggest(row)[0])
+    if records is not None and state in ("ready", pl.CORRECTED):
+        if not row.get("Products"):
+            row["Products"] = records.suggest(row)
+        if create and site_records.proposals(row):
+            try:
+                made = site_records.realise_proposals(records.repo_root, row)
+            except ValueError as e:
+                raise EditError(f"can't make the proposed product: {e}")
+            warnings += [f"made {path}" for path in made]
+            records = site_records.Registry(records.repo_root)
+    if records is not None:
+        site_records.apply_headline(row, records)
     warnings += vocabulary_warnings(row)
     if derives:
-        pl.derive_row(row)
+        pl.derive_row(row, registry=records)
     else:
         for col in pl.OVERRIDES:
             if pl.override(row, col):
@@ -272,48 +286,117 @@ def apply_edit(row: dict, fields: dict, action: str = "save", records=None):
     return warnings
 
 
-def normalise_products(value: str) -> str:
-    """Products as typed: ids split on commas, deduplicated, ", "-joined. An id
-    is a product record's path under data/products/ (`nikon/f2`)."""
-    ids = site_records.product_ids({"Products": value})
-    bad = [i for i in ids if not site_records.ID_PATTERN.fullmatch(i)]
-    if bad:
-        raise EditError(f"Products: {', '.join(bad)} isn't a product id "
-                        "(make/model, lowercase, as in data/products/nikon/f2.md)")
-    return site_records.join_products(ids)
+def normalise_products(value: str, column: str = "Products") -> str:
+    """A product list as typed: ids and proposals split on commas, each once,
+    ", "-joined. An id is a product record's path under data/products/
+    (`nikon/f2`); a proposal is (Make, Model, product-type)."""
+    entries = site_records.parse_entries(value)
+    for e in entries:
+        if isinstance(e, tuple):
+            if not (e[0] and e[1]):
+                raise EditError(f"{column}: {site_records.format_entry(e)} needs a make and a "
+                                "model: (Make, Model, product-type)")
+            if e[2] not in pl.PRODUCT_TYPES:
+                raise EditError(f"{column}: {site_records.format_entry(e)} needs a product type "
+                                f"({', '.join(pl.PRODUCT_TYPES)})")
+        elif not site_records.ID_PATTERN.fullmatch(e):
+            raise EditError(f"{column}: {e} isn't a product id (make/model, lowercase, as in "
+                            "data/products/nikon/f2.md) or a proposal (Make, Model, type)")
+    return site_records.join_entries(entries)
 
 
 def products_view(row: dict, draft: dict, records) -> tuple:
-    """(each product the draft will be listed under, warnings). A blank
-    Products shows what confirming would fill in."""
+    """({column: each entry the draft lists}, warnings). A blank Products shows
+    what confirming would fill in."""
     if records is None:
-        return [], ["can't find the repaircameras.org checkout (repo_path in config.json), "
+        return {}, ["can't find the repaircameras.org checkout (repo_path in config.json), "
                     "so Products can't be worked out or checked"]
-    suggested, unresolved = records.suggest(draft)
-    ids = site_records.product_ids(draft) or suggested
-    head = records.headline(draft)
-    warnings = [f"no product record matches {name} in Cameras covered: add its id to "
-                "Products by hand if it has one" for name in unresolved]
-    shown = []
-    for i, pid in enumerate(ids):
-        record = records.products.get(pid)
-        new = record is None and i == 0 and head is not None and head["id"] == pid
-        if record is None and not new:
-            warnings.append(f"Products: {pid} has no record in data/products/, and only "
-                            "the headline (Manufacturer + Model) gets one made")
-        shown.append({"id": pid, "new": new, "known": record is not None,
-                      "productType": (record or {}).get("productType", "")})
-    if draft.get("Products") and head and ids[0] != head["id"]:
-        warnings.append(f"Products leads with {ids[0]}, but Manufacturer + Model name "
-                        f"{head['id']}: clear Products to work it out again")
-    if (head and not head["new_product"] and row.get("State") in pl.ON_ARCHIVE_STATES
-            and draft.get("ProductType") != row.get("ProductType")):
-        old = records.products[head["id"]].get("productType")
-        wanted = site_records.product_type(draft)
-        if old != wanted:
-            warnings.append(f"sending this correction makes {head['id']} a {wanted} "
-                            f"product (it's {old}): every document listing it moves too")
+    warnings, shown = [], {}
+    for col in site_records.LISTS:
+        value = draft.get(col) or (records.suggest(draft) if col == "Products" else "")
+        items = []
+        for e in site_records.parse_entries(value):
+            if isinstance(e, tuple):
+                found = records.resolve_entry(e)
+                if found:
+                    warnings.append(f"{col}: {site_records.format_entry(e)} is {found}, which "
+                                    "has a record: confirming uses it")
+                items.append({"id": found or site_records.format_entry(e), "new": not found,
+                              "known": bool(found), "productType": e[2]})
+            else:
+                record = records.products.get(e)
+                if record is None:
+                    warnings.append(f"{col}: {e} has no record in data/products/ — write it "
+                                    "as (Make, Model, type) to make one")
+                items.append({"id": e, "new": False, "known": record is not None,
+                              "productType": (record or {}).get("productType", "")})
+        shown[col] = items
+    if (site_records.has_headline(draft) and draft.get("Manufacturer")
+            and not draft.get("Products") and not records.suggest(draft)):
+        warnings.append("no headline product: pick one in Products, or set Model to "
+                        "Various if the document covers several")
     return shown, warnings
+
+
+# --------------------------------------------------------------------------- #
+# Products: finding, adding and reclassifying them while reviewing
+# --------------------------------------------------------------------------- #
+
+def _records():
+    records = registry()
+    if records is None:
+        raise EditError("can't find the repaircameras.org checkout (repo_path in config.json)",
+                        status=503)
+    return records
+
+
+def search_products(query: str, limit: int = 20) -> list:
+    """Products whose id, make, model or an alias contain the query (folded),
+    as [{id, name, productType}]."""
+    records = _records()
+    key = site_records.name_key(query)
+    found = []
+    for pid, record in records.products.items():
+        make, model = records.names(pid)
+        names = [pid, f"{make} {model}", *(record.get("aliases") or [])]
+        if not key or any(key in site_records.name_key(n) for n in names):
+            found.append({"id": pid, "name": f"{make} {model}",
+                          "productType": record.get("productType", "")})
+            if len(found) >= limit:
+                break
+    return found
+
+
+def add_product(fields: dict) -> dict:
+    """Make a product now (its record, and its make's when new), or find the one
+    the name already means. Returns {id, made}."""
+    records = _records()
+    make = str(fields.get("make") or "").strip()
+    model = str(fields.get("model") or "").strip()
+    ptype = str(fields.get("productType") or "").strip()
+    aliases = [a.strip() for a in str(fields.get("aliases") or "").split(",") if a.strip()]
+    if not make or not model:
+        raise EditError("a product needs a make and a model")
+    try:
+        pid, made = site_records.create_product(records.repo_root, make, model, ptype, aliases)
+    except ValueError as e:
+        raise EditError(str(e))
+    return {"id": pid, "made": made}
+
+
+def set_product_type(fields: dict) -> dict:
+    """Reclassify a product: the rows it heads take its new type when next saved
+    or derived."""
+    records = _records()
+    pid = str(fields.get("id") or "").strip()
+    ptype = str(fields.get("productType") or "").strip()
+    if pid not in records.products:
+        raise EditError(f"no product {pid!r}", status=404)
+    try:
+        site_records.set_product_type(records.repo_root, pid, ptype)
+    except ValueError as e:
+        raise EditError(str(e))
+    return {"id": pid, "productType": ptype}
 
 
 def _withdraw_or_restore(row: dict, fields: dict, action: str) -> list:
@@ -349,9 +432,19 @@ def preview(row: dict, fields: dict, rows) -> dict:
     """What saving `fields` would produce, without saving anything."""
     draft = dict(row)
     action = "correct" if row.get("State") in pl.ON_ARCHIVE_STATES else "save"
-    warnings = apply_edit(draft, fields, action)
-    products, notes = products_view(row, draft, registry())
+    records = registry()
+    warnings = apply_edit(draft, fields, action, records=records, create=False)
+    products, notes = products_view(row, draft, records)
     warnings += notes
+    # The headline owns these: say so when what's typed gives way to it.
+    head = site_records.headline_entry(draft)
+    for col in ("Manufacturer", "Model", "ProductType"):
+        typed = str(fields.get(col, row.get(col)) or "").strip() if isinstance(fields, dict) \
+            else (row.get(col) or "")
+        if head is not None and typed != (draft.get(col) or ""):
+            warnings.append(f"{col} comes from the headline, {site_records.format_entry(head)}: "
+                            f"it will be {draft.get(col)!r}. Change the first product (or its "
+                            "type) instead, or set Model to Various if there's no headline")
     # Any other live row, not just those with a claim: worth knowing early.
     for why in clashes.clashes(draft, rows, among=None):
         warnings.append(f"{why} — set a New filename")

@@ -478,12 +478,46 @@ def test_products_preview_and_confirm_fill_it(page, base, tmp_path):
     open_edit(page, base, "aaa000000003")
     products = page.locator("#preview dd[data-col='Products']")
     expect(products).to_contain_text("canon/ae-1")
-    expect(products).to_contain_text("(film-cameras)")
+    expect(products.locator("select.retype")).to_have_value("film-cameras")
     page.fill("#f-Model", "AE-1 Program")
-    expect(products).to_contain_text("canon/ae-1-program")
-    expect(products).to_contain_text("new: made when it goes live")
+    expect(products).to_contain_text("(Canon, AE-1 Program, film-cameras)")
+    expect(products).to_contain_text("new: made when you confirm")
     page.fill("#f-Model", "AE-1")
     expect(products).not_to_contain_text("program")
     page.click("#confirm")
     expect(page).to_have_url(re.compile(r"/edit/aaa000000004"))                  # saved, moved on
     assert read_library()["aaa000000003"]["Products"] == "canon/ae-1"
+
+
+def test_adding_a_product_and_changing_its_type(page, base, tmp_path):
+    import json
+    from pipeline import config
+    root = tmp_path / "repo"
+    (root / "data/makes").mkdir(parents=True)
+    (root / "data/makes/nikon.md").write_text("---\nname: Nikon\n---\n")
+    (root / "data/products/nikon").mkdir(parents=True)
+    (root / "data/products/nikon/f3.md").write_text(
+        "---\nmodel: F3\nproductType: film-cameras\n---\n")
+    with open(config.CONFIG_PATH, "w") as fh:
+        json.dump({"repo_path": str(root)}, fh)
+
+    open_edit(page, base, "aaa000000003")
+    page.click("#add-product summary")
+    page.fill("#ap-make", "Nikon")
+    page.fill("#ap-model", "MD-4")
+    page.select_option("#ap-type", "camera-accessories")
+    page.click("#ap-related")
+    expect(page.locator("#f-RelatedProducts")).to_have_value("nikon/md-4")
+    assert "productType: camera-accessories" in \
+        (root / "data/products/nikon/md-4.md").read_text()
+
+    related = page.locator("#preview dd[data-col='RelatedProducts'] select.retype")
+    expect(related).to_have_value("camera-accessories")
+    page.once("dialog", lambda d: d.accept())
+    related.select_option("film-cameras")
+    record = root / "data/products/nikon/md-4.md"
+    for _ in range(50):                        # written once the dialog's answered
+        if "productType: film-cameras" in record.read_text():
+            break
+        page.wait_for_timeout(100)
+    assert "productType: film-cameras" in record.read_text()

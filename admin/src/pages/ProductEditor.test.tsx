@@ -2,7 +2,7 @@ import { describe, it, expect, vi, beforeEach } from "vitest";
 import { screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import ProductEditor from "./ProductEditor";
-import { fakeDraft, renderRoutes } from "../test-utils";
+import { fakeDraft, indexedFile, renderRoutes, testIndex } from "../test-utils";
 import type { DraftContextValue } from "../drafts/DraftContext";
 import { fetchProductRecord } from "../services/github-content";
 
@@ -84,6 +84,19 @@ describe("ProductEditor", () => {
       "href",
       "/files/nikon-fe-manual",
     );
+  });
+
+  it("lists the documents related to it under their own heading", async () => {
+    renderRoutes(routes, "/products/nikon/fe", {
+      index: testIndex({
+        files: [
+          indexedFile({ id: "nikon-fe-manual", title: "Nikon FE Service Manual", products: ["nikon/fe"] }),
+          indexedFile({ id: "md-12-manual", title: "Nikon MD-12 Manual", related: ["nikon/fe"] }),
+        ],
+      }),
+    });
+    expect(await screen.findByRole("heading", { name: "Related documents" })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Nikon MD-12 Manual" })).toHaveAttribute("href", "/files/md-12-manual");
   });
 
   it("requires a model", async () => {

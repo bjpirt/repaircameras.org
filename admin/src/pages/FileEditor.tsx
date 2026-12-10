@@ -27,6 +27,24 @@ export default function FileEditor() {
     return product ? `${product.makeName} ${product.model}` : productId;
   };
   const archiveUrl = `https://archive.org/details/${file.identifier}`;
+  // One of its two product lists: what it covers (Products) and what it's
+  // useful for without covering it (RelatedProducts)
+  const listSection = (heading: string, ids: string[], empty: string) => (
+    <section className="editor-section">
+      <h3>{heading}</h3>
+      {ids.length === 0 ? (
+        <p className="content-empty">{empty}</p>
+      ) : (
+        <ul className="product-documents">
+          {ids.map((productId) => (
+            <li key={productId}>
+              <Link to={`/products/${productId}`}>{productName(productId)}</Link>
+            </li>
+          ))}
+        </ul>
+      )}
+    </section>
+  );
 
   return (
     <div className="editor-page">
@@ -71,20 +89,8 @@ export default function FileEditor() {
         </dl>
       </section>
 
-      <section className="editor-section">
-        <h3>Listed on</h3>
-        {file.products.length === 0 ? (
-          <p className="content-empty">No product lists this file.</p>
-        ) : (
-          <ul className="product-documents">
-            {file.products.map((productId) => (
-              <li key={productId}>
-                <Link to={`/products/${productId}`}>{productName(productId)}</Link>
-              </li>
-            ))}
-          </ul>
-        )}
-      </section>
+      {listSection("Covers", file.products, "This file covers no product.")}
+      {listSection("Related to", file.related ?? [], "No related products.")}
     </div>
   );
 }

@@ -102,12 +102,13 @@ COLUMNS = [
     # part of it, and what it's about — the three things that tell 45 make-less
     # course files apart.
     "Lesson", "LessonPart", "LessonTitle",
-    "CamerasCovered",
-    # Ids of the products the document is about ("nikon/md-3, nikon/f2"), the
-    # headline first: what links it from the site's product pages. Records live in
-    # data/products/<make>/<model>.md. Set from the product migration for now
-    # (tools/set_products.py).
-    "Products",
+    # The products the document covers ("nikon/f2, nikon/f2as"), the headline
+    # first, and those it's useful for without covering them (a motor drive's
+    # bodies). Ids of records in data/products/<make>/<model>.md, or proposals
+    # "(Make, Model, product-type)" made into records when the row is made ready.
+    # The headline's record sets Manufacturer, Model and ProductType
+    # (pipeline/site_records.py).
+    "Products", "RelatedProducts",
     # content you review and edit
     "Title", "Author", "Description",
     "NewFilename",
@@ -154,8 +155,8 @@ COLUMNS = [
     "Notes",
 ]
 IDENTIFIED_KEY_COLUMNS = ["ProductType", "DocType", "Series", "Source", "Manufacturer",
-                       "Model", "IssueDate", "Lesson", "LessonPart", "LessonTitle",
-                       "CamerasCovered"]
+                          "Model", "IssueDate", "Lesson", "LessonPart", "LessonTitle",
+                          "Products", "RelatedProducts"]
 
 # Controlled vocabularies (the browser app offers these as dropdowns).
 # new -> guessed -> ready -> uploaded -> archived -> processed is the path through
@@ -215,7 +216,7 @@ RECOMPUTE_TRUE = {"yes", "y", "true", "1", "x", "✓", "✔", "tick", "ticked"}
 # identify_product_type() never returns digital-cameras: no filename signal separates
 # it reliably, and those rules are tuned for precision, so it's hand-set.
 # Accessories carry their OWN name as Model (MD-3, SB-600) and the bodies they fit
-# in CamerasCovered — Model = the body made titles and filenames collide with the
+# in RelatedProducts — Model = the body made titles and filenames collide with the
 # body's own manual.
 PRODUCT_TYPES = [p["slug"] for p in vocabularies.PRODUCT_TYPES]
 # Older values, mapped on read (normalise_legacy_values). "accessories" has no
@@ -735,8 +736,8 @@ def build_keywords(row: dict) -> str:
     parts.extend(v for v in split_doc_key(doc_key(row)) if v)
     if not lesson and (row.get("ProductType") or "").strip():
         parts.append(row["ProductType"].strip())
-    # expand "(make, model), (make, model)" pairs from CamerasCovered
-    for mk, md in parse_cameras_covered(row.get("CamerasCovered", "")):
+    # and each other product it covers
+    for mk, md in _covered(row):
         parts.extend(_make_model_pair(mk, md))
     if row_category(row) == "manuals":
         parts.append("manual")
@@ -790,16 +791,10 @@ def build_author(row: dict) -> str:
     return ""
 
 
-def parse_cameras_covered(s: str):
-    """Parse '(Nikon, F2), (Canon, AE-1)' -> [('Nikon','F2'), ('Canon','AE-1')]."""
-    pairs = []
-    for m in re.findall(r"\(([^)]*)\)", s or ""):
-        bits = [b.strip() for b in m.split(",")]
-        make = bits[0] if bits else ""
-        model = bits[1] if len(bits) > 1 else ""
-        if make or model:
-            pairs.append((make, model))
-    return pairs
+def _covered(row: dict) -> list:
+    """(make, model) of each product the row covers besides its headline."""
+    from pipeline import site_records
+    return site_records.covered_names(row)
 
 
 def join_and(items) -> str:
@@ -816,14 +811,13 @@ def publication_subject(row: dict) -> str:
     are looking at.
 
     Model "Various" is a sheet convention meaning "several bodies, listed in
-    CamerasCovered", so the list is used rather than the literal word — without
+    Products", so the list is used rather than the literal word — without
     this the title reads "Yashica Various SPT Article".
     """
     make = (row.get("Manufacturer") or "").strip()
     model = (row.get("Model") or "").strip()
     if model.lower() == "various":
-        model = join_and([md for _mk, md in
-                          parse_cameras_covered(row.get("CamerasCovered", ""))])
+        model = join_and([md for _mk, md in _covered(row)])
     return " ".join(x for x in (make, model) if x).strip()
 
 
@@ -839,13 +833,12 @@ def is_publication_issue(row: dict) -> bool:
 def issue_covered(row: dict):
     """Every camera an issue carries an article on, as ["Nikon Nikkormat EL", …].
 
-    An issue covers several bodies, which is exactly what CamerasCovered is for,
-    so that's the primary source here — unlike an article, which is about one
-    camera and reads Manufacturer/Model. Those two are the fallback for a row
-    that names a single camera without filling the list in.
+    An issue covers several bodies, which its Products lists, so that's the
+    primary source here — unlike an article, which is about one camera and reads
+    Manufacturer/Model. Those two are the fallback for a row that names a single
+    camera without filling the list in.
     """
-    cams = [" ".join(x for x in (mk, md) if x).strip()
-            for mk, md in parse_cameras_covered(row.get("CamerasCovered", ""))]
+    cams = [" ".join(x for x in (mk, md) if x).strip() for mk, md in _covered(row)]
     cams = [c for c in cams if c]
     if cams:
         return cams
@@ -1080,13 +1073,18 @@ DERIVERS = [
 ]
 
 
-def derive_row(row: dict, cols=None) -> list:
+def derive_row(row: dict, cols=None, registry=None) -> list:
     """Recompute the derived columns from the key columns. Unconditional — the
     caller is responsible for only passing rows the script still owns (State
     "new", or a row explicitly ticked for `recompute`). `cols` restricts which
     derived columns are rebuilt; None means all of them. Returns the names of the
-    columns that changed."""
+    columns that changed. `registry` is the records the headline is read from
+    (site_records.default_registry() when None)."""
     changed = []
+    if cols is None:
+        # The headline's record owns these three; the text below is built on them.
+        from pipeline import site_records
+        changed += site_records.apply_headline(row, registry)
     for col, fn in DERIVERS:
         if cols is not None and col not in cols:
             continue
@@ -1742,7 +1740,12 @@ def apply_identification(row: dict, name: str, path: str, force: bool) -> int:
     lesson_key = doctype == course_lessons.DOCTYPE
     filed_by_type = slug not in PUBLICATION_TITLE and not lesson_key
     lesson, part = course_lessons.identify_lesson(name) if lesson_key else ("", "")
+    from pipeline import site_records
+    product = site_records.default_registry().resolve(make, model) if model else None
     identified = {
+        # Only a model with a record is identified (identify_make_model reads the
+        # records), so the headline is its id.
+        "Products": (product or "") if slug not in PUBLICATION_ISSUE_TYPES and not lesson_key else "",
         "DocType": doctype,
         "Series": series,
         "ProductType": identify_product_type(name) if filed_by_type else "",
@@ -1781,15 +1784,15 @@ def apply_identification(row: dict, name: str, path: str, force: bool) -> int:
 #   ProductType         -> the top level of the output path
 #   DocType             -> the IA `documenttype`, and drives Source and the category
 # Model is NOT required: it's legitimately blank on documents covering several
-# bodies, where the list lives in CamerasCovered instead. Author is not required
+# bodies, where the list lives in Products instead. Author is not required
 # either — build_author leaves it blank for articles by design.
 REQUIRED_FOR_PROCESS = ["Title", "Description", "Manufacturer", "ProductType", "DocType"]
 
 # A whole issue of a journal needs only those first two. Not a relaxation of the
 # rule above so much as the same rule applied to a different kind of document:
 # none of the other three has a value to be missing. An issue carries articles on
-# a dozen bodies from as many makes, so there is no one Manufacturer — that's what
-# CamerasCovered is for, and issue_covered() reads it for the description.
+# a dozen bodies from as many makes, so there is no one Manufacturer — Products
+# lists them, and issue_covered() reads it for the description.
 # ProductType is blank on every publication by design (identify_key_columns() sets it
 # to "" for anything in PUBLICATION_TITLE), and neither column is a path level
 # here: build_output_path() sends publications to publications/<journal>/ instead.

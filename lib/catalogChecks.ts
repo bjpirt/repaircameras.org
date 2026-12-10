@@ -40,7 +40,7 @@ export function checkCatalog(
   }
 
   for (const d of documents) {
-    if (d.products.length === 0 && !d.entry.publication) {
+    if (d.products.length === 0 && d.related.length === 0 && !d.entry.publication) {
       unused.push(`${d.entry.identifier} is published but lists no product`);
     }
   }

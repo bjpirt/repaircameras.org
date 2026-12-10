@@ -78,6 +78,7 @@ export default function ProductEditor() {
   }
 
   const documents = index?.files.filter((file) => file.products.includes(id)) ?? [];
+  const relatedDocuments = index?.files.filter((file) => (file.related ?? []).includes(id)) ?? [];
   // A type the index doesn't know yet stays choosable
   const typeOptions = productTypes.some((t) => t.slug === state.productType)
     ? productTypes
@@ -178,6 +179,18 @@ export default function ProductEditor() {
               </li>
             ))}
           </ul>
+        )}
+        {relatedDocuments.length > 0 && (
+          <>
+            <h4>Related documents</h4>
+            <ul className="product-documents">
+              {relatedDocuments.map((file) => (
+                <li key={file.id}>
+                  <Link to={`/files/${file.id}`}>{file.title}</Link>
+                </li>
+              ))}
+            </ul>
+          </>
         )}
       </section>
 

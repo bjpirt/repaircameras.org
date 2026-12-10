@@ -11,11 +11,12 @@ const records = {
       relatedLinks: ["f2-video", "gone"], troubleshooting: [], body: "" },
   },
 };
-const doc = (id: string, products: string[], publication?: string): Document => ({
-  id, products,
+const doc = (id: string, products: string[], publication?: string, related: string[] = []): Document => ({
+  id, products, related,
   entry: { identifier: `repaircameras-${id}`, file: `${id}.pdf`, title: id, ...(publication && { publication }) },
 });
-const documents = [doc("f2-manual", ["nikon/f2"]), doc("orphan", []), doc("issue", [], "spt-journal")];
+const documents = [doc("f2-manual", ["nikon/f2"]), doc("orphan", []), doc("issue", [], "spt-journal"),
+  doc("md-12-manual", [], undefined, ["nikon/f2"])];
 const catalog = buildCatalog(records, types, documents);
 
 describe("checkCatalog", () => {

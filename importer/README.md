@@ -245,7 +245,7 @@ Guessed rows may share a name for now (the edit page's preview warns); whichever
 confirmed second is stopped. Give it a **New filename**.
 
 **A whole issue of a journal needs only `Title` and `Description`.** It has no one
-`Manufacturer` — it carries articles on a dozen bodies, which is what `CamerasCovered` is
+`Manufacturer` — it carries articles on a dozen bodies, which is what `Products` is
 for — and publications don't use `ProductType` either, since they're filed under
 `publications/<journal>/` rather than by camera make.
 
@@ -336,43 +336,51 @@ picks the thumbnails up.
 #### Which pages list a document
 
 The site builds its pages from the published rows of `library.json` (State `processed` or
-`corrected`) and the records in the repo's `data/`, so linking writes no pages. A
-document's **`Products`** column lists the product ids it's listed under, headline first:
-`nikon/md-3, nikon/f2` puts it on `/products/nikon/md-3/` and `/products/nikon/f2/`. A
-product id is its record's path under `data/products/` (`data/products/nikon/f2.md`).
+`corrected`) and the records in the repo's `data/`, so linking writes no pages. A row lists
+products in two columns, each comma-separated:
 
-**Working it out.** The edit page's preview shows the products a row will be listed under.
-When you **Confirm** a row (or save a correction) with Products blank, the app fills it in:
+- **`Products`**: what the document *covers*, the headline first. `nikon/f2, nikon/f2as`
+  puts it in the documents on `/products/nikon/f2/` and `/products/nikon/f2as/`. A camera
+  manual's own lenses and finders are covered too.
+- **`RelatedProducts`**: what it's useful for but doesn't document, such as the bodies a
+  motor drive fits. They're listed under "Related documents" on those products' pages.
 
-- the **headline**, from Manufacturer + Model, matched against the records the way the
-  product migration matched them: case, spaces, hyphens and accents don't matter
-  (`AE1` = `AE-1`, `Voigtlander` = `Voigtländer`), and a make's aliases and a product's
-  aliases count. `Model = Various`, an issue or a lesson has no headline;
-- then each `CamerasCovered` pair that matches a record. One that doesn't is shown as a
-  warning: add its id by hand if it has a record under another name.
+A product id is its record's path under `data/products/` (`data/products/nikon/f2.md`). A
+product with no record yet is written as a **proposal**, `(Make, Model, product-type)`, where
+its id would go: `(Nikon, F3HP, film-cameras), nikon/f3` keeps a proposed headline first.
 
-Type in Products to override it (ids, comma-separated; the app tidies them). Clear it to have
-it worked out again. The preview warns when Products doesn't lead with the headline.
+**The headline owns the names.** A row's Manufacturer, Model and ProductType are its
+headline record's (the first entry in Products, or the proposal's own three values), so a
+row can't disagree with its product. A row has no headline when Model is `Various`, it's
+an issue or a lesson, or Products is blank: its three columns are then typed, and every
+product in Products is covered. To reclassify a product, change its record's type (below):
+every row it heads follows when next derived.
 
-**New products.** A headline with no record gets a new id, `<make>/<model slugged>`
-(`Nikon`, `F3HP` → `nikon/f3hp`), marked *new* in the preview. Its record is written when the
-row goes live, not when it's confirmed, so a row you set aside leaves no empty page behind:
-the link stage (or the correct stage, for a corrected row) writes
-`data/products/<make>/<model>.md` with the model and the row's ProductType, plus
-`data/makes/<make>.md` for a new make (named as the row spells its Manufacturer; add any
-aliases to it). Write a description in the record's body when you commit it. Only the headline gets
-a record: covered names are prose.
+**Working it out.** The edit page's preview shows both lists, each known product with its
+type. When you **Confirm** a row (or save a correction) with Products blank, the app fills
+it with the headline that Manufacturer + Model name, matched against the records the way
+the product migration matched them: case, spaces, hyphens and accents don't matter (`AE1` =
+`AE-1`, `Voigtlander` = `Voigtländer`), and a make's aliases and a product's aliases count.
+A match gives its id; no match gives a proposal with the row's ProductType.
 
-**Missing records.** Any other id with no record would fail the site's build, so the link
-stage leaves the row `archived` and the correct stage leaves it `corrected`, saying which id
-is missing: add the record, or correct the row. A row with no Products still links, but only
-its own `/files/<stem>/` page shows it, so the summary lists those rows.
+**Confirming makes the proposals.** Clicking Confirm (or saving a correction) writes a
+record for each proposal, `data/products/<make>/<model>.md` with its model and type, plus
+`data/makes/<make>.md` for a new make, and swaps the proposal for its id. A proposal whose
+name or alias matches an existing record uses that one instead (the preview warns first).
+The records are left uncommitted, like process's: write a description in the body when you
+commit them.
 
-**Product types.** A product's record says which `/<product-type>/` listings it's in. A
-correction that changes a row's ProductType (so the type sent to IA changes) reclassifies its
-headline product too, and the preview says so first. Correcting anything else leaves the
-product alone, and the consistency check reports a row whose ProductType disagrees with its
-headline product.
+**Adding and reclassifying products.** The **Add a product** panel under the form takes a
+make (an existing one or new), a model, a type and other names, writes the record straight
+away and adds its id to Products or RelatedProducts. In the preview, each known product has
+a type menu: changing it rewrites the record's `productType`, which reclassifies the
+product on the site and, when next derived, every row it heads.
+
+**Missing records.** An id with no record would fail the site's build, so the link stage
+leaves the row `archived` and the correct stage leaves it `corrected`, saying which id is
+missing: add the record, or correct the row. A proposal still on a row is made into a
+record by either stage. A row with no Products still links, but only its own
+`/files/<stem>/` page shows it, so the summary lists those rows.
 
 #### Issues of a journal
 
@@ -436,9 +444,8 @@ The next `process` run, in its **correct** stage:
 - compares the item field by field and sends **only what differs**, so it won't churn
   items that are already correct; fields the pipeline has since stopped writing (e.g. the
   old `cameramanufacturer`) are cleared
-- refuses a row whose Products name a product with no record (it stays `corrected`), and
-  writes its headline's record if that's new
-- reclassifies the headline product if the correction changed the row's ProductType
+- refuses a row listing a product with no record (it stays `corrected`), and makes any
+  proposal still on it into a record
 - returns the row to the state its dates say it had reached: `processed` if it has
   `RepoUpdated`, else `archived` if it has `ArchiveThumbnail`, else `uploaded`
 
@@ -466,8 +473,8 @@ Every `process` ends with a consistency check of the published rows. It reports 
 whose PDF isn't named after its item, whose staged copy under `processed-files/` is
 missing or isn't the uploaded file (a different size from the item's), whose
 OutputPath another published row shares, whose thumbnail `site/_data/ia/<stem>.jpg` is
-missing (the site shows a placeholder), whose Products name a product with no record, or
-whose ProductType isn't its headline product's. It changes nothing.
+missing (the site shows a placeholder), that list a product with no record or still carry
+a proposal, or whose ProductType isn't its headline product's. It changes nothing.
 
 #### Withdrawing a published document
 
@@ -487,8 +494,8 @@ Once a row is `archived` — on IA *and* with its thumbnail — the link stage p
 site. Per file it:
 
 - checks the item holds the row's PDF, and records its size in `ArchiveSize`
-- writes the records for a new headline product (and make), and checks every other id in
-  `Products` has one (see "Which pages list a document" above)
+- makes any proposal still on the row into a record, and checks every id in `Products`
+  and `RelatedProducts` has one (see "Which pages list a document" above)
 - downloads IA's own `__ia_thumb.jpg` to `site/_data/ia/<stem>.jpg`, where `<stem>` is the
   identifier without `repaircameras-`
 - stamps `RepoUpdated` and sets the row `processed`
@@ -578,7 +585,7 @@ path. The filename rules (`taxonomy/product-type-identification.json`, first mat
 `digital-cameras` — there's no reliable filename signal for digital vs film, so set that
 by hand. `cameras` (before the split) reads as `film-cameras`; `accessories` is shown as
 an unknown value until the row is reclassified. An accessory's **Model is its own name**
-(`MD-3`, `SB-600`) and the bodies it fits go in `CamerasCovered`.
+(`MD-3`, `SB-600`) and the bodies it fits go in `RelatedProducts`.
 
 `DocType` says what a document **is** — `service-manual`, `service-bulletin`, `repair-manual`,
 `repair-guide`, `service-notes`, `parts-list`, `adjustment-guide`, `installation-guide`,
@@ -668,7 +675,7 @@ collapsed back to `-` by `normalise_filename()`. A four-digit group can't be an 
 part, so it can only read as two months.
 
 An issue is worth finding for what's *inside* it, so the description lists every camera in
-`CamerasCovered`:
+its `Products`:
 
 ```
 The May-June 1976 issue of the SPT Journal, with articles on the
@@ -692,9 +699,9 @@ usually a model or a decade. Separators are optional, so all of these parse:
 counts only on a whole issue, where it means an annual index. `SPT-Canon-F1-1970s` is
 deliberately *not* a 1970 issue.
 
-`Model` = `Various` on an *article* means "several bodies, listed in `CamerasCovered`", and
-the list is used in place of the word: `Yashica FR I and FR II SPT Article`. Set a specific
-`Model` instead when one body is the headline and `CamerasCovered` is just the full list.
+`Model` = `Various` on an *article* means "several bodies, listed in `Products`", and
+the list is used in place of the word: `Yashica FR I and FR II SPT Article`. Put one body
+first and set its Model instead when it's the headline and the rest are just the full list.
 
 #### Re-deriving a frozen row
 
@@ -728,7 +735,7 @@ this library:
 ```
 
 The generator knows which bodies the article covers, because they're in
-`CamerasCovered` — it has no way to know it was an *update* piece.
+`Products` — it has no way to know it was an *update* piece.
 
 `--cols` limits which derived columns are rebuilt; the default is all of them, so `Keywords`
 and `OutputPath` move too.
@@ -919,6 +926,10 @@ you'd rather not copy in what you already have.
   (the products a document is about, the headline first: `nikon/md-3, nikon/f2`) from the
   product migration's `document-products.json` (`npx tsx bin/migrate-products.ts --out DIR`
   at the repo root). Run again at cutover on fresh data. Backs up the library first.
+- `tools/migrate_products_related.py --report OUT.md [--apply]` — moves the retired
+  `CamerasCovered` column into `Products` and `RelatedProducts`: a report first, decisions
+  from reviewing it in `migrate_products_related.overrides.json`, then `--apply` (stop the
+  app first; backs the library up). Deleted once it has run.
 - One-off scripts are deleted once they've run; git history has them.
 
 ## Quick first pass from filenames

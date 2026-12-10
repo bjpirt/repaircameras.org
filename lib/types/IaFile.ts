@@ -17,6 +17,8 @@ type IaFile = {
   issue?: string;
   // The product ids it's listed under, headline first (the library's Products)
   products?: string[];
+  // The products it's useful for without covering them (the library's RelatedProducts)
+  related?: string[];
   url: string;
   detailsUrl: string;
   downloadUrl: string;

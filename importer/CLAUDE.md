@@ -117,7 +117,7 @@ State says where a row is; the date columns (`ArchiveUploaded`,
 | `error` / `out-of-scope` / `duplicate` / `multifile` | nothing — sidings set by hand. `out-of-scope` = a fine file that isn't a repair document (owner's manual, brochure); `error` = something wrong with the file |
 
 - Key columns (`IDENTIFIED_KEY_COLUMNS`): ProductType, DocType, Source, Manufacturer,
-  Model, IssueDate, CamerasCovered. Derived (`DERIVERS`): Category, Title, Author,
+  Model, IssueDate, Products, RelatedProducts. Derived (`DERIVERS`): Category, Title, Author,
   Description, Keywords, OutputPath, IssueMonth, IssueLabel — pure functions of the keys, in
   `DERIVED_STATES`. Don't hand-edit a derived column; fix the key it comes from.
   `NewFilename` overrides the filename; `TitleOverride`, `AuthorOverride` and
@@ -167,7 +167,7 @@ State says where a row is; the date columns (`ArchiveUploaded`,
   offers **Mark out of scope** / **Mark error** to match.
 - Lenses: ProductType `lenses`, Model = the lens designation. Anything else that
   isn't a body (motor drive, flash, shutter…): Model = its own name, the bodies it
-  fits in CamerasCovered — Model = body made it collide with the body's manual.
+  fits in RelatedProducts — Model = body made it collide with the body's manual.
 - The app re-derives on save only for `DERIVED_STATES` rows; `ON_ARCHIVE_STATES` are
   read-only (409) apart from the `correct` action. Confirm/Later/Error/etc. save and open the next record still in the
   filtered list.
@@ -192,8 +192,8 @@ State says where a row is; the date columns (`ArchiveUploaded`,
   `nikon-fg-spt-journal.pdf`, title `Nikon FG SPT Article` (short suffixes on purpose
   — they match the published titles). SPT Journal and Service Notes share one folder
   but are separate series (`PUBLICATION_SERIES`, keyed by document key).
-- **`Model = Various`** means "see CamerasCovered"; a specific Model always wins as
-  the headline.
+- **`Model = Various`** means "see Products": no headline, every product covered. A
+  specific Model always wins as the headline.
 - **OutputPath** is relative to `processed-files/`:
   `<producttype>/<manufacturer>/<file>`, `publications/<publication>/<file>`, or
   `courses/national-camera/<file>` for the repair course.
@@ -322,29 +322,35 @@ State says where a row is; the date columns (`ArchiveUploaded`,
   value as stored, and works nothing out. So linking writes no page or descriptor (the
   `site/_data/ia/*.json` descriptors and the camera/lens pages are gone).
 - Runs on `archived` rows: checks the item holds the row's PDF (`remote_pdf`, recording
-  `ArchiveSize`), writes a new headline's records, checks every other id in `Products`
-  has a record in `data/products/` (`site_records.py`), fetches IA's thumbnail to `site/_data/ia/<stem>.jpg` (the stem is
+  `ArchiveSize`), makes any proposal left on the row a record, checks every id in
+  `Products` and `RelatedProducts` has a record in `data/products/` (`site_records.py`), fetches IA's thumbnail to `site/_data/ia/<stem>.jpg` (the stem is
   `document_id`, the identifier without its prefix, so a rename never moves it), then
   sets `RepoUpdated` and `State = processed`. Thumbnails are left uncommitted for you to
   commit with library.json.
-- **`Products`** (product ids, headline first, `", "`-separated) decides which product
-  pages list a document. **A product with no record fails the site's build**, so link
-  leaves such a row `archived`, the correct stage leaves it `corrected`, and the
-  consistency check reports it. An empty Products links but is reported: only the
-  document's own `/files/` page shows it.
+- **`Products` and `RelatedProducts`** (`", "`-separated) decide which product pages
+  list a document: Products what it covers, headline first; RelatedProducts what it's
+  useful for without documenting (a motor drive's bodies), shown under "Related
+  documents". `CamerasCovered` is retired: names come from the records. **A listed id
+  with no record fails the site's build**, so link leaves such a row `archived`, the
+  correct stage leaves it `corrected`, and the consistency check reports it. An empty
+  Products links but is reported: only the document's own `/files/` page shows it.
+- **Entries are ids or proposals**: `(Make, Model, product-type)` where a product has no
+  record yet (`site_records.parse_entries`). Confirm/correct in the app makes each into a
+  record (`realise_proposals`, which resolves by name and alias first) and swaps in its
+  id; link and correct do the same for one left over. Published rows hold ids only.
+- **The headline record owns Manufacturer, Model and ProductType**
+  (`site_records.apply_headline`, first thing `derive_row` does). No headline when Model
+  is `Various`, the row is an issue or a lesson, or Products is blank: then they're typed.
+  Reclassifying a product means changing its record's `productType` (the app's type menu,
+  `set_product_type`); rows follow when next derived. Consistency reports a published row
+  whose ProductType disagrees with its headline (it only changes on a correction).
 - **Filling Products** (`site_records.Registry.suggest`): the app fills a blank one on
-  confirm and correct, from the headline (Manufacturer + Model) then each CamerasCovered
-  pair, matched with `name_key` over make names/aliases and product models/aliases/slugs,
-  as the migration matched (it reproduces the migrated Products). Typed values win.
-- **New products** are the headline only (covered names are prose and don't slug
-  reliably): a new id is `<make>/<slugify(Model)>` (`slugify` ports `lib/slug.ts`), and
-  `create_headline` writes the record (and a new make's, named as the row's Manufacturer)
-  **when the row goes live** (link, or correct for a corrected row), never at confirm, so
-  set-aside rows leave no empty pages. It only writes when Products leads with that id.
-- **The product record owns the type** (which `/<type>/` listings show it). The correct
-  stage reclassifies the headline product only when the correction changed `producttype`
-  on IA (`reclassify`): a row that merely disagrees (the Pentax 67 manual marked
-  `lenses`) must not move its product, so consistency reports it instead.
+  confirm and correct with the typed headline (Manufacturer + Model), matched with
+  `name_key` over make names/aliases and product models/aliases/slugs: its id, or a
+  proposal with the row's ProductType. Typed values win.
+- **New products**: an id is `<make>/<slugify(Model)>` (`slugify` ports `lib/slug.ts`).
+  `create_product` resolves first, then writes the record (and a new make's). The app's
+  "Add a product" panel calls it straight away (`POST /api/products`).
 - Journal issues reach the site through their series: `data/series/<Series>.md` must
   exist and `IssueMonth` be set, or it appears nowhere; both are reported.
 - The importer reads records' frontmatter without a YAML dependency

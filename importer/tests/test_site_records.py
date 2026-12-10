@@ -113,20 +113,12 @@ def test_resolve_folds_names_and_uses_aliases(tmp_path):
     assert reg.resolve("Nikon", "Various") is None and reg.resolve("Canon", "F2") is None
 
 
-def test_suggest_puts_the_headline_first_then_covered(tmp_path):
+def test_suggest_is_the_typed_headline_as_an_id_or_a_proposal(tmp_path):
     reg = sr.Registry(str(records(tmp_path)))
-    ids, unresolved = reg.suggest(row(Manufacturer="Nikon", Model="MD-3",
-                                      CamerasCovered="(Nikon, F2), (Nikon, F3), (Nikon, MD-3)"))
-    assert ids == ["nikon/md-3", "nikon/f2"] and unresolved == ["Nikon F3"]
-
-
-def test_a_new_headline_gets_an_id_and_a_new_make_its_name(tmp_path):
-    reg = sr.Registry(str(records(tmp_path)))
-    head = reg.headline(row(Manufacturer="Nikon", Model="F3HP"))
-    assert (head["id"], head["new_product"], head["new_make"]) == ("nikon/f3hp", True, False)
-    head = reg.headline(row(Manufacturer="Gossen", Model="Lunasix 3"))
-    assert (head["id"], head["make_name"], head["new_make"]) == \
-        ("gossen/lunasix-3", "Gossen", True)
+    assert reg.suggest(row(Manufacturer="Nikkormat", Model="F-2")) == "nikon/f2"
+    assert reg.suggest(row(Manufacturer="nikon", Model="F3HP")) == "(Nikon, F3HP, film-cameras)"
+    assert reg.suggest(row(Manufacturer="Gossen", Model="Lunasix 3", ProductType="meters")) == \
+        "(Gossen, Lunasix 3, meters)"
 
 
 @pytest.mark.parametrize("kw", [dict(Manufacturer="Nikon", Model="Various"),
@@ -134,29 +126,74 @@ def test_a_new_headline_gets_an_id_and_a_new_make_its_name(tmp_path):
                                 dict(Manufacturer="SPT", Model="x", DocType="issue",
                                      Series="spt-journal")])
 def test_some_rows_name_no_headline(tmp_path, kw):
-    assert sr.Registry(str(records(tmp_path))).headline(row(**kw)) is None
+    assert sr.Registry(str(records(tmp_path))).suggest(row(**kw)) == ""
 
 
-def test_create_headline_writes_only_the_headline(tmp_path):
+def test_entries_are_ids_and_proposals():
+    value = "(Nikon, F3HP, film-cameras), nikon/f2,  (Gossen, Lunasix 3, meters)"
+    assert sr.parse_entries(value) == [("Nikon", "F3HP", "film-cameras"), "nikon/f2",
+                                       ("Gossen", "Lunasix 3", "meters")]
+    assert sr.join_entries(sr.parse_entries(value + ", nikon/f2, (nikon, f3-hp, lenses)")) == \
+        "(Nikon, F3HP, film-cameras), nikon/f2, (Gossen, Lunasix 3, meters)"
+    r = {"Products": value, "RelatedProducts": "nikon/md-3, (Nikon, F9, film-cameras)"}
+    assert sr.all_ids(r) == ["nikon/f2", "nikon/md-3"]
+    assert len(sr.proposals(r)) == 3
+
+
+def test_missing_products_cover_both_lists(tmp_path):
+    root = records(tmp_path)
+    assert sr.missing_products(root, {"Products": "nikon/f2",
+                                      "RelatedProducts": "nikon/f3, (Nikon, F9, film-cameras)"}) \
+        == ["nikon/f3"]
+
+
+def test_the_headline_owns_make_model_and_type(tmp_path):
+    reg = sr.Registry(str(records(tmp_path)))
+    r = row(Manufacturer="nikkormat", Model="md3", ProductType="film-cameras",
+            Products="nikon/md-3, nikon/f2")
+    assert sr.apply_headline(r, reg) == ["Manufacturer", "Model", "ProductType"]
+    assert (r["Manufacturer"], r["Model"], r["ProductType"]) == \
+        ("Nikon", "MD-3", "camera-accessories")
+    assert sr.covered_names(r, reg) == [("Nikon", "F2")]
+    # A proposed headline gives its own names; Various keeps what's typed
+    r = row(Manufacturer="x", Model="y", Products="(Gossen, Lunasix 3, meters), nikon/f2")
+    sr.apply_headline(r, reg)
+    assert (r["Manufacturer"], r["Model"], r["ProductType"]) == ("Gossen", "Lunasix 3", "meters")
+    r = row(Manufacturer="Nikon", Model="Various", Products="nikon/f2, nikon/md-3")
+    assert sr.apply_headline(r, reg) == []
+    assert sr.covered_names(r, reg) == [("Nikon", "F2"), ("Nikon", "MD-3")]
+
+
+def test_create_product_resolves_first_then_writes(tmp_path):
     root = str(records(tmp_path))
-    r = row(Manufacturer="Gossen", Model="Lunasix 3", ProductType="meters",
-            Products="gossen/lunasix-3, nikon/f9")
-    assert sr.create_headline(root, r, dry_run=True) == ["data/makes/gossen.md",
-                                                         "data/products/gossen/lunasix-3.md"]
+    assert sr.create_product(root, "Nikkormat", "f-2", "lenses") == ("nikon/f2", [])
+    assert sr.create_product(root, "Gossen", "Lunasix 3", "meters", dry_run=True) == \
+        ("gossen/lunasix-3", ["data/makes/gossen.md", "data/products/gossen/lunasix-3.md"])
     assert not (tmp_path / "data/makes/gossen.md").exists()
-    sr.create_headline(root, r)
+    sr.create_product(root, "Gossen", "Lunasix 3", "meters", aliases=["Luna-Pro"])
+    assert sr.frontmatter(tmp_path / "data/makes/gossen.md") == {"name": "Gossen"}
     assert sr.frontmatter(tmp_path / "data/products/gossen/lunasix-3.md") == \
-        {"model": "Lunasix 3", "productType": "meters"}
-    assert sr.unmade_products(root, r) == ["nikon/f9"]
-    # Products not led by the headline: nothing is made
-    assert sr.create_headline(root, row(Manufacturer="Nikon", Model="F9",
-                                        Products="nikon/f2, nikon/f9")) == []
+        {"model": "Lunasix 3", "productType": "meters", "aliases": ["Luna-Pro"]}
+    with pytest.raises(ValueError, match="product type"):
+        sr.create_product(root, "Nikon", "F9", "cameras")
 
 
-def test_reclassify_and_type_mismatch(tmp_path):
+def test_realise_proposals_swaps_each_for_its_id(tmp_path):
     root = str(records(tmp_path))
-    r = row(Manufacturer="Nikon", Model="MD-3", Products="nikon/md-3", ProductType="cameras")
-    assert sr.type_mismatch(root, r) == ("nikon/md-3", "camera-accessories")   # cameras → film
-    assert sr.reclassify(root, r) == ("nikon/md-3", "camera-accessories")
-    assert sr.frontmatter(tmp_path / "data/products/nikon/md-3.md")["productType"] == "film-cameras"
-    assert sr.type_mismatch(root, r) is None
+    r = row(Products="(Nikon, F3HP, film-cameras), nikon/f2",
+            RelatedProducts="(nikkormat, F2, film-cameras)")
+    assert sr.realise_proposals(root, dict(r), dry_run=True) == ["data/products/nikon/f3hp.md"]
+    assert sr.realise_proposals(root, r) == ["data/products/nikon/f3hp.md"]
+    assert (r["Products"], r["RelatedProducts"]) == ("nikon/f3hp, nikon/f2", "nikon/f2")
+
+
+def test_reclassifying_and_aliasing_a_product(tmp_path):
+    root = str(records(tmp_path))
+    sr.set_product_type(root, "nikon/md-3", "film-cameras")
+    assert sr.frontmatter(tmp_path / "data/products/nikon/md-3.md")["productType"] == \
+        "film-cameras"
+    with pytest.raises(ValueError):
+        sr.set_product_type(root, "nikon/md-3", "cameras")
+    assert sr.add_aliases(root, "nikon/f2", ["F-2", "F2 Photomic"]) == ["F2 Photomic"]
+    text = (tmp_path / "data/products/nikon/f2.md").read_text()
+    assert "aliases:\n  - F2 Photomic\n" in text and text.endswith("The F2.\n")

@@ -391,7 +391,7 @@ def test_a_correction_naming_a_product_with_no_record_waits(ia, configured, caps
     save(row)
     process()
     assert row_n1()["State"] == "corrected" and ia.patches == []
-    assert "Products names nikon/md-4, with no record" in capsys.readouterr().out
+    assert "nikon/md-4 listed, with no record" in capsys.readouterr().out
 
 
 # -- naming a published PDF after its item (pipeline/rename.py) ---------------------
@@ -538,20 +538,20 @@ def test_linking_lists_the_products(ia, configured, capsys):
 
 
 def test_linking_refuses_a_product_with_no_record(ia, configured, capsys):
-    """The site's build would fail on it. Only the headline gets a record made,
-    and not while the row waits."""
+    """The site's build would fail on it. A proposal isn't made while the row waits."""
     save(nikon("archived", ArchiveId=ID, ArchiveThumbnail="2026-11-20",
-               Products="nikon/f3, nikon/md-4"))
+               Products="(Nikon, F3, film-cameras)", RelatedProducts="nikon/md-4"))
     ia.add(ID, f"{STEM}.pdf", 10, thumb=True)
     process()
     assert row_n1()["State"] == "archived"
     assert not (configured / "site/_data/ia" / f"{STEM}.jpg").exists()
     assert not (configured / "data/products/nikon/f3.md").exists()
-    assert "Products names nikon/md-4, with no record" in capsys.readouterr().out
+    assert "nikon/md-4 listed, with no record" in capsys.readouterr().out
 
 
-def test_linking_a_new_headline_writes_its_product_and_make(ia, configured, capsys):
-    save(nikon("archived", ArchiveId=ID, ArchiveThumbnail="2026-11-20", Products="nikon/f3"))
+def test_linking_makes_a_proposal_left_on_the_row(ia, configured, capsys):
+    save(nikon("archived", ArchiveId=ID, ArchiveThumbnail="2026-11-20",
+               Products="(Nikon, F3, film-cameras)"))
     ia.add(ID, f"{STEM}.pdf", 10, thumb=True)
     process()
     assert row_n1()["State"] == "processed"
@@ -559,29 +559,31 @@ def test_linking_a_new_headline_writes_its_product_and_make(ia, configured, caps
         "---\nmodel: F3\nproductType: film-cameras\n---\n\n\n"
     assert (configured / "data/makes/nikon.md").read_text() == "---\nname: Nikon\n---\n\n\n"
     assert "data/products/nikon/f3.md   (new record)" in capsys.readouterr().out
+    assert row_n1()["Products"] == "nikon/f3"
 
 
 def test_a_dry_run_link_writes_no_record(ia, configured, capsys):
-    save(nikon("archived", ArchiveId=ID, ArchiveThumbnail="2026-11-20", Products="nikon/f3"))
+    save(nikon("archived", ArchiveId=ID, ArchiveThumbnail="2026-11-20",
+               Products="(Nikon, F3, film-cameras)"))
     ia.add(ID, f"{STEM}.pdf", 10, thumb=True)
     process("--dry-run")
     assert not (configured / "data/products/nikon/f3.md").exists()
     assert "data/products/nikon/f3.md   (new record)" in capsys.readouterr().out
 
 
-def test_correcting_the_product_type_reclassifies_the_headline(ia, configured, capsys):
+def test_a_correction_makes_the_products_it_proposes(ia, configured, capsys):
     row = nikon("processed", ArchiveId=ID, ArchiveThumbnail="2026-11-20",
                 RepoUpdated="2026-11-21", Products="nikon/f3")
     ia.add(ID, f"{STEM}.pdf", 10, thumb=True, metadata=pl.build_ia_metadata(row))
     product_record(configured, "nikon/f3")
-    row.update(State="corrected", ProductType="camera-accessories")
+    row.update(State="corrected", RelatedProducts="(Nikon, MD-4, camera-accessories)")
     save(row)
     process()
     assert row_n1()["State"] == "processed"
+    assert row_n1()["RelatedProducts"] == "nikon/md-4"
     assert "productType: camera-accessories" in \
-        (configured / "data/products/nikon/f3.md").read_text()
-    assert "make nikon/f3 a camera-accessories product (was film-cameras)" in \
-        capsys.readouterr().out
+        (configured / "data/products/nikon/md-4.md").read_text()
+    assert "write data/products/nikon/md-4.md" in capsys.readouterr().out
 
 
 def test_correcting_anything_else_leaves_the_product_type(ia, configured):
@@ -862,7 +864,17 @@ def test_consistency_reports_a_missing_staged_copy_and_thumbnail(ia, configured,
 def test_consistency_reports_a_product_with_no_record(ia, configured, capsys):
     save(consistent(configured, Products="nikon/f3, nikon/md-4"))
     process()
-    assert "Products names nikon/md-4, which has no record" in capsys.readouterr().out
+    assert "lists nikon/md-4, which has no record" in capsys.readouterr().out
+
+
+def test_consistency_reports_proposals_and_a_type_its_headline_disagrees_with(
+        ia, configured, capsys):
+    save(consistent(configured, ProductType="lenses",
+                    RelatedProducts="(Nikon, MD-4, camera-accessories)"))
+    process()
+    out = capsys.readouterr().out
+    assert "proposes (Nikon, MD-4, camera-accessories), which has no record yet" in out
+    assert "ProductType lenses, but its product nikon/f3 is film-cameras" in out
 
 
 def test_consistency_reports_two_published_rows_on_one_path(ia, configured, capsys):
