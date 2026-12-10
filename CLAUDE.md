@@ -31,43 +31,26 @@ npx tsc --noEmit        # TypeScript check only
 
 ### Content Structure
 
-- **Site content**: `site/` directory
-  - Camera pages: `site/cameras/{manufacturer}/{model}.md` - Markdown files with frontmatter
-  - Manufacturer indexes: `site/cameras/{manufacturer}/index.md`
-  - Lens pages: `site/lenses/{manufacturer}/{model}.md`
-  - Files (service manuals, repair guides, parts lists) are hosted on the Internet Archive, each described by `site/_data/ia/{id}.json` with an optional `{id}.jpg` thumbnail. Ids follow `{manufacturer}-{model}-{document-type}` in kebab-case
-    - Use kebab-case for all components
-  - Static assets: `site/static/`
+The site's pages are generated from records and the importer's library (phase 3 of the plan in `~/.claude/plans/immutable-percolating-newell.md`; the admin still edits the old pages until it's moved over):
 
-### Camera Page Frontmatter
+- **Records** in `data/`, markdown with frontmatter whose body is the page's description, read and checked by `lib/build/records.ts` (schemas in `lib/schemas/records.ts`):
+  - `data/makes/{make}.md`: `name`, `aliases`
+  - `data/products/{make}/{model}.md`: `model`, `productType` (a slug from `taxonomy/product-types.json`), `aliases`, `relatedLinks`, `troubleshooting`. Its id is `{make}/{model}`
+  - `data/series/{slug}.md`: periodicals and courses (not used by the site yet)
+- **Documents**: the published rows of `importer/library.json`. A row's `Products` column lists the product ids it's listed under, the headline first. The importer writes every value; the site only reads them (`lib/documents.ts`). Thumbnails are `site/_data/ia/{id}.jpg`, where `{id}` is the archive.org identifier without `repaircameras-`
+- **Pages** (`lib/catalog.ts` works out which, `site/_data/catalog.js` builds it):
+  - `/{product-type}/` lists makes, `/{product-type}/{make}/` that make's products of the type, `/{product-type}/{make}/{model}/` a product and the documents that list it, alphabetically by title (`site/productTypes.11ty.tsx`, `makeTypes.11ty.tsx`, `products.11ty.tsx`)
+  - `/makes/` and `/makes/{make}/`, a make with all its products by type (`makesIndex.11ty.tsx`, `makes.11ty.tsx`)
+  - `/files/{id}/` for each document (`iaFiles.11ty.tsx`)
+- Static assets: `site/static/`
 
-Camera markdown files use this structure:
-```yaml
----
-layout: item.11ty.tsx
-tags:
-  - cameras
-manufacturer: Pentax
-model: MX
-relatedArchives:
-  - pentax-mx-service-manual  # ID from site/_data/ia/
-relatedLinks:
-  - pentax-k1000-youtube      # ID from site/_data/links/
-aliases:                      # Other names it was sold under, shown as "Also known as …"
-  - Asahi Pentax MX
-troubleshooting:
-  - symptom: Shutter stuck
-    cause: Old lubricant
-    solution: CLA needed
----
-```
+Old URLs (`/cameras/…`, and `/lenses/{make}/` make pages) redirect through `site/_data/redirects.json`, which the product migration writes.
 
 ### Templates and Components
 
 - **Layouts**: `_layouts/` - TSX templates using `.11ty.tsx` extension
-  - `item.11ty.tsx` - Individual camera pages
-  - `manufacturerIndex.11ty.tsx` - Manufacturer listing pages
-  - `mainIndex.11ty.tsx` - Main cameras index
+  - `item.11ty.tsx` - Renders a product page (called by `site/products.11ty.tsx`)
+  - `mainIndex.11ty.tsx` - The home page: makes by product type, and publications
   - `content.11ty.tsx` - Generic content pages
 
 - **Components**: `components/` - Reusable TSX components
@@ -82,7 +65,7 @@ troubleshooting:
 
 The site uses Eleventy's global data system (`site/_data/`) to load files and external links. Each JSON data file is validated against its schema in `lib/schemas/`, and an invalid file fails the build with an error naming it.
 
-- **`ia.js`**: Reads the published rows of `importer/library.json` (State `processed` or `corrected`, validated by `LibraryRowSchema`) through `lib/documents.ts`, which only reads the values the importer stored, with an optional `site/_data/ia/{id}.jpg` thumbnail. The `site/_data/ia/{id}.json` descriptors are no longer read; they're retired with the rest of phase 3
+- **`ia.js`**: Reads the published rows of `importer/library.json` (State `processed` or `corrected`, validated by `LibraryRowSchema`) through `lib/documents.ts`, which only reads the values the importer stored, with an optional `site/_data/ia/{id}.jpg` thumbnail. The old `site/_data/ia/{id}.json` descriptors have been removed
 - **`links.js`**: Reads JSON files from `site/_data/links/` (validated by `LinkEntrySchema`), pairs with corresponding JPG thumbnails, processes images for display
 - **`publications.js`**: Reads JSON files from `site/_data/publications/` (validated by `PublicationEntrySchema`), one per publication (e.g. a journal). Issues are not listed here — they are `site/_data/ia/` entries tagged with `publication` and `date`, joined at render time by `lib/publications.ts`
 
@@ -90,7 +73,7 @@ These data files are available globally in all templates as `ia`, `links` and `p
 
 **Shared vocabularies**: `taxonomy/*.json` holds the vocabularies the site and the importer share: product types (with their site section), doc types, series, makes with their aliases, topics, and the importer's rules for guessing a product type and doc type from a filename. `lib/schemas/taxonomy.ts` defines their format with Zod and checks the files against each other. `site/_data/taxonomy.js` validates them at build time, so a bad file fails the build. After changing a schema, run `npx tsx bin/export-taxonomy-schemas.ts` to rewrite `taxonomy/schemas/*.schema.json`, which the importer (Python) validates against. A test fails while those files are out of date.
 
-`npx tsx bin/check-links.ts` (run in CI) checks every camera and lens page only lists files and links that exist, and warns about files no page lists.
+`npx tsx bin/check-links.ts` (run in CI) checks that every product's links exist and every redirect goes to a page the site builds, and warns about published documents and links that no product lists. A document listing a product with no record fails the build.
 
 A missing thumbnail doesn't fail the build: it logs a warning and the page shows `site/static/img/file-placeholder.svg` (see `lib/thumbnails.ts`).
 
@@ -172,30 +155,17 @@ Routes mirror the site's URLs, so a page's "Edit this page" link is `/admin` + i
 
 ## Adding New Content
 
-### Adding a camera page
+### Adding a product
 
-The admin editor is the easiest way. By hand:
-
-1. Create `site/cameras/{manufacturer}/{model}.md` with proper frontmatter
-2. List its files in `relatedArchives` by their `site/_data/ia/` ids
-
-### Adding a lens page
-
-Lenses mirror cameras under `site/lenses/`, using the same `item.11ty.tsx` layout.
-
-1. Create `site/lenses/{manufacturer}/{model}.md` with `tags: [lenses]`, `manufacturer`, `model` and `relatedArchives` etc.
-2. If the manufacturer is new to lenses, add `site/lenses/{manufacturer}/index.md` with `tags: manufacturers`, `layout: manufacturerIndex.11ty.tsx`, `itemCollection: lenses` and `itemLabel: Lens`
-3. Camera and lens manufacturer indexes share the `manufacturers` collection. Use `manufacturersUnder()` from `lib/manufacturers.ts` to separate them by URL prefix
+Products are created by the importer when a document that names a new one is confirmed (phase 3, not built yet). Until then, by hand: add `data/products/{make}/{model}.md` (and `data/makes/{make}.md` for a new make), then list its id in the `Products` column of the documents about it, through the library app.
 
 ### Adding files
 
-Files live on the Internet Archive. In the admin, add one from a camera or lens page, either from its archive.org link (details are filled in automatically) or from a public share link for a maintainer to upload. By hand:
-
-1. Create `site/_data/ia/{id}.json` with `identifier` (the archive.org item), `file` (the PDF's name in the item), `title`, and optionally `description` and `size`
-2. Optionally add a `{id}.jpg` thumbnail; without one the site shows a placeholder
-3. List the id in the `relatedArchives` of each page it belongs to
+Documents come from the importer (`importer/`): it uploads them to the Internet Archive and records them in `importer/library.json`, which the site reads. Their thumbnails are `site/_data/ia/{id}.jpg`; without one the site shows a placeholder.
 
 ### Adding a publication issue
+
+*Out of date on this branch: this describes the admin's descriptor-based flow, which phase 3 replaces (issues now come from library rows with IssueMonth/IssueLabel; submissions become a queue of URLs).*
 
 Publications (e.g. SPT Journal) are runs of issues hosted on the Internet Archive. In the admin, set a file's publication, date and issue label in the file editor, and edit the publication itself at `/admin/publications/{id}`. `site/publications/index.md` lists them all at `/publications/`, and `site/publications/publications.11ty.tsx` renders each one at `/publications/{id}/` with its issues grouped by year.
 
@@ -211,6 +181,8 @@ Publications (e.g. SPT Journal) are runs of issues hosted on the Internet Archiv
 2. To start a new publication, add `site/_data/publications/{id}.json` with `title`, `description` and optionally `cover` (the id of the issue whose thumbnail represents it). It appears in the home page Publications section automatically
 
 ### Files shared by contributors
+
+*Out of date on this branch: this describes the admin's descriptor-based flow, which phase 3 replaces (issues now come from library rows with IssueMonth/IssueLabel; submissions become a queue of URLs).*
 
 A contributor can submit a file that isn't on the Internet Archive yet by sharing a public link. Its `site/_data/ia/{id}.json` is created with everything except where the file lives, and the link goes in the pull request description:
 

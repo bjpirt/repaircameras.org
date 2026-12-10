@@ -1,0 +1,114 @@
+import type { Make, Product, Records } from "./schemas/records";
+import type { Document } from "./documents";
+import type { ProductType } from "./schemas/taxonomy";
+
+// The pages generated from the make and product records:
+//   /{type}/                    a product type's makes
+//   /{type}/{make}/             a make's products of that type
+//   /{type}/{make}/{model}/     a product, with the documents that list it
+//   /makes/{make}/              a make, with all its products grouped by type
+// Pure: site/_data/catalog.js reads the records, taxonomy and library.
+
+export type ProductPage = {
+  id: string;
+  product: Product;
+  make: Make;
+  type: ProductType;
+  url: string;
+  // "Nikon F2"
+  title: string;
+  // Ids of the published documents whose Products list it
+  documents: string[];
+};
+
+export type MakeTypePage = {
+  make: Make;
+  type: ProductType;
+  url: string;
+  title: string;
+  products: ProductPage[];
+};
+
+export type TypePage = { type: ProductType; url: string; title: string; makes: MakeTypePage[] };
+
+export type MakePage = { make: Make; url: string; title: string; types: MakeTypePage[] };
+
+export type Catalog = {
+  types: TypePage[];
+  makeTypes: MakeTypePage[];
+  makes: MakePage[];
+  products: Record<string, ProductPage>;
+};
+
+// Model names in natural order, so "35" sorts before "139"
+const byModel = (a: ProductPage, b: ProductPage) =>
+  a.product.model.localeCompare(b.product.model, undefined, { numeric: true });
+const byName = (a: { make: Make }, b: { make: Make }) => a.make.name.localeCompare(b.make.name);
+
+export const productUrl = (type: string, id: string) => `/${type}/${id}/`;
+export const makeTypeUrl = (type: string, make: string) => `/${type}/${make}/`;
+export const makeUrl = (make: string) => `/makes/${make}/`;
+
+export function buildCatalog(
+  records: Pick<Records, "makes" | "products">,
+  productTypes: ProductType[],
+  documents: Document[],
+): Catalog {
+  const types = new Map(productTypes.map((t) => [t.slug, t]));
+
+  const listedOn = new Map<string, string[]>();
+  for (const doc of documents) {
+    for (const id of doc.products) {
+      if (!records.products[id]) {
+        throw new Error(`${doc.entry.identifier} lists product ${id}, which has no record in data/products/`);
+      }
+      listedOn.set(id, [...(listedOn.get(id) ?? []), doc.id]);
+    }
+  }
+
+  const products: Record<string, ProductPage> = {};
+  for (const product of Object.values(records.products)) {
+    const make = records.makes[product.make];
+    const type = types.get(product.productType)!;
+    products[product.id] = {
+      id: product.id,
+      product,
+      make,
+      type,
+      url: productUrl(type.slug, product.id),
+      title: `${make.name} ${product.model}`,
+      documents: listedOn.get(product.id) ?? [],
+    };
+  }
+
+  const makeTypes: MakeTypePage[] = [];
+  for (const type of productTypes) {
+    for (const make of Object.values(records.makes)) {
+      const ofType = Object.values(products)
+        .filter((p) => p.type.slug === type.slug && p.make.id === make.id)
+        .sort(byModel);
+      if (ofType.length === 0) continue;
+      makeTypes.push({ make, type, url: makeTypeUrl(type.slug, make.id), title: make.name, products: ofType });
+    }
+  }
+
+  const typePages: TypePage[] = productTypes
+    .map((type) => ({
+      type,
+      url: `/${type.slug}/`,
+      title: type.label,
+      makes: makeTypes.filter((m) => m.type.slug === type.slug).sort(byName),
+    }))
+    .filter((t) => t.makes.length > 0);
+
+  const makes: MakePage[] = Object.values(records.makes)
+    .map((make) => ({
+      make,
+      url: makeUrl(make.id),
+      title: make.name,
+      types: makeTypes.filter((m) => m.make.id === make.id),
+    }))
+    .sort(byName);
+
+  return { types: typePages, makeTypes, makes, products };
+}

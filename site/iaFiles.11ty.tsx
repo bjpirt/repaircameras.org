@@ -4,9 +4,11 @@ import PageMetadata, { Page } from "../lib/types/PageMetadata";
 import IaFile from "../lib/types/IaFile";
 import { formatFileSize } from "../lib/formatSize";
 import { thumbnailUrl } from "../lib/thumbnails";
+import type { Catalog, ProductPage } from "../lib/catalog";
 
 type ViewProps = {
   iaFile: IaFile;
+  catalog: Catalog;
   page: Page;
   collections: { all: PageMetadata[] };
 };
@@ -16,6 +18,8 @@ export const data = {
     data: "ia",
     size: 1,
     alias: "iaFile",
+    // Every file page in collections.all, for breadcrumbs and the sitemap
+    addAllPagesToCollections: true,
     resolve: "values",
   },
   eleventyComputed: {
@@ -24,9 +28,11 @@ export const data = {
   },
 };
 
-// Cameras that reference this file, so a manual page links back into the site
-const usedBy = (iaFile: IaFile, allPages: PageMetadata[]): PageMetadata[] =>
-  allPages.filter((p) => (p.data.relatedArchives ?? []).includes(iaFile.id));
+// The products whose pages list this file, so a manual page links back into the site
+const usedBy = (iaFile: IaFile, catalog: Catalog): ProductPage[] =>
+  Object.values(catalog.products)
+    .filter((p) => p.documents.includes(iaFile.id))
+    .sort((a, b) => a.title.localeCompare(b.title, undefined, { numeric: true }));
 
 const readerFacade = (iaFile: IaFile) => {
   return (
@@ -53,10 +59,11 @@ const readerFacade = (iaFile: IaFile) => {
 
 export function iaFiles({
   iaFile,
+  catalog,
   page,
   collections: { all: allPages },
 }: ViewProps): JSX.Element {
-  const cameras = usedBy(iaFile, allPages);
+  const products = usedBy(iaFile, catalog);
 
   return (
     <MainTemplate
@@ -89,16 +96,13 @@ export function iaFiles({
           .
         </p>
 
-        {cameras.length > 0 ? (
+        {products.length > 0 ? (
           <div class="iaUsedBy">
-            <h3>Cameras using this file</h3>
+            <h3>What this file covers</h3>
             <ul>
-              {cameras.map((camera) => (
+              {products.map((product) => (
                 <li>
-                  <a href={camera.page.url}>
-                    {camera.data.title ??
-                      `${camera.data.manufacturer} ${camera.data.model}`}
-                  </a>
+                  <a href={product.url}>{product.title}</a>
                 </li>
               ))}
             </ul>

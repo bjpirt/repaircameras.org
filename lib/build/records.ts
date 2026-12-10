@@ -8,26 +8,20 @@ import {
   MakeRecordSchema,
   ProductRecordSchema,
   SeriesRecordSchema,
+  type Make,
   type MakeRecord,
+  type Product,
   type ProductRecord,
+  type Records,
+  type Series,
   type SeriesRecord,
 } from "../schemas/records.ts";
 import type { Taxonomy } from "../schemas/taxonomy.ts";
 
 export const RECORDS_DIR = "data";
 
-// Each record with its id (its path under its folder, without .md) and its body,
-// the page's description text
-export type WithId<T> = T & { id: string; body: string };
-export type Make = WithId<MakeRecord>;
-export type Product = WithId<ProductRecord> & { make: string };
-export type Series = WithId<SeriesRecord>;
+export type { Make, Product, Records, Series };
 
-export type Records = {
-  makes: Record<string, Make>;
-  products: Record<string, Product>;
-  series: Record<string, Series>;
-};
 
 // Every .md file under dir, as ids relative to it ("nikon/f2"), sorted
 function markdownIds(dir: string): string[] {

@@ -4,15 +4,13 @@ import Link from "../lib/types/Link";
 import IaFile from "../lib/types/IaFile";
 import Publication from "../lib/types/Publication";
 import { PublicationLink } from "@components/PublicationLink";
-import { manufacturersUnder, sortManufacturers } from "../lib/manufacturers";
+import type { Catalog } from "../lib/catalog";
 
 type ViewProps = {
   collections: {
-    cameras: PageMetadata[];
-    lenses?: PageMetadata[];
-    manufacturers: PageMetadata[];
     all: PageMetadata[];
   };
+  catalog: Catalog;
   page: Page;
   links: Record<string, Link>;
   ia: Record<string, IaFile>;
@@ -21,24 +19,14 @@ type ViewProps = {
 
 export function index({
   collections,
+  catalog,
   page,
   links,
   ia,
   publications,
 }: ViewProps): JSX.Element {
-  // Camera and lens manufacturers share one collection, told apart by URL.
-  // Eleventy orders collections by file date, so sort explicitly
-  const cameraManufacturers = sortManufacturers(
-    manufacturersUnder(collections.manufacturers, "/cameras/"),
-  );
-  const lensManufacturers = sortManufacturers(
-    manufacturersUnder(collections.manufacturers, "/lenses/"),
-  );
-  const lensCount = collections.lenses?.length ?? 0;
-  // A maker of both cameras and lenses counts once
-  const manufacturerCount = new Set(
-    collections.manufacturers.map((man) => man.data.manufacturer),
-  ).size;
+  const productCount = Object.keys(catalog.products).length;
+  const makeCount = catalog.makes.filter((m) => m.types.length > 0).length;
   const resourceCount =
     Object.keys(links).length +
     Object.keys(ia).length;
@@ -48,9 +36,7 @@ export function index({
         <h2>Helping to keep cameras alive</h2>
         <h2 class="sub">
           An open archive of {resourceCount} resources covering{" "}
-          {collections.cameras.length + lensCount}{" "}
-          {lensCount > 0 ? "cameras and lenses" : "cameras"} from{" "}
-          {manufacturerCount} manufacturers
+          {productCount} cameras, lenses and more from {makeCount} manufacturers
         </h2>
       </div>
     ) : undefined;
@@ -62,31 +48,20 @@ export function index({
       allPages={collections.all}
       preMain={preMain}
     >
-      <h3>
-        <a href="/cameras/">Camera Manufacturers</a>
-      </h3>
-      <ul class="linkList">
-        {cameraManufacturers.map((man) => (
-          <li>
-            <a href={man.url}>{man.data.manufacturer}</a>
-          </li>
-        ))}
-      </ul>
-
-      {lensManufacturers.length > 0 ? (
+      {catalog.types.map((typePage) => (
         <>
           <h3>
-            <a href="/lenses/">Lens Manufacturers</a>
+            <a href={typePage.url}>{typePage.title}</a>
           </h3>
           <ul class="linkList">
-            {lensManufacturers.map((man) => (
+            {typePage.makes.map((m) => (
               <li>
-                <a href={man.url}>{man.data.manufacturer}</a>
+                <a href={m.url}>{m.make.name}</a>
               </li>
             ))}
           </ul>
         </>
-      ) : undefined}
+      ))}
 
       {Object.keys(publications).length > 0 ? (
         <div class="files publications">

@@ -12,7 +12,9 @@ type Breadcrumb = {
 
 const breadcrumbForPage = (page: PageMetadata): Breadcrumb => {
   return {
-    title: String(page.data.title ?? page.data.model ?? page.data.manufacturer),
+    // A page can name itself more briefly in the trail (a product's model, not
+    // "Nikon F2")
+    title: String(page.data.breadcrumb ?? page.data.title ?? page.data.model ?? page.data.manufacturer),
     url: page.page.url,
   };
 };

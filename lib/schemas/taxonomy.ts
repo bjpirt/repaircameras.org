@@ -30,6 +30,7 @@ export const ProductTypeSchema = z.strictObject({
     .describe("Older slugs mapped to this one when the importer reads library.json"),
 });
 export const ProductTypesSchema = z.array(ProductTypeSchema);
+export type ProductType = z.infer<typeof ProductTypeSchema>;
 
 // taxonomy/product-type-guesses.json: guessing a product type from a filename
 export const ProductTypeGuessesSchema = z.strictObject({

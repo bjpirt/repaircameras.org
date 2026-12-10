@@ -52,3 +52,17 @@ export const SeriesRecordSchema = z.discriminatedUnion("kind", [
 export type MakeRecord = z.infer<typeof MakeRecordSchema>;
 export type ProductRecord = z.infer<typeof ProductRecordSchema>;
 export type SeriesRecord = z.infer<typeof SeriesRecordSchema>;
+
+// A record as read: its id (its path under its folder, without .md) and its
+// body, the page's description text. A product also knows its make's id.
+export type WithId<T> = T & { id: string; body: string };
+export type Make = WithId<MakeRecord>;
+export type Product = WithId<ProductRecord> & { make: string };
+export type Series = WithId<SeriesRecord>;
+
+// Every record, keyed by id
+export type Records = {
+  makes: Record<string, Make>;
+  products: Record<string, Product>;
+  series: Record<string, Series>;
+};
