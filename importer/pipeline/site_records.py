@@ -6,24 +6,27 @@ The site's records in the repo's `data/`, as the importer reads and adds to them
   data/series/{slug}.md           a periodical or course
 
 The site builds its pages from these and from library.json's published rows
-(lib/catalog.ts). A row's `Products` column lists the product ids it's listed
-under, headline first; one naming a product with no record fails the site's
-build, so linking refuses it (repo.link) and the consistency check reports it.
+(lib/catalog.ts). A row lists products in two columns, each a comma-separated list:
 
-Working out a row's Products (`Registry.suggest`, which the app runs when a row
-is confirmed) matches its Manufacturer + Model (the headline) and each
-CamerasCovered pair against the records, folding names as the product
-migration did (`name_key`: "AE-1" = "AE1", "Voigtländer" = "voigtlander"), over
-each make's name and aliases and each product's model, aliases and id.
+  Products         what the document covers, the headline first ("nikon/f2, nikon/f2as")
+  RelatedProducts  what it's useful for but doesn't cover (a motor drive's bodies)
 
-A headline with no record gets a new id (`slugify`, as lib/slug.ts), and the
-record itself is written only when the row goes live (`create_headline`), so a
-row set aside never leaves an empty product page behind. Covered names are prose
-and don't slug reliably, so one with no record is only reported.
+An entry is a product id (a record's path under data/products/) or, for a product
+with no record yet, a proposal "(Make, Model, product-type)". Proposals are made
+into records when the row is made ready (`realise_proposals`); a published row
+holds ids only, and one naming a product with no record fails the site's build.
+
+The headline record owns a row's Manufacturer, Model and ProductType
+(`apply_headline`). A row has no headline when it's an issue or a lesson, when
+Model is `Various`, or when Products is blank: those three columns are then typed.
+
+Names are matched as the product migration matched them (`name_key`: "AE-1" =
+"AE1", "Voigtländer" = "voigtlander"), over each make's name and aliases and each
+product's model, aliases and id.
 
 The records are markdown with YAML frontmatter. The importer reads only flat
 scalars and lists of strings (no YAML dependency), and writes new records and
-single lines the same way.
+single fields the same way.
 """
 
 import json
@@ -63,9 +66,51 @@ def slugify(text: str) -> str:
     return re.sub(r"[^a-z0-9]+", "-", text).strip("-")
 
 
-def product_ids(row: dict) -> list:
-    """The row's Products, headline first."""
-    return [p.strip() for p in (row.get("Products") or "").split(SEPARATOR) if p.strip()]
+LISTS = ("Products", "RelatedProducts")
+_ENTRY = re.compile(r"\(([^()]*)\)|([^,()]+)")
+
+
+def parse_entries(value: str) -> list:
+    """A product list's entries in order: an id as a str, a proposal as a
+    (make, model, product type) tuple."""
+    entries = []
+    for proposal, plain in _ENTRY.findall(value or ""):
+        if proposal:
+            bits = [b.strip() for b in proposal.split(SEPARATOR)]
+            entries.append(tuple((bits + ["", "", ""])[:2]) + (SEPARATOR.join(bits[2:]).strip(),))
+        elif plain.strip():
+            entries.append(plain.strip())
+    return entries
+
+
+def format_entry(entry) -> str:
+    return f"({entry[0]}, {entry[1]}, {entry[2]})" if isinstance(entry, tuple) else entry
+
+
+def join_entries(entries) -> str:
+    """Entries once each (a proposal matching another by folded name counts once)."""
+    seen, out = set(), []
+    for e in entries:
+        key = (name_key(e[0]), name_key(e[1])) if isinstance(e, tuple) else e
+        if key not in seen:
+            seen.add(key)
+            out.append(format_entry(e))
+    return JOIN.join(out)
+
+
+def product_ids(row: dict, column: str = "Products") -> list:
+    """The ids in one of the row's product lists, in order (proposals left out)."""
+    return [e for e in parse_entries(row.get(column)) if isinstance(e, str)]
+
+
+def all_ids(row: dict) -> list:
+    """Every id the row lists, Products then RelatedProducts."""
+    return [i for col in LISTS for i in product_ids(row, col)]
+
+
+def proposals(row: dict) -> list:
+    """Every proposal in the row's lists."""
+    return [e for col in LISTS for e in parse_entries(row.get(col)) if isinstance(e, tuple)]
 
 
 def join_products(ids) -> str:
@@ -85,8 +130,8 @@ def make_path(repo_root: str, make_id: str) -> str:
 
 
 def missing_products(repo_root: str, row: dict) -> list:
-    """The row's product ids that have no record."""
-    return [p for p in product_ids(row) if not os.path.isfile(product_path(repo_root, p))]
+    """The ids in either of the row's lists that have no record."""
+    return [p for p in all_ids(row) if not os.path.isfile(product_path(repo_root, p))]
 
 
 def has_series(repo_root: str, slug: str) -> bool:
@@ -161,6 +206,28 @@ def write_record(path: str, fields: dict):
         fh.write("---\n" + "\n".join(lines) + "\n---\n\n\n")
 
 
+def set_list(path: str, key: str, values: list):
+    """Replace (or add, after the scalar fields) one list field of a record's
+    frontmatter, leaving the rest of the hand-written file as it is."""
+    with open(path, encoding="utf-8") as fh:
+        text = fh.read()
+    end = text.index("\n---", 3)
+    lines, rest = text[:end].split("\n"), text[end:]
+    block = [f"{key}:"] + [f"  - {yaml_scalar(v)}" for v in values]
+    start = next((i for i, l in enumerate(lines) if re.match(rf"{re.escape(key)}:", l)), None)
+    if start is None:
+        at = next((i for i, l in enumerate(lines[1:], 1)
+                   if re.match(r"[A-Za-z][\w-]*:\s*$", l)), len(lines))
+        lines[at:at] = block
+    else:
+        stop = start + 1
+        while stop < len(lines) and re.match(r"\s+-|\s*$", lines[stop]) and lines[stop].strip():
+            stop += 1
+        lines[start:stop] = block
+    with open(path, "w", encoding="utf-8") as fh:
+        fh.write("\n".join(lines) + rest)
+
+
 def set_field(path: str, key: str, value: str):
     """Replace one scalar line of a record's frontmatter, leaving the rest of the
     hand-written file exactly as it is."""
@@ -216,112 +283,210 @@ class Registry:
     def resolve(self, manufacturer: str, model: str):
         return self.product_id(self.make_id(manufacturer), model)
 
-    def headline(self, row: dict):
-        """The product a row is about: {"id", "make", "make_name", "model",
-        "new_make", "new_product"}, or None when it names none (no Manufacturer,
-        Model blank or `Various`, a lesson or an issue)."""
+    def names(self, product_id: str):
+        """(make name, model) of a product record, or None."""
+        record = self.products.get(product_id)
+        if record is None:
+            return None
+        make = product_id.split("/")[0]
+        return self.makes.get(make, {}).get("name") or make, str(record.get("model") or "")
+
+    def resolve_entry(self, entry):
+        """An entry's id: itself, or a proposal's existing record (by name or alias)."""
+        if isinstance(entry, str):
+            return entry
+        return self.resolve(entry[0], entry[1])
+
+    def typed_headline(self, row: dict):
+        """The entry a row's typed Manufacturer + Model name, for a row whose
+        Products is still blank: an existing id, or a proposal. None when they
+        name no product (no Manufacturer, Model blank or `Various`, an issue or a
+        lesson)."""
+        if not has_headline(row):
+            return None
         manufacturer = (row.get("Manufacturer") or "").strip()
         model = (row.get("Model") or "").strip()
-        if (not manufacturer or name_key(model) in ("", "various")
-                or pl.is_publication_issue(row) or course_lessons.is_lesson(row)):
+        if not manufacturer or not slugify(model):
             return None
+        found = self.resolve(manufacturer, model)
+        if found:
+            return found
         make = self.make_id(manufacturer)
-        make_name = self.makes[make].get("name") if make else manufacturer
-        make = make or slugify(make_name)
-        found = self.product_id(make, model)
-        product = found or f"{make}/{slugify(model)}"
-        if not slugify(make) or not slugify(model):
-            return None
-        return {"id": product, "make": make, "make_name": make_name, "model": model,
-                "new_make": make not in self.makes, "new_product": product not in self.products}
+        name = self.makes[make].get("name") if make else manufacturer
+        return (name, model, product_type(row))
 
-    def suggest(self, row: dict):
-        """(product ids, headline first; the covered names with no record)."""
-        ids, unresolved = [], []
-        head = self.headline(row)
-        if head:
-            ids.append(head["id"])
-        for make, model in pl.parse_cameras_covered(row.get("CamerasCovered", "")):
-            found = self.resolve(make, model)
-            if found:
-                ids.append(found)
-            elif name_key(model) not in ("", "various"):
-                unresolved.append(f"{make} {model}".strip())
-        return list(dict.fromkeys(ids)), unresolved
+    def suggest(self, row: dict) -> str:
+        """Products for a row that has none: the headline its Manufacturer +
+        Model name, as an id or a proposal ("" when they name none)."""
+        head = self.typed_headline(row)
+        return join_entries([head]) if head else ""
 
 
 def _listdir(path: str) -> list:
     return os.listdir(path) if os.path.isdir(path) else []
 
 
-def create_headline(repo_root: str, row: dict, dry_run: bool = False) -> list:
-    """Write the records for a row's headline product (and its make) when it has
-    none: only the headline, and only when Products leads with it. Returns the
-    paths written (or that a dry run would write), relative to the repo."""
-    ids = product_ids(row)
-    if not ids or os.path.isfile(product_path(repo_root, ids[0])):
-        return []
-    head = Registry(repo_root).headline(row)
-    if not head or head["id"] != ids[0]:
-        return []
+# --------------------------------------------------------------------------- #
+# The headline
+# --------------------------------------------------------------------------- #
+
+def has_headline(row: dict) -> bool:
+    """Whether the row can have a headline product: not an issue, a lesson or a
+    `Various` (several products, none the main one)."""
+    return not (name_key(row.get("Model")) == "various"
+                or pl.is_publication_issue(row) or course_lessons.is_lesson(row))
+
+
+def headline_entry(row: dict):
+    """The row's headline: Products' first entry, when the row can have one."""
+    if not has_headline(row):
+        return None
+    entries = parse_entries(row.get("Products"))
+    return entries[0] if entries else None
+
+
+def headline_fields(row: dict, registry) -> dict:
+    """Manufacturer, Model and ProductType as the headline gives them: its
+    record's, or the proposal's. {} when the row has no headline, or its id has
+    no record (that's reported elsewhere)."""
+    head = headline_entry(row)
+    if head is None:
+        return {}
+    if isinstance(head, tuple):
+        make, model, ptype = head
+    else:
+        names = registry.names(head)
+        if names is None:
+            return {}
+        (make, model), ptype = names, registry.products[head].get("productType", "")
+    fields = {"Manufacturer": make, "Model": model}
+    if ptype:
+        fields["ProductType"] = ptype
+    return fields
+
+
+def apply_headline(row: dict, registry=None) -> list:
+    """Set the row's Manufacturer, Model and ProductType from its headline.
+    Returns the columns that changed."""
+    changed = []
+    for col, value in headline_fields(row, registry or default_registry()).items():
+        if (row.get(col) or "") != value:
+            row[col] = value
+            changed.append(col)
+    return changed
+
+
+def covered_names(row: dict, registry=None) -> list:
+    """(make, model) of each product the row covers besides its headline, for the
+    titles, descriptions and keywords: a record's names, or a proposal's."""
+    registry = registry or default_registry()
+    entries = parse_entries(row.get("Products"))
+    if headline_entry(row) is not None:
+        entries = entries[1:]
+    out = []
+    for e in entries:
+        names = e[:2] if isinstance(e, tuple) else registry.names(e)
+        if names:
+            out.append(tuple(names))
+    return out
+
+
+_REGISTRY = {}
+
+
+def default_registry():
+    """The records of the checkout the importer sits in, read once per run
+    (forget_registry() after writing one)."""
+    import vocabularies
+    if "default" not in _REGISTRY:
+        _REGISTRY["default"] = Registry(vocabularies.REPO_ROOT)
+    return _REGISTRY["default"]
+
+
+def forget_registry():
+    _REGISTRY.clear()
+
+
+# --------------------------------------------------------------------------- #
+# Making and changing records
+# --------------------------------------------------------------------------- #
+
+def create_product(repo_root: str, make: str, model: str, ptype: str,
+                   aliases=(), dry_run: bool = False):
+    """The id of the product a make and model name, writing its record (and the
+    make's, for a new make) when there's none. Returns (id, paths written)."""
+    registry = Registry(repo_root)
+    found = registry.resolve(make, model)
+    if found:
+        return found, []
+    if ptype not in pl.PRODUCT_TYPES:
+        raise ValueError(f"{make} {model}: {ptype!r} isn't a product type")
+    make_id = registry.make_id(make) or slugify(make)
+    if not make_id or not slugify(model):
+        raise ValueError(f"({make}, {model}) doesn't name a product")
+    product_id = f"{make_id}/{slugify(model)}"
+    if product_id in registry.products:
+        raise ValueError(f"{make} {model} would be {product_id}, which is "
+                         f"{' '.join(registry.names(product_id))}: give it another name")
     written = []
-    if head["new_make"]:
-        path = make_path(repo_root, head["make"])
+    if make_id not in registry.makes:
+        written.append(make_path(repo_root, make_id))
         if not dry_run:
-            write_record(path, {"name": head["make_name"]})
-        written.append(os.path.relpath(path, repo_root))
-    path = product_path(repo_root, head["id"])
+            write_record(written[-1], {"name": make})
+    written.append(product_path(repo_root, product_id))
     if not dry_run:
-        write_record(path, {"model": head["model"], "productType": product_type(row)})
-    written.append(os.path.relpath(path, repo_root))
+        write_record(written[-1], {"model": model, "productType": ptype,
+                                   "aliases": [a for a in aliases if a]})
+        forget_registry()
+    return product_id, [os.path.relpath(p, repo_root) for p in written]
+
+
+def realise_proposals(repo_root: str, row: dict, dry_run: bool = False) -> list:
+    """Make each proposal in the row's lists a record (or find the one it names)
+    and put its id in its place. Returns the paths written."""
+    written = []
+    for col in LISTS:
+        entries = parse_entries(row.get(col))
+        if not any(isinstance(e, tuple) for e in entries):
+            continue
+        ids = []
+        for e in entries:
+            if isinstance(e, tuple):
+                pid, paths = create_product(repo_root, *e, dry_run=dry_run)
+                written += paths
+                ids.append(pid)
+            else:
+                ids.append(e)
+        if not dry_run:
+            row[col] = join_products(ids)
     return written
 
 
-def unmade_products(repo_root: str, row: dict) -> list:
-    """The row's product ids with no record that create_headline won't make
-    either: the ones that would fail the site's build."""
-    made = {os.path.join(repo_root, p) for p in create_headline(repo_root, row, dry_run=True)}
-    return [p for p in missing_products(repo_root, row)
-            if product_path(repo_root, p) not in made]
+def set_product_type(repo_root: str, product_id: str, ptype: str):
+    """Reclassify a product: every row it heads follows when next derived."""
+    if ptype not in pl.PRODUCT_TYPES:
+        raise ValueError(f"{ptype!r} isn't a product type")
+    set_field(product_path(repo_root, product_id), "productType", ptype)
+    forget_registry()
+
+
+def add_aliases(repo_root: str, product_id: str, names) -> list:
+    """Add names to a product's aliases (those it doesn't already answer to),
+    leaving the rest of its file as it is. Returns the names added."""
+    path = product_path(repo_root, product_id)
+    record = frontmatter(path)
+    known = {name_key(n) for n in [str(record.get("model") or ""), *(record.get("aliases") or [])]}
+    new = [n for n in names if name_key(n) not in known]
+    if new:
+        set_list(path, "aliases", list(record.get("aliases") or []) + new)
+        forget_registry()
+    return new
 
 
 def product_type(row: dict) -> str:
     """The row's ProductType as a product record takes it (legacy slugs mapped)."""
     value = (row.get("ProductType") or "").strip()
     return pl.LEGACY_PRODUCT_TYPES.get(value, value)
-
-
-def _headline_record(repo_root: str, row: dict):
-    """(id, path) of the row's headline product when Products leads with it and
-    it has a record, else None."""
-    ids = product_ids(row)
-    if not ids:
-        return None
-    path = product_path(repo_root, ids[0])
-    if not os.path.isfile(path):
-        return None
-    head = Registry(repo_root).headline(row)
-    return (ids[0], path) if head and head["id"] == ids[0] else None
-
-
-def type_mismatch(repo_root: str, row: dict):
-    """(headline id, its productType) when that isn't the row's ProductType."""
-    found = _headline_record(repo_root, row)
-    wanted = product_type(row)
-    if not found or wanted not in pl.PRODUCT_TYPES:
-        return None
-    current = frontmatter(found[1]).get("productType")
-    return (found[0], current) if current != wanted else None
-
-
-def reclassify(repo_root: str, row: dict, dry_run: bool = False):
-    """Give the row's headline product the row's ProductType, when it has a
-    record of another type: a correction is how a product is reclassified.
-    Returns (product id, old type), or None if nothing changes."""
-    mismatch = type_mismatch(repo_root, row)
-    if mismatch and not dry_run:
-        set_field(product_path(repo_root, mismatch[0]), "productType", product_type(row))
-    return mismatch
 
 
 def make_model_pairs(repo_root: str, skip_types=("lenses",)) -> list:

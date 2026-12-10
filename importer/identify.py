@@ -102,9 +102,37 @@ def vocabulary_warnings(values: dict) -> list:
     tax = pl._taxonomy()
     if make and tax.ok and make not in tax.man_terms.values():
         warnings.append(f"Manufacturer {make!r} has no make record in data/makes/ (new make?)")
+    warnings += product_warnings(values)
     issue = values.get("IssueDate", "")
     if issue and not pl.parse_issue_date(issue)[0]:
         warnings.append(f"IssueDate {issue!r} isn't a date (expected e.g. 1975-0910)")
+    return warnings
+
+
+def product_warnings(values: dict) -> list:
+    """Warnings for Products and RelatedProducts entries: an id with no record
+    (write a proposal instead), or a proposal missing a part or with an unknown
+    type, or one that matches a record (write its id)."""
+    from pipeline import site_records
+    try:
+        registry = site_records.default_registry()
+    except Exception:
+        registry = None
+    warnings = []
+    for col in site_records.LISTS:
+        for e in site_records.parse_entries(values.get(col)):
+            if isinstance(e, tuple):
+                shown = site_records.format_entry(e)
+                if not (e[0] and e[1]) or e[2] not in pl.PRODUCT_TYPES:
+                    warnings.append(f"{col}: {shown} should be (Make, Model, product-type)")
+                elif registry is not None and registry.resolve_entry(e):
+                    warnings.append(f"{col}: {shown} has a record: write its id, "
+                                    f"{registry.resolve_entry(e)}")
+            elif not site_records.ID_PATTERN.fullmatch(e):
+                warnings.append(f"{col}: {e} isn't a product id or (Make, Model, type)")
+            elif registry is not None and e not in registry.products:
+                warnings.append(f"{col}: {e} has no record in data/products/: write it as "
+                                "(Make, Model, product-type)")
     return warnings
 
 
@@ -347,7 +375,9 @@ progress is saved as you go:
 uv run python process_library.py identify --quick --answers <file.json>
 ```
 - Columns you may set: {settable}. Omit any you have no value for (a blank never
-  clears anything).
+  clears anything). From a filename, set Products and RelatedProducts only to ids
+  that have a record in `data/products/` — no proposals: the full pass and review
+  add the products a filename can't settle.
 - `note` is optional: one short line for the reviewer — flags (`lens-headline`,
   `new-make`, `suggests out-of-scope: …`) and anything you're unsure of. The
   command marks every answer `from filename` by itself.
@@ -422,12 +452,12 @@ uv run python process_library.py identify <FileID> \\
   `aliases` map other names: Fujica→Fuji, Nikkormat→Nikon). A make with no record is
   fine; mention it in the note.
 - **Model**: house style, as printed: `OM-1`, `EOS 1N RS`, `KR-10M`, `67II`.
-  - Several bodies: the headline body as Model plus all of them in CamerasCovered,
-    or Model `Various` + CamerasCovered when there's no headline body.
+  - Several bodies: the headline body as Model, with every body it covers in
+    Products (headline first); or Model `Various` when there's no headline body.
   - Anything that isn't a camera body or lens (motor drive, finder, flash, meter,
     shutter, projector…): Model = its OWN designation as printed (`MD-3`, `DP-3`,
     `SB-600`, `Compur 1`), never the body it fits; the bodies it fits go in
-    CamerasCovered. Note `standalone-accessory` when it fits no particular body.
+    RelatedProducts. Note `standalone-accessory` when it fits no particular body.
   - Lens: ProductType `lenses`, Model = the lens designation as printed, e.g.
     `EF 135mm f/2.8 SF`, `AF-S 28-70mm f/2.8D IF`. Note `lens-headline`.
 - **IssueDate**: only for a whole issue (DocType `issue`): `YYYY-MM`, or
@@ -441,7 +471,14 @@ uv run python process_library.py identify <FileID> \\
   as printed (`35mm Disassembly Technique`) — often only on the lesson's text, so
   write it when the page names it. Leave ProductType unset; set Manufacturer/Model
   only when the part is about one camera.
-- **CamerasCovered**: `(Make, Model), (Make, Model)` when it covers several bodies.
+- **Products**: the products the document *documents*, headline first: ids from
+  `data/products/<make>/<model>.md` (`nikon/f3`; a record's `aliases` list its other
+  names). A camera manual's own lenses and finders are documented too. For a product
+  with no record write a proposal where its id would go, `(Make, Model, product-type)`:
+  `(Nikon, F3HP, film-cameras), nikon/f3`. Leave it out for a whole issue or a lesson
+  unless it's about particular cameras.
+- **RelatedProducts**: products the document is useful for but doesn't document —
+  the bodies a motor drive, flash, finder or meter fits. Ids or proposals, as above.
 - **AuthorOverride**: only when the document names who wrote it and that isn't the
   camera's manufacturer or a journal — a guide or article by a person or a third
   party (`Mel Parker Jones`, `Daniel R. Mitchell`, `Rangefinderforum`). Write the

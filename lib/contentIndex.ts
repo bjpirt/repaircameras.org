@@ -26,6 +26,8 @@ export type IndexedProduct = {
   relatedLinks: string[];
   // Ids of the published documents whose Products list it
   documents: string[];
+  // Ids of the published documents whose RelatedProducts list it
+  related: string[];
 };
 
 export type IndexedFile = {
@@ -38,8 +40,10 @@ export type IndexedFile = {
   date?: string;
   issue?: string;
   hasThumbnail: boolean;
-  // The products it's listed under, headline first (the library's Products)
+  // The products it covers, headline first (the library's Products)
   products: string[];
+  // The products it's useful for without covering them (RelatedProducts)
+  related: string[];
 };
 
 export type IndexedLink = {
@@ -73,7 +77,7 @@ export type ContentSources = {
 const byName = (a: string, b: string) =>
   a.localeCompare(b, undefined, { numeric: true, sensitivity: "base" });
 
-const indexFile = (file: IaFile, products: string[]): IndexedFile => ({
+const indexFile = (file: IaFile): IndexedFile => ({
   id: file.id,
   identifier: file.identifier,
   file: file.file,
@@ -83,7 +87,8 @@ const indexFile = (file: IaFile, products: string[]): IndexedFile => ({
   ...(file.date ? { date: file.date } : {}),
   ...(file.issue ? { issue: file.issue } : {}),
   hasThumbnail: file.thumbnail.webp.length > 0,
-  products,
+  products: file.products ?? [],
+  related: file.related ?? [],
 });
 
 export function buildContentIndex({ catalog, productTypes, ia, links, publications }: ContentSources): ContentIndex {
@@ -104,10 +109,11 @@ export function buildContentIndex({ catalog, productTypes, ia, links, publicatio
         aliases: p.product.aliases,
         relatedLinks: p.product.relatedLinks,
         documents: p.documents,
+        related: p.related,
       }))
       .sort((a, b) => byName(a.makeName, b.makeName) || byName(a.model, b.model)),
     files: Object.values(ia)
-      .map((file) => indexFile(file, file.products ?? []))
+      .map(indexFile)
       .sort((a, b) => byName(a.title, b.title)),
     links: Object.entries(links)
       .map(([id, link]) => ({ id, title: link.title, url: link.url }))

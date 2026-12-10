@@ -37,9 +37,9 @@ The site's pages are generated from records and the importer's library (phase 3 
   - `data/makes/{make}.md`: `name`, `aliases` (other names the importer recognises it by; no two makes may share one)
   - `data/products/{make}/{model}.md`: `model`, `productType` (a slug from `taxonomy/product-types.json`), `aliases`, `relatedLinks`, `troubleshooting`. Its id is `{make}/{model}`
   - `data/series/{slug}.md`: periodicals and courses: `title`, `hint`, `docTypes`, `kind`, the importer's fields and an optional `cover`. A periodical gets a page at `/publications/{slug}/`; a course has none yet
-- **Documents**: the published rows of `importer/library.json`. A row's `Products` column lists the product ids it's listed under, the headline first. The importer writes every value; the site only reads them (`lib/documents.ts`). Thumbnails are `site/_data/ia/{id}.jpg`, where `{id}` is the archive.org identifier without `repaircameras-`
+- **Documents**: the published rows of `importer/library.json`. A row's `Products` column lists the ids of the products it covers, the headline first, and `RelatedProducts` those it's useful for without covering (a motor drive's bodies). The importer writes every value; the site only reads them (`lib/documents.ts`). Thumbnails are `site/_data/ia/{id}.jpg`, where `{id}` is the archive.org identifier without `repaircameras-`
 - **Pages** (`lib/catalog.ts` works out which and holds the URL rules, `site/_data/catalog.js` builds it):
-  - `/products/{make}/{model}/`: a product and the documents that list it, alphabetically by title. The URL is the product's id, so reclassifying it never moves the page; its breadcrumbs still show the type (Home › Film cameras › Nikon › F2) from the page's `trail` data (`site/products.11ty.tsx`)
+  - `/products/{make}/{model}/`: a product, the documents that cover it and, under "Related documents", those related to it, each alphabetically by title. The URL is the product's id, so reclassifying it never moves the page; its breadcrumbs still show the type (Home › Film cameras › Nikon › F2) from the page's `trail` data (`site/products.11ty.tsx`)
   - `/products/{make}/`: a make with all its products by type; `/products/` lists the makes (`makes.11ty.tsx`, `makesIndex.11ty.tsx`)
   - `/{product-type}/` lists makes, and `/{product-type}/{make}/` that make's products of the type (`productTypes.11ty.tsx`, `makeTypes.11ty.tsx`)
   - `/files/{id}/` for each document (`iaFiles.11ty.tsx`)
@@ -147,7 +147,7 @@ Routes mirror the site's URLs, so a page's "Edit this page" link is `/admin` + i
 
 - `/products` — Searchable list of makes and their products (the home page)
 - `/products/{make}` — Edit a make: name, other names, description; lists its products by type
-- `/products/{make}/{model}` — Edit a product: model, product type, other names, description, links, troubleshooting; lists the documents that list it
+- `/products/{make}/{model}` — Edit a product: model, product type, other names, description, links, troubleshooting; lists the documents that cover it and those related to it
 - `/files`, `/files/{id}` — Search and view documents: details, where they are on the archive, and the products listing them (corrected in the library app)
 - `/cameras/*`, `/lenses/*` — the old addresses, sent to `/products`
 - `/links`, `/links/{id}` — Search and edit links
@@ -157,7 +157,7 @@ Routes mirror the site's URLs, so a page's "Edit this page" link is `/admin` + i
 
 ### Adding a product
 
-The importer creates products: confirming a document in the library app fills its `Products` column, giving a new id to a headline (make + model) with no record, and `process` writes `data/products/{make}/{model}.md` (and `data/makes/{make}.md` for a new make) when the document goes live. Add a description to the new record's body when committing it. To list a document under an existing product, edit its `Products` in the app. A product's type lives in its record; correcting a document's product type in the app reclassifies its headline product (see `importer/README.md`, "Which pages list a document").
+The importer creates products. In the library app, a row's `Products` and `RelatedProducts` hold ids, or proposals `(Make, Model, product-type)` for products with no record; confirming the row writes `data/products/{make}/{model}.md` for each proposal (and `data/makes/{make}.md` for a new make) and swaps in its id. The app's "Add a product" panel writes one straight away. Add a description to the new record's body when committing it. A row's Manufacturer, Model and ProductType are its headline product's, and a product's type lives in its record: the app's type menu on a product reclassifies it (see `importer/README.md`, "Which pages list a document").
 
 ### Adding files
 
@@ -204,7 +204,7 @@ The build fails while `identifier` or `file` is blank, so the pull request can't
 `importer/` is the Python pipeline that ingests camera-repair PDFs, tracks them in
 `importer/library.json` (which the site reads), uploads them to the Internet Archive
 and fetches each one's thumbnail into `site/_data/ia/`. Linking checks a row's
-`Products` against `data/products/`, since a missing record fails the build. It's its own uv project with its own
+`Products` and `RelatedProducts` against `data/products/`, since a missing record fails the build. It's its own uv project with its own
 [CLAUDE.md](importer/CLAUDE.md) and [README](importer/README.md): read those before
 touching it, and run its commands from `importer/` (`uv sync`, `uv run pytest`).
 Its Claude skills, `/identify` and `/quick-identify`, are in `.claude/skills/` here

@@ -38,9 +38,10 @@ function fieldDefinitions() {
       onlyFor: meta.lesson_doc_types },
     { key: "LessonTitle", label: "Lesson title", placeholder: "35mm Disassembly Technique",
       onlyFor: meta.lesson_doc_types },
-    { key: "CamerasCovered", label: "Cameras covered", placeholder: "(Make, Model), (Make, Model)" },
-    { key: "Products", label: "Products on the site (headline first)",
-      placeholder: "blank = worked out from the make, model and cameras covered on confirm" },
+    { key: "Products", label: "Products it covers (headline first)",
+      placeholder: "nikon/f2, (Nikon, F2AS, film-cameras) — blank = the make and model, on confirm" },
+    { key: "RelatedProducts", label: "Related products (useful for, not covered)",
+      placeholder: "e.g. a motor drive's bodies: nikon/f2" },
     { key: "TitleOverride", label: "Title (edit to override the generated one)",
       placeholder: "blank = generated from the fields above" },
     { key: "AuthorOverride", label: "Author (overrides the generated one)",
@@ -90,6 +91,64 @@ function buildForm(row) {
     schedulePreview();
   });
   form.addEventListener("submit", (e) => e.preventDefault());
+  buildAddProduct();
+}
+
+// -- adding a product while reviewing ------------------------------------------
+
+function buildAddProduct() {
+  const types = meta.product_types.map((t) => `<option value="${escapeHtml(t)}">${escapeHtml(t)}</option>`).join("");
+  document.getElementById("add-product").innerHTML = `
+    <summary>Add a product</summary>
+    <div class="add-product-fields">
+      <input id="ap-make" list="makes" placeholder="Make">
+      <input id="ap-model" placeholder="Model">
+      <select id="ap-type">${types}</select>
+      <input id="ap-aliases" placeholder="Other names, comma-separated">
+      <button type="button" id="ap-covered">Add to Products</button>
+      <button type="button" id="ap-related">Add to Related</button>
+    </div>`;
+  document.getElementById("ap-make").value = document.getElementById("f-Manufacturer").value;
+  document.getElementById("ap-type").value = document.getElementById("f-ProductType").value || "film-cameras";
+  document.getElementById("ap-covered").addEventListener("click", () => addProduct("Products"));
+  document.getElementById("ap-related").addEventListener("click", () => addProduct("RelatedProducts"));
+}
+
+// Make the product now (or find the one the name means) and list it.
+async function addProduct(column) {
+  try {
+    const result = await api("/api/products", {
+      make: document.getElementById("ap-make").value,
+      model: document.getElementById("ap-model").value,
+      productType: document.getElementById("ap-type").value,
+      aliases: document.getElementById("ap-aliases").value,
+    });
+    const field = document.getElementById(`f-${column}`);
+    const ids = field.value.split(",").map((v) => v.trim()).filter(Boolean);
+    if (!ids.includes(result.id)) ids.push(result.id);
+    field.value = ids.join(", ");
+    dirty = true;
+    document.getElementById("ap-model").value = "";
+    document.getElementById("ap-aliases").value = "";
+    schedulePreview();
+    showMessages(result.made.map((p) => `made ${p}`));
+  } catch (e) {
+    showMessages([], { kind: "error", text: e.message });
+  }
+}
+
+// Reclassify a product (every row it heads follows).
+async function retypeProduct(id, productType) {
+  if (!confirm(`Make ${id} a ${productType} product? Every document it heads moves with it.`)) {
+    schedulePreview();
+    return;
+  }
+  try {
+    await api("/api/product-type", { id, productType });
+    await refreshPreview();
+  } catch (e) {
+    showMessages([], { kind: "error", text: e.message });
+  }
 }
 
 // Fields that only mean something for one kind of document (a journal issue's
@@ -235,17 +294,29 @@ function showPreview(result) {
   document.getElementById("preview").innerHTML = meta.derived.map((col) =>
     `<dt>${escapeHtml(col)}</dt><dd data-col="${col}">${escapeHtml(result.derived[col]) || "—"}</dd>`
   ).join("") + (result.products ? productsHtml(result.products) : "");
+  for (const select of document.querySelectorAll("#preview select.retype")) {
+    select.addEventListener("change", () => retypeProduct(select.dataset.id, select.value));
+  }
   showMessages(result.warnings);
 }
 
-// The products the row is (or, with Products blank, would be) listed under.
-function productsHtml(products) {
-  const items = products.map((p) => {
-    const note = p.new ? " (new: made when it goes live)"
-      : p.known ? ` (${p.productType})` : " (no record)";
-    return `<div>${escapeHtml(p.id)}<span class="muted">${escapeHtml(note)}</span></div>`;
-  });
-  return `<dt>Products</dt><dd data-col="Products">${items.join("") || "—"}</dd>`;
+// The products the row lists (with Products blank, what confirming would fill
+// in): a known product's type can be changed here, which reclassifies it.
+function productsHtml(lists) {
+  const types = meta.product_types;
+  return [["Products", "Products"], ["RelatedProducts", "Related"]].map(([col, label]) => {
+    const items = (lists[col] || []).map((p) => {
+      if (p.known) {
+        const options = types.map((t) =>
+          `<option${t === p.productType ? " selected" : ""}>${escapeHtml(t)}</option>`).join("");
+        return `<div>${escapeHtml(p.id)} <select class="retype" data-id="${escapeHtml(p.id)}"` +
+          ` title="Change this product's type">${options}</select></div>`;
+      }
+      const note = p.new ? " (new: made when you confirm)" : " (no record)";
+      return `<div>${escapeHtml(p.id)}<span class="muted">${escapeHtml(note)}</span></div>`;
+    });
+    return `<dt>${label}</dt><dd data-col="${col}">${items.join("") || "—"}</dd>`;
+  }).join("");
 }
 
 function showMessages(warnings, extra) {

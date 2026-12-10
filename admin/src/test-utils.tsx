@@ -40,6 +40,7 @@ export const indexedProduct = (
     aliases: [],
     relatedLinks: [],
     documents: [],
+    related: [],
     ...overrides,
   };
 };
@@ -49,6 +50,7 @@ export const indexedFile = (overrides: Partial<IndexedFile> & Pick<IndexedFile, 
   file: `${overrides.id}.pdf`,
   hasThumbnail: true,
   products: [],
+  related: [],
   ...overrides,
 });
 

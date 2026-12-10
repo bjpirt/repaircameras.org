@@ -6,7 +6,7 @@ const product = (id: string, model: string, aliases: string[] = []): IndexedProd
   const make = id.split("/")[0];
   return {
     id, make, makeName: make === "nikon" ? "Nikon" : "Voigtländer", model, aliases,
-    productType: "film-cameras", relatedLinks: [], documents: [],
+    productType: "film-cameras", relatedLinks: [], documents: [], related: [],
   };
 };
 

@@ -14,8 +14,8 @@ const make = (id: string, name: string): Make => ({ id, name, aliases: [], body:
 const product = (id: string, model: string, productType = "film-cameras"): Product => ({
   id, model, productType, make: id.split("/")[0], aliases: [], relatedLinks: [], troubleshooting: [], body: "",
 });
-const doc = (id: string, products: string[]): Document => ({
-  id, products, entry: { identifier: `repaircameras-${id}`, file: `${id}.pdf`, title: id },
+const doc = (id: string, products: string[], related: string[] = []): Document => ({
+  id, products, related, entry: { identifier: `repaircameras-${id}`, file: `${id}.pdf`, title: id },
 });
 
 const records = {
@@ -34,6 +34,7 @@ describe("buildCatalog", () => {
   const catalog = buildCatalog(records, types, [
     doc("nikon-f2-repair-manual", ["nikon/f2"]),
     doc("nikon-md-3-manual", ["nikon/f2", "nikon/fm"]),
+    doc("nikon-md-12-manual", [], ["nikon/fm"]),
   ]);
 
   it("gives each product its page, title and the documents that list it", () => {
@@ -43,6 +44,8 @@ describe("buildCatalog", () => {
       documents: ["nikon-f2-repair-manual", "nikon-md-3-manual"],
     });
     expect(catalog.products["nikon/fm"].documents).toEqual(["nikon-md-3-manual"]);
+    expect(catalog.products["nikon/fm"].related).toEqual(["nikon-md-12-manual"]);
+    expect(catalog.products["nikon/f2"].related).toEqual([]);
     expect(catalog.products["canon/f-1"].documents).toEqual([]);
     expect(catalog.products["nikon/nikkor-50mm"].url).toBe("/products/nikon/nikkor-50mm/");
   });
@@ -71,6 +74,9 @@ describe("buildCatalog", () => {
   it("refuses a document listing a product with no record", () => {
     expect(() => buildCatalog(records, types, [doc("x", ["nikon/f3"])])).toThrow(
       "repaircameras-x lists product nikon/f3, which has no record in data/products/",
+    );
+    expect(() => buildCatalog(records, types, [doc("x", [], ["nikon/f3"])])).toThrow(
+      "repaircameras-x lists related product nikon/f3, which has no record in data/products/",
     );
   });
 });

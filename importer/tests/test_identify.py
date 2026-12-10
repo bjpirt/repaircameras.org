@@ -73,8 +73,8 @@ def test_note_replaces_claude_segment_and_keeps_others():
 
 
 def test_parse_assignments():
-    assert identify.parse_assignments(["Model=EOS 1N RS", "CamerasCovered=(A, B=c)"]) == {
-        "Model": "EOS 1N RS", "CamerasCovered": "(A, B=c)"}
+    assert identify.parse_assignments(["Model=EOS 1N RS", "Products=(A, B=c, lenses)"]) == {
+        "Model": "EOS 1N RS", "Products": "(A, B=c, lenses)"}
     with pytest.raises(identify.IdentifyError, match="can.t set Title"):
         identify.parse_assignments(["Title=Nope"])
     with pytest.raises(identify.IdentifyError, match="COLUMN=VALUE"):
@@ -384,3 +384,24 @@ def test_a_make_with_no_record_is_warned_about_but_a_lens_maker_is_not():
     assert identify.vocabulary_warnings({"Manufacturer": "Nikon"}) == []
     assert identify.vocabulary_warnings({"Manufacturer": "Acme"}) == [
         "Manufacturer 'Acme' has no make record in data/makes/ (new make?)"]
+
+
+def test_product_warnings_point_at_ids_and_proposals(tmp_path, monkeypatch):
+    from pipeline import site_records as sr
+    (tmp_path / "data/makes").mkdir(parents=True)
+    (tmp_path / "data/makes/nikon.md").write_text("---\nname: Nikon\n---\n")
+    (tmp_path / "data/products/nikon").mkdir(parents=True)
+    (tmp_path / "data/products/nikon/f2.md").write_text(
+        "---\nmodel: F2\nproductType: film-cameras\n---\n")
+    monkeypatch.setitem(sr._REGISTRY, "default", sr.Registry(str(tmp_path)))
+    assert identify.product_warnings(
+        {"Products": "nikon/f2, (Nikon, F3HP, film-cameras)"}) == []
+    w = identify.product_warnings({"Products": "nikon/f3, (Nikon, F-2, film-cameras)",
+                                   "RelatedProducts": "(Nikon, F9), Nikon F4"})
+    assert w == [
+        "Products: nikon/f3 has no record in data/products/: write it as "
+        "(Make, Model, product-type)",
+        "Products: (Nikon, F-2, film-cameras) has a record: write its id, nikon/f2",
+        "RelatedProducts: (Nikon, F9, ) should be (Make, Model, product-type)",
+        "RelatedProducts: Nikon F4 isn't a product id or (Make, Model, type)",
+    ]

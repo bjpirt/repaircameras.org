@@ -3,8 +3,9 @@ import type { Document } from "./documents";
 import type { ProductType } from "./schemas/taxonomy";
 
 // The pages generated from the make and product records:
-//   /products/{make}/{model}/  a product, with the documents that list it. Its
-//                               URL is its id, so reclassifying it never moves it
+//   /products/{make}/{model}/  a product, with the documents that cover it and
+//                               those related to it. Its URL is its id, so
+//                               reclassifying it never moves it
 //   /products/{make}/           a make, with all its products grouped by type
 //   /products/                  every make
 //   /{type}/                    a product type's makes
@@ -21,6 +22,8 @@ export type ProductPage = {
   title: string;
   // Ids of the published documents whose Products list it
   documents: string[];
+  // Ids of the published documents whose RelatedProducts list it
+  related: string[];
 };
 
 export type MakeTypePage = {
@@ -60,15 +63,21 @@ export function buildCatalog(
 ): Catalog {
   const types = new Map(productTypes.map((t) => [t.slug, t]));
 
-  const listedOn = new Map<string, string[]>();
-  for (const doc of documents) {
-    for (const id of doc.products) {
-      if (!records.products[id]) {
-        throw new Error(`${doc.entry.identifier} lists product ${id}, which has no record in data/products/`);
+  // Product id -> the documents listing it, in one of the two lists
+  const listings = (list: "products" | "related", what: string) => {
+    const listedOn = new Map<string, string[]>();
+    for (const doc of documents) {
+      for (const id of doc[list]) {
+        if (!records.products[id]) {
+          throw new Error(`${doc.entry.identifier} lists ${what} ${id}, which has no record in data/products/`);
+        }
+        listedOn.set(id, [...(listedOn.get(id) ?? []), doc.id]);
       }
-      listedOn.set(id, [...(listedOn.get(id) ?? []), doc.id]);
     }
-  }
+    return listedOn;
+  };
+  const coveredBy = listings("products", "product");
+  const relatedTo = listings("related", "related product");
 
   const products: Record<string, ProductPage> = {};
   for (const product of Object.values(records.products)) {
@@ -81,7 +90,8 @@ export function buildCatalog(
       type,
       url: productUrl(product.id),
       title: `${make.name} ${product.model}`,
-      documents: listedOn.get(product.id) ?? [],
+      documents: coveredBy.get(product.id) ?? [],
+      related: relatedTo.get(product.id) ?? [],
     };
   }
 

@@ -18,8 +18,10 @@ export const LibraryRowSchema = z.looseObject({
   // Set only for an issue of a periodical: "1972-05" (or "1975") and "May-June"
   IssueMonth: z.string(),
   IssueLabel: z.string(),
-  // Product ids, the headline first: "nikon/md-3, nikon/f2"
+  // Ids of the products it covers, the headline first: "nikon/f2, nikon/f2as"
   Products: z.string().default(""),
+  // Ids of the products it's useful for but doesn't cover: a motor drive's bodies
+  RelatedProducts: z.string().default(""),
 });
 
 export type LibraryRow = z.infer<typeof LibraryRowSchema>;

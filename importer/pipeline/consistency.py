@@ -58,11 +58,15 @@ def _row_problems(ctx, row, identifier, by_path):
     if not os.path.isfile(repo.thumbnail_path(ctx.repo_root, row)):
         yield f"no thumbnail {repo.REPO_IA_SUBDIR}/{repo.document_id(row)}.jpg"
     for product in site_records.missing_products(ctx.repo_root, row):
-        yield f"Products names {product}, which has no record in {site_records.PRODUCTS_DIR}/"
-    mismatch = site_records.type_mismatch(ctx.repo_root, row)
-    if mismatch:
-        yield (f"ProductType {site_records.product_type(row)}, but its product {mismatch[0]} "
-               f"is {mismatch[1]}: correct whichever is wrong")
+        yield f"lists {product}, which has no record in {site_records.PRODUCTS_DIR}/"
+    for proposal in site_records.proposals(row):
+        yield (f"proposes {site_records.format_entry(proposal)}, which has no record yet: "
+               "correct the row to make it")
+    wanted = site_records.headline_fields(row, site_records.Registry(ctx.repo_root))
+    head = site_records.headline_entry(row)
+    if wanted.get("ProductType") and wanted["ProductType"] != site_records.product_type(row):
+        yield (f"ProductType {site_records.product_type(row)}, but its product {head} is "
+               f"{wanted['ProductType']}: correct the row to move it")
 
 
 def report(ctx) -> int:

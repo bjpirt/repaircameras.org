@@ -2,7 +2,8 @@ import { item } from "../_layouts/item.11ty.tsx";
 import { renderMarkdown } from "../lib/markdown.ts";
 import { makeTypeUrl, typeUrl, type ProductPage } from "../lib/catalog.ts";
 
-// A product's page: its description, the documents that list it and its links
+// A product's page: its description, the documents that cover it, those related
+// to it, and its links
 export const data = {
   pagination: { data: "catalog.products", size: 1, alias: "productPage", addAllPagesToCollections: true, resolve: "values" },
   eleventyComputed: {
@@ -30,5 +31,6 @@ export function render(data: any) {
     troubleshooting: product.troubleshooting,
     relatedLinks: product.relatedLinks,
     relatedArchives: productPage.documents,
+    relatedDocuments: productPage.related,
   });
 }

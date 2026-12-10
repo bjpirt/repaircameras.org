@@ -22,6 +22,8 @@ type ViewProps = {
   ia: Record<string, IaFile>;
   relatedLinks: string[];
   relatedArchives?: string[];
+  // Documents useful for it that don't cover it (a motor drive's manual on a body's page)
+  relatedDocuments?: string[];
   aliases?: string[];
   troubleshooting?: TroubleshootingEntry[];
   page: Page;
@@ -30,10 +32,10 @@ type ViewProps = {
   };
 };
 
-const filesSection = (relatedArchives: string[], ia: Record<string, IaFile>) => {
+const filesSection = (heading: string, relatedArchives: string[], ia: Record<string, IaFile>) => {
   return (
     <div class="files">
-      <h3>Files</h3>
+      <h3>{heading}</h3>
       <div class="fileList">
         {relatedFilesFor(relatedArchives, ia).map((file) => (
           <ResourceLink
@@ -105,6 +107,7 @@ export function item({
   ia,
   relatedLinks,
   relatedArchives,
+  relatedDocuments,
   aliases,
   troubleshooting,
   page,
@@ -127,7 +130,9 @@ export function item({
           : undefined}
       </div>
 
-      {relatedArchives?.length > 0 ? filesSection(relatedArchives, ia) : undefined}
+      {relatedArchives?.length > 0 ? filesSection("Files", relatedArchives, ia) : undefined}
+
+      {relatedDocuments?.length > 0 ? filesSection("Related documents", relatedDocuments, ia) : undefined}
 
       {relatedLinks?.length > 0 ? linksSection(relatedLinks, links) : undefined}
     </MainTemplate>

@@ -137,3 +137,10 @@ a.dup { margin-right: 0; }
 .published .thumb:hover img { outline: 2px solid currentColor; }
 .published .caption { font-size: 0.9em; }
 .published .muted { font-size: 0.8em; }
+
+/* Adding a product while reviewing (edit page) */
+.add-product { margin: 0.5rem 0; }
+.add-product summary { cursor: pointer; color: #555; }
+.add-product-fields { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.4rem; }
+.add-product-fields input { flex: 1 1 8rem; }
+select.retype { font-size: 0.85em; margin-left: 0.3rem; }
