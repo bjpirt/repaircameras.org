@@ -975,9 +975,9 @@ the PDF. Since scan only identifies into *blank* key columns, the next scan keep
    - The **Title** and **Description** fields show the current values (also when you
      Reopen a record). Until you type in one, it follows the generated value and saving
      stores no override; edit it to override (edit it back to the generated value and
-     the override is dropped). Issue date shows only for
-     journal issues, and the Lesson fields only for National Camera lessons — or when
-     they already hold a value.
+     the override is dropped). Series shows only for the doc types a series lists
+     (issues, articles, lessons, guides), Issue date only for journal issues, and the
+     Lesson fields only for National Camera lessons — or when they already hold a value.
    - `ready` rows can be edited but keep their Title/Description (they're frozen);
      rows on the Archive (`uploaded`, `archived`, `processed`) are read-only, with a
      **Reopen to correct** button (see "Changing metadata after upload"); a `processed`

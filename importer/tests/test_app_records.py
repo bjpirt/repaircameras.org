@@ -198,6 +198,8 @@ def test_metadata_lists_vocabularies(app_library):
     meta = records.metadata(rows)
     assert "guessed" in meta["states"]
     assert ["service-manual", "Service Manual"] in meta["doc_types"]
+    assert {"issue", "article", "lesson"} <= set(meta["series_doc_types"])
+    assert "service-manual" not in meta["series_doc_types"]
     assert "Leica" in meta["makes"] and "M3" in meta["models_by_make"]["Leica"]
 
 

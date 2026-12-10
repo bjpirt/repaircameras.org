@@ -236,6 +236,9 @@ _SERIES = {s["slug"]: s for s in vocabularies.SERIES}
 _DOC_TYPE = {d["slug"]: d for d in vocabularies.DOC_TYPES}
 # The series a document can belong to, and how each is written for people.
 SERIES = list(_SERIES)
+# The doc types some series lists (issue, article, lesson…): only these can have
+# a Series, since doc_key ignores one on any other doc type.
+SERIES_DOC_TYPES = sorted({dt for s in _SERIES.values() for dt in s["docTypes"]})
 SERIES_DISPLAY = {slug: s["title"] for slug, s in _SERIES.items()}
 
 
