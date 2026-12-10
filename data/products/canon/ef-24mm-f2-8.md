@@ -1,0 +1,6 @@
+---
+model: EF 24mm f/2.8
+productType: lenses
+---
+
+

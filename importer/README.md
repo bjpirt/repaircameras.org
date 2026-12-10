@@ -926,6 +926,10 @@ you'd rather not copy in what you already have.
 - `thumbnail-cache/` — the app's page-1 thumbnails (`library_app/thumbs.py`), rendered on
   first view (gitignored; safe to delete).
 - `pyproject.toml` / `uv.lock` — dependency definition and lockfile.
+- `tools/set_products.py DOCUMENT-PRODUCTS.json [--dry-run]` — sets the `Products` column
+  (the products a document is about, the headline first: `nikon/md-3, nikon/f2`) from the
+  product migration's `document-products.json` (`npx tsx bin/migrate-products.ts --out DIR`
+  at the repo root). Run again at cutover on fresh data. Backs up the library first.
 - One-off scripts are deleted once they've run; git history has them.
 
 ## Quick first pass from filenames
