@@ -67,7 +67,9 @@ def slugify(text: str) -> str:
 
 
 LISTS = ("Products", "RelatedProducts")
-_ENTRY = re.compile(r"\(([^()]*)\)|([^,()]+)")
+# A proposal "(Make, Model, type)", whose model may hold one level of brackets
+# ("24-60mm f/2.8 EX DG (Nikon)"), or an id
+_ENTRY = re.compile(r"\(((?:[^()]|\([^()]*\))*)\)|([^,()]+)")
 
 
 def parse_entries(value: str) -> list:

@@ -135,6 +135,8 @@ def test_entries_are_ids_and_proposals():
                                        ("Gossen", "Lunasix 3", "meters")]
     assert sr.join_entries(sr.parse_entries(value + ", nikon/f2, (nikon, f3-hp, lenses)")) == \
         "(Nikon, F3HP, film-cameras), nikon/f2, (Gossen, Lunasix 3, meters)"
+    assert sr.parse_entries("(Sigma, 24-60mm f/2.8 EX DG (Nikon), lenses), sigma/x") == \
+        [("Sigma", "24-60mm f/2.8 EX DG (Nikon)", "lenses"), "sigma/x"]
     r = {"Products": value, "RelatedProducts": "nikon/md-3, (Nikon, F9, film-cameras)"}
     assert sr.all_ids(r) == ["nikon/f2", "nikon/md-3"]
     assert len(sr.proposals(r)) == 3
