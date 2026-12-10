@@ -82,6 +82,14 @@ def test_correct_applies_the_edits_and_marks_it_corrected():
     assert row["Notes"] == "again" and row["State"] == "corrected"
 
 
+def test_a_published_pdf_can_only_take_its_items_name():
+    row = archived_row()
+    with pytest.raises(records.EditError, match="named after its item"):
+        records.apply_edit(row, {"NewFilename": "something-else"}, "correct")
+    records.apply_edit(row, {"NewFilename": "x"}, "correct")      # repaircameras-x → x.pdf
+    assert row["State"] == "corrected"
+
+
 def test_only_rows_on_the_archive_can_be_corrected():
     with pytest.raises(records.EditError):
         records.apply_edit(guessed(), {}, "correct")

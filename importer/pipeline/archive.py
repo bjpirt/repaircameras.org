@@ -127,13 +127,14 @@ def correct(ctx):
         ctx.progress.item(n, identifier)
         back_to = settled_state(row)
         try:
-            # A New filename renames the PDF in the item; checked before anything
+            # A PDF not named after its item is renamed; checked before anything
             # is sent, so a clash or an ambiguous item leaves the row untouched.
             step = rename.plan(identifier, row)
             if step:
                 taken = rename.clash(row, step["output_path"], ctx.rows)
                 if taken:
-                    raise RuntimeError("; ".join(taken) + " — choose another New filename")
+                    raise RuntimeError("; ".join(taken)
+                                       + " — the row that has it needs looking at first")
             patch, live = metadata_patch(identifier, row)
             if patch:
                 print(f"  {'would update' if ctx.dry_run else 'update'} {identifier}")

@@ -396,10 +396,10 @@ def test_failed_correction_stays_corrected(ia, configured):
     assert row_n1()["State"] == "corrected" and ia.patches == []
 
 
-# -- renaming a published PDF (pipeline/rename.py) ---------------------------------
+# -- naming a published PDF after its item (pipeline/rename.py) ---------------------
 
 OLD = "nikon-f3-guide.pdf"
-NEW = "nikon-f3-repair-manual.pdf"
+NEW = f"{STEM}.pdf"                   # the item's name: ID without its prefix
 
 
 @pytest.fixture
@@ -429,10 +429,10 @@ def published(configured, ia, file=OLD, size=10, **kw):
     return row, descriptor
 
 
-def test_a_new_filename_renames_the_pdf_in_its_item(ia, configured, moves):
+def test_a_correction_names_the_pdf_after_its_item(ia, configured, moves):
     row, descriptor = published(configured, ia)
     staged = stage_file(row, b"x" * 10)
-    row.update(State="corrected", NewFilename="nikon-f3-repair-manual")
+    row.update(State="corrected")                     # no New filename needed
     save(row)
     process()
     r = row_n1()
@@ -446,33 +446,51 @@ def test_a_new_filename_renames_the_pdf_in_its_item(ia, configured, moves):
     assert ia.patches == []                           # the metadata already matched
 
 
-def test_without_a_new_filename_a_mismatch_is_refused(ia, configured, moves, capsys):
+def test_a_new_filename_other_than_the_items_is_refused(ia, configured, moves, capsys):
     row, descriptor = published(configured, ia)
-    row.update(State="corrected", TitleOverride="Retitled")
-    pl.derive_row(row)
+    row.update(State="corrected", NewFilename="nikon-f3-guide-2")
     save(row)
     before = descriptor.read_text()
     process()
     assert row_n1()["State"] == "corrected" and moves == [] and ia.patches == []
     assert descriptor.read_text() == before
-    assert "set its New filename" in capsys.readouterr().out
+    assert "named after its item" in capsys.readouterr().out
+
+
+def test_a_new_filename_matching_the_item_is_accepted(ia, configured, moves):
+    row, _ = published(configured, ia)
+    row.update(State="corrected", NewFilename=STEM)
+    save(row)
+    process()
+    assert moves == [(ID, OLD, NEW)] and row_n1()["State"] == "processed"
+
+
+def test_an_item_already_holding_its_name_beside_another_pdf_is_refused(ia, configured, moves,
+                                                                         capsys):
+    row, _ = published(configured, ia)
+    ia.items[ID]["files"].append({"name": NEW, "source": "original", "size": "5"})
+    row.update(State="corrected")
+    save(row)
+    process()
+    assert row_n1()["State"] == "corrected" and moves == []
+    assert "can't tell which PDF" in capsys.readouterr().out
 
 
 def test_a_rename_never_takes_another_rows_path(ia, configured, moves, capsys):
     row, _ = published(configured, ia)
     other = make_row("n2", "o.pdf", "processed", ArchiveId="repaircameras-other",
                      OutputPath=f"cameras/Nikon/{NEW}")
-    row.update(State="corrected", NewFilename="nikon-f3-repair-manual")
+    row.update(State="corrected")
     save(row, other)
     process()
     assert row_n1()["State"] == "corrected" and moves == []
     out = capsys.readouterr().out
-    assert "choose another New filename" in out, out
+    assert "needs looking at first" in out, out
 
 
 def test_a_dry_run_renames_nothing(ia, configured, moves, capsys):
     row, _ = published(configured, ia)
-    row.update(State="corrected", NewFilename="nikon-f3-repair-manual")
+    row.update(State="corrected")
     save(row)
     process("--dry-run")
     assert moves == [] and row_n1()["OutputPath"] == f"cameras/Nikon/{OLD}"
@@ -499,7 +517,7 @@ def test_a_correction_with_an_unchanged_new_filename_moves_nothing(ia, configure
 def test_a_shared_staged_path_moves_only_the_copy_of_the_right_size(ia, configured, moves):
     row, _ = published(configured, ia, size=10)
     staged = stage_file(row, b"y" * 7)                # another row's copy at the same path
-    row.update(State="corrected", NewFilename="nikon-f3-repair-manual")
+    row.update(State="corrected")
     save(row)
     process()
     assert os.path.isfile(staged) and row_n1()["State"] == "processed"
@@ -510,7 +528,7 @@ def test_linking_refuses_an_item_whose_pdf_isnt_the_rows(ia, configured, capsys)
     ia.add(ID, OLD, 10, thumb=True)
     process()
     assert row_n1()["State"] == "archived"
-    assert "set the row's New filename" in capsys.readouterr().out
+    assert "correct the row to rename" in capsys.readouterr().out
 
 
 def test_linking_records_the_size(ia, configured):
@@ -547,6 +565,34 @@ def test_reconcile_leaves_rows_on_ia_alone(ia, configured):
     save(row)
     process()
     assert row_n1()["OutputPath"] == "cameras/old/" + STEM + ".pdf"
+
+
+@pytest.mark.parametrize("state", ["duplicate", "error", "out-of-scope", "multifile", "withdrawn"])
+def test_reconcile_leaves_set_aside_rows_alone(ia, configured, state):
+    row = nikon(state, OutputPath=f"cameras/Nikon/{STEM}.pdf")
+    save(row)
+    process()
+    assert row_n1()["OutputPath"] == f"cameras/Nikon/{STEM}.pdf"
+
+
+def test_reconcile_never_takes_another_rows_staged_file(ia, configured):
+    published = nikon("processed", ArchiveId=ID, RepoUpdated="d", ArchiveThumbnail="d",
+                      OutputPath=f"cameras/Nikon/{STEM}.pdf")
+    published["FileID"] = "p1"
+    staged = stage_file(published)
+    ready = nikon("ready", OutputPath=f"old/Nikon/{STEM}.pdf")     # same name, stale path
+    save(published, ready)
+    process("--skip-upload")
+    assert os.path.isfile(staged)
+    assert row_n1()["OutputPath"] == f"film-cameras/Nikon/{STEM}.pdf"
+
+
+def test_reconcile_moves_a_ready_rows_own_staged_file(ia, configured):
+    ready = nikon("ready", OutputPath=f"old/Nikon/{STEM}.pdf")
+    stage_file(ready)
+    save(ready)
+    process("--skip-upload")
+    assert os.path.isfile(os.path.join(pl.PROCESSED, f"film-cameras/Nikon/{STEM}.pdf"))
 
 
 # -- config and arguments -------------------------------------------------------------
@@ -660,3 +706,66 @@ def test_moving_a_file_copies_it_within_the_item_then_deletes_the_old(monkeypatc
     assert request.headers["x-amz-copy-source"] == f"/{ID}/old%20name.pdf"
     assert request.headers["x-amz-metadata-directive"] == "COPY"
     assert deleted == [(True, {"x-archive-keep-old-version": "1"})]
+
+
+# -- consistency (the last stage) -----------------------------------------------------
+
+def consistent(configured, **kw):
+    """A published row whose staged copy and descriptor agree with it."""
+    row = nikon("processed", ArchiveId=ID, ArchiveThumbnail="d", RepoUpdated="d",
+                OutputPath=f"cameras/Nikon/{STEM}.pdf", ArchiveSize="10", **kw)
+    stage_file(row, b"x" * 10)
+    (configured / "site/_data/ia" / f"{STEM}.json").write_text(json.dumps(
+        {"identifier": ID, "file": f"{STEM}.pdf", "title": row["Title"]}))
+    return row
+
+
+def test_consistency_passes_when_everything_agrees(ia, configured, capsys):
+    save(consistent(configured))
+    process()
+    assert "every published row, staged copy and descriptor agree" in capsys.readouterr().out
+
+
+def test_consistency_reports_a_pdf_not_named_after_its_item(ia, configured, capsys):
+    row = consistent(configured)
+    row["OutputPath"] = f"cameras/Nikon/{OLD}"
+    stage_file(row, b"x" * 10)
+    save(row)
+    process()
+    assert f"PDF is {OLD}, not {STEM}.pdf" in capsys.readouterr().out
+
+
+def test_consistency_reports_a_staged_copy_that_isnt_the_upload(ia, configured, capsys):
+    row = consistent(configured)
+    stage_file(row, b"x" * 7)
+    save(row)
+    process()
+    assert "staged copy is 7 bytes, the item's 10" in capsys.readouterr().out
+
+
+def test_consistency_reports_a_missing_staged_copy_and_descriptor(ia, configured, capsys):
+    row = consistent(configured)
+    os.remove(pl.resolve_output_path(row))
+    (configured / "site/_data/ia" / f"{STEM}.json").unlink()
+    save(row)
+    process()
+    out = capsys.readouterr().out
+    assert "no staged copy" in out and f"no site/_data/ia/{STEM}.json" in out
+
+
+def test_consistency_reports_a_descriptor_naming_another_file(ia, configured, capsys):
+    row = consistent(configured)
+    (configured / "site/_data/ia" / f"{STEM}.json").write_text(json.dumps(
+        {"identifier": ID, "file": OLD}))
+    save(row)
+    process()
+    assert f"names file '{OLD}'" in capsys.readouterr().out
+
+
+def test_consistency_reports_two_published_rows_on_one_path(ia, configured, capsys):
+    row = consistent(configured)
+    other = make_row("n2", "o.pdf", "processed", ArchiveId="repaircameras-other",
+                     OutputPath=row["OutputPath"], ArchiveSize="10")
+    save(row, other)
+    process()
+    assert "is also repaircameras-other's" in capsys.readouterr().out

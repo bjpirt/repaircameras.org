@@ -15,7 +15,7 @@ from dataclasses import dataclass, field
 
 import process_library as pl
 
-from . import archive, config, repo, upload
+from . import archive, config, consistency, repo, upload
 from .progress import Progress
 
 # The columns --only searches, so one needle finds a row at any stage.
@@ -108,6 +108,9 @@ def run(args) -> int:
         archive.check(ctx)
         section("link — archived → processed")
         repo.link(ctx)
+
+    section("consistency — published rows, staged copies and descriptors")
+    consistency.report(ctx)
 
     progress.stage("done", "Finished")
     counts = Counter(r.get("State") for r in ctx.rows)

@@ -196,15 +196,23 @@ State says where a row is; the date columns (`ArchiveUploaded`,
   path level; `digital-cameras` is only ever hand-set. `cameras` is mapped to
   `film-cameras` on read (frozen OutputPaths keep `cameras/`); `accessories` has no
   successor and stays until each row is reclassified.
-- **A row on IA's OutputPath names the PDF in its item** (one PDF per item). Linking
-  refuses a row where they disagree rather than guessing. To rename the PDF, set
-  **New filename** in a correction: the correct stage moves the file inside the item
+- **A published PDF is named after its item**: `<identifier without repaircameras->.pdf`
+  (`rename.wanted_file`), and the row's OutputPath names it (one PDF per item).
+  Linking refuses a row where item and row disagree rather than guessing. Correcting
+  the row puts a mismatch right: the correct stage moves the file inside the item
   (`pipeline/rename.py`: IA's copy, then delete with its derived files, as `ia move`
-  does), gives OutputPath the new file name (its folder stays), moves the staged copy (found by size, since stale
-  OutputPaths can be shared) and updates the descriptor. Checked against
-  `clashes.py` first. Without a New filename a correction never moves a file, and
-  the identifier never changes (archive.org can't rename an item); links straight
-  to the old PDF name break, the site's follow.
+  does), gives OutputPath that name (its folder stays), moves the staged copy (found
+  by size, since stale OutputPaths can be shared) and updates the descriptor. Checked
+  against `clashes.py` first. The name can't be chosen: a New filename on a published
+  row must be the identifier's (the app and the correct stage refuse any other), and
+  archive.org can't rename an item, so another name needs a new item. Links straight
+  to the old PDF name break; the site's follow.
+- **The staged copy of a published row is the uploaded file**, byte for byte (upload
+  sends the staged file itself), so its size is `ArchiveSize`. `process` ends with
+  `pipeline/consistency.py`, which reports any processed row whose PDF isn't named
+  after its item, whose staged copy is missing or another size, whose OutputPath
+  another published row shares, or whose descriptor names another identifier or file.
+  It only reports.
 - **`ArchiveSize`** (bytes of that PDF, as IA lists it) is set when a row is linked or
   renamed. **`IssueMonth`/`IssueLabel`** (`1972-05`, `May-June`) are derived from
   IssueDate for journal issues (`publication_fields`). The site reads these as stored.

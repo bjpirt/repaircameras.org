@@ -462,17 +462,26 @@ can only stay `corrected` — the app won't confirm or set it aside, as that wou
 item on IA. The PDF already on IA keeps its embedded metadata; `--force-upload --only …` replaces
 the file too.
 
-#### Renaming a published document's PDF
+#### A published document's PDF name
 
-A published row's OutputPath is the name of the PDF in its archive.org item. To
-rename that PDF (say an old upload's name doesn't follow the naming rules), Reopen the
-row, set its **New filename** and save. The next `process` moves the file to that name
-inside the item, sets OutputPath and the staged copy under `processed-files/` to match,
-and updates the site's descriptor. The item's identifier, and so its page and the
-site's file page, stay the same; only links straight to the old PDF name stop working.
-A name another row already has is refused. Corrections without a New filename never
-rename anything, and `process` refuses to link a row whose item holds a differently
-named PDF — the message says to set a New filename.
+An archive.org item's identifier is `repaircameras-` plus its PDF's name, so a
+published PDF is always named after its item: `repaircameras-nikon-f3-repair-manual`
+holds `nikon-f3-repair-manual.pdf`. Some old uploads hold a PDF under another name. To
+put one right, Reopen the row and save it (no New filename needed): the next `process`
+moves the file to the item's name inside the item, sets OutputPath and the staged copy
+under `processed-files/` to match, and updates the site's descriptor. Only links
+straight to the old PDF name stop working.
+
+The name can't be chosen: a New filename on a published row can only be the item's.
+archive.org can't rename an item, so a document whose identifier is wrong needs a new
+item. `process` refuses to link a row whose item holds a differently named PDF, and the
+message says to correct the row.
+
+Every `process` ends with a consistency check of the published rows. It reports any
+whose PDF isn't named after its item, whose staged copy under `processed-files/` is
+missing or isn't the uploaded file (a different size from the item's), whose
+OutputPath another published row shares, or whose site descriptor names another
+identifier or file. It changes nothing.
 
 #### Withdrawing a published document
 
