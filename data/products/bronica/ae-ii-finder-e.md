@@ -1,5 +1,5 @@
 ---
-model: Grafmatic 23
+model: AE-II Finder E
 productType: camera-accessories
 ---
 
