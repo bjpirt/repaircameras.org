@@ -607,7 +607,7 @@
   "AuthorOverride": "",
   "TitleOverride": "",
   "DescriptionOverride": "",
-  "Keywords": "National Camera, repair course, lesson, national-camera-lessons, manual, repaircameras.org",
+  "Keywords": "National Camera, repair course, lesson, national-camera, manual, repaircameras.org",
   "OutputPath": "courses/national-camera/national-camera-lesson-02-assignment.pdf",
   "IssueMonth": "",
   "IssueLabel": "",
@@ -1367,7 +1367,7 @@
  {
   "FileID": "02f612d4009c",
   "RawPath": "s3-upload/learncamerarepair.com/downloads/pdf/Graflex-Pacemaker-Service.pdf",
-  "State": "corrected",
+  "State": "processed",
   "Recompute": "",
   "ProductType": "film-cameras",
   "DocType": "service-manual",
@@ -1490,21 +1490,21 @@
   "DocType": "",
   "Series": "",
   "Source": "",
-  "Manufacturer": "",
+  "Manufacturer": "Vivitar",
   "Model": "",
   "IssueDate": "",
   "Lesson": "",
   "LessonPart": "",
   "LessonTitle": "",
   "CamerasCovered": "",
-  "Title": "",
+  "Title": "Vivitar",
   "Author": "",
-  "Description": "Document",
+  "Description": "Document for the Vivitar",
   "NewFilename": "",
   "AuthorOverride": "",
   "TitleOverride": "",
   "DescriptionOverride": "",
-  "Keywords": "film-cameras, repaircameras.org",
+  "Keywords": "Vivitar, film-cameras, repaircameras.org",
   "OutputPath": "film-cameras/unknown/document.pdf",
   "IssueMonth": "",
   "IssueLabel": "",
@@ -1777,7 +1777,7 @@
   "AuthorOverride": "",
   "TitleOverride": "",
   "DescriptionOverride": "",
-  "Keywords": "Leica, Leica IIIf, national-camera-article, film-cameras, repaircameras.org",
+  "Keywords": "Leica, Leica IIIf, article, national-camera, film-cameras, repaircameras.org",
   "OutputPath": "film-cameras/Leica/leica-iiif-national-camera-article.pdf",
   "IssueMonth": "",
   "IssueLabel": "",
@@ -3463,7 +3463,7 @@
   "ArchiveUploaded": "2026-11-29",
   "ArchiveVerified": "",
   "ArchiveThumbnail": "2026-08-14",
-  "ArchiveSize": "5923748",
+  "ArchiveSize": "9533167",
   "RepoUpdated": "2026-08-14",
   "Pages": "210",
   "Fingerprint": "2536392125760877363",
@@ -3532,7 +3532,7 @@
   "AuthorOverride": "",
   "TitleOverride": "",
   "DescriptionOverride": "",
-  "Keywords": "Nikon, Nikon FE, spt-article, film-cameras, repaircameras.org",
+  "Keywords": "Nikon, Nikon FE, article, spt-journal, film-cameras, repaircameras.org",
   "OutputPath": "publications/spt-journal/nikon-fe-spt-journal.pdf",
   "IssueMonth": "",
   "IssueLabel": "",
@@ -3610,7 +3610,7 @@
   "AuthorOverride": "",
   "TitleOverride": "",
   "DescriptionOverride": "",
-  "Keywords": "National Camera, repair course, lesson, national-camera-lessons, manual, repaircameras.org",
+  "Keywords": "National Camera, repair course, lesson, national-camera, manual, repaircameras.org",
   "OutputPath": "courses/national-camera/national-camera-lesson-09-text.pdf",
   "IssueMonth": "",
   "IssueLabel": "",
@@ -4716,7 +4716,7 @@
   "Pages": "3",
   "Fingerprint": "6730954082146293543",
   "DuplicateOf": "",
-  "Notes": "claude: from filename | content-dup of 0347c4e795fc | duplicate of 0347c4e795fc"
+  "Notes": "claude: from filename | duplicate of 0347c4e795fc | content-dup of 0347c4e795fc"
  },
  {
   "FileID": "076e977688ad",
@@ -5964,7 +5964,7 @@
   "Pages": "1",
   "Fingerprint": "3546929030545220393",
   "DuplicateOf": "",
-  "Notes": "claude: from filename: French | content-dup of 02a0e934310d | duplicate of 02a0e934310d"
+  "Notes": "claude: from filename: French | duplicate of 02a0e934310d | content-dup of 02a0e934310d"
  },
  {
   "FileID": "0937b2002c12",
@@ -7051,7 +7051,7 @@
   "ArchiveUploaded": "2026-11-29",
   "ArchiveVerified": "",
   "ArchiveThumbnail": "2026-11-28",
-  "ArchiveSize": "13241672",
+  "ArchiveSize": "13238640",
   "RepoUpdated": "2026-11-28",
   "Pages": "211",
   "Fingerprint": "8321278049173054312",
@@ -7090,7 +7090,7 @@
   "ArchiveUploaded": "2026-11-29",
   "ArchiveVerified": "",
   "ArchiveThumbnail": "2026-08-14",
-  "ArchiveSize": "3749186",
+  "ArchiveSize": "6223737",
   "RepoUpdated": "2026-08-14",
   "Pages": "140",
   "Fingerprint": "2976337376704138064",
@@ -7246,7 +7246,7 @@
   "ArchiveUploaded": "2026-11-29",
   "ArchiveVerified": "",
   "ArchiveThumbnail": "2026-11-27",
-  "ArchiveSize": "6258275",
+  "ArchiveSize": "6255880",
   "RepoUpdated": "2026-11-27",
   "Pages": "172",
   "Fingerprint": "7140766485917014297",
@@ -8577,7 +8577,7 @@
   "Pages": "4",
   "Fingerprint": "807005505299354441",
   "DuplicateOf": "",
-  "Notes": "claude: BrightScreen focusing screen installation guide | content-dup of 076f0581dc66 | duplicate of 076f0581dc66"
+  "Notes": "claude: BrightScreen focusing screen installation guide | duplicate of 076f0581dc66 | content-dup of 076f0581dc66"
  },
  {
   "FileID": "0df9a5d23f3b",
@@ -10015,7 +10015,7 @@
   "ArchiveUploaded": "2026-11-29",
   "ArchiveVerified": "",
   "ArchiveThumbnail": "2026-11-27",
-  "ArchiveSize": "6475948",
+  "ArchiveSize": "6476126",
   "RepoUpdated": "2026-11-27",
   "Pages": "134",
   "Fingerprint": "6716893552170445952",
@@ -10942,7 +10942,7 @@
   "AuthorOverride": "",
   "TitleOverride": "",
   "DescriptionOverride": "",
-  "Keywords": "National Camera, repair course, lesson, national-camera-lessons, manual, repaircameras.org",
+  "Keywords": "National Camera, repair course, lesson, national-camera, manual, repaircameras.org",
   "OutputPath": "courses/national-camera/national-camera-lesson-10-study-procedures.pdf",
   "IssueMonth": "",
   "IssueLabel": "",
@@ -11819,7 +11819,7 @@
  {
   "FileID": "134ee71200f1",
   "RawPath": "found-files/nikon_finder_photomic-t.pdf",
-  "State": "corrected",
+  "State": "processed",
   "Recompute": "",
   "ProductType": "camera-accessories",
   "DocType": "repair-manual",
@@ -12892,7 +12892,7 @@
   "AuthorOverride": "",
   "TitleOverride": "",
   "DescriptionOverride": "",
-  "Keywords": "National Camera, repair course, lesson, national-camera-lessons, manual, repaircameras.org",
+  "Keywords": "National Camera, repair course, lesson, national-camera, manual, repaircameras.org",
   "OutputPath": "courses/national-camera/national-camera-lesson-07-servisheet-60027-installation-of-diaphragm-leaves.pdf",
   "IssueMonth": "",
   "IssueLabel": "",
@@ -14705,7 +14705,7 @@
  {
   "FileID": "1761dd2c21c9",
   "RawPath": "s3-upload/learncamerarepair.com/downloads/pdf/Bronica-ETR-40mm-50mm-150mm-Repair.pdf",
-  "State": "corrected",
+  "State": "processed",
   "Recompute": "",
   "ProductType": "lenses",
   "DocType": "repair-manual",
@@ -15290,7 +15290,7 @@
  {
   "FileID": "18622a80c5fa",
   "RawPath": "s3-upload/learncamerarepair.com/downloads/pdf/Canon-Rangefinder-IVS2-Service.pdf",
-  "State": "processed",
+  "State": "corrected",
   "Recompute": "",
   "ProductType": "film-cameras",
   "DocType": "service-manual",
@@ -15306,7 +15306,7 @@
   "Title": "Canon Rangefinder IVS2 Service Manual",
   "Author": "Canon",
   "Description": "Service Manual for the Canon Rangefinder IVS2",
-  "NewFilename": "",
+  "NewFilename": "canon-ivs2-service-manual",
   "AuthorOverride": "",
   "TitleOverride": "",
   "DescriptionOverride": "",
@@ -15319,7 +15319,7 @@
   "ArchiveUploaded": "2026-11-29",
   "ArchiveVerified": "",
   "ArchiveThumbnail": "2026-08-14",
-  "ArchiveSize": "11891270",
+  "ArchiveSize": "18125486",
   "RepoUpdated": "2026-08-14",
   "Pages": "110",
   "Fingerprint": "5483989371982787224",
@@ -15514,7 +15514,7 @@
   "ArchiveUploaded": "2026-11-29",
   "ArchiveVerified": "",
   "ArchiveThumbnail": "2026-08-14",
-  "ArchiveSize": "3084819",
+  "ArchiveSize": "5078867",
   "RepoUpdated": "2026-08-14",
   "Pages": "155",
   "Fingerprint": "1743515478545372673",
@@ -16343,7 +16343,7 @@
  {
   "FileID": "19db11fd239e",
   "RawPath": "s3-upload/learncamerarepair.com/downloads/pdf/Nikon-MD12-Service.pdf",
-  "State": "corrected",
+  "State": "processed",
   "Recompute": "",
   "ProductType": "camera-accessories",
   "DocType": "service-manual",
@@ -16489,7 +16489,7 @@
   "ArchiveUploaded": "2026-11-29",
   "ArchiveVerified": "",
   "ArchiveThumbnail": "2026-08-14",
-  "ArchiveSize": "3937641",
+  "ArchiveSize": "6193449",
   "RepoUpdated": "2026-08-14",
   "Pages": "236",
   "Fingerprint": "3689348814742065943",
@@ -17919,7 +17919,7 @@
   "Title": "Canon FTb Guide",
   "Author": "National Camera",
   "Description": "Guide for the Canon FTb",
-  "NewFilename": "canon-ftb-national-camera-article",
+  "NewFilename": "canon-ftb-national-camera-repair-guide",
   "AuthorOverride": "",
   "TitleOverride": "",
   "DescriptionOverride": "",
@@ -18040,7 +18040,7 @@
   "AuthorOverride": "",
   "TitleOverride": "",
   "DescriptionOverride": "",
-  "Keywords": "Konica, Konica Autoreflex T3, ccm-article, film-cameras, repaircameras.org",
+  "Keywords": "Konica, Konica Autoreflex T3, article, camera-craftsman, film-cameras, repaircameras.org",
   "OutputPath": "publications/camera-craftsman-magazine/konica-autoreflex-t3-camera-craftsman-magazine.pdf",
   "IssueMonth": "",
   "IssueLabel": "",
@@ -18800,7 +18800,7 @@
  {
   "FileID": "1dcaf322e1c2",
   "RawPath": "s3-upload/learncamerarepair.com/downloads/pdf/Nikon-MB23-service-manual.pdf",
-  "State": "corrected",
+  "State": "processed",
   "Recompute": "",
   "ProductType": "camera-accessories",
   "DocType": "parts-list",
@@ -19366,7 +19366,7 @@
   "AuthorOverride": "",
   "TitleOverride": "",
   "DescriptionOverride": "",
-  "Keywords": "National Camera, repair course, lesson, national-camera-lessons, manual, repaircameras.org",
+  "Keywords": "National Camera, repair course, lesson, national-camera, manual, repaircameras.org",
   "OutputPath": "courses/national-camera/national-camera-lesson-11-study-procedures.pdf",
   "IssueMonth": "",
   "IssueLabel": "",
@@ -19414,7 +19414,7 @@
   "ArchiveUploaded": "2026-11-29",
   "ArchiveVerified": "",
   "ArchiveThumbnail": "2026-08-14",
-  "ArchiveSize": "3005992",
+  "ArchiveSize": "3007543",
   "RepoUpdated": "2026-08-14",
   "Pages": "172",
   "Fingerprint": "3548039616819992974",
@@ -20142,7 +20142,7 @@
   "Title": "Zeiss Ikon Contax Iia Service Manual German",
   "Author": "Service manual for the Zeiss Ikon Contax IIa and IIIa (German)",
   "Description": "Document for the Contax",
-  "NewFilename": "",
+  "NewFilename": "zeiss-ikon-contax-iia-iiia-service-manual-german",
   "AuthorOverride": "",
   "TitleOverride": "",
   "DescriptionOverride": "",
@@ -20155,7 +20155,7 @@
   "ArchiveUploaded": "2026-11-29",
   "ArchiveVerified": "",
   "ArchiveThumbnail": "2026-09-11",
-  "ArchiveSize": "3069607",
+  "ArchiveSize": "5382762",
   "RepoUpdated": "2026-09-11",
   "Pages": "133",
   "Fingerprint": "5726104989745817125",
@@ -20363,9 +20363,9 @@
   "State": "new",
   "Recompute": "",
   "ProductType": "shutters",
-  "DocType": "",
+  "DocType": "adjustment-guide",
   "Series": "",
-  "Source": "",
+  "Source": "official",
   "Manufacturer": "",
   "Model": "",
   "IssueDate": "",
@@ -20373,14 +20373,14 @@
   "LessonPart": "",
   "LessonTitle": "",
   "CamerasCovered": "",
-  "Title": "",
+  "Title": "Adjustment Guide",
   "Author": "",
-  "Description": "Document",
+  "Description": "Adjustment Guide",
   "NewFilename": "",
   "AuthorOverride": "",
   "TitleOverride": "",
   "DescriptionOverride": "",
-  "Keywords": "shutters, repaircameras.org",
+  "Keywords": "adjustment-guide, shutters, manual, repaircameras.org",
   "OutputPath": "shutters/unknown/document.pdf",
   "IssueMonth": "",
   "IssueLabel": "",
@@ -21082,7 +21082,7 @@
   "AuthorOverride": "",
   "TitleOverride": "",
   "DescriptionOverride": "",
-  "Keywords": "Canon, Canon MF Motor Drive, ccm-article, camera-accessories, repaircameras.org",
+  "Keywords": "Canon, Canon MF Motor Drive, article, camera-craftsman, camera-accessories, repaircameras.org",
   "OutputPath": "publications/camera-craftsman-magazine/canon-mf-motor-drive-camera-craftsman-magazine.pdf",
   "IssueMonth": "",
   "IssueLabel": "",
@@ -21208,7 +21208,7 @@
   "ArchiveUploaded": "2026-11-29",
   "ArchiveVerified": "",
   "ArchiveThumbnail": "2026-11-27",
-  "ArchiveSize": "2232096",
+  "ArchiveSize": "2233115",
   "RepoUpdated": "2026-11-27",
   "Pages": "115",
   "Fingerprint": "2387210198521741572",
@@ -21603,7 +21603,7 @@
   "Pages": "2",
   "Fingerprint": "17297215688904033360",
   "DuplicateOf": "",
-  "Notes": "claude: from filename | content-dup of 15e97a00d6ab | duplicate of 15e97a00d6ab"
+  "Notes": "claude: from filename | duplicate of 15e97a00d6ab | content-dup of 15e97a00d6ab"
  },
  {
   "FileID": "2214adb827b7",
@@ -22344,7 +22344,7 @@
   "Pages": "2",
   "Fingerprint": "516553925822775296",
   "DuplicateOf": "",
-  "Notes": "claude: BrightScreen focusing screen installation guide | content-dup of 0ed7bc424e10 | content-dup of 17592f82e6e1 | duplicate of 73004c66ddb2"
+  "Notes": "claude: BrightScreen focusing screen installation guide | duplicate of 73004c66ddb2 | content-dup of 0ed7bc424e10 | content-dup of 17592f82e6e1"
  },
  {
   "FileID": "22fc802ff481",
@@ -22456,7 +22456,7 @@
   "ArchiveUploaded": "2026-11-29",
   "ArchiveVerified": "",
   "ArchiveThumbnail": "2026-08-14",
-  "ArchiveSize": "3541035",
+  "ArchiveSize": "5831918",
   "RepoUpdated": "2026-08-14",
   "Pages": "135",
   "Fingerprint": "2901205805366981411",
@@ -22720,7 +22720,7 @@
   "AuthorOverride": "",
   "TitleOverride": "",
   "DescriptionOverride": "",
-  "Keywords": "Gauthier, Gauthier Pronto Shutter, National Camera, repair course, lesson, national-camera-lessons, manual, repaircameras.org",
+  "Keywords": "Gauthier, Gauthier Pronto Shutter, National Camera, repair course, lesson, national-camera, manual, repaircameras.org",
   "OutputPath": "courses/national-camera/national-camera-lesson-07-the-pronto-shutter-cycle-of-operation-chart.pdf",
   "IssueMonth": "",
   "IssueLabel": "",
@@ -22856,7 +22856,7 @@
  {
   "FileID": "238c12b5e1a2",
   "RawPath": "found-files/graflex_camera_45.pdf",
-  "State": "corrected",
+  "State": "processed",
   "Recompute": "",
   "ProductType": "film-cameras",
   "DocType": "service-manual",
@@ -23514,7 +23514,7 @@
   "Pages": "3",
   "Fingerprint": "1008815233638531102",
   "DuplicateOf": "",
-  "Notes": "claude: from filename: motor drive data | content-dup of 11780784f1a9 | duplicate of 11780784f1a9"
+  "Notes": "claude: from filename: motor drive data | duplicate of 11780784f1a9 | content-dup of 11780784f1a9"
  },
  {
   "FileID": "24caf0f9afba",
@@ -23553,7 +23553,7 @@
   "Pages": "3",
   "Fingerprint": "4234249663352576",
   "DuplicateOf": "",
-  "Notes": "claude: from filename: service bulletin | content-dup of 0737cf7d13d9 | content-dup of 0bbb94a25799 | duplicate of 0bbb94a25799"
+  "Notes": "claude: from filename: service bulletin | duplicate of 0bbb94a25799 | content-dup of 0737cf7d13d9 | content-dup of 0bbb94a25799"
  },
  {
   "FileID": "250e5165dbe8",
@@ -23652,12 +23652,12 @@
   "Title": "Nikon F3 DE-2 Finder Exploded Diagram",
   "Author": "Nikon",
   "Description": "Exploded diagrams for the Nikon F3 DE-2 Finder",
-  "NewFilename": "nikon-de-2-exploded-diagram",
+  "NewFilename": "nikon-f3-de-2-finder-exploded-diagram",
   "AuthorOverride": "",
   "TitleOverride": "",
   "DescriptionOverride": "",
   "Keywords": "Nikon, Nikon F3, exploded-diagram, cameras, manual, repaircameras.org",
-  "OutputPath": "cameras/Nikon/nikon-f3-exploded-diagram.pdf",
+  "OutputPath": "cameras/Nikon/nikon-de-2-exploded-diagram.pdf",
   "IssueMonth": "",
   "IssueLabel": "",
   "PublishedPath": "nikon/nikon-f3-de-2-finder-exploded-diagram.pdf",
@@ -24221,7 +24221,7 @@
  {
   "FileID": "25e72ad4e2eb",
   "RawPath": "f2-gdrive/DP-2 varients.pdf",
-  "State": "corrected",
+  "State": "processed",
   "Recompute": "",
   "ProductType": "camera-accessories",
   "DocType": "service-manual",
@@ -24494,7 +24494,7 @@
  {
   "FileID": "26832fcfaefe",
   "RawPath": "found-files/graflex_parts_pacemaker-crown-23.pdf",
-  "State": "corrected",
+  "State": "processed",
   "Recompute": "",
   "ProductType": "film-cameras",
   "DocType": "parts-list",
@@ -24575,9 +24575,9 @@
   "State": "new",
   "Recompute": "",
   "ProductType": "film-cameras",
-  "DocType": "",
+  "DocType": "adjustment-guide",
   "Series": "",
-  "Source": "",
+  "Source": "official",
   "Manufacturer": "Konica",
   "Model": "T3",
   "IssueDate": "",
@@ -24585,14 +24585,14 @@
   "LessonPart": "",
   "LessonTitle": "",
   "CamerasCovered": "",
-  "Title": "Konica T3",
-  "Author": "",
-  "Description": "Document for the Konica T3",
+  "Title": "Konica T3 Adjustment Guide",
+  "Author": "Konica",
+  "Description": "Adjustment Guide for the Konica T3",
   "NewFilename": "",
   "AuthorOverride": "",
   "TitleOverride": "",
   "DescriptionOverride": "",
-  "Keywords": "Konica, Konica T3, film-cameras, repaircameras.org",
+  "Keywords": "Konica, Konica T3, adjustment-guide, film-cameras, manual, repaircameras.org",
   "OutputPath": "film-cameras/Konica/konica-t3.pdf",
   "IssueMonth": "",
   "IssueLabel": "",
@@ -24679,7 +24679,7 @@
   "ArchiveUploaded": "2026-11-29",
   "ArchiveVerified": "",
   "ArchiveThumbnail": "2026-08-14",
-  "ArchiveSize": "5855003",
+  "ArchiveSize": "5749903",
   "RepoUpdated": "2026-08-14",
   "Pages": "240",
   "Fingerprint": "75480541341038336",
@@ -24806,7 +24806,7 @@
  {
   "FileID": "273bf9058286",
   "RawPath": "s3-upload/learncamerarepair.com/downloads/pdf/Canon-Dial35-Service.pdf",
-  "State": "processed",
+  "State": "corrected",
   "Recompute": "",
   "ProductType": "film-cameras",
   "DocType": "service-manual",
@@ -24822,7 +24822,7 @@
   "Title": "Canon Dial 35 Service Manual",
   "Author": "Canon",
   "Description": "Service Manual for the Canon Dial 35",
-  "NewFilename": "",
+  "NewFilename": "canon-dial-35-repair-manual",
   "AuthorOverride": "",
   "TitleOverride": "",
   "DescriptionOverride": "",
@@ -24835,7 +24835,7 @@
   "ArchiveUploaded": "2026-11-29",
   "ArchiveVerified": "",
   "ArchiveThumbnail": "2026-08-14",
-  "ArchiveSize": "1602056",
+  "ArchiveSize": "2585945",
   "RepoUpdated": "2026-08-14",
   "Pages": "113",
   "Fingerprint": "227193355252212482",
@@ -24879,7 +24879,7 @@
   "Pages": "3",
   "Fingerprint": "1097536041927574016",
   "DuplicateOf": "",
-  "Notes": "claude: from filename: installation guide | content-dup of 0cc565ccbdcd | content-dup of 23cafa8b4adc | duplicate of 9fc6ec576214"
+  "Notes": "claude: from filename: installation guide | duplicate of 9fc6ec576214 | content-dup of 0cc565ccbdcd | content-dup of 23cafa8b4adc"
  },
  {
   "FileID": "277389c1458d",
@@ -24923,7 +24923,7 @@
  {
   "FileID": "278ca7b15c65",
   "RawPath": "f2-gdrive/DS-1 repair manual.pdf",
-  "State": "corrected",
+  "State": "processed",
   "Recompute": "",
   "ProductType": "camera-accessories",
   "DocType": "service-manual",
@@ -25069,7 +25069,7 @@
   "ArchiveUploaded": "2026-11-29",
   "ArchiveVerified": "",
   "ArchiveThumbnail": "2026-11-27",
-  "ArchiveSize": "11560825",
+  "ArchiveSize": "10573729",
   "RepoUpdated": "2026-11-27",
   "Pages": "118",
   "Fingerprint": "2527384823530478604",
@@ -26010,7 +26010,7 @@
   "Pages": "1",
   "Fingerprint": "1118624774029914923",
   "DuplicateOf": "",
-  "Notes": "content-dup of 1dbb66535f70 | duplicate of 1dbb66535f70"
+  "Notes": "duplicate of 1dbb66535f70 | content-dup of 1dbb66535f70"
  },
  {
   "FileID": "28d382a34c56",
@@ -27049,7 +27049,7 @@
   "AuthorOverride": "Lawrence C. Lyells",
   "TitleOverride": "",
   "DescriptionOverride": "",
-  "Keywords": "Leica, Leica M2, ccm-article, film-cameras, Leica M3, Leica M4, repaircameras.org",
+  "Keywords": "Leica, Leica M2, article, camera-craftsman, film-cameras, Leica M3, Leica M4, repaircameras.org",
   "OutputPath": "publications/camera-craftsman-magazine/leica-m2-camera-craftsman-magazine.pdf",
   "IssueMonth": "",
   "IssueLabel": "",
@@ -27370,7 +27370,7 @@
   "ArchiveUploaded": "2026-11-29",
   "ArchiveVerified": "",
   "ArchiveThumbnail": "2026-08-14",
-  "ArchiveSize": "4231918",
+  "ArchiveSize": "7139507",
   "RepoUpdated": "2026-08-14",
   "Pages": "236",
   "Fingerprint": "3268306083159998465",
@@ -27946,7 +27946,7 @@
   "AuthorOverride": "F.W. (Bill) Conley, Jr.",
   "TitleOverride": "",
   "DescriptionOverride": "",
-  "Keywords": "Leica, Leica Leicaflex, ccm-article, film-cameras, repaircameras.org",
+  "Keywords": "Leica, Leica Leicaflex, article, camera-craftsman, film-cameras, repaircameras.org",
   "OutputPath": "publications/camera-craftsman-magazine/leica-leicaflex-camera-craftsman-magazine.pdf",
   "IssueMonth": "",
   "IssueLabel": "",
@@ -29272,7 +29272,7 @@
   "AuthorOverride": "",
   "TitleOverride": "",
   "DescriptionOverride": "",
-  "Keywords": "Canon, Canon Canonet, ccm-article, film-cameras, repaircameras.org",
+  "Keywords": "Canon, Canon Canonet, article, camera-craftsman, film-cameras, repaircameras.org",
   "OutputPath": "publications/camera-craftsman-magazine/canon-canonet-camera-craftsman-magazine.pdf",
   "IssueMonth": "",
   "IssueLabel": "",
@@ -29467,7 +29467,7 @@
   "AuthorOverride": "Chris Dowden",
   "TitleOverride": "",
   "DescriptionOverride": "",
-  "Keywords": "Kodak, Kodak Retina Reflex III, ccm-article, film-cameras, Kodak Retina Reflex, Kodak Retina Reflex S, Kodak Retina Reflex IV, repaircameras.org",
+  "Keywords": "Kodak, Kodak Retina Reflex III, article, camera-craftsman, film-cameras, Kodak Retina Reflex, Kodak Retina Reflex S, Kodak Retina Reflex IV, repaircameras.org",
   "OutputPath": "publications/camera-craftsman-magazine/kodak-retina-reflex-iii-camera-craftsman-magazine.pdf",
   "IssueMonth": "",
   "IssueLabel": "",
@@ -30539,7 +30539,7 @@
  {
   "FileID": "2f32c24cc04b",
   "RawPath": "f2-gdrive/MD-2 repair manual.pdf",
-  "State": "corrected",
+  "State": "processed",
   "Recompute": "",
   "ProductType": "camera-accessories",
   "DocType": "repair-manual",
@@ -31183,7 +31183,7 @@
   "AuthorOverride": "",
   "TitleOverride": "",
   "DescriptionOverride": "",
-  "Keywords": "Olympus, Olympus OM-1, ccm-article, film-cameras, repaircameras.org",
+  "Keywords": "Olympus, Olympus OM-1, article, camera-craftsman, film-cameras, repaircameras.org",
   "OutputPath": "publications/camera-craftsman-magazine/olympus-om-1-camera-craftsman-magazine.pdf",
   "IssueMonth": "",
   "IssueLabel": "",
@@ -32011,7 +32011,7 @@
   "ArchiveUploaded": "2026-11-29",
   "ArchiveVerified": "",
   "ArchiveThumbnail": "2026-11-27",
-  "ArchiveSize": "10933297",
+  "ArchiveSize": "10933299",
   "RepoUpdated": "2026-11-27",
   "Pages": "118",
   "Fingerprint": "4123113816670544710",
@@ -33386,7 +33386,7 @@
  {
   "FileID": "341e9fec1c84",
   "RawPath": "f2-gdrive/MD-2 parts list.pdf",
-  "State": "corrected",
+  "State": "processed",
   "Recompute": "",
   "ProductType": "camera-accessories",
   "DocType": "parts-list",
@@ -34044,7 +34044,7 @@
   "Pages": "2",
   "Fingerprint": "2025668776653964128",
   "DuplicateOf": "",
-  "Notes": "claude: from filename: lens-headline | content-dup of 0cd494a1e0f1 | duplicate of ab80832c7a26"
+  "Notes": "claude: from filename: lens-headline | duplicate of ab80832c7a26 | content-dup of 0cd494a1e0f1"
  },
  {
   "FileID": "3562f4fdc3ad",
@@ -34551,7 +34551,7 @@
   "Pages": "17",
   "Fingerprint": "798010589788733261",
   "DuplicateOf": "",
-  "Notes": "claude: Ed Romney's Repair Manual for Contax II and III (1978), prewar Zeiss Ikon; 'Edited' copy - see 20c5fe069001, likely duplicate | content-dup of 20c5fe069001 | duplicate of 20c5fe069001"
+  "Notes": "claude: Ed Romney's Repair Manual for Contax II and III (1978), prewar Zeiss Ikon; 'Edited' copy - see 20c5fe069001, likely duplicate | duplicate of 20c5fe069001 | content-dup of 20c5fe069001"
  },
  {
   "FileID": "3638a93b1276",
@@ -34796,21 +34796,21 @@
   "DocType": "",
   "Series": "",
   "Source": "",
-  "Manufacturer": "",
+  "Manufacturer": "Sigma",
   "Model": "",
   "IssueDate": "",
   "Lesson": "",
   "LessonPart": "",
   "LessonTitle": "",
   "CamerasCovered": "",
-  "Title": "",
+  "Title": "Sigma",
   "Author": "",
-  "Description": "Document",
+  "Description": "Document for the Sigma",
   "NewFilename": "",
   "AuthorOverride": "",
   "TitleOverride": "",
   "DescriptionOverride": "",
-  "Keywords": "lenses, repaircameras.org",
+  "Keywords": "Sigma, lenses, repaircameras.org",
   "OutputPath": "lenses/unknown/document.pdf",
   "IssueMonth": "",
   "IssueLabel": "",
@@ -35196,7 +35196,7 @@
   "Title": "Pentax K1000 National Camera Guide",
   "Author": "National Camera",
   "Description": "National Camera Guide for the Pentax K1000",
-  "NewFilename": "pentax-k1000-national-camera-article",
+  "NewFilename": "pentax-k1000-national-camera-guide",
   "AuthorOverride": "",
   "TitleOverride": "",
   "DescriptionOverride": "",
@@ -35300,9 +35300,9 @@
   "State": "new",
   "Recompute": "",
   "ProductType": "film-cameras",
-  "DocType": "",
+  "DocType": "adjustment-guide",
   "Series": "",
-  "Source": "",
+  "Source": "official",
   "Manufacturer": "Leica",
   "Model": "",
   "IssueDate": "",
@@ -35310,14 +35310,14 @@
   "LessonPart": "",
   "LessonTitle": "",
   "CamerasCovered": "",
-  "Title": "Leica",
-  "Author": "",
-  "Description": "Document for the Leica",
+  "Title": "Leica Adjustment Guide",
+  "Author": "Leica",
+  "Description": "Adjustment Guide for the Leica",
   "NewFilename": "",
   "AuthorOverride": "",
   "TitleOverride": "",
   "DescriptionOverride": "",
-  "Keywords": "Leica, film-cameras, repaircameras.org",
+  "Keywords": "Leica, adjustment-guide, film-cameras, manual, repaircameras.org",
   "OutputPath": "film-cameras/Leica/leica.pdf",
   "IssueMonth": "",
   "IssueLabel": "",
@@ -35414,7 +35414,7 @@
  {
   "FileID": "381c18fec057",
   "RawPath": "found-files/nikon_finder_dp3.pdf",
-  "State": "processed",
+  "State": "corrected",
   "Recompute": "",
   "ProductType": "film-cameras",
   "DocType": "repair-manual",
@@ -35430,7 +35430,7 @@
   "Title": "Nikon F2 DP-3 Repair Manual",
   "Author": "Nikon",
   "Description": "Repair Manual for the Nikon F2 DP-3 Finder",
-  "NewFilename": "nikon-f2-dp-3-repair-manual.pdf",
+  "NewFilename": "nikon-f2-dp-3-repair-manual",
   "AuthorOverride": "",
   "TitleOverride": "Nikon F2 DP-3 Repair Manual",
   "DescriptionOverride": "Repair Manual for the Nikon F2 DP-3 Finder",
@@ -36916,7 +36916,7 @@
   "AuthorOverride": "",
   "TitleOverride": "",
   "DescriptionOverride": "",
-  "Keywords": "National Camera, repair course, lesson, national-camera-lessons, manual, repaircameras.org",
+  "Keywords": "National Camera, repair course, lesson, national-camera, manual, repaircameras.org",
   "OutputPath": "courses/national-camera/national-camera-lesson-04-text.pdf",
   "IssueMonth": "",
   "IssueLabel": "",
@@ -37125,7 +37125,7 @@
   "Pages": "4",
   "Fingerprint": "4556300555748114944",
   "DuplicateOf": "",
-  "Notes": "content-dup of 3562f4fdc3ad | duplicate of 643537edaf92"
+  "Notes": "duplicate of 643537edaf92 | content-dup of 3562f4fdc3ad"
  },
  {
   "FileID": "3b5c1099d951",
@@ -37554,7 +37554,7 @@
   "Pages": "2",
   "Fingerprint": "2091716493285087577",
   "DuplicateOf": "",
-  "Notes": "claude: from filename: lens-headline | content-dup of 0439889b18e9 | duplicate of 0439889b18e9"
+  "Notes": "claude: from filename: lens-headline | duplicate of 0439889b18e9 | content-dup of 0439889b18e9"
  },
  {
   "FileID": "3bd8d3857798",
@@ -37627,7 +37627,7 @@
   "ArchiveUploaded": "2026-11-29",
   "ArchiveVerified": "",
   "ArchiveThumbnail": "2026-08-14",
-  "ArchiveSize": "3065549",
+  "ArchiveSize": "5073651",
   "RepoUpdated": "2026-08-14",
   "Pages": "116",
   "Fingerprint": "7862472811362738528",
@@ -38420,9 +38420,9 @@
   "State": "new",
   "Recompute": "",
   "ProductType": "film-cameras",
-  "DocType": "",
+  "DocType": "adjustment-guide",
   "Series": "",
-  "Source": "",
+  "Source": "official",
   "Manufacturer": "Graflex",
   "Model": "Rangefinder",
   "IssueDate": "",
@@ -38430,14 +38430,14 @@
   "LessonPart": "",
   "LessonTitle": "",
   "CamerasCovered": "",
-  "Title": "Graflex Rangefinder",
-  "Author": "",
-  "Description": "Document for the Graflex Rangefinder",
+  "Title": "Graflex Rangefinder Adjustment Guide",
+  "Author": "Graflex",
+  "Description": "Adjustment Guide for the Graflex Rangefinder",
   "NewFilename": "",
   "AuthorOverride": "",
   "TitleOverride": "",
   "DescriptionOverride": "",
-  "Keywords": "Graflex, Graflex Rangefinder, film-cameras, repaircameras.org",
+  "Keywords": "Graflex, Graflex Rangefinder, adjustment-guide, film-cameras, manual, repaircameras.org",
   "OutputPath": "film-cameras/Graflex/graflex-rangefinder.pdf",
   "IssueMonth": "",
   "IssueLabel": "",
@@ -38534,7 +38534,7 @@
  {
   "FileID": "3d310ac9a117",
   "RawPath": "s3-upload/learncamerarepair.com/downloads/pdf/Nikon-MB21-service-manual.pdf",
-  "State": "corrected",
+  "State": "processed",
   "Recompute": "",
   "ProductType": "camera-accessories",
   "DocType": "repair-manual",
@@ -39192,7 +39192,7 @@
   "Pages": "2",
   "Fingerprint": "13094107148330410960",
   "DuplicateOf": "",
-  "Notes": "claude: from filename: new-make | content-dup of 17d78840efec | duplicate of 17d78840efec"
+  "Notes": "claude: from filename: new-make | duplicate of 17d78840efec | content-dup of 17d78840efec"
  },
  {
   "FileID": "3e424b87f31d",
@@ -39603,12 +39603,12 @@
   "Title": "Nikon F3 DW-4 Finder Exploded Diagram",
   "Author": "Nikon",
   "Description": "Exploded diagrams for the Nikon F3 DW-4 Finder",
-  "NewFilename": "nikon-dw-4-exploded-diagram",
+  "NewFilename": "nikon-f3-dw-4-finder-exploded-diagram",
   "AuthorOverride": "",
   "TitleOverride": "",
   "DescriptionOverride": "",
   "Keywords": "Nikon, Nikon F3, exploded-diagram, cameras, manual, repaircameras.org",
-  "OutputPath": "cameras/Nikon/nikon-f3-exploded-diagram.pdf",
+  "OutputPath": "cameras/Nikon/nikon-dw-4-exploded-diagram.pdf",
   "IssueMonth": "",
   "IssueLabel": "",
   "PublishedPath": "nikon/nikon-f3-dw-4-finder-exploded-diagram.pdf",
@@ -39782,7 +39782,7 @@
  {
   "FileID": "3f480ecd32cb",
   "RawPath": "found-files/graflex_parts_pacemaker-crown-34.pdf",
-  "State": "corrected",
+  "State": "processed",
   "Recompute": "",
   "ProductType": "film-cameras",
   "DocType": "parts-list",
@@ -40461,7 +40461,7 @@
   "Title": "Fuji Fujica ST605 Repair Manual",
   "Author": "Fuji",
   "Description": "Service Manual for the Fuji Fujica ST605",
-  "NewFilename": "",
+  "NewFilename": "fuji-fujica-st605-repair-manual",
   "AuthorOverride": "",
   "TitleOverride": "Fuji Fujica ST605 Repair Manual",
   "DescriptionOverride": "",
@@ -40474,7 +40474,7 @@
   "ArchiveUploaded": "2026-11-29",
   "ArchiveVerified": "",
   "ArchiveThumbnail": "2026-08-13",
-  "ArchiveSize": "16407744",
+  "ArchiveSize": "16493928",
   "RepoUpdated": "2026-08-12",
   "Pages": "165",
   "Fingerprint": "7451065100391710729",
@@ -41206,7 +41206,7 @@
   "AuthorOverride": "",
   "TitleOverride": "",
   "DescriptionOverride": "",
-  "Keywords": "ccm-issue, film-cameras, repaircameras.org",
+  "Keywords": "issue, camera-craftsman, film-cameras, repaircameras.org",
   "OutputPath": "publications/camera-craftsman-magazine/camera-craftsman.pdf",
   "IssueMonth": "",
   "IssueLabel": "",
@@ -41688,7 +41688,7 @@
   "Pages": "5",
   "Fingerprint": "1097536041927574016",
   "DuplicateOf": "",
-  "Notes": "claude: from filename: installation guide; 'Diacord' spelled Diacord in name? maybe out-of-scope | content-dup of 0710d280f554 | duplicate of 0710d280f554"
+  "Notes": "claude: from filename: installation guide; 'Diacord' spelled Diacord in name? maybe out-of-scope | duplicate of 0710d280f554 | content-dup of 0710d280f554"
  },
  {
   "FileID": "4267abb936b9",
@@ -41722,7 +41722,7 @@
   "ArchiveUploaded": "2026-11-29",
   "ArchiveVerified": "",
   "ArchiveThumbnail": "2026-11-27",
-  "ArchiveSize": "3544730",
+  "ArchiveSize": "3545396",
   "RepoUpdated": "2026-11-27",
   "Pages": "171",
   "Fingerprint": "5856024300883681672",
@@ -41986,7 +41986,7 @@
   "AuthorOverride": "",
   "TitleOverride": "",
   "DescriptionOverride": "",
-  "Keywords": "National Camera, repair course, lesson, national-camera-lessons, manual, repaircameras.org",
+  "Keywords": "National Camera, repair course, lesson, national-camera, manual, repaircameras.org",
   "OutputPath": "courses/national-camera/national-camera-lesson-06-photo-supplement-709.pdf",
   "IssueMonth": "",
   "IssueLabel": "",
@@ -42039,7 +42039,7 @@
   "Pages": "39",
   "Fingerprint": "14599288520405617587",
   "DuplicateOf": "",
-  "Notes": "content-dup of 1c6fcfb5e043 | claude: mainly the Kalart lens-coupled range finder (fitting to Speed Graphics, assembly); also covers the Kalart synchronizer; Kalart not in taxonomy"
+  "Notes": "claude: mainly the Kalart lens-coupled range finder (fitting to Speed Graphics, assembly); also covers the Kalart synchronizer; Kalart not in taxonomy | content-dup of 1c6fcfb5e043"
  },
  {
   "FileID": "4325d10861fd",
@@ -42869,21 +42869,21 @@
   "DocType": "",
   "Series": "",
   "Source": "",
-  "Manufacturer": "",
+  "Manufacturer": "Tamron",
   "Model": "",
   "IssueDate": "",
   "Lesson": "",
   "LessonPart": "",
   "LessonTitle": "",
   "CamerasCovered": "",
-  "Title": "",
+  "Title": "Tamron",
   "Author": "",
-  "Description": "Document",
+  "Description": "Document for the Tamron",
   "NewFilename": "",
   "AuthorOverride": "",
   "TitleOverride": "",
   "DescriptionOverride": "",
-  "Keywords": "lenses, repaircameras.org",
+  "Keywords": "Tamron, lenses, repaircameras.org",
   "OutputPath": "lenses/unknown/document.pdf",
   "IssueMonth": "",
   "IssueLabel": "",
@@ -43248,7 +43248,7 @@
   "Pages": "1",
   "Fingerprint": "6276433614007466112",
   "DuplicateOf": "",
-  "Notes": "claude: from filename: lens-headline; new-make | content-dup of 19cbbf5860de | duplicate of 19cbbf5860de"
+  "Notes": "claude: from filename: lens-headline; new-make | duplicate of 19cbbf5860de | content-dup of 19cbbf5860de"
  },
  {
   "FileID": "45089c761fbf",
@@ -43599,7 +43599,7 @@
   "Pages": "151",
   "Fingerprint": "7588295770790140328",
   "DuplicateOf": "",
-  "Notes": "claude: Fuji Professional repair manual & parts list; taxonomy spells it 'Gw690ii' | content-dup of 27bb0cdec013 | duplicate of ea185e21fad8"
+  "Notes": "claude: Fuji Professional repair manual & parts list; taxonomy spells it 'Gw690ii' | duplicate of ea185e21fad8 | content-dup of 27bb0cdec013"
  },
  {
   "FileID": "45840fb2dcf4",
@@ -45081,7 +45081,7 @@
   "Pages": "2",
   "Fingerprint": "10830994601241547117",
   "DuplicateOf": "",
-  "Notes": "claude: from filename: new-make | content-dup of 3daa24f6e65e | duplicate of 3daa24f6e65e"
+  "Notes": "claude: from filename: new-make | duplicate of 3daa24f6e65e | content-dup of 3daa24f6e65e"
  },
  {
   "FileID": "486dde5238a2",
@@ -45427,7 +45427,7 @@
   "ArchiveUploaded": "2026-11-29",
   "ArchiveVerified": "",
   "ArchiveThumbnail": "2026-11-28",
-  "ArchiveSize": "18289801",
+  "ArchiveSize": "18292034",
   "RepoUpdated": "2026-11-28",
   "Pages": "209",
   "Fingerprint": "4109268642906177547",
@@ -46783,7 +46783,7 @@
   "AuthorOverride": "",
   "TitleOverride": "",
   "DescriptionOverride": "",
-  "Keywords": "Honeywell, Honeywell Strobonar 600, national-camera-article, flashes, Honeywell Strobonar 660, repaircameras.org",
+  "Keywords": "Honeywell, Honeywell Strobonar 600, article, national-camera, flashes, Honeywell Strobonar 660, repaircameras.org",
   "OutputPath": "flashes/Honeywell/honeywell-strobonar-600-national-camera-article.pdf",
   "IssueMonth": "",
   "IssueLabel": "",
@@ -46900,7 +46900,7 @@
   "AuthorOverride": "",
   "TitleOverride": "",
   "DescriptionOverride": "",
-  "Keywords": "Vivitar, Vivitar 285, spt-article, flashes, repaircameras.org",
+  "Keywords": "Vivitar, Vivitar 285, article, spt-journal, flashes, repaircameras.org",
   "OutputPath": "publications/spt-journal/vivitar-285-spt-journal.pdf",
   "IssueMonth": "",
   "IssueLabel": "",
@@ -48479,7 +48479,7 @@
  {
   "FileID": "4e01c086d724",
   "RawPath": "split/copal/Copal-3-Parts.pdf",
-  "State": "processed",
+  "State": "corrected",
   "Recompute": "",
   "ProductType": "shutters",
   "DocType": "parts-list",
@@ -48495,7 +48495,7 @@
   "Title": "Copal No. 3 Shutter Parts List",
   "Author": "Copal",
   "Description": "Parts List for the Copal No. 3 Shutter",
-  "NewFilename": "",
+  "NewFilename": "copal-no-3-parts-list",
   "AuthorOverride": "",
   "TitleOverride": "",
   "DescriptionOverride": "",
@@ -48616,7 +48616,7 @@
   "AuthorOverride": "",
   "TitleOverride": "",
   "DescriptionOverride": "",
-  "Keywords": "Various, spt-service-notes, film-cameras, repaircameras.org",
+  "Keywords": "Various, issue, spt-service-notes, film-cameras, repaircameras.org",
   "OutputPath": "publications/spt-journal/1971-spt-service-notes.pdf",
   "IssueMonth": "1971",
   "IssueLabel": "",
@@ -49059,7 +49059,7 @@
   "Pages": "3",
   "Fingerprint": "5986162537301481562",
   "DuplicateOf": "",
-  "Notes": "claude: from filename: lens-headline; new-make? | content-dup of 41a138c60604 | duplicate of 41a138c60604"
+  "Notes": "claude: from filename: lens-headline; new-make? | duplicate of 41a138c60604 | content-dup of 41a138c60604"
  },
  {
   "FileID": "4ec299755fd4",
@@ -49376,7 +49376,7 @@
  {
   "FileID": "4f32a0f3a198",
   "RawPath": "s3-upload/learncamerarepair.com/downloads/pdf/Kodak-Retina-III-Parts.pdf",
-  "State": "corrected",
+  "State": "processed",
   "Recompute": "",
   "ProductType": "film-cameras",
   "DocType": "parts-list",
@@ -49605,7 +49605,7 @@
   "Pages": "3",
   "Fingerprint": "881363191094378500",
   "DuplicateOf": "",
-  "Notes": "claude: from filename: installation guide | content-dup of 0ac31dfe45cb | content-dup of 0cc565ccbdcd | content-dup of 23cafa8b4adc | content-dup of 275dc0817850 | duplicate of 6754c8e14865"
+  "Notes": "claude: from filename: installation guide | duplicate of 6754c8e14865 | content-dup of 0ac31dfe45cb | content-dup of 0cc565ccbdcd | content-dup of 23cafa8b4adc | content-dup of 275dc0817850"
  },
  {
   "FileID": "4fa73513f306",
@@ -49956,7 +49956,7 @@
   "Pages": "4",
   "Fingerprint": "16273142941805011928",
   "DuplicateOf": "",
-  "Notes": "claude: from filename: new-make; folder Edixa | content-dup of 28141072cb23 | duplicate of 28141072cb23"
+  "Notes": "claude: from filename: new-make; folder Edixa | duplicate of 28141072cb23 | content-dup of 28141072cb23"
  },
  {
   "FileID": "506ecd6f2b09",
@@ -50254,7 +50254,7 @@
   "AuthorOverride": "",
   "TitleOverride": "",
   "DescriptionOverride": "",
-  "Keywords": "national-camera-article, film-cameras, repaircameras.org",
+  "Keywords": "article, national-camera, film-cameras, repaircameras.org",
   "OutputPath": "film-cameras/unknown/national-camera-article.pdf",
   "IssueMonth": "",
   "IssueLabel": "",
@@ -50463,7 +50463,7 @@
   "Pages": "1",
   "Fingerprint": "219350694120852236",
   "DuplicateOf": "",
-  "Notes": "claude: from filename: lens-headline | content-dup of 4d8638c3fd18 | duplicate of 4d8638c3fd18"
+  "Notes": "claude: from filename: lens-headline | duplicate of 4d8638c3fd18 | content-dup of 4d8638c3fd18"
  },
  {
   "FileID": "51220f84ec78",
@@ -51126,7 +51126,7 @@
   "Pages": "1",
   "Fingerprint": "8099255902018706908",
   "DuplicateOf": "",
-  "Notes": "claude: from filename: top section | content-dup of 1a36e8f84a70 | duplicate of 1a36e8f84a70"
+  "Notes": "claude: from filename: top section | duplicate of 1a36e8f84a70 | content-dup of 1a36e8f84a70"
  },
  {
   "FileID": "5271033b1d9f",
@@ -51165,7 +51165,7 @@
   "Pages": "4",
   "Fingerprint": "6562629941092367757",
   "DuplicateOf": "",
-  "Notes": "claude: from filename: DP-2 variants service bulletin | content-dup of 25e72ad4e2eb | duplicate of 25e72ad4e2eb"
+  "Notes": "claude: from filename: DP-2 variants service bulletin | duplicate of 25e72ad4e2eb | content-dup of 25e72ad4e2eb"
  },
  {
   "FileID": "528c187b204d",
@@ -51410,21 +51410,21 @@
   "DocType": "",
   "Series": "",
   "Source": "",
-  "Manufacturer": "",
+  "Manufacturer": "Sigma",
   "Model": "",
   "IssueDate": "",
   "Lesson": "",
   "LessonPart": "",
   "LessonTitle": "",
   "CamerasCovered": "",
-  "Title": "",
+  "Title": "Sigma",
   "Author": "",
-  "Description": "Document",
+  "Description": "Document for the Sigma",
   "NewFilename": "",
   "AuthorOverride": "",
   "TitleOverride": "",
   "DescriptionOverride": "",
-  "Keywords": "film-cameras, repaircameras.org",
+  "Keywords": "Sigma, film-cameras, repaircameras.org",
   "OutputPath": "film-cameras/unknown/document.pdf",
   "IssueMonth": "",
   "IssueLabel": "",
@@ -51482,7 +51482,7 @@
  {
   "FileID": "5307d2b79bc1",
   "RawPath": "misc/Contax.IIa.-.IIIa-1.pdf",
-  "State": "corrected",
+  "State": "processed",
   "Recompute": "",
   "ProductType": "film-cameras",
   "DocType": "service-notes",
@@ -52218,7 +52218,7 @@
   "Pages": "66",
   "Fingerprint": "5220291156950500932",
   "DuplicateOf": "2d657cabf3e6",
-  "Notes": "content-dup of 2d657cabf3e6 | claude: V-system film magazines, May 1993"
+  "Notes": "claude: V-system film magazines, May 1993 | content-dup of 2d657cabf3e6"
  },
  {
   "FileID": "53e3b64550a8",
@@ -53032,7 +53032,7 @@
   "ArchiveUploaded": "2026-11-29",
   "ArchiveVerified": "",
   "ArchiveThumbnail": "2026-08-14",
-  "ArchiveSize": "3026642",
+  "ArchiveSize": "4805928",
   "RepoUpdated": "2026-08-14",
   "Pages": "193",
   "Fingerprint": "91268554334422085",
@@ -54909,7 +54909,7 @@
   "Pages": "4",
   "Fingerprint": "6149192859054658135",
   "DuplicateOf": "",
-  "Notes": "claude: from filename | content-dup of 51220f84ec78 | duplicate of 51220f84ec78"
+  "Notes": "claude: from filename | duplicate of 51220f84ec78 | content-dup of 51220f84ec78"
  },
  {
   "FileID": "57f962033ddf",
@@ -54987,7 +54987,7 @@
   "Pages": "1",
   "Fingerprint": "5502659139686648683",
   "DuplicateOf": "",
-  "Notes": "claude: from filename: part 3 | content-dup of 3910fc217029 | duplicate of 3910fc217029"
+  "Notes": "claude: from filename: part 3 | duplicate of 3910fc217029 | content-dup of 3910fc217029"
  },
  {
   "FileID": "58294fa89757",
@@ -55129,7 +55129,7 @@
   "AuthorOverride": "",
   "TitleOverride": "",
   "DescriptionOverride": "",
-  "Keywords": "National Camera, repair course, lesson, national-camera-lessons, manual, repaircameras.org",
+  "Keywords": "National Camera, repair course, lesson, national-camera, manual, repaircameras.org",
   "OutputPath": "courses/national-camera/national-camera-lesson-11-text.pdf",
   "IssueMonth": "",
   "IssueLabel": "",
@@ -56650,7 +56650,7 @@
   "AuthorOverride": "",
   "TitleOverride": "",
   "DescriptionOverride": "",
-  "Keywords": "national-camera-guide, lenses, manual, repaircameras.org",
+  "Keywords": "guide, national-camera, lenses, manual, repaircameras.org",
   "OutputPath": "lenses/unknown/national-camera-guide.pdf",
   "IssueMonth": "",
   "IssueLabel": "",
@@ -57313,7 +57313,7 @@
   "AuthorOverride": "",
   "TitleOverride": "",
   "DescriptionOverride": "",
-  "Keywords": "National Camera, repair course, lesson, national-camera-lessons, manual, repaircameras.org",
+  "Keywords": "National Camera, repair course, lesson, national-camera, manual, repaircameras.org",
   "OutputPath": "courses/national-camera/national-camera-lesson-07-servisheet-806-the-cycle-of-operation.pdf",
   "IssueMonth": "",
   "IssueLabel": "",
@@ -57738,7 +57738,7 @@
   "Title": "Hasselblad Service Manual",
   "Author": "Hasselblad",
   "Description": "Service Manual for Hasselblad Cameras",
-  "NewFilename": "hasselblad-500cm-service-manual",
+  "NewFilename": "hasselblad-service-manual",
   "AuthorOverride": "",
   "TitleOverride": "",
   "DescriptionOverride": "",
@@ -58639,7 +58639,7 @@
   "AuthorOverride": "",
   "TitleOverride": "",
   "DescriptionOverride": "",
-  "Keywords": "National Camera, repair course, lesson, national-camera-lessons, manual, repaircameras.org",
+  "Keywords": "National Camera, repair course, lesson, national-camera, manual, repaircameras.org",
   "OutputPath": "courses/national-camera/national-camera-lesson-05-study-procedures.pdf",
   "IssueMonth": "",
   "IssueLabel": "",
@@ -59043,7 +59043,7 @@
   "Pages": "2",
   "Fingerprint": "2391263161523059544",
   "DuplicateOf": "",
-  "Notes": "claude: from filename: shutter schematic | content-dup of 2cd45fec06f4 | duplicate of 2cd45fec06f4"
+  "Notes": "claude: from filename: shutter schematic | duplicate of 2cd45fec06f4 | content-dup of 2cd45fec06f4"
  },
  {
   "FileID": "5e5aa820df41",
@@ -59789,7 +59789,7 @@
  {
   "FileID": "5fa0743bd45b",
   "RawPath": "s3-upload/learncamerarepair.com/downloads/pdf/Polaroid-100-200-300-Service.pdf",
-  "State": "processed",
+  "State": "corrected",
   "Recompute": "",
   "ProductType": "film-cameras",
   "DocType": "service-manual",
@@ -59805,7 +59805,7 @@
   "Title": "Polaroid 100 Service Manual",
   "Author": "Polaroid",
   "Description": "Service Manual for the Polaroid 100",
-  "NewFilename": "",
+  "NewFilename": "polaroid-100-200-300-repair-manual",
   "AuthorOverride": "",
   "TitleOverride": "",
   "DescriptionOverride": "",
@@ -60394,7 +60394,7 @@
   "AuthorOverride": "",
   "TitleOverride": "",
   "DescriptionOverride": "",
-  "Keywords": "National Camera, repair course, lesson, national-camera-lessons, manual, repaircameras.org",
+  "Keywords": "National Camera, repair course, lesson, national-camera, manual, repaircameras.org",
   "OutputPath": "courses/national-camera/national-camera-course.pdf",
   "IssueMonth": "",
   "IssueLabel": "",
@@ -60472,7 +60472,7 @@
   "AuthorOverride": "",
   "TitleOverride": "",
   "DescriptionOverride": "",
-  "Keywords": "national-camera-guide, flashes, manual, repaircameras.org",
+  "Keywords": "guide, national-camera, flashes, manual, repaircameras.org",
   "OutputPath": "flashes/unknown/national-camera-guide.pdf",
   "IssueMonth": "",
   "IssueLabel": "",
@@ -60901,7 +60901,7 @@
   "AuthorOverride": "",
   "TitleOverride": "",
   "DescriptionOverride": "",
-  "Keywords": "National Camera, repair course, lesson, national-camera-lessons, manual, repaircameras.org",
+  "Keywords": "National Camera, repair course, lesson, national-camera, manual, repaircameras.org",
   "OutputPath": "courses/national-camera/national-camera-lesson-13-text.pdf",
   "IssueMonth": "",
   "IssueLabel": "",
@@ -61018,7 +61018,7 @@
   "AuthorOverride": "Chris Dowden",
   "TitleOverride": "Kodak Retina Reflex III CCM Article (Part 2)",
   "DescriptionOverride": "Camera Craftsman Magazine article on the Kodak Retina Reflex III (part 2)",
-  "Keywords": "Kodak, Kodak Retina Reflex III, ccm-article, film-cameras, Kodak Retina Reflex, Kodak Retina Reflex S, Kodak Retina Reflex IV, repaircameras.org",
+  "Keywords": "Kodak, Kodak Retina Reflex III, article, camera-craftsman, film-cameras, Kodak Retina Reflex, Kodak Retina Reflex S, Kodak Retina Reflex IV, repaircameras.org",
   "OutputPath": "publications/camera-craftsman-magazine/kodak-retina-reflex-iii-camera-craftsman-magazine.pdf",
   "IssueMonth": "",
   "IssueLabel": "",
@@ -61032,7 +61032,7 @@
   "Pages": "7",
   "Fingerprint": "7595713732518564725",
   "DuplicateOf": "",
-  "Notes": "claude: not a parts list: same 'Enigma of the Retina Reflex' part II as 5c43c4010a71, likely duplicate (text layer doubled) | content-dup of 5c43c4010a71 | not-dup: 11a846e98103"
+  "Notes": "claude: not a parts list: same 'Enigma of the Retina Reflex' part II as 5c43c4010a71, likely duplicate (text layer doubled) | not-dup: 11a846e98103 | content-dup of 5c43c4010a71"
  },
  {
   "FileID": "61bb9835787e",
@@ -62197,7 +62197,7 @@
   "ArchiveUploaded": "2026-11-29",
   "ArchiveVerified": "",
   "ArchiveThumbnail": "2026-08-14",
-  "ArchiveSize": "3049965",
+  "ArchiveSize": "4558389",
   "RepoUpdated": "2026-08-14",
   "Pages": "156",
   "Fingerprint": "3978705107593140045",
@@ -62266,7 +62266,7 @@
   "AuthorOverride": "Lawrence C. Lyells",
   "TitleOverride": "",
   "DescriptionOverride": "",
-  "Keywords": "Fuji, Fuji Fujica ST801, ccm-article, film-cameras, repaircameras.org",
+  "Keywords": "Fuji, Fuji Fujica ST801, article, camera-craftsman, film-cameras, repaircameras.org",
   "OutputPath": "publications/camera-craftsman-magazine/fuji-fujica-st801-camera-craftsman-magazine.pdf",
   "IssueMonth": "",
   "IssueLabel": "",
@@ -63021,7 +63021,7 @@
   "Pages": "10",
   "Fingerprint": "1024373264425631488",
   "DuplicateOf": "",
-  "Notes": "claude: Rieß's 1959 repair notes on Edixa Reflex (models A-D, flex, standard), English translation; low confidence: DocType vs repair-manual | content-dup of 446b8a472b45 | duplicate of 446b8a472b45"
+  "Notes": "claude: Rieß's 1959 repair notes on Edixa Reflex (models A-D, flex, standard), English translation; low confidence: DocType vs repair-manual | duplicate of 446b8a472b45 | content-dup of 446b8a472b45"
  },
  {
   "FileID": "645fe1fffa96",
@@ -64411,7 +64411,7 @@
   "AuthorOverride": "",
   "TitleOverride": "",
   "DescriptionOverride": "",
-  "Keywords": "Nikon, Nikon Various, ccm-article, film-cameras, repaircameras.org",
+  "Keywords": "Nikon, Nikon Various, article, camera-craftsman, film-cameras, repaircameras.org",
   "OutputPath": "publications/camera-craftsman-magazine/nikon-camera-craftsman-magazine.pdf",
   "IssueMonth": "",
   "IssueLabel": "",
@@ -64932,7 +64932,7 @@
   "Pages": "81",
   "Fingerprint": "8778875584220812501",
   "DuplicateOf": "",
-  "Notes": "content-dup of 148819e1a150 | duplicate of 148819e1a150"
+  "Notes": "duplicate of 148819e1a150 | content-dup of 148819e1a150"
  },
  {
   "FileID": "6754c8e14865",
@@ -65386,7 +65386,7 @@
   "AuthorOverride": "",
   "TitleOverride": "",
   "DescriptionOverride": "",
-  "Keywords": "National Camera, repair course, lesson, national-camera-lessons, manual, repaircameras.org",
+  "Keywords": "National Camera, repair course, lesson, national-camera, manual, repaircameras.org",
   "OutputPath": "courses/national-camera/national-camera-lesson-14-text.pdf",
   "IssueMonth": "",
   "IssueLabel": "",
@@ -65854,7 +65854,7 @@
   "AuthorOverride": "",
   "TitleOverride": "",
   "DescriptionOverride": "",
-  "Keywords": "National Camera, repair course, lesson, national-camera-lessons, manual, repaircameras.org",
+  "Keywords": "National Camera, repair course, lesson, national-camera, manual, repaircameras.org",
   "OutputPath": "courses/national-camera/national-camera-lesson-14-study-procedures.pdf",
   "IssueMonth": "",
   "IssueLabel": "",
@@ -65985,7 +65985,7 @@
   "Pages": "2",
   "Fingerprint": "510889233192321024",
   "DuplicateOf": "",
-  "Notes": "claude: BrightScreen focusing-screen installation guide | content-dup of 0ed7bc424e10 | content-dup of 17592f82e6e1 | content-dup of 22eb8c974fe8 | duplicate of d4c0f9dec64f"
+  "Notes": "claude: BrightScreen focusing-screen installation guide | duplicate of d4c0f9dec64f | content-dup of 0ed7bc424e10 | content-dup of 17592f82e6e1 | content-dup of 22eb8c974fe8"
  },
  {
   "FileID": "68bfeeb3476e",
@@ -66336,7 +66336,7 @@
   "Pages": "1",
   "Fingerprint": "447676171457797902",
   "DuplicateOf": "",
-  "Notes": "claude: from filename: new-make | content-dup of 0abfff1be912 | duplicate of 0abfff1be912"
+  "Notes": "claude: from filename: new-make | duplicate of 0abfff1be912 | content-dup of 0abfff1be912"
  },
  {
   "FileID": "68fcfda3090f",
@@ -68325,7 +68325,7 @@
   "Pages": "1",
   "Fingerprint": "5272880958249052950",
   "DuplicateOf": "",
-  "Notes": "claude: from filename: shutter cycle of operation | content-dup of 234d18cb41cb | duplicate of 234d18cb41cb"
+  "Notes": "claude: from filename: shutter cycle of operation | duplicate of 234d18cb41cb | content-dup of 234d18cb41cb"
  },
  {
   "FileID": "6b2803be369d",
@@ -68910,7 +68910,7 @@
   "Pages": "3",
   "Fingerprint": "7595718001397025097",
   "DuplicateOf": "",
-  "Notes": "claude: from filename | content-dup of 63aa6f4af45a | duplicate of 63aa6f4af45a"
+  "Notes": "claude: from filename | duplicate of 63aa6f4af45a | content-dup of 63aa6f4af45a"
  },
  {
   "FileID": "6c518577a2a3",
@@ -69027,7 +69027,7 @@
   "Pages": "2",
   "Fingerprint": "1465312368159593243",
   "DuplicateOf": "",
-  "Notes": "claude: from filename: new-make | content-dup of 19761cbfddf0 | duplicate of 19761cbfddf0"
+  "Notes": "claude: from filename: new-make | duplicate of 19761cbfddf0 | content-dup of 19761cbfddf0"
  },
  {
   "FileID": "6c997f4eeb49",
@@ -69183,7 +69183,7 @@
   "Pages": "3",
   "Fingerprint": "16672063173110528",
   "DuplicateOf": "",
-  "Notes": "claude: BrightScreen focusing screen installation guide | content-dup of 0ac31dfe45cb | content-dup of 43a7846e25a2 | duplicate of 43a7846e25a2"
+  "Notes": "claude: BrightScreen focusing screen installation guide | duplicate of 43a7846e25a2 | content-dup of 0ac31dfe45cb | content-dup of 43a7846e25a2"
  },
  {
   "FileID": "6cb884a7984c",
@@ -69227,7 +69227,7 @@
  {
   "FileID": "6ce54be58311",
   "RawPath": "s3-upload/learncamerarepair.com/downloads/pdf/Nikon-MB10-service.pdf",
-  "State": "corrected",
+  "State": "processed",
   "Recompute": "",
   "ProductType": "camera-accessories",
   "DocType": "repair-manual",
@@ -69685,7 +69685,7 @@
   "ArchiveUploaded": "2026-11-29",
   "ArchiveVerified": "",
   "ArchiveThumbnail": "2026-08-14",
-  "ArchiveSize": "13652429",
+  "ArchiveSize": "20518051",
   "RepoUpdated": "2026-08-14",
   "Pages": "110",
   "Fingerprint": "8741831192228562440",
@@ -70300,7 +70300,7 @@
   "AuthorOverride": "",
   "TitleOverride": "",
   "DescriptionOverride": "",
-  "Keywords": "Ihagee, Ihagee Exakta RTL 1000, ccm-article, film-cameras, repaircameras.org",
+  "Keywords": "Ihagee, Ihagee Exakta RTL 1000, article, camera-craftsman, film-cameras, repaircameras.org",
   "OutputPath": "publications/camera-craftsman-magazine/ihagee-exakta-rtl-1000-camera-craftsman-magazine.pdf",
   "IssueMonth": "",
   "IssueLabel": "",
@@ -71250,7 +71250,7 @@
   "Pages": "1",
   "Fingerprint": "1167898176734173976",
   "DuplicateOf": "",
-  "Notes": "claude: from filename: lens-headline | content-dup of 3fa3f8cd6c12 | duplicate of 3fa3f8cd6c12"
+  "Notes": "claude: from filename: lens-headline | duplicate of 3fa3f8cd6c12 | content-dup of 3fa3f8cd6c12"
  },
  {
   "FileID": "7039b489bb82",
@@ -71406,7 +71406,7 @@
   "Pages": "2",
   "Fingerprint": "9627141832807680",
   "DuplicateOf": "",
-  "Notes": "claude: from filename: lens-headline; new-make | content-dup of 03ebfcf512c8 | duplicate of 03ebfcf512c8"
+  "Notes": "claude: from filename: lens-headline; new-make | duplicate of 03ebfcf512c8 | content-dup of 03ebfcf512c8"
  },
  {
   "FileID": "7089e3751f77",
@@ -72250,7 +72250,7 @@
   "AuthorOverride": "",
   "TitleOverride": "",
   "DescriptionOverride": "",
-  "Keywords": "Canon, Canon Canonet G-III QL17, spt-article, film-cameras, repaircameras.org",
+  "Keywords": "Canon, Canon Canonet G-III QL17, article, spt-journal, film-cameras, repaircameras.org",
   "OutputPath": "publications/spt-journal/canon-canonet-g-iii-ql17-spt-journal.pdf",
   "IssueMonth": "",
   "IssueLabel": "",
@@ -73195,7 +73195,7 @@
   "ArchiveUploaded": "2026-11-29",
   "ArchiveVerified": "",
   "ArchiveThumbnail": "2026-11-28",
-  "ArchiveSize": "34656864",
+  "ArchiveSize": "34648021",
   "RepoUpdated": "2026-11-28",
   "Pages": "285",
   "Fingerprint": "3535057568895205480",
@@ -73264,7 +73264,7 @@
   "AuthorOverride": "",
   "TitleOverride": "",
   "DescriptionOverride": "",
-  "Keywords": "Konica, Konica FT-1, spt-article, film-cameras, repaircameras.org",
+  "Keywords": "Konica, Konica FT-1, article, spt-journal, film-cameras, repaircameras.org",
   "OutputPath": "publications/spt-journal/konica-ft-1-spt-journal.pdf",
   "IssueMonth": "",
   "IssueLabel": "",
@@ -73498,7 +73498,7 @@
   "AuthorOverride": "",
   "TitleOverride": "",
   "DescriptionOverride": "",
-  "Keywords": "Konica, Konica FS-1, spt-article, film-cameras, repaircameras.org",
+  "Keywords": "Konica, Konica FS-1, article, spt-journal, film-cameras, repaircameras.org",
   "OutputPath": "publications/spt-journal/konica-fs-1-spt-journal.pdf",
   "IssueMonth": "",
   "IssueLabel": "",
@@ -74794,7 +74794,7 @@
   "ArchiveUploaded": "2026-11-29",
   "ArchiveVerified": "",
   "ArchiveThumbnail": "2026-11-27",
-  "ArchiveSize": "6091292",
+  "ArchiveSize": "6091293",
   "RepoUpdated": "2026-11-27",
   "Pages": "185",
   "Fingerprint": "7722878677052894505",
@@ -74843,7 +74843,7 @@
  {
   "FileID": "7572aad96abb",
   "RawPath": "misc/MINOLTA_X-700_Service_Manual_By_REFRA.pdf",
-  "State": "corrected",
+  "State": "processed",
   "Recompute": "",
   "ProductType": "film-cameras",
   "DocType": "service-manual",
@@ -74872,7 +74872,7 @@
   "ArchiveUploaded": "2026-11-29",
   "ArchiveVerified": "",
   "ArchiveThumbnail": "",
-  "ArchiveSize": "33655268",
+  "ArchiveSize": "33654463",
   "RepoUpdated": "2026-11-28",
   "Pages": "189",
   "Fingerprint": "1828221918772661837",
@@ -74902,7 +74902,7 @@
   "AuthorOverride": "Lawrence C. Lyells",
   "TitleOverride": "",
   "DescriptionOverride": "",
-  "Keywords": "Canon, Canon F-1, ccm-article, film-cameras, repaircameras.org",
+  "Keywords": "Canon, Canon F-1, article, camera-craftsman, film-cameras, repaircameras.org",
   "OutputPath": "publications/camera-craftsman-magazine/canon-f-1-camera-craftsman-magazine.pdf",
   "IssueMonth": "",
   "IssueLabel": "",
@@ -75072,7 +75072,7 @@
   "Pages": "6",
   "Fingerprint": "434047634098618368",
   "DuplicateOf": "",
-  "Notes": "claude: from filename: installation guide; maker might be Primo Jr (Primo) | content-dup of 2c3c85b43265 | duplicate of 2c3c85b43265"
+  "Notes": "claude: from filename: installation guide; maker might be Primo Jr (Primo) | duplicate of 2c3c85b43265 | content-dup of 2c3c85b43265"
  },
  {
   "FileID": "761ae48a8605",
@@ -75150,7 +75150,7 @@
   "Pages": "4",
   "Fingerprint": "7739798151162842614",
   "DuplicateOf": "",
-  "Notes": "claude: from filename | content-dup of 648c4d2ffc29 | duplicate of 648c4d2ffc29"
+  "Notes": "claude: from filename | duplicate of 648c4d2ffc29 | content-dup of 648c4d2ffc29"
  },
  {
   "FileID": "762bb80edd37",
@@ -75696,7 +75696,7 @@
   "Pages": "3",
   "Fingerprint": "7605787087423093555",
   "DuplicateOf": "",
-  "Notes": "claude: from filename: new style; shutter | content-dup of 42238c939a1a | duplicate of a2a43286dd4e"
+  "Notes": "claude: from filename: new style; shutter | duplicate of a2a43286dd4e | content-dup of 42238c939a1a"
  },
  {
   "FileID": "7787b972d560",
@@ -75735,7 +75735,7 @@
   "Pages": "7",
   "Fingerprint": "434119409029420822",
   "DuplicateOf": "",
-  "Notes": "content-dup of 14dd2b5bf523 | claude: suggests out-of-scope: owner's instructions for a developing tank; new-make"
+  "Notes": "claude: suggests out-of-scope: owner's instructions for a developing tank; new-make | content-dup of 14dd2b5bf523"
  },
  {
   "FileID": "77ad6195d785",
@@ -75774,7 +75774,7 @@
   "Pages": "80",
   "Fingerprint": "303776487478165600",
   "DuplicateOf": "",
-  "Notes": "claude: original 1961 Canonet (not QL17): repair manual+parts, repair guide, shutter, service tool and materials manuals; printed 1962 | content-dup of 68ec66fec2b5 | duplicate of c76c1d31c1f4"
+  "Notes": "claude: original 1961 Canonet (not QL17): repair manual+parts, repair guide, shutter, service tool and materials manuals; printed 1962 | duplicate of c76c1d31c1f4 | content-dup of 68ec66fec2b5"
  },
  {
   "FileID": "77b28f951f77",
@@ -75799,7 +75799,7 @@
   "AuthorOverride": "James Todd Amos",
   "TitleOverride": "",
   "DescriptionOverride": "",
-  "Keywords": "Citizen, Citizen Shutter, spt-article, shutters, Petri, Petri 7S, repaircameras.org",
+  "Keywords": "Citizen, Citizen Shutter, article, spt-journal, shutters, Petri, Petri 7S, repaircameras.org",
   "OutputPath": "publications/spt-journal/citizen-shutter-spt-journal.pdf",
   "IssueMonth": "",
   "IssueLabel": "",
@@ -76125,7 +76125,7 @@
   "Pages": "3",
   "Fingerprint": "1970991529084213809",
   "DuplicateOf": "",
-  "Notes": "claude: from filename: lens-headline | content-dup of 0404d1a4e6cd | content-dup of 128822f5d99a | duplicate of 128822f5d99a"
+  "Notes": "claude: from filename: lens-headline | duplicate of 128822f5d99a | content-dup of 0404d1a4e6cd | content-dup of 128822f5d99a"
  },
  {
   "FileID": "78711ff6a09c",
@@ -76263,12 +76263,12 @@
   "Title": "Nikon F3 DE-3 Finder Exploded Diagram",
   "Author": "Nikon",
   "Description": "Exploded diagrams for the Nikon F3 DE-3 Finder",
-  "NewFilename": "nikon-de-3-exploded-diagram",
+  "NewFilename": "nikon-f3-de-3-finder-exploded-diagram",
   "AuthorOverride": "",
   "TitleOverride": "",
   "DescriptionOverride": "",
   "Keywords": "Nikon, Nikon F3, exploded-diagram, cameras, manual, repaircameras.org",
-  "OutputPath": "cameras/Nikon/nikon-f3-exploded-diagram.pdf",
+  "OutputPath": "cameras/Nikon/nikon-de-3-exploded-diagram.pdf",
   "IssueMonth": "",
   "IssueLabel": "",
   "PublishedPath": "nikon/nikon-f3-de-3-finder-exploded-diagram.pdf",
@@ -77905,7 +77905,7 @@
   "AuthorOverride": "",
   "TitleOverride": "",
   "DescriptionOverride": "",
-  "Keywords": "Minox, Minox B, ccm-article, film-cameras, repaircameras.org",
+  "Keywords": "Minox, Minox B, article, camera-craftsman, film-cameras, repaircameras.org",
   "OutputPath": "publications/camera-craftsman-magazine/minox-b-camera-craftsman-magazine.pdf",
   "IssueMonth": "",
   "IssueLabel": "",
@@ -78426,7 +78426,7 @@
   "Pages": "2",
   "Fingerprint": "1637153392758823719",
   "DuplicateOf": "",
-  "Notes": "claude: from filename | content-dup of 6531fa720c74 | duplicate of 6531fa720c74"
+  "Notes": "claude: from filename | duplicate of 6531fa720c74 | content-dup of 6531fa720c74"
  },
  {
   "FileID": "7c9bb4cad2f8",
@@ -78465,7 +78465,7 @@
   "Pages": "1",
   "Fingerprint": "949757199935933484",
   "DuplicateOf": "",
-  "Notes": "claude: from filename | content-dup of 729c6d14aa09 | duplicate of 729c6d14aa09"
+  "Notes": "claude: from filename | duplicate of 729c6d14aa09 | content-dup of 729c6d14aa09"
  },
  {
   "FileID": "7c9ef5e6d926",
@@ -78543,7 +78543,7 @@
   "Pages": "3",
   "Fingerprint": "8376568893457053212",
   "DuplicateOf": "",
-  "Notes": "claude: from filename | content-dup of 1f7205f21fa8 | duplicate of 1f7205f21fa8"
+  "Notes": "claude: from filename | duplicate of 1f7205f21fa8 | content-dup of 1f7205f21fa8"
  },
  {
   "FileID": "7ca9bf715990",
@@ -78958,7 +78958,7 @@
   "AuthorOverride": "",
   "TitleOverride": "",
   "DescriptionOverride": "",
-  "Keywords": "National Camera, repair course, lesson, national-camera-lessons, manual, repaircameras.org",
+  "Keywords": "National Camera, repair course, lesson, national-camera, manual, repaircameras.org",
   "OutputPath": "courses/national-camera/national-camera-lesson-10-text.pdf",
   "IssueMonth": "",
   "IssueLabel": "",
@@ -79426,7 +79426,7 @@
   "AuthorOverride": "",
   "TitleOverride": "",
   "DescriptionOverride": "",
-  "Keywords": "National Camera, repair course, lesson, national-camera-lessons, manual, repaircameras.org",
+  "Keywords": "National Camera, repair course, lesson, national-camera, manual, repaircameras.org",
   "OutputPath": "courses/national-camera/national-camera-lesson-02-text.pdf",
   "IssueMonth": "",
   "IssueLabel": "",
@@ -79557,7 +79557,7 @@
   "Pages": "1",
   "Fingerprint": "7286642911332734873",
   "DuplicateOf": "",
-  "Notes": "content-dup of 2a4fbae4f06e | content-dup of 3716459a73ae | duplicate of 3716459a73ae"
+  "Notes": "duplicate of 3716459a73ae | content-dup of 2a4fbae4f06e | content-dup of 3716459a73ae"
  },
  {
   "FileID": "7e9f75729f8c",
@@ -79596,7 +79596,7 @@
   "Pages": "4",
   "Fingerprint": "1444543960282236423",
   "DuplicateOf": "",
-  "Notes": "claude: from filename: installation guide 2022; new-make | content-dup of 459c7f77a054 | duplicate of 459c7f77a054"
+  "Notes": "claude: from filename: installation guide 2022; new-make | duplicate of 459c7f77a054 | content-dup of 459c7f77a054"
  },
  {
   "FileID": "7ec4dd4b194f",
@@ -79713,7 +79713,7 @@
   "Pages": "3",
   "Fingerprint": "9330078941443428127",
   "DuplicateOf": "",
-  "Notes": "claude: from filename: new-make; focus screen replacement | content-dup of 39157a89896e | duplicate of 39157a89896e"
+  "Notes": "claude: from filename: new-make; focus screen replacement | duplicate of 39157a89896e | content-dup of 39157a89896e"
  },
  {
   "FileID": "7f11cd40c24b",
@@ -79908,7 +79908,7 @@
   "Pages": "4",
   "Fingerprint": "2535297046676192007",
   "DuplicateOf": "",
-  "Notes": "claude: from filename: installation guide | content-dup of 123404d92af0 | duplicate of 123404d92af0"
+  "Notes": "claude: from filename: installation guide | duplicate of 123404d92af0 | content-dup of 123404d92af0"
  },
  {
   "FileID": "7f52d996fa9c",
@@ -80376,7 +80376,7 @@
   "Pages": "7",
   "Fingerprint": "1880845597562051844",
   "DuplicateOf": "",
-  "Notes": "claude: from filename: installation guide | content-dup of 072beb6ae0b3 | content-dup of 1a78fff80236 | content-dup of 78d0c10491d9 | duplicate of 78d0c10491d9"
+  "Notes": "claude: from filename: installation guide | duplicate of 78d0c10491d9 | content-dup of 072beb6ae0b3 | content-dup of 1a78fff80236 | content-dup of 78d0c10491d9"
  },
  {
   "FileID": "7fcc54e782ba",
@@ -80518,7 +80518,7 @@
   "AuthorOverride": "",
   "TitleOverride": "",
   "DescriptionOverride": "",
-  "Keywords": "National Camera, repair course, lesson, national-camera-lessons, manual, repaircameras.org",
+  "Keywords": "National Camera, repair course, lesson, national-camera, manual, repaircameras.org",
   "OutputPath": "courses/national-camera/national-camera-lesson-06-text.pdf",
   "IssueMonth": "",
   "IssueLabel": "",
@@ -80908,7 +80908,7 @@
   "AuthorOverride": "",
   "TitleOverride": "",
   "DescriptionOverride": "",
-  "Keywords": "National Camera, repair course, lesson, national-camera-lessons, manual, repaircameras.org",
+  "Keywords": "National Camera, repair course, lesson, national-camera, manual, repaircameras.org",
   "OutputPath": "courses/national-camera/national-camera-lesson-12-study-procedures.pdf",
   "IssueMonth": "",
   "IssueLabel": "",
@@ -81390,7 +81390,7 @@
   "Pages": "2",
   "Fingerprint": "864978122582749952",
   "DuplicateOf": "",
-  "Notes": "content-dup of 30e5e0ee0bf3 | duplicate of 30e5e0ee0bf3"
+  "Notes": "duplicate of 30e5e0ee0bf3 | content-dup of 30e5e0ee0bf3"
  },
  {
   "FileID": "815f2730891e",
@@ -81663,7 +81663,7 @@
   "Pages": "4",
   "Fingerprint": "8314602901384031593",
   "DuplicateOf": "",
-  "Notes": "claude: from filename: 'G-III 1.7' SPT adjustment guide | content-dup of 71b6f7c165f6 | content-dup of 72f09f99e1a4 | duplicate of 71b6f7c165f6"
+  "Notes": "claude: from filename: 'G-III 1.7' SPT adjustment guide | duplicate of 71b6f7c165f6 | content-dup of 71b6f7c165f6 | content-dup of 72f09f99e1a4"
  },
  {
   "FileID": "81a98b782f6d",
@@ -82243,7 +82243,7 @@
   "ArchiveUploaded": "2026-11-29",
   "ArchiveVerified": "",
   "ArchiveThumbnail": "2026-11-27",
-  "ArchiveSize": "5103581",
+  "ArchiveSize": "5103583",
   "RepoUpdated": "2026-11-27",
   "Pages": "129",
   "Fingerprint": "1390285558204012827",
@@ -83257,7 +83257,7 @@
   "ArchiveUploaded": "2026-11-29",
   "ArchiveVerified": "",
   "ArchiveThumbnail": "2026-08-13",
-  "ArchiveSize": "5789914",
+  "ArchiveSize": "7929070",
   "RepoUpdated": "2026-08-12",
   "Pages": "125",
   "Fingerprint": "1085120236903153167",
@@ -83462,7 +83462,7 @@
  {
   "FileID": "84f06b0d9451",
   "RawPath": "found-files/zeiss_camera_ikoflex.pdf",
-  "State": "corrected",
+  "State": "processed",
   "Recompute": "",
   "ProductType": "film-cameras",
   "DocType": "service-manual",
@@ -84340,7 +84340,7 @@
   "AuthorOverride": "",
   "TitleOverride": "",
   "DescriptionOverride": "",
-  "Keywords": "Minolta, Minolta SR-T 101, spt-article, film-cameras, repaircameras.org",
+  "Keywords": "Minolta, Minolta SR-T 101, article, spt-journal, film-cameras, repaircameras.org",
   "OutputPath": "publications/spt-journal/minolta-sr-t-101-spt-journal.pdf",
   "IssueMonth": "",
   "IssueLabel": "",
@@ -84652,7 +84652,7 @@
   "AuthorOverride": "",
   "TitleOverride": "",
   "DescriptionOverride": "",
-  "Keywords": "Konica, Konica C35, ccm-article, film-cameras, repaircameras.org",
+  "Keywords": "Konica, Konica C35, article, camera-craftsman, film-cameras, repaircameras.org",
   "OutputPath": "publications/camera-craftsman-magazine/konica-c35-camera-craftsman-magazine.pdf",
   "IssueMonth": "",
   "IssueLabel": "",
@@ -84744,7 +84744,7 @@
   "Pages": "3",
   "Fingerprint": "3255426663317195777",
   "DuplicateOf": "",
-  "Notes": "claude: from filename | content-dup of 2813fe4d05a1 | content-dup of 6e11bc324d4b | duplicate of 6e11bc324d4b"
+  "Notes": "claude: from filename | duplicate of 6e11bc324d4b | content-dup of 2813fe4d05a1 | content-dup of 6e11bc324d4b"
  },
  {
   "FileID": "870ab5d0d6b8",
@@ -85978,7 +85978,7 @@
   "AuthorOverride": "",
   "TitleOverride": "",
   "DescriptionOverride": "",
-  "Keywords": "Kodak, Kodak Instamatic 100, National Camera, repair course, lesson, national-camera-lessons, manual, repaircameras.org",
+  "Keywords": "Kodak, Kodak Instamatic 100, National Camera, repair course, lesson, national-camera, manual, repaircameras.org",
   "OutputPath": "courses/national-camera/national-camera-lesson-06-servisheet-720-instamatic-100-cycle-of-operations.pdf",
   "IssueMonth": "",
   "IssueLabel": "",
@@ -86485,7 +86485,7 @@
   "AuthorOverride": "",
   "TitleOverride": "",
   "DescriptionOverride": "",
-  "Keywords": "Ricoh, Ricoh 500, ccm-article, film-cameras, repaircameras.org",
+  "Keywords": "Ricoh, Ricoh 500, article, camera-craftsman, film-cameras, repaircameras.org",
   "OutputPath": "publications/camera-craftsman-magazine/ricoh-500-camera-craftsman-magazine.pdf",
   "IssueMonth": "",
   "IssueLabel": "",
@@ -86889,7 +86889,7 @@
   "Pages": "3",
   "Fingerprint": "1398199885956080487",
   "DuplicateOf": "",
-  "Notes": "claude: from filename: standalone-accessory | content-dup of 2a5ec3f68475 | duplicate of 2a5ec3f68475"
+  "Notes": "claude: from filename: standalone-accessory | duplicate of 2a5ec3f68475 | content-dup of 2a5ec3f68475"
  },
  {
   "FileID": "8a903e3b72a6",
@@ -87170,9 +87170,9 @@
   "State": "new",
   "Recompute": "",
   "ProductType": "film-cameras",
-  "DocType": "",
+  "DocType": "adjustment-guide",
   "Series": "",
-  "Source": "",
+  "Source": "official",
   "Manufacturer": "",
   "Model": "",
   "IssueDate": "",
@@ -87180,14 +87180,14 @@
   "LessonPart": "",
   "LessonTitle": "",
   "CamerasCovered": "",
-  "Title": "",
+  "Title": "Adjustment Guide",
   "Author": "",
-  "Description": "Document",
+  "Description": "Adjustment Guide",
   "NewFilename": "",
   "AuthorOverride": "",
   "TitleOverride": "",
   "DescriptionOverride": "",
-  "Keywords": "film-cameras, repaircameras.org",
+  "Keywords": "adjustment-guide, film-cameras, manual, repaircameras.org",
   "OutputPath": "film-cameras/unknown/document.pdf",
   "IssueMonth": "",
   "IssueLabel": "",
@@ -87825,7 +87825,7 @@
   "Pages": "17",
   "Fingerprint": "4641356861162481925",
   "DuplicateOf": "0d1d2ffc0ea7",
-  "Notes": "content-dup of 0d1d2ffc0ea7 | claude: VAA22001 / E3200 = Coolpix 3200"
+  "Notes": "claude: VAA22001 / E3200 = Coolpix 3200 | content-dup of 0d1d2ffc0ea7"
  },
  {
   "FileID": "8bbcfb9945e7",
@@ -88279,7 +88279,7 @@
   "AuthorOverride": "William S. Nehez",
   "TitleOverride": "",
   "DescriptionOverride": "",
-  "Keywords": "Miranda, Miranda Auto Sensorex EE, ccm-article, film-cameras, repaircameras.org",
+  "Keywords": "Miranda, Miranda Auto Sensorex EE, article, camera-craftsman, film-cameras, repaircameras.org",
   "OutputPath": "publications/camera-craftsman-magazine/miranda-auto-sensorex-ee-camera-craftsman-magazine.pdf",
   "IssueMonth": "",
   "IssueLabel": "",
@@ -88644,7 +88644,7 @@
   "Pages": "6",
   "Fingerprint": "2816782829455609600",
   "DuplicateOf": "",
-  "Notes": "claude: from filename: installation guide | content-dup of 86a79812fa63 | duplicate of 86a79812fa63"
+  "Notes": "claude: from filename: installation guide | duplicate of 86a79812fa63 | content-dup of 86a79812fa63"
  },
  {
   "FileID": "8d05e096c73d",
@@ -88722,7 +88722,7 @@
   "Pages": "4",
   "Fingerprint": "3112888062173918099",
   "DuplicateOf": "",
-  "Notes": "claude: from filename: lens-headline | content-dup of 331f1fae3df8 | duplicate of 331f1fae3df8"
+  "Notes": "claude: from filename: lens-headline | duplicate of 331f1fae3df8 | content-dup of 331f1fae3df8"
  },
  {
   "FileID": "8d0f22aec5be",
@@ -89020,7 +89020,7 @@
   "AuthorOverride": "",
   "TitleOverride": "",
   "DescriptionOverride": "",
-  "Keywords": "National Camera, repair course, lesson, national-camera-lessons, manual, repaircameras.org",
+  "Keywords": "National Camera, repair course, lesson, national-camera, manual, repaircameras.org",
   "OutputPath": "courses/national-camera/national-camera-lesson-12-breadboard-circuits-supplement.pdf",
   "IssueMonth": "",
   "IssueLabel": "",
@@ -89151,7 +89151,7 @@
   "Pages": "2",
   "Fingerprint": "516553925822775296",
   "DuplicateOf": "",
-  "Notes": "claude: from filename: installation guide 2020 | content-dup of 0ed7bc424e10 | content-dup of 17592f82e6e1 | content-dup of 22eb8c974fe8 | content-dup of 68b4555be342 | content-dup of 73004c66ddb2 | duplicate of 9675b3a88ce4"
+  "Notes": "claude: from filename: installation guide 2020 | duplicate of 9675b3a88ce4 | content-dup of 0ed7bc424e10 | content-dup of 17592f82e6e1 | content-dup of 22eb8c974fe8 | content-dup of 68b4555be342 | content-dup of 73004c66ddb2"
  },
  {
   "FileID": "8e1a7dfa80ee",
@@ -89627,9 +89627,9 @@
   "State": "new",
   "Recompute": "",
   "ProductType": "film-cameras",
-  "DocType": "",
+  "DocType": "installation-guide",
   "Series": "",
-  "Source": "",
+  "Source": "third-party",
   "Manufacturer": "",
   "Model": "",
   "IssueDate": "",
@@ -89637,14 +89637,14 @@
   "LessonPart": "",
   "LessonTitle": "",
   "CamerasCovered": "",
-  "Title": "",
+  "Title": "Installation Guide",
   "Author": "",
-  "Description": "Document",
+  "Description": "Installation Guide",
   "NewFilename": "",
   "AuthorOverride": "",
   "TitleOverride": "",
   "DescriptionOverride": "",
-  "Keywords": "film-cameras, repaircameras.org",
+  "Keywords": "installation-guide, film-cameras, repaircameras.org",
   "OutputPath": "film-cameras/unknown/document.pdf",
   "IssueMonth": "",
   "IssueLabel": "",
@@ -89663,7 +89663,7 @@
  {
   "FileID": "8ed6956c9b2a",
   "RawPath": "s3-upload/learncamerarepair.com/downloads/pdf/Mamiya-Sekor-C-M465-Lenses-Service.pdf",
-  "State": "corrected",
+  "State": "processed",
   "Recompute": "",
   "ProductType": "lenses",
   "DocType": "service-manual",
@@ -89702,7 +89702,7 @@
  {
   "FileID": "8ed6fdc88e90",
   "RawPath": "split/copal/Copal-0-Parts.pdf",
-  "State": "processed",
+  "State": "corrected",
   "Recompute": "",
   "ProductType": "shutters",
   "DocType": "parts-list",
@@ -89718,7 +89718,7 @@
   "Title": "Copal No. 0 Shutter Parts List",
   "Author": "Copal",
   "Description": "Parts List for the Copal No. 0 Shutter",
-  "NewFilename": "",
+  "NewFilename": "copal-no-0-parts-list",
   "AuthorOverride": "",
   "TitleOverride": "",
   "DescriptionOverride": "",
@@ -90404,7 +90404,7 @@
  {
   "FileID": "900db95b43b9",
   "RawPath": "s3-upload/learncamerarepair.com/downloads/pdf/Kadirogullari-Zorki4-Repair.pdf",
-  "State": "processed",
+  "State": "corrected",
   "Recompute": "",
   "ProductType": "film-cameras",
   "DocType": "repair-manual",
@@ -90420,7 +90420,7 @@
   "Title": "Zorki 4 Repair Manual",
   "Author": "Sefa Kadirogullari",
   "Description": "Repair Manual for the Zorki 4",
-  "NewFilename": "",
+  "NewFilename": "zorki-4-repair-guide",
   "AuthorOverride": "",
   "TitleOverride": "",
   "DescriptionOverride": "",
@@ -90433,7 +90433,7 @@
   "ArchiveUploaded": "2026-11-29",
   "ArchiveVerified": "",
   "ArchiveThumbnail": "2026-08-14",
-  "ArchiveSize": "15620820",
+  "ArchiveSize": "21474044",
   "RepoUpdated": "2026-08-14",
   "Pages": "106",
   "Fingerprint": "1094162758476437278",
@@ -90541,7 +90541,7 @@
   "AuthorOverride": "",
   "TitleOverride": "",
   "DescriptionOverride": "",
-  "Keywords": "National Camera, repair course, lesson, national-camera-lessons, manual, repaircameras.org",
+  "Keywords": "National Camera, repair course, lesson, national-camera, manual, repaircameras.org",
   "OutputPath": "courses/national-camera/national-camera-lesson-13-study-procedures.pdf",
   "IssueMonth": "",
   "IssueLabel": "",
@@ -90580,7 +90580,7 @@
   "AuthorOverride": "Bill Nehez",
   "TitleOverride": "",
   "DescriptionOverride": "",
-  "Keywords": "Konica, Konica EEmatic, ccm-article, film-cameras, repaircameras.org",
+  "Keywords": "Konica, Konica EEmatic, article, camera-craftsman, film-cameras, repaircameras.org",
   "OutputPath": "publications/camera-craftsman-magazine/konica-eematic-camera-craftsman-magazine.pdf",
   "IssueMonth": "",
   "IssueLabel": "",
@@ -90711,7 +90711,7 @@
   "Pages": "3",
   "Fingerprint": "2239163253433523756",
   "DuplicateOf": "",
-  "Notes": "claude: from filename: lens-headline | content-dup of 19306f6c57c8 | duplicate of 19306f6c57c8"
+  "Notes": "claude: from filename: lens-headline | duplicate of 19306f6c57c8 | content-dup of 19306f6c57c8"
  },
  {
   "FileID": "90b7ac88af36",
@@ -90853,7 +90853,7 @@
   "AuthorOverride": "",
   "TitleOverride": "",
   "DescriptionOverride": "",
-  "Keywords": "National Camera, repair course, lesson, national-camera-lessons, manual, repaircameras.org",
+  "Keywords": "National Camera, repair course, lesson, national-camera, manual, repaircameras.org",
   "OutputPath": "courses/national-camera/national-camera-lesson-01-text.pdf",
   "IssueMonth": "",
   "IssueLabel": "",
@@ -91413,7 +91413,7 @@
   "Pages": "2",
   "Fingerprint": "1671845983590832942",
   "DuplicateOf": "",
-  "Notes": "claude: from filename: lens-headline; new-make; aperture guessed? omitted | content-dup of 0e6d5938c31b | duplicate of 0e6d5938c31b"
+  "Notes": "claude: from filename: lens-headline; new-make; aperture guessed? omitted | duplicate of 0e6d5938c31b | content-dup of 0e6d5938c31b"
  },
  {
   "FileID": "916af71d59c5",
@@ -91477,7 +91477,7 @@
   "AuthorOverride": "",
   "TitleOverride": "",
   "DescriptionOverride": "",
-  "Keywords": "National Camera, repair course, lesson, national-camera-lessons, manual, repaircameras.org",
+  "Keywords": "National Camera, repair course, lesson, national-camera, manual, repaircameras.org",
   "OutputPath": "courses/national-camera/national-camera-lesson-16-17-text.pdf",
   "IssueMonth": "",
   "IssueLabel": "",
@@ -92973,7 +92973,7 @@
   "Pages": "3",
   "Fingerprint": "11317311715343278358",
   "DuplicateOf": "",
-  "Notes": "claude: from filename: lens-headline | content-dup of 5d06a278f4fe | duplicate of 5d06a278f4fe"
+  "Notes": "claude: from filename: lens-headline | duplicate of 5d06a278f4fe | content-dup of 5d06a278f4fe"
  },
  {
   "FileID": "936a3687b0f7",
@@ -93792,7 +93792,7 @@
   "Pages": "42",
   "Fingerprint": "13891679842191647104",
   "DuplicateOf": "",
-  "Notes": "content-dup of 0126aafbe123 | claude: printed as \"ETR / Motor Drive\" (Bronica name: Motor Drive E); contents lists Zenzanon lens sections but they are not in this file (split into 1761dd2c21c9 / 410a27a798ab)"
+  "Notes": "claude: printed as \"ETR / Motor Drive\" (Bronica name: Motor Drive E); contents lists Zenzanon lens sections but they are not in this file (split into 1761dd2c21c9 / 410a27a798ab) | content-dup of 0126aafbe123"
  },
  {
   "FileID": "9476773640ad",
@@ -93943,7 +93943,7 @@
   "ArchiveUploaded": "2026-11-29",
   "ArchiveVerified": "",
   "ArchiveThumbnail": "2026-08-14",
-  "ArchiveSize": "2618252",
+  "ArchiveSize": "4009442",
   "RepoUpdated": "2026-08-14",
   "Pages": "107",
   "Fingerprint": "3692739760275537769",
@@ -94221,7 +94221,7 @@
   "Pages": "2",
   "Fingerprint": "510889233192321024",
   "DuplicateOf": "",
-  "Notes": "claude: from filename: installation guide 2020 | content-dup of 0ed7bc424e10 | content-dup of 17592f82e6e1 | content-dup of 22eb8c974fe8 | content-dup of 68b4555be342 | content-dup of 73004c66ddb2 | content-dup of 8e10d518dee3 | duplicate of cbb47d5a2465"
+  "Notes": "claude: from filename: installation guide 2020 | duplicate of cbb47d5a2465 | content-dup of 0ed7bc424e10 | content-dup of 17592f82e6e1 | content-dup of 22eb8c974fe8 | content-dup of 68b4555be342 | content-dup of 73004c66ddb2 | content-dup of 8e10d518dee3"
  },
  {
   "FileID": "9569a5333873",
@@ -94338,7 +94338,7 @@
   "Pages": "2",
   "Fingerprint": "3681441508634343704",
   "DuplicateOf": "",
-  "Notes": "claude: from filename: service bulletin: meter modification | content-dup of 1c1a794209e0 | duplicate of 1c1a794209e0"
+  "Notes": "claude: from filename: service bulletin: meter modification | duplicate of 1c1a794209e0 | content-dup of 1c1a794209e0"
  },
  {
   "FileID": "95b1790aa19a",
@@ -94632,12 +94632,12 @@
   "Title": "Nikon F3 DA-2 Finder Exploded Diagram",
   "Author": "Nikon",
   "Description": "Exploded diagrams for the Nikon F3 DA-2 Finder",
-  "NewFilename": "nikon-da-2-exploded-diagram",
+  "NewFilename": "nikon-f3-da-2-finder-exploded-diagram",
   "AuthorOverride": "",
   "TitleOverride": "",
   "DescriptionOverride": "",
   "Keywords": "Nikon, Nikon F3, exploded-diagram, cameras, manual, repaircameras.org",
-  "OutputPath": "cameras/Nikon/nikon-f3-exploded-diagram.pdf",
+  "OutputPath": "cameras/Nikon/nikon-da-2-exploded-diagram.pdf",
   "IssueMonth": "",
   "IssueLabel": "",
   "PublishedPath": "nikon/nikon-f3-da-2-finder-exploded-diagram.pdf",
@@ -94714,7 +94714,7 @@
   "AuthorOverride": "",
   "TitleOverride": "",
   "DescriptionOverride": "",
-  "Keywords": "Prontor, Prontor 500 LK, national-camera-article, shutters, repaircameras.org",
+  "Keywords": "Prontor, Prontor 500 LK, article, national-camera, shutters, repaircameras.org",
   "OutputPath": "shutters/Prontor/prontor-500-lk-national-camera-article.pdf",
   "IssueMonth": "",
   "IssueLabel": "",
@@ -95416,7 +95416,7 @@
   "AuthorOverride": "",
   "TitleOverride": "",
   "DescriptionOverride": "",
-  "Keywords": "Pentax, Pentax H3V, national-camera-article, film-cameras, repaircameras.org",
+  "Keywords": "Pentax, Pentax H3V, article, national-camera, film-cameras, repaircameras.org",
   "OutputPath": "film-cameras/Pentax/pentax-h3v-national-camera-article.pdf",
   "IssueMonth": "",
   "IssueLabel": "",
@@ -95937,7 +95937,7 @@
   "Pages": "2",
   "Fingerprint": "5136152271637529931",
   "DuplicateOf": "",
-  "Notes": "content-dup of 625c78b21858 | duplicate of 625c78b21858"
+  "Notes": "duplicate of 625c78b21858 | content-dup of 625c78b21858"
  },
  {
   "FileID": "985bedc9d29e",
@@ -95976,7 +95976,7 @@
   "Pages": "1",
   "Fingerprint": "12055941930082592743",
   "DuplicateOf": "3ef6c06e2718",
-  "Notes": "content-dup of 92a8058b8c2d | claude: identification chart of the Nikon F Photomic finders (20FD3/4/5/9)"
+  "Notes": "claude: identification chart of the Nikon F Photomic finders (20FD3/4/5/9) | content-dup of 92a8058b8c2d"
  },
  {
   "FileID": "986d9e6fda3d",
@@ -96517,7 +96517,7 @@
   "ArchiveUploaded": "2026-11-29",
   "ArchiveVerified": "",
   "ArchiveThumbnail": "2026-09-11",
-  "ArchiveSize": "3281361",
+  "ArchiveSize": "4973613",
   "RepoUpdated": "2026-09-11",
   "Pages": "124",
   "Fingerprint": "3110607571841129755",
@@ -96561,7 +96561,7 @@
   "Pages": "4",
   "Fingerprint": "7372196195133516137",
   "DuplicateOf": "",
-  "Notes": "claude: from filename: SPT adjustment guide; spt-article assumed | content-dup of 012cd3a0555a | content-dup of 59ad2b261e74 | duplicate of 59ad2b261e74"
+  "Notes": "claude: from filename: SPT adjustment guide; spt-article assumed | duplicate of 59ad2b261e74 | content-dup of 012cd3a0555a | content-dup of 59ad2b261e74"
  },
  {
   "FileID": "997fb422cdd5",
@@ -97297,7 +97297,7 @@
   "ArchiveUploaded": "2026-11-29",
   "ArchiveVerified": "",
   "ArchiveThumbnail": "2026-11-27",
-  "ArchiveSize": "5626542",
+  "ArchiveSize": "5626201",
   "RepoUpdated": "2026-11-27",
   "Pages": "190",
   "Fingerprint": "7139064321978872611",
@@ -97575,7 +97575,7 @@
   "Pages": "4",
   "Fingerprint": "8743216859926365768",
   "DuplicateOf": "",
-  "Notes": "claude: from filename: lens-headline; designation guessed | content-dup of 5f54cbce0d90 | duplicate of 5f54cbce0d90"
+  "Notes": "claude: from filename: lens-headline; designation guessed | duplicate of 5f54cbce0d90 | content-dup of 5f54cbce0d90"
  },
  {
   "FileID": "9baf1c891ebc",
@@ -97856,9 +97856,9 @@
   "State": "new",
   "Recompute": "",
   "ProductType": "lenses",
-  "DocType": "",
+  "DocType": "adjustment-guide",
   "Series": "",
-  "Source": "",
+  "Source": "official",
   "Manufacturer": "",
   "Model": "",
   "IssueDate": "",
@@ -97866,14 +97866,14 @@
   "LessonPart": "",
   "LessonTitle": "",
   "CamerasCovered": "",
-  "Title": "",
+  "Title": "Adjustment Guide",
   "Author": "",
-  "Description": "Document",
+  "Description": "Adjustment Guide",
   "NewFilename": "",
   "AuthorOverride": "",
   "TitleOverride": "",
   "DescriptionOverride": "",
-  "Keywords": "lenses, repaircameras.org",
+  "Keywords": "adjustment-guide, lenses, manual, repaircameras.org",
   "OutputPath": "lenses/unknown/document.pdf",
   "IssueMonth": "",
   "IssueLabel": "",
@@ -98770,7 +98770,7 @@
   "AuthorOverride": "",
   "TitleOverride": "",
   "DescriptionOverride": "",
-  "Keywords": "Nikon, Nikon L135AF, spt-article, film-cameras, repaircameras.org",
+  "Keywords": "Nikon, Nikon L135AF, article, spt-journal, film-cameras, repaircameras.org",
   "OutputPath": "publications/spt-journal/nikon-l135af-spt-journal.pdf",
   "IssueMonth": "",
   "IssueLabel": "",
@@ -98848,7 +98848,7 @@
   "AuthorOverride": "",
   "TitleOverride": "",
   "DescriptionOverride": "",
-  "Keywords": "Fuji, Fuji Various, spt-journal, film-cameras, Fuji Fujinon EBC 50mm f/1.4, Fuji Fujica AZ-1, Fuji Fujica ST901, Fuji Fujica ST601, Fuji Fujica ST701, Fuji Fujica ST801, repaircameras.org",
+  "Keywords": "Fuji, Fuji Various, issue, spt-journal, film-cameras, Fuji Fujinon EBC 50mm f/1.4, Fuji Fujica AZ-1, Fuji Fujica ST901, Fuji Fujica ST601, Fuji Fujica ST701, Fuji Fujica ST801, repaircameras.org",
   "OutputPath": "publications/spt-journal/1980-11-spt-journal-november-december-1980.pdf",
   "IssueMonth": "1980-11",
   "IssueLabel": "November-December",
@@ -98901,7 +98901,7 @@
   "Pages": "10",
   "Fingerprint": "2120027308603485593",
   "DuplicateOf": "",
-  "Notes": "claude: from filename: shutter access | content-dup of 476b9b86fc49 | duplicate of 476b9b86fc49"
+  "Notes": "claude: from filename: shutter access | duplicate of 476b9b86fc49 | content-dup of 476b9b86fc49"
  },
  {
   "FileID": "9e1895c8d86d",
@@ -99429,7 +99429,7 @@
   "Title": "Canon E-F National Camera Repair Guide",
   "Author": "National Camera",
   "Description": "National Camera Repair Guide for the Canon E-F",
-  "NewFilename": "canon-e-f-national-camera-article",
+  "NewFilename": "canon-e-f-national-camera-service-manual",
   "AuthorOverride": "",
   "TitleOverride": "",
   "DescriptionOverride": "",
@@ -100461,7 +100461,7 @@
   "Pages": "5",
   "Fingerprint": "4559740009913460614",
   "DuplicateOf": "",
-  "Notes": "claude: from filename: viewfinder | content-dup of 138e798a9034 | duplicate of 138e798a9034"
+  "Notes": "claude: from filename: viewfinder | duplicate of 138e798a9034 | content-dup of 138e798a9034"
  },
  {
   "FileID": "a02d82e11f9b",
@@ -100734,7 +100734,7 @@
   "Pages": "3",
   "Fingerprint": "11894880846162108038",
   "DuplicateOf": "",
-  "Notes": "claude: from filename: lens-headline | content-dup of 7f52d996fa9c | duplicate of 7f52d996fa9c"
+  "Notes": "claude: from filename: lens-headline | duplicate of 7f52d996fa9c | content-dup of 7f52d996fa9c"
  },
  {
   "FileID": "a0bd4522fbee",
@@ -100773,7 +100773,7 @@
   "Pages": "3",
   "Fingerprint": "16672063173099522",
   "DuplicateOf": "",
-  "Notes": "claude: accessory: BrightScreen focusing screen installation guide (Rick Oleson, 2020) | content-dup of 23cafa8b4adc | content-dup of 43a7846e25a2 | content-dup of 4fa1011072cf | content-dup of 6754c8e14865 | content-dup of 6cad1998715a | content-dup of 876d5fc22f4b | duplicate of 876d5fc22f4b"
+  "Notes": "claude: accessory: BrightScreen focusing screen installation guide (Rick Oleson, 2020) | duplicate of 876d5fc22f4b | content-dup of 23cafa8b4adc | content-dup of 43a7846e25a2 | content-dup of 4fa1011072cf | content-dup of 6754c8e14865 | content-dup of 6cad1998715a | content-dup of 876d5fc22f4b"
  },
  {
   "FileID": "a0d4331c48ec",
@@ -101202,7 +101202,7 @@
   "Pages": "3",
   "Fingerprint": "940792834389576463",
   "DuplicateOf": "",
-  "Notes": "claude: from filename: Alphax shutter; new-make | content-dup of 3bb495af6e54 | duplicate of d1240b81b157"
+  "Notes": "claude: from filename: Alphax shutter; new-make | duplicate of d1240b81b157 | content-dup of 3bb495af6e54"
  },
  {
   "FileID": "a14332058ca7",
@@ -101553,7 +101553,7 @@
   "Pages": "257",
   "Fingerprint": "3249691857054282551",
   "DuplicateOf": "",
-  "Notes": "claude: new-make (Compur); same 'Compur Shutter Repair Manual' compilation (BAM 06/2007, 257 pages) as 5d6ea19eb7f9 - likely duplicate | content-dup of 1c6624f2cf8e | content-dup of 5d6ea19eb7f9 | duplicate of cd1408d3b202"
+  "Notes": "claude: new-make (Compur); same 'Compur Shutter Repair Manual' compilation (BAM 06/2007, 257 pages) as 5d6ea19eb7f9 - likely duplicate | duplicate of cd1408d3b202 | content-dup of 1c6624f2cf8e | content-dup of 5d6ea19eb7f9"
  },
  {
   "FileID": "a23aca5e6ae1",
@@ -101826,7 +101826,7 @@
   "Pages": "3",
   "Fingerprint": "1810274560243607166",
   "DuplicateOf": "",
-  "Notes": "claude: from filename: lens-headline | content-dup of 1e8a44eefef5 | duplicate of 1e8a44eefef5"
+  "Notes": "claude: from filename: lens-headline | duplicate of 1e8a44eefef5 | content-dup of 1e8a44eefef5"
  },
  {
   "FileID": "a2862e5d0c15",
@@ -102996,7 +102996,7 @@
   "Pages": "1",
   "Fingerprint": "8869229349295528010",
   "DuplicateOf": "",
-  "Notes": "claude: from filename | content-dup of 5c9783486001 | duplicate of 5c9783486001"
+  "Notes": "claude: from filename | duplicate of 5c9783486001 | content-dup of 5c9783486001"
  },
  {
   "FileID": "a42bc8118abd",
@@ -103347,7 +103347,7 @@
   "Pages": "9",
   "Fingerprint": "1383507866540675595",
   "DuplicateOf": "",
-  "Notes": "claude: from filename | content-dup of 98ae947d8b18 | duplicate of 98ae947d8b18"
+  "Notes": "claude: from filename | duplicate of 98ae947d8b18 | content-dup of 98ae947d8b18"
  },
  {
   "FileID": "a48117b6a432",
@@ -103801,7 +103801,7 @@
   "AuthorOverride": "",
   "TitleOverride": "",
   "DescriptionOverride": "",
-  "Keywords": "Canon, Canon AE-1, ccm-article, film-cameras, repaircameras.org",
+  "Keywords": "Canon, Canon AE-1, article, camera-craftsman, film-cameras, repaircameras.org",
   "OutputPath": "publications/camera-craftsman-magazine/canon-ae-1-camera-craftsman-magazine.pdf",
   "IssueMonth": "",
   "IssueLabel": "",
@@ -103971,7 +103971,7 @@
   "Pages": "2",
   "Fingerprint": "2816734443225439043",
   "DuplicateOf": "",
-  "Notes": "claude: from filename: standalone-accessory; flash; author unknown | content-dup of 56040acf432a | duplicate of 56040acf432a"
+  "Notes": "claude: from filename: standalone-accessory; flash; author unknown | duplicate of 56040acf432a | content-dup of 56040acf432a"
  },
  {
   "FileID": "a54c75240da2",
@@ -104049,7 +104049,7 @@
   "Pages": "4",
   "Fingerprint": "4556300555748114944",
   "DuplicateOf": "",
-  "Notes": "claude: from filename: installation guide 2024 | content-dup of 3562f4fdc3ad | content-dup of 3b576e68591b | content-dup of 643537edaf92 | duplicate of 643537edaf92"
+  "Notes": "claude: from filename: installation guide 2024 | duplicate of 643537edaf92 | content-dup of 3562f4fdc3ad | content-dup of 3b576e68591b | content-dup of 643537edaf92"
  },
  {
   "FileID": "a54ed783bae7",
@@ -104464,7 +104464,7 @@
   "AuthorOverride": "",
   "TitleOverride": "",
   "DescriptionOverride": "",
-  "Keywords": "National Camera, repair course, lesson, national-camera-lessons, manual, repaircameras.org",
+  "Keywords": "National Camera, repair course, lesson, national-camera, manual, repaircameras.org",
   "OutputPath": "courses/national-camera/national-camera-course.pdf",
   "IssueMonth": "",
   "IssueLabel": "",
@@ -104542,7 +104542,7 @@
   "AuthorOverride": "",
   "TitleOverride": "",
   "DescriptionOverride": "",
-  "Keywords": "National Camera, repair course, lesson, national-camera-lessons, manual, repaircameras.org",
+  "Keywords": "National Camera, repair course, lesson, national-camera, manual, repaircameras.org",
   "OutputPath": "courses/national-camera/national-camera-lesson-04-study-procedures.pdf",
   "IssueMonth": "",
   "IssueLabel": "",
@@ -104595,7 +104595,7 @@
   "Pages": "56",
   "Fingerprint": "3111748985776979971",
   "DuplicateOf": "",
-  "Notes": "claude: National Camera Technical Training Division booklet (S. L. Love et al.), unnumbered; could be national-camera-guide instead; Model 'Various'/ProductType are leftover filename guesses I can't clear | content-dup of 1f97d266aa10 | duplicate of 1f97d266aa10"
+  "Notes": "claude: National Camera Technical Training Division booklet (S. L. Love et al.), unnumbered; could be national-camera-guide instead; Model 'Various'/ProductType are leftover filename guesses I can't clear | duplicate of 1f97d266aa10 | content-dup of 1f97d266aa10"
  },
  {
   "FileID": "a6350c2ff9ac",
@@ -104698,7 +104698,7 @@
   "AuthorOverride": "",
   "TitleOverride": "",
   "DescriptionOverride": "",
-  "Keywords": "National Camera, National Camera Auto-Collimator, national-camera-article, tools, National Camera C-6810, National Camera C-6400, National Camera C-6005, repaircameras.org",
+  "Keywords": "National Camera, National Camera Auto-Collimator, article, national-camera, tools, National Camera C-6810, National Camera C-6400, National Camera C-6005, repaircameras.org",
   "OutputPath": "tools/National-Camera/national-camera-auto-collimator-national-camera-article.pdf",
   "IssueMonth": "",
   "IssueLabel": "",
@@ -104932,7 +104932,7 @@
   "AuthorOverride": "",
   "TitleOverride": "",
   "DescriptionOverride": "",
-  "Keywords": "National Camera, repair course, lesson, national-camera-lessons, manual, repaircameras.org",
+  "Keywords": "National Camera, repair course, lesson, national-camera, manual, repaircameras.org",
   "OutputPath": "courses/national-camera/national-camera-lesson-01-study-procedures.pdf",
   "IssueMonth": "",
   "IssueLabel": "",
@@ -105141,7 +105141,7 @@
   "Pages": "3",
   "Fingerprint": "7955385571611851126",
   "DuplicateOf": "",
-  "Notes": "claude: from filename: lens-headline | content-dup of 4e87b8f28503 | duplicate of 4e87b8f28503"
+  "Notes": "claude: from filename: lens-headline | duplicate of 4e87b8f28503 | content-dup of 4e87b8f28503"
  },
  {
   "FileID": "a6e52a214f9c",
@@ -105380,7 +105380,7 @@
  {
   "FileID": "a74825624427",
   "RawPath": "s3-upload/learncamerarepair.com/downloads/pdf/Nikon-F36-service-manual.pdf",
-  "State": "corrected",
+  "State": "processed",
   "Recompute": "",
   "ProductType": "camera-accessories",
   "DocType": "service-manual",
@@ -105478,7 +105478,7 @@
   "AuthorOverride": "",
   "TitleOverride": "",
   "DescriptionOverride": "",
-  "Keywords": "Various, spt-service-notes, accessories, Vivitar, Vivitar Speedlight 40, Goldcrest, Goldcrest SR-30, Goldcrest SR-35, repaircameras.org",
+  "Keywords": "Various, issue, spt-service-notes, accessories, Vivitar, Vivitar Speedlight 40, Goldcrest, Goldcrest SR-30, Goldcrest SR-35, repaircameras.org",
   "OutputPath": "publications/spt-journal/1971-01-spt-service-notes-january-february-1971.pdf",
   "IssueMonth": "1971-01",
   "IssueLabel": "January-February",
@@ -105648,7 +105648,7 @@
   "Pages": "23",
   "Fingerprint": "3546434189885378375",
   "DuplicateOf": "",
-  "Notes": "content-dup of 507ca87128ee | claude: 16mm sound projector (model 14000-CC); operating and service manual; new-make"
+  "Notes": "claude: 16mm sound projector (model 14000-CC); operating and service manual; new-make | content-dup of 507ca87128ee"
  },
  {
   "FileID": "a7a26d821468",
@@ -105687,7 +105687,7 @@
   "Pages": "23",
   "Fingerprint": "5479839874310539789",
   "DuplicateOf": "",
-  "Notes": "claude: Russian parts catalogue (Katalog); likely duplicate of 8e24c07d2998 (same 23-page catalogue, different scan); overrides add (Russian) | content-dup of 8e24c07d2998 | duplicate of 8e24c07d2998"
+  "Notes": "claude: Russian parts catalogue (Katalog); likely duplicate of 8e24c07d2998 (same 23-page catalogue, different scan); overrides add (Russian) | duplicate of 8e24c07d2998 | content-dup of 8e24c07d2998"
  },
  {
   "FileID": "a7ae1744f453",
@@ -105799,7 +105799,7 @@
   "ArchiveUploaded": "2026-11-29",
   "ArchiveVerified": "",
   "ArchiveThumbnail": "2026-11-27",
-  "ArchiveSize": "68401160",
+  "ArchiveSize": "68401159",
   "RepoUpdated": "2026-11-27",
   "Pages": "295",
   "Fingerprint": "7288272405249467649",
@@ -106233,7 +106233,7 @@
   "Pages": "5",
   "Fingerprint": "4184691842373332736",
   "DuplicateOf": "",
-  "Notes": "claude: from filename: installation guide | content-dup of 99e37ed09c53 | duplicate of 99e37ed09c53"
+  "Notes": "claude: from filename: installation guide | duplicate of 99e37ed09c53 | content-dup of 99e37ed09c53"
  },
  {
   "FileID": "a8f8cdc6193d",
@@ -106258,7 +106258,7 @@
   "AuthorOverride": "",
   "TitleOverride": "",
   "DescriptionOverride": "",
-  "Keywords": "Nikon, Nikon Nikkormat EL, ccm-article, film-cameras, repaircameras.org",
+  "Keywords": "Nikon, Nikon Nikkormat EL, article, camera-craftsman, film-cameras, repaircameras.org",
   "OutputPath": "publications/camera-craftsman-magazine/nikon-nikkormat-el-camera-craftsman-magazine.pdf",
   "IssueMonth": "",
   "IssueLabel": "",
@@ -106467,7 +106467,7 @@
   "Pages": "3",
   "Fingerprint": "8376568893457053212",
   "DuplicateOf": "",
-  "Notes": "content-dup of 1f7205f21fa8 | content-dup of 7c9f06c2f63b | duplicate of 1f7205f21fa8"
+  "Notes": "duplicate of 1f7205f21fa8 | content-dup of 1f7205f21fa8 | content-dup of 7c9f06c2f63b"
  },
  {
   "FileID": "a9481ab6be27",
@@ -106584,7 +106584,7 @@
   "Pages": "3",
   "Fingerprint": "14205797042498385232",
   "DuplicateOf": "",
-  "Notes": "claude: from filename | content-dup of 1c48a7df91a9 | duplicate of 1c48a7df91a9"
+  "Notes": "claude: from filename | duplicate of 1c48a7df91a9 | content-dup of 1c48a7df91a9"
  },
  {
   "FileID": "a98a6c057b00",
@@ -107091,7 +107091,7 @@
   "Pages": "6",
   "Fingerprint": "2965399448066655770",
   "DuplicateOf": "",
-  "Notes": "claude: from filename: installation guide | content-dup of 131597333d2e | duplicate of 131597333d2e"
+  "Notes": "claude: from filename: installation guide | duplicate of 131597333d2e | content-dup of 131597333d2e"
  },
  {
   "FileID": "aa953f0d162d",
@@ -107364,7 +107364,7 @@
   "Pages": "4",
   "Fingerprint": "668553662608314269",
   "DuplicateOf": "",
-  "Notes": "claude: from filename | content-dup of 29d113b5bebb | duplicate of 29d113b5bebb"
+  "Notes": "claude: from filename | duplicate of 29d113b5bebb | content-dup of 29d113b5bebb"
  },
  {
   "FileID": "ab1d29bd0e94",
@@ -107564,7 +107564,7 @@
  {
   "FileID": "ab6938efb89c",
   "RawPath": "originals-missing/canon-f-1-spt-article.pdf",
-  "State": "processed",
+  "State": "corrected",
   "Recompute": "",
   "ProductType": "film-cameras",
   "DocType": "article",
@@ -107580,7 +107580,7 @@
   "Title": "Canon F-1 SPT Article",
   "Author": "SPT Journal",
   "Description": "SPT Journal article on the Canon F-1",
-  "NewFilename": "",
+  "NewFilename": "canon-f-1-spt-article",
   "AuthorOverride": "",
   "TitleOverride": "",
   "DescriptionOverride": "",
@@ -107827,7 +107827,7 @@
   "ArchiveUploaded": "2026-11-29",
   "ArchiveVerified": "",
   "ArchiveThumbnail": "2026-08-14",
-  "ArchiveSize": "2564281",
+  "ArchiveSize": "3923397",
   "RepoUpdated": "2026-08-14",
   "Pages": "137",
   "Fingerprint": "7578798742339143495",
@@ -108807,7 +108807,7 @@
   "Pages": "1",
   "Fingerprint": "7016937396027876685",
   "DuplicateOf": "",
-  "Notes": "claude: from filename | content-dup of 6ab5c89eac94 | duplicate of 6ab5c89eac94"
+  "Notes": "claude: from filename | duplicate of 6ab5c89eac94 | content-dup of 6ab5c89eac94"
  },
  {
   "FileID": "ad1d5237fb98",
@@ -108935,21 +108935,21 @@
   "DocType": "",
   "Series": "",
   "Source": "",
-  "Manufacturer": "",
+  "Manufacturer": "Tamron",
   "Model": "",
   "IssueDate": "",
   "Lesson": "",
   "LessonPart": "",
   "LessonTitle": "",
   "CamerasCovered": "",
-  "Title": "",
+  "Title": "Tamron",
   "Author": "",
-  "Description": "Document",
+  "Description": "Document for the Tamron",
   "NewFilename": "",
   "AuthorOverride": "",
   "TitleOverride": "",
   "DescriptionOverride": "",
-  "Keywords": "lenses, repaircameras.org",
+  "Keywords": "Tamron, lenses, repaircameras.org",
   "OutputPath": "lenses/unknown/document.pdf",
   "IssueMonth": "",
   "IssueLabel": "",
@@ -108997,7 +108997,7 @@
   "ArchiveUploaded": "2026-11-29",
   "ArchiveVerified": "",
   "ArchiveThumbnail": "2026-08-14",
-  "ArchiveSize": "5447984",
+  "ArchiveSize": "8185518",
   "RepoUpdated": "2026-08-14",
   "Pages": "342",
   "Fingerprint": "5844435499883380543",
@@ -109504,7 +109504,7 @@
   "ArchiveUploaded": "2026-11-29",
   "ArchiveVerified": "",
   "ArchiveThumbnail": "2026-08-14",
-  "ArchiveSize": "2510088",
+  "ArchiveSize": "4027852",
   "RepoUpdated": "2026-08-14",
   "Pages": "173",
   "Fingerprint": "2552031421941792",
@@ -109612,7 +109612,7 @@
   "AuthorOverride": "",
   "TitleOverride": "",
   "DescriptionOverride": "",
-  "Keywords": "Vivitar, Vivitar 283, spt-article, flashes, repaircameras.org",
+  "Keywords": "Vivitar, Vivitar 283, article, spt-journal, flashes, repaircameras.org",
   "OutputPath": "publications/spt-journal/vivitar-283-spt-journal.pdf",
   "IssueMonth": "",
   "IssueLabel": "",
@@ -109938,7 +109938,7 @@
   "Pages": "5",
   "Fingerprint": "360781745525819142",
   "DuplicateOf": "",
-  "Notes": "claude: from filename: standalone-accessory; meter | content-dup of a857d1132b4e | duplicate of a857d1132b4e"
+  "Notes": "claude: from filename: standalone-accessory; meter | duplicate of a857d1132b4e | content-dup of a857d1132b4e"
  },
  {
   "FileID": "af3b832e608b",
@@ -110133,7 +110133,7 @@
   "Pages": "3",
   "Fingerprint": "656695470509092273",
   "DuplicateOf": "",
-  "Notes": "claude: from filename | content-dup of 0c41a6d2ca5d | content-dup of 16fd5526c72e | duplicate of 16fd5526c72e"
+  "Notes": "claude: from filename | duplicate of 16fd5526c72e | content-dup of 0c41a6d2ca5d | content-dup of 16fd5526c72e"
  },
  {
   "FileID": "af88950076a7",
@@ -110562,7 +110562,7 @@
   "Pages": "5",
   "Fingerprint": "230540320386777088",
   "DuplicateOf": "",
-  "Notes": "claude: from filename: installation guide 2020 | content-dup of 1594331b9f5c | duplicate of 1594331b9f5c"
+  "Notes": "claude: from filename: installation guide 2020 | duplicate of 1594331b9f5c | content-dup of 1594331b9f5c"
  },
  {
   "FileID": "aff1e1fba0c5",
@@ -110645,7 +110645,7 @@
  {
   "FileID": "b01a9f4be80d",
   "RawPath": "found-files/SPT-Pentax-6x7.pdf",
-  "State": "processed",
+  "State": "corrected",
   "Recompute": "",
   "ProductType": "film-cameras",
   "DocType": "article",
@@ -110661,7 +110661,7 @@
   "Title": "Pentax 6x7 SPT Article",
   "Author": "SPT Journal",
   "Description": "SPT Journal article on the Pentax 6x7",
-  "NewFilename": "",
+  "NewFilename": "pentax-6x7-spt-article",
   "AuthorOverride": "",
   "TitleOverride": "",
   "DescriptionOverride": "",
@@ -111225,7 +111225,7 @@
   "Pages": "3",
   "Fingerprint": "2748822324157494808",
   "DuplicateOf": "",
-  "Notes": "claude: from filename: new-make | content-dup of 93a420b0c4a6 | duplicate of 93a420b0c4a6"
+  "Notes": "claude: from filename: new-make | duplicate of 93a420b0c4a6 | content-dup of 93a420b0c4a6"
  },
  {
   "FileID": "b162cc6d62a5",
@@ -111303,7 +111303,7 @@
   "Pages": "3",
   "Fingerprint": "2534163415828239147",
   "DuplicateOf": "",
-  "Notes": "claude: from filename | content-dup of 526dcddb2bbf | duplicate of 526dcddb2bbf"
+  "Notes": "claude: from filename | duplicate of 526dcddb2bbf | content-dup of 526dcddb2bbf"
  },
  {
   "FileID": "b17a4422d683",
@@ -111459,7 +111459,7 @@
   "Pages": "5",
   "Fingerprint": "941022572291427584",
   "DuplicateOf": "",
-  "Notes": "claude: from filename: installation guide 2020, perhaps out-of-scope? | content-dup of 12b9219b6625 | duplicate of 12b9219b6625"
+  "Notes": "claude: from filename: installation guide 2020, perhaps out-of-scope? | duplicate of 12b9219b6625 | content-dup of 12b9219b6625"
  },
  {
   "FileID": "b1b20075f82a",
@@ -111498,7 +111498,7 @@
   "Pages": "3",
   "Fingerprint": "2677740061678842700",
   "DuplicateOf": "",
-  "Notes": "claude: from filename: accessory tech bulletin | content-dup of 0db0f81ea136 | duplicate of 0db0f81ea136"
+  "Notes": "claude: from filename: accessory tech bulletin | duplicate of 0db0f81ea136 | content-dup of 0db0f81ea136"
  },
  {
   "FileID": "b1c024673dff",
@@ -111679,7 +111679,7 @@
   "AuthorOverride": "",
   "TitleOverride": "",
   "DescriptionOverride": "",
-  "Keywords": "Prontor, Prontor Synchro Compur Shutter, National Camera, repair course, lesson, national-camera-lessons, manual, repaircameras.org",
+  "Keywords": "Prontor, Prontor Synchro Compur Shutter, National Camera, repair course, lesson, national-camera, manual, repaircameras.org",
   "OutputPath": "courses/national-camera/national-camera-lesson-09-servisheet-386-the-synchro-compur-1-mx.pdf",
   "IssueMonth": "",
   "IssueLabel": "",
@@ -112351,7 +112351,7 @@
   "ArchiveUploaded": "2026-11-29",
   "ArchiveVerified": "",
   "ArchiveThumbnail": "2026-08-14",
-  "ArchiveSize": "1774659",
+  "ArchiveSize": "2861217",
   "RepoUpdated": "2026-08-14",
   "Pages": "112",
   "Fingerprint": "6581912063204008451",
@@ -113643,7 +113643,7 @@
   "Pages": "1",
   "Fingerprint": "14905457745327017100",
   "DuplicateOf": "",
-  "Notes": "claude: from filename: part 2 | content-dup of 4ab1868c6c3d | duplicate of 4ab1868c6c3d"
+  "Notes": "claude: from filename: part 2 | duplicate of 4ab1868c6c3d | content-dup of 4ab1868c6c3d"
  },
  {
   "FileID": "b54cc36484a4",
@@ -113707,7 +113707,7 @@
   "AuthorOverride": "",
   "TitleOverride": "",
   "DescriptionOverride": "",
-  "Keywords": "national-camera-article, film-cameras, repaircameras.org",
+  "Keywords": "article, national-camera, film-cameras, repaircameras.org",
   "OutputPath": "film-cameras/unknown/national-camera-article.pdf",
   "IssueMonth": "",
   "IssueLabel": "",
@@ -113824,7 +113824,7 @@
   "AuthorOverride": "",
   "TitleOverride": "",
   "DescriptionOverride": "",
-  "Keywords": "National Camera, repair course, lesson, national-camera-lessons, manual, repaircameras.org",
+  "Keywords": "National Camera, repair course, lesson, national-camera, manual, repaircameras.org",
   "OutputPath": "courses/national-camera/national-camera-lesson-16-17-study-procedures.pdf",
   "IssueMonth": "",
   "IssueLabel": "",
@@ -113877,7 +113877,7 @@
   "Pages": "3",
   "Fingerprint": "950553418724478748",
   "DuplicateOf": "",
-  "Notes": "content-dup of 0894ebe583f4 | content-dup of 8a9cda5bf6dc | duplicate of 8a9cda5bf6dc"
+  "Notes": "duplicate of 8a9cda5bf6dc | content-dup of 0894ebe583f4 | content-dup of 8a9cda5bf6dc"
  },
  {
   "FileID": "b56a5543c932",
@@ -114735,7 +114735,7 @@
   "Pages": "11",
   "Fingerprint": "10979440052253598870",
   "DuplicateOf": "58c98f106e05",
-  "Notes": "content-dup of 58c98f106e05 | claude: enlarger with automatic colour control"
+  "Notes": "claude: enlarger with automatic colour control | content-dup of 58c98f106e05"
  },
  {
   "FileID": "b6fe90343b1d",
@@ -114813,7 +114813,7 @@
   "Pages": "1",
   "Fingerprint": "1118624774029914923",
   "DuplicateOf": "",
-  "Notes": "content-dup of 1dbb66535f70 | content-dup of 28cd9c37f488 | duplicate of 1dbb66535f70"
+  "Notes": "duplicate of 1dbb66535f70 | content-dup of 1dbb66535f70 | content-dup of 28cd9c37f488"
  },
  {
   "FileID": "b72ffdb90d64",
@@ -115008,7 +115008,7 @@
   "Pages": "1",
   "Fingerprint": "5714803010585955606",
   "DuplicateOf": "",
-  "Notes": "content-dup of 156e3070f3ad | duplicate of 156e3070f3ad"
+  "Notes": "duplicate of 156e3070f3ad | content-dup of 156e3070f3ad"
  },
  {
   "FileID": "b78bef29e617",
@@ -115437,7 +115437,7 @@
   "Pages": "4",
   "Fingerprint": "8170487713308175721",
   "DuplicateOf": "",
-  "Notes": "claude: from filename: 'G111' typo for GIII | content-dup of 71b6f7c165f6 | content-dup of 72f09f99e1a4 | content-dup of 81a97053e88d | duplicate of 72f09f99e1a4"
+  "Notes": "claude: from filename: 'G111' typo for GIII | duplicate of 72f09f99e1a4 | content-dup of 71b6f7c165f6 | content-dup of 72f09f99e1a4 | content-dup of 81a97053e88d"
  },
  {
   "FileID": "b846b3025c47",
@@ -115476,7 +115476,7 @@
   "Pages": "3",
   "Fingerprint": "1012508385486901002",
   "DuplicateOf": "",
-  "Notes": "claude: from filename | content-dup of b66b01b0c031 | duplicate of b66b01b0c031"
+  "Notes": "claude: from filename | duplicate of b66b01b0c031 | content-dup of b66b01b0c031"
  },
  {
   "FileID": "b849664313aa",
@@ -116217,7 +116217,7 @@
   "Pages": "4",
   "Fingerprint": "2534132663861056329",
   "DuplicateOf": "",
-  "Notes": "claude: from filename: installation guide 2020 | content-dup of 076f0581dc66 | content-dup of 0df2e228ccc2 | duplicate of fe70eb3da939"
+  "Notes": "claude: from filename: installation guide 2020 | duplicate of fe70eb3da939 | content-dup of 076f0581dc66 | content-dup of 0df2e228ccc2"
  },
  {
   "FileID": "b9a139d98261",
@@ -116256,7 +116256,7 @@
   "Pages": "1",
   "Fingerprint": "382327994793228151",
   "DuplicateOf": "",
-  "Notes": "content-dup of 2b51dd171329 | content-dup of 4f7b0f6625a0 | duplicate of 4f7b0f6625a0"
+  "Notes": "duplicate of 4f7b0f6625a0 | content-dup of 2b51dd171329 | content-dup of 4f7b0f6625a0"
  },
  {
   "FileID": "b9a77799c2fb",
@@ -117174,12 +117174,12 @@
   "Title": "Canon AE Finder FN SPT Article",
   "Author": "SPT Journal",
   "Description": "SPT Journal article on the AE Finder FN",
-  "NewFilename": "canon-ae-finder-fn-spt-journal",
+  "NewFilename": "canon-ae-finder-fn-spt-article",
   "AuthorOverride": "",
   "TitleOverride": "",
   "DescriptionOverride": "",
   "Keywords": "Canon, cameras, repaircameras.org",
-  "OutputPath": "publications/spt-journal/canon-new-f1-spt-journal.pdf",
+  "OutputPath": "publications/spt-journal/canon-ae-finder-fn-spt-journal.pdf",
   "IssueMonth": "",
   "IssueLabel": "",
   "PublishedPath": "canon/canon-ae-finder-fn-spt-article.pdf",
@@ -117270,7 +117270,7 @@
   "Pages": "8",
   "Fingerprint": "4860249671464082264",
   "DuplicateOf": "",
-  "Notes": "claude: English repair manual, appears to be an extract (starts at p8 'The Body - dismantling'); publisher not shown, Source unset (possibly UK importer) | content-dup of 2c56e7b51405 | duplicate of eeb86a4a8758"
+  "Notes": "claude: English repair manual, appears to be an extract (starts at p8 'The Body - dismantling'); publisher not shown, Source unset (possibly UK importer) | duplicate of eeb86a4a8758 | content-dup of 2c56e7b51405"
  },
  {
   "FileID": "bb699d3d56cc",
@@ -117348,7 +117348,7 @@
   "Pages": "1",
   "Fingerprint": "4351431012445276521",
   "DuplicateOf": "",
-  "Notes": "claude: from filename: lens-headline | content-dup of 12a6731936f5 | duplicate of 12a6731936f5"
+  "Notes": "claude: from filename: lens-headline | duplicate of 12a6731936f5 | content-dup of 12a6731936f5"
  },
  {
   "FileID": "bb7c5637e47b",
@@ -117738,7 +117738,7 @@
   "Pages": "1",
   "Fingerprint": "5714803010585955606",
   "DuplicateOf": "",
-  "Notes": "claude: from filename | content-dup of 156e3070f3ad | content-dup of b775a090272c | duplicate of 156e3070f3ad"
+  "Notes": "claude: from filename | duplicate of 156e3070f3ad | content-dup of 156e3070f3ad | content-dup of b775a090272c"
  },
  {
   "FileID": "bbfd114817fa",
@@ -117789,20 +117789,20 @@
   "Series": "",
   "Source": "",
   "Manufacturer": "Koni Omega",
-  "Model": "",
+  "Model": "Koni-Omega",
   "IssueDate": "",
   "Lesson": "",
   "LessonPart": "",
   "LessonTitle": "",
   "CamerasCovered": "",
-  "Title": "Koni Omega",
+  "Title": "Koni Omega Koni-Omega",
   "Author": "",
-  "Description": "Document for the Koni Omega",
+  "Description": "Document for the Koni Omega Koni-Omega",
   "NewFilename": "",
   "AuthorOverride": "",
   "TitleOverride": "",
   "DescriptionOverride": "",
-  "Keywords": "Koni Omega, lenses, repaircameras.org",
+  "Keywords": "Koni Omega, Koni Omega Koni-Omega, lenses, repaircameras.org",
   "OutputPath": "lenses/Koni-Omega/koni-omega.pdf",
   "IssueMonth": "",
   "IssueLabel": "",
@@ -118373,21 +118373,21 @@
   "DocType": "",
   "Series": "",
   "Source": "",
-  "Manufacturer": "",
+  "Manufacturer": "Sigma",
   "Model": "",
   "IssueDate": "",
   "Lesson": "",
   "LessonPart": "",
   "LessonTitle": "",
   "CamerasCovered": "",
-  "Title": "",
+  "Title": "Sigma",
   "Author": "",
-  "Description": "Document",
+  "Description": "Document for the Sigma",
   "NewFilename": "",
   "AuthorOverride": "",
   "TitleOverride": "",
   "DescriptionOverride": "",
-  "Keywords": "film-cameras, repaircameras.org",
+  "Keywords": "Sigma, film-cameras, repaircameras.org",
   "OutputPath": "film-cameras/unknown/document.pdf",
   "IssueMonth": "",
   "IssueLabel": "",
@@ -118635,7 +118635,7 @@
   "Pages": "4",
   "Fingerprint": "7453018788000372803",
   "DuplicateOf": "",
-  "Notes": "claude: from filename: new-make | content-dup of 2f4f0bbbfcfe | duplicate of 2f4f0bbbfcfe"
+  "Notes": "claude: from filename: new-make | duplicate of 2f4f0bbbfcfe | content-dup of 2f4f0bbbfcfe"
  },
  {
   "FileID": "bd6654a63a3c",
@@ -118791,7 +118791,7 @@
   "Pages": "1",
   "Fingerprint": "6304873952081182824",
   "DuplicateOf": "",
-  "Notes": "claude: from filename: standalone-accessory flash | content-dup of 4b0a13f11250 | duplicate of 4b0a13f11250"
+  "Notes": "claude: from filename: standalone-accessory flash | duplicate of 4b0a13f11250 | content-dup of 4b0a13f11250"
  },
  {
   "FileID": "bd8a48974355",
@@ -118913,7 +118913,7 @@
  {
   "FileID": "bdb22a9a5900",
   "RawPath": "s3-upload/learncamerarepair.com/downloads/pdf/nikon-F2-service-manual.pdf",
-  "State": "processed",
+  "State": "corrected",
   "Recompute": "",
   "ProductType": "film-cameras",
   "DocType": "service-manual",
@@ -118929,7 +118929,7 @@
   "Title": "Nikon F2 Service Manual",
   "Author": "Nikon",
   "Description": "Service Manual for the Nikon F2",
-  "NewFilename": "",
+  "NewFilename": "nikon-f2-repair-manual",
   "AuthorOverride": "",
   "TitleOverride": "",
   "DescriptionOverride": "",
@@ -119064,7 +119064,7 @@
   "Pages": "2",
   "Fingerprint": "519941693738792704",
   "DuplicateOf": "",
-  "Notes": "claude: from filename: FD lens locking mechanism | content-dup of a490945a9cce | duplicate of a490945a9cce"
+  "Notes": "claude: from filename: FD lens locking mechanism | duplicate of a490945a9cce | content-dup of a490945a9cce"
  },
  {
   "FileID": "bde61ac71055",
@@ -119192,21 +119192,21 @@
   "DocType": "",
   "Series": "",
   "Source": "",
-  "Manufacturer": "",
+  "Manufacturer": "Vivitar",
   "Model": "",
   "IssueDate": "",
   "Lesson": "",
   "LessonPart": "",
   "LessonTitle": "",
   "CamerasCovered": "",
-  "Title": "",
+  "Title": "Vivitar",
   "Author": "",
-  "Description": "Document",
+  "Description": "Document for the Vivitar",
   "NewFilename": "",
   "AuthorOverride": "",
   "TitleOverride": "",
   "DescriptionOverride": "",
-  "Keywords": "film-cameras, repaircameras.org",
+  "Keywords": "Vivitar, film-cameras, repaircameras.org",
   "OutputPath": "film-cameras/unknown/document.pdf",
   "IssueMonth": "",
   "IssueLabel": "",
@@ -119440,7 +119440,7 @@
   "AuthorOverride": "",
   "TitleOverride": "",
   "DescriptionOverride": "",
-  "Keywords": "National Camera, repair course, lesson, national-camera-lessons, manual, repaircameras.org",
+  "Keywords": "National Camera, repair course, lesson, national-camera, manual, repaircameras.org",
   "OutputPath": "courses/national-camera/national-camera-lesson-09-study-procedures.pdf",
   "IssueMonth": "",
   "IssueLabel": "",
@@ -119844,7 +119844,7 @@
   "Pages": "2",
   "Fingerprint": "16149669907467233079",
   "DuplicateOf": "",
-  "Notes": "claude: from filename: new-make; Rapax shutter | content-dup of 846f19e8a4d8 | duplicate of 846f19e8a4d8"
+  "Notes": "claude: from filename: new-make; Rapax shutter | duplicate of 846f19e8a4d8 | content-dup of 846f19e8a4d8"
  },
  {
   "FileID": "bf2840a1c0d9",
@@ -120099,7 +120099,7 @@
   "Title": "Yashica Electro 35 Repair Manual",
   "Author": "National Camera",
   "Description": "Repair Manual for the Yashica Electro 35",
-  "NewFilename": "yashica-electro-35-national-camera-article",
+  "NewFilename": "yashica-electro-35-national-camera-guide",
   "AuthorOverride": "",
   "TitleOverride": "",
   "DescriptionOverride": "",
@@ -120337,7 +120337,7 @@
   "AuthorOverride": "",
   "TitleOverride": "",
   "DescriptionOverride": "",
-  "Keywords": "Canon, Canon Canonet G-III QL17, spt-article, film-cameras, repaircameras.org",
+  "Keywords": "Canon, Canon Canonet G-III QL17, article, spt-journal, film-cameras, repaircameras.org",
   "OutputPath": "publications/spt-journal/canon-canonet-g-iii-ql17-spt-journal.pdf",
   "IssueMonth": "",
   "IssueLabel": "",
@@ -120649,7 +120649,7 @@
   "AuthorOverride": "",
   "TitleOverride": "",
   "DescriptionOverride": "",
-  "Keywords": "National Camera, repair course, lesson, national-camera-lessons, manual, repaircameras.org",
+  "Keywords": "National Camera, repair course, lesson, national-camera, manual, repaircameras.org",
   "OutputPath": "courses/national-camera/national-camera-lesson-07-text.pdf",
   "IssueMonth": "",
   "IssueLabel": "",
@@ -121292,7 +121292,7 @@
  {
   "FileID": "c0fde06c8f9d",
   "RawPath": "split/copal/Copal-1-Parts.pdf",
-  "State": "processed",
+  "State": "corrected",
   "Recompute": "",
   "ProductType": "shutters",
   "DocType": "parts-list",
@@ -121308,7 +121308,7 @@
   "Title": "Copal No. 1 Shutter Parts List",
   "Author": "Copal",
   "Description": "Parts List for the Copal No. 1 Shutter",
-  "NewFilename": "",
+  "NewFilename": "copal-no-1-parts-list",
   "AuthorOverride": "",
   "TitleOverride": "",
   "DescriptionOverride": "",
@@ -121487,7 +121487,7 @@
  {
   "FileID": "c127c17a4998",
   "RawPath": "s3-upload/learncamerarepair.com/downloads/pdf/Mamiya-7-Panoramic-Parts.pdf",
-  "State": "corrected",
+  "State": "processed",
   "Recompute": "",
   "ProductType": "camera-accessories",
   "DocType": "parts-list",
@@ -122145,7 +122145,7 @@
   "Pages": "4",
   "Fingerprint": "577321868335251456",
   "DuplicateOf": "",
-  "Notes": "claude: from filename: installation guide | content-dup of 1dce8b5d6277 | duplicate of 1dce8b5d6277"
+  "Notes": "claude: from filename: installation guide | duplicate of 1dce8b5d6277 | content-dup of 1dce8b5d6277"
  },
  {
   "FileID": "c1d403a8afdd",
@@ -122691,7 +122691,7 @@
   "Pages": "3",
   "Fingerprint": "915993300513536",
   "DuplicateOf": "",
-  "Notes": "claude: from filename | content-dup of 09ddffa6dbed | duplicate of 09ddffa6dbed"
+  "Notes": "claude: from filename | duplicate of 09ddffa6dbed | content-dup of 09ddffa6dbed"
  },
  {
   "FileID": "c2e0f55088fe",
@@ -122964,7 +122964,7 @@
   "Pages": "3",
   "Fingerprint": "5658218117285188118",
   "DuplicateOf": "",
-  "Notes": "claude: from filename: DocType unknown | content-dup of 5b1ab1f44a11 | duplicate of 5b1ab1f44a11"
+  "Notes": "claude: from filename: DocType unknown | duplicate of 5b1ab1f44a11 | content-dup of 5b1ab1f44a11"
  },
  {
   "FileID": "c35516e92a6c",
@@ -124051,7 +124051,7 @@
   "ArchiveUploaded": "2026-11-29",
   "ArchiveVerified": "",
   "ArchiveThumbnail": "2026-08-14",
-  "ArchiveSize": "2610094",
+  "ArchiveSize": "3965688",
   "RepoUpdated": "2026-08-14",
   "Pages": "151",
   "Fingerprint": "1087390842231733380",
@@ -124666,7 +124666,7 @@
   "AuthorOverride": "",
   "TitleOverride": "",
   "DescriptionOverride": "",
-  "Keywords": "Various, national-camera-article, lenses, repaircameras.org",
+  "Keywords": "Various, article, national-camera, lenses, repaircameras.org",
   "OutputPath": "lenses/unknown/various-national-camera-article.pdf",
   "IssueMonth": "",
   "IssueLabel": "",
@@ -124758,7 +124758,7 @@
   "Pages": "3",
   "Fingerprint": "9330078941443428127",
   "DuplicateOf": "",
-  "Notes": "content-dup of 39157a89896e | content-dup of 7f01782ee672 | duplicate of 39157a89896e"
+  "Notes": "duplicate of 39157a89896e | content-dup of 39157a89896e | content-dup of 7f01782ee672"
  },
  {
   "FileID": "c6e03d60755e",
@@ -124914,7 +124914,7 @@
   "Pages": "2",
   "Fingerprint": "510889233192321024",
   "DuplicateOf": "",
-  "Notes": "claude: BrightScreen focusing screen installation guide | content-dup of 0ed7bc424e10 | content-dup of 17592f82e6e1 | content-dup of 22eb8c974fe8 | content-dup of 68b4555be342 | content-dup of 73004c66ddb2 | content-dup of 8e10d518dee3 | content-dup of 9545de584e81 | content-dup of 9675b3a88ce4 | duplicate of 17592f82e6e1"
+  "Notes": "claude: BrightScreen focusing screen installation guide | duplicate of 17592f82e6e1 | content-dup of 0ed7bc424e10 | content-dup of 17592f82e6e1 | content-dup of 22eb8c974fe8 | content-dup of 68b4555be342 | content-dup of 73004c66ddb2 | content-dup of 8e10d518dee3 | content-dup of 9545de584e81 | content-dup of 9675b3a88ce4"
  },
  {
   "FileID": "c6ffe8924120",
@@ -125407,7 +125407,7 @@
   "AuthorOverride": "",
   "TitleOverride": "",
   "DescriptionOverride": "",
-  "Keywords": "National Camera, repair course, lesson, national-camera-lessons, manual, repaircameras.org",
+  "Keywords": "National Camera, repair course, lesson, national-camera, manual, repaircameras.org",
   "OutputPath": "courses/national-camera/national-camera-course.pdf",
   "IssueMonth": "",
   "IssueLabel": "",
@@ -125499,7 +125499,7 @@
   "Pages": "4",
   "Fingerprint": "11257619263460695324",
   "DuplicateOf": "",
-  "Notes": "claude: from filename | content-dup of c2006347a38b | duplicate of c2006347a38b"
+  "Notes": "claude: from filename | duplicate of c2006347a38b | content-dup of c2006347a38b"
  },
  {
   "FileID": "c7e53daf6c1d",
@@ -125577,7 +125577,7 @@
   "Pages": "2",
   "Fingerprint": "798038094488219918",
   "DuplicateOf": "",
-  "Notes": "claude: from filename: lens-headline | content-dup of 0c521e250b2f | duplicate of 0c521e250b2f"
+  "Notes": "claude: from filename: lens-headline | duplicate of 0c521e250b2f | content-dup of 0c521e250b2f"
  },
  {
   "FileID": "c7f9a2202b75",
@@ -126318,7 +126318,7 @@
   "Pages": "84",
   "Fingerprint": "6283969696467255296",
   "DuplicateOf": "",
-  "Notes": "claude: repair instructions + spare parts list, German/English/French/Spanish; also covers Ambiflex | content-dup of 6f7332579c10 | duplicate of 0c58e8527c73"
+  "Notes": "claude: repair instructions + spare parts list, German/English/French/Spanish; also covers Ambiflex | duplicate of 0c58e8527c73 | content-dup of 6f7332579c10"
  },
  {
   "FileID": "c8ff8c718f94",
@@ -126396,7 +126396,7 @@
   "Pages": "1",
   "Fingerprint": "3702595606041547617",
   "DuplicateOf": "",
-  "Notes": "claude: from filename | content-dup of 34e5dd933788 | duplicate of 34e5dd933788"
+  "Notes": "claude: from filename | duplicate of 34e5dd933788 | content-dup of 34e5dd933788"
  },
  {
   "FileID": "c930d3264f82",
@@ -126557,7 +126557,7 @@
  {
   "FileID": "c95b9dca11e4",
   "RawPath": "f2-gdrive/MF-2 Repair manual.pdf",
-  "State": "corrected",
+  "State": "processed",
   "Recompute": "",
   "ProductType": "camera-accessories",
   "DocType": "repair-manual",
@@ -127176,7 +127176,7 @@
   "Pages": "2",
   "Fingerprint": "2204540858960917305",
   "DuplicateOf": "",
-  "Notes": "content-dup of 825f00c3b668 | duplicate of 825f00c3b668"
+  "Notes": "duplicate of 825f00c3b668 | content-dup of 825f00c3b668"
  },
  {
   "FileID": "ca4744de2e62",
@@ -127527,7 +127527,7 @@
   "Pages": "3",
   "Fingerprint": "1097536041927574016",
   "DuplicateOf": "",
-  "Notes": "claude: from filename: installation guide | content-dup of 0cc565ccbdcd | content-dup of 23cafa8b4adc | content-dup of 275dc0817850 | content-dup of 4fa1011072cf | content-dup of 6754c8e14865 | content-dup of 9fc6ec576214 | duplicate of 0cc565ccbdcd"
+  "Notes": "claude: from filename: installation guide | duplicate of 0cc565ccbdcd | content-dup of 0cc565ccbdcd | content-dup of 23cafa8b4adc | content-dup of 275dc0817850 | content-dup of 4fa1011072cf | content-dup of 6754c8e14865 | content-dup of 9fc6ec576214"
  },
  {
   "FileID": "cab6025b13e0",
@@ -127600,7 +127600,7 @@
   "ArchiveUploaded": "2026-11-29",
   "ArchiveVerified": "",
   "ArchiveThumbnail": "2026-08-14",
-  "ArchiveSize": "2320195",
+  "ArchiveSize": "3665119",
   "RepoUpdated": "2026-08-14",
   "Pages": "108",
   "Fingerprint": "7234864795977461291",
@@ -127639,7 +127639,7 @@
   "ArchiveUploaded": "2026-11-29",
   "ArchiveVerified": "",
   "ArchiveThumbnail": "2026-11-27",
-  "ArchiveSize": "3632148",
+  "ArchiveSize": "3632147",
   "RepoUpdated": "2026-11-27",
   "Pages": "181",
   "Fingerprint": "9166957311246729224",
@@ -127917,7 +127917,7 @@
   "Pages": "3",
   "Fingerprint": "818351516700793521",
   "DuplicateOf": "",
-  "Notes": "claude: from filename: lens-headline | content-dup of 0404d1a4e6cd | content-dup of 128822f5d99a | content-dup of 4327058df9c0 | content-dup of 786d3aacc1f8 | content-dup of 8f3d9753c8a5 | content-dup of bba3fc82875b | duplicate of 0404d1a4e6cd"
+  "Notes": "claude: from filename: lens-headline | duplicate of 0404d1a4e6cd | content-dup of 0404d1a4e6cd | content-dup of 128822f5d99a | content-dup of 4327058df9c0 | content-dup of 786d3aacc1f8 | content-dup of 8f3d9753c8a5 | content-dup of bba3fc82875b"
  },
  {
   "FileID": "cb8e2f10cf8e",
@@ -128156,7 +128156,7 @@
  {
   "FileID": "cbf75285f028",
   "RawPath": "swiss-files/Canon/Canon 7 - repair manual (2).pdf",
-  "State": "uploaded",
+  "State": "processed",
   "Recompute": "",
   "ProductType": "film-cameras",
   "DocType": "repair-manual",
@@ -128183,10 +128183,10 @@
   "PublishedPath": "",
   "ArchiveId": "repaircameras-canon-7-repair-manual",
   "ArchiveUploaded": "2026-12-07",
-  "ArchiveVerified": "",
-  "ArchiveThumbnail": "",
-  "ArchiveSize": "",
-  "RepoUpdated": "",
+  "ArchiveVerified": "2026-12-09",
+  "ArchiveThumbnail": "2026-12-09",
+  "ArchiveSize": "1326832",
+  "RepoUpdated": "2026-12-09",
   "Pages": "53",
   "Fingerprint": "5551969735984123745",
   "DuplicateOf": "",
@@ -128878,7 +128878,7 @@
   "AuthorOverride": "",
   "TitleOverride": "",
   "DescriptionOverride": "",
-  "Keywords": "Canon, Canon AE-1, ccm-article, film-cameras, repaircameras.org",
+  "Keywords": "Canon, Canon AE-1, article, camera-craftsman, film-cameras, repaircameras.org",
   "OutputPath": "publications/camera-craftsman-magazine/canon-ae-1-camera-craftsman-magazine.pdf",
   "IssueMonth": "",
   "IssueLabel": "",
@@ -129385,7 +129385,7 @@
   "AuthorOverride": "",
   "TitleOverride": "",
   "DescriptionOverride": "",
-  "Keywords": "Gossen, Gossen Luna-Pro, spt-article, meters, Gossen Lunasix, repaircameras.org",
+  "Keywords": "Gossen, Gossen Luna-Pro, article, spt-journal, meters, Gossen Lunasix, repaircameras.org",
   "OutputPath": "publications/spt-journal/gossen-luna-pro-spt-journal.pdf",
   "IssueMonth": "",
   "IssueLabel": "",
@@ -129502,7 +129502,7 @@
   "AuthorOverride": "",
   "TitleOverride": "",
   "DescriptionOverride": "",
-  "Keywords": "Pentax, Pentax ES, ccm-article, film-cameras, repaircameras.org",
+  "Keywords": "Pentax, Pentax ES, article, camera-craftsman, film-cameras, repaircameras.org",
   "OutputPath": "publications/camera-craftsman-magazine/pentax-es-camera-craftsman-magazine.pdf",
   "IssueMonth": "",
   "IssueLabel": "",
@@ -129711,7 +129711,7 @@
   "Pages": "2",
   "Fingerprint": "7519139821662556380",
   "DuplicateOf": "",
-  "Notes": "claude: from filename: supplement; consider TitleOverride | content-dup of 9b6f941caa5b | duplicate of 9b6f941caa5b"
+  "Notes": "claude: from filename: supplement; consider TitleOverride | duplicate of 9b6f941caa5b | content-dup of 9b6f941caa5b"
  },
  {
   "FileID": "ce010afe2198",
@@ -130087,7 +130087,7 @@
   "AuthorOverride": "",
   "TitleOverride": "",
   "DescriptionOverride": "",
-  "Keywords": "National Camera, repair course, lesson, national-camera-lessons, manual, repaircameras.org",
+  "Keywords": "National Camera, repair course, lesson, national-camera, manual, repaircameras.org",
   "OutputPath": "courses/national-camera/national-camera-lesson-02-vocabulary.pdf",
   "IssueMonth": "",
   "IssueLabel": "",
@@ -130126,7 +130126,7 @@
   "AuthorOverride": "",
   "TitleOverride": "",
   "DescriptionOverride": "",
-  "Keywords": "Canon, Canon AE-1, ccm-article, film-cameras, repaircameras.org",
+  "Keywords": "Canon, Canon AE-1, article, camera-craftsman, film-cameras, repaircameras.org",
   "OutputPath": "publications/camera-craftsman-magazine/canon-ae-1-camera-craftsman-magazine.pdf",
   "IssueMonth": "",
   "IssueLabel": "",
@@ -130179,7 +130179,7 @@
   "Pages": "3",
   "Fingerprint": "881363191094378500",
   "DuplicateOf": "",
-  "Notes": "claude: from filename: installation guide 2021 | content-dup of 0ac31dfe45cb | content-dup of 0cc565ccbdcd | content-dup of 23cafa8b4adc | content-dup of 275dc0817850 | content-dup of 4fa1011072cf | content-dup of 6754c8e14865 | content-dup of 876d5fc22f4b | content-dup of 9fc6ec576214 | content-dup of a0bd4522fbee | content-dup of caa7d0dbec6c | duplicate of 23cafa8b4adc"
+  "Notes": "claude: from filename: installation guide 2021 | duplicate of 23cafa8b4adc | content-dup of 0ac31dfe45cb | content-dup of 0cc565ccbdcd | content-dup of 23cafa8b4adc | content-dup of 275dc0817850 | content-dup of 4fa1011072cf | content-dup of 6754c8e14865 | content-dup of 876d5fc22f4b | content-dup of 9fc6ec576214 | content-dup of a0bd4522fbee | content-dup of caa7d0dbec6c"
  },
  {
   "FileID": "cecb173de270",
@@ -130335,12 +130335,12 @@
   "Pages": "3",
   "Fingerprint": "4847920769463993165",
   "DuplicateOf": "",
-  "Notes": "claude: focusing-screen replacement + focus adjustment instructions (BrightScreen per filename); low confidence: DocType | content-dup of 5dba0db720f6 | duplicate of 5dba0db720f6"
+  "Notes": "claude: focusing-screen replacement + focus adjustment instructions (BrightScreen per filename); low confidence: DocType | duplicate of 5dba0db720f6 | content-dup of 5dba0db720f6"
  },
  {
   "FileID": "cf819ddc9f36",
   "RawPath": "f2-gdrive/MF-1 repair manual.pdf",
-  "State": "corrected",
+  "State": "processed",
   "Recompute": "",
   "ProductType": "camera-accessories",
   "DocType": "repair-manual",
@@ -130477,7 +130477,7 @@
   "AuthorOverride": "",
   "TitleOverride": "",
   "DescriptionOverride": "",
-  "Keywords": "Prontor, Prontor SVS Shutter, National Camera, repair course, lesson, national-camera-lessons, manual, repaircameras.org",
+  "Keywords": "Prontor, Prontor SVS Shutter, National Camera, repair course, lesson, national-camera, manual, repaircameras.org",
   "OutputPath": "courses/national-camera/national-camera-lesson-15-0-size-prontor-svs-servisheet.pdf",
   "IssueMonth": "",
   "IssueLabel": "",
@@ -130647,12 +130647,12 @@
   "Pages": "4",
   "Fingerprint": "1156331202154795520",
   "DuplicateOf": "",
-  "Notes": "claude: from filename: installation guide | content-dup of 0977d9670b72 | duplicate of 0977d9670b72"
+  "Notes": "claude: from filename: installation guide | duplicate of 0977d9670b72 | content-dup of 0977d9670b72"
  },
  {
   "FileID": "d021916cdd87",
   "RawPath": "s3-upload/learncamerarepair.com/downloads/pdf/Nikon-MB20-service-manual.pdf",
-  "State": "corrected",
+  "State": "processed",
   "Recompute": "",
   "ProductType": "camera-accessories",
   "DocType": "parts-list",
@@ -131037,7 +131037,7 @@
   "Pages": "2",
   "Fingerprint": "3689313768614081395",
   "DuplicateOf": "",
-  "Notes": "claude: new-make; focusing-screen installation sketch + photos, unsigned (likely Rick Oleson BrightScreen); low confidence: Model (printed only 'Great Wall SLR', probably DF-2/DF-4) | content-dup of a534536758b1 | duplicate of a534536758b1"
+  "Notes": "claude: new-make; focusing-screen installation sketch + photos, unsigned (likely Rick Oleson BrightScreen); low confidence: Model (printed only 'Great Wall SLR', probably DF-2/DF-4) | duplicate of a534536758b1 | content-dup of a534536758b1"
  },
  {
   "FileID": "d0cdd52b13c0",
@@ -131101,7 +131101,7 @@
   "AuthorOverride": "",
   "TitleOverride": "",
   "DescriptionOverride": "",
-  "Keywords": "Fuji, Fuji Fujica AX-5, spt-article, film-cameras, repaircameras.org",
+  "Keywords": "Fuji, Fuji Fujica AX-5, article, spt-journal, film-cameras, repaircameras.org",
   "OutputPath": "publications/spt-journal/fuji-fujica-ax-5-spt-journal.pdf",
   "IssueMonth": "",
   "IssueLabel": "",
@@ -131388,7 +131388,7 @@
   "Pages": "3",
   "Fingerprint": "10771885916052487953",
   "DuplicateOf": "",
-  "Notes": "claude: from filename | content-dup of 533e0a5c9196 | duplicate of 533e0a5c9196"
+  "Notes": "claude: from filename | duplicate of 533e0a5c9196 | content-dup of 533e0a5c9196"
  },
  {
   "FileID": "d12a823fd826",
@@ -131661,7 +131661,7 @@
   "Pages": "1",
   "Fingerprint": "2682779868620859176",
   "DuplicateOf": "",
-  "Notes": "claude: from filename: lens tech bulletin | content-dup of a12fdd0c6b93 | duplicate of a12fdd0c6b93"
+  "Notes": "claude: from filename: lens tech bulletin | duplicate of a12fdd0c6b93 | content-dup of a12fdd0c6b93"
  },
  {
   "FileID": "d192b8744ab9",
@@ -131895,7 +131895,7 @@
   "Pages": "1",
   "Fingerprint": "9252660995691643648",
   "DuplicateOf": "",
-  "Notes": "claude: from filename: lens-headline | content-dup of c1d403a8afdd | duplicate of c1d403a8afdd"
+  "Notes": "claude: from filename: lens-headline | duplicate of c1d403a8afdd | content-dup of c1d403a8afdd"
  },
  {
   "FileID": "d1fce33f900d",
@@ -132051,7 +132051,7 @@
   "Pages": "1",
   "Fingerprint": "1949646361878542139",
   "DuplicateOf": "",
-  "Notes": "claude: from filename | content-dup of 1b6e39642e8c | duplicate of 1b6e39642e8c"
+  "Notes": "claude: from filename | duplicate of 1b6e39642e8c | content-dup of 1b6e39642e8c"
  },
  {
   "FileID": "d23ba7136a3c",
@@ -132953,7 +132953,7 @@
  {
   "FileID": "d43450f72c49",
   "RawPath": "found-files/graflex_holders.pdf",
-  "State": "corrected",
+  "State": "processed",
   "Recompute": "",
   "ProductType": "camera-accessories",
   "DocType": "repair-manual",
@@ -133597,7 +133597,7 @@
   "AuthorOverride": "",
   "TitleOverride": "",
   "DescriptionOverride": "",
-  "Keywords": "National Camera, repair course, lesson, national-camera-lessons, manual, repaircameras.org",
+  "Keywords": "National Camera, repair course, lesson, national-camera, manual, repaircameras.org",
   "OutputPath": "courses/national-camera/national-camera-lesson-15-text.pdf",
   "IssueMonth": "",
   "IssueLabel": "",
@@ -133767,7 +133767,7 @@
   "Pages": "4",
   "Fingerprint": "3894363580656006959",
   "DuplicateOf": "",
-  "Notes": "claude: from filename: late model | content-dup of 87e15a613a42 | duplicate of 87e15a613a42"
+  "Notes": "claude: from filename: late model | duplicate of 87e15a613a42 | content-dup of 87e15a613a42"
  },
  {
   "FileID": "d5a09db2eeb1",
@@ -134178,7 +134178,7 @@
   "Title": "Rollei Rolleiflex 2.8f National Camera Guide",
   "Author": "National Camera",
   "Description": "National Camera Guide for the Rollei Rolleiflex 2.8f",
-  "NewFilename": "rollei-rolleiflex-tlr-national-camera-article",
+  "NewFilename": "rollei-rolleiflex-tlr-national-camera-guide",
   "AuthorOverride": "",
   "TitleOverride": "",
   "DescriptionOverride": "",
@@ -134377,7 +134377,7 @@
   "AuthorOverride": "",
   "TitleOverride": "",
   "DescriptionOverride": "",
-  "Keywords": "Canon, Canon EF, national-camera-article, film-cameras, repaircameras.org",
+  "Keywords": "Canon, Canon EF, article, national-camera, film-cameras, repaircameras.org",
   "OutputPath": "film-cameras/Canon/canon-ef-national-camera-article.pdf",
   "IssueMonth": "",
   "IssueLabel": "",
@@ -134976,7 +134976,7 @@
   "Pages": "6",
   "Fingerprint": "949994771252772864",
   "DuplicateOf": "",
-  "Notes": "claude: from filename: installation guide 2020 | content-dup of 9c9a96c11c94 | duplicate of 9c9a96c11c94"
+  "Notes": "claude: from filename: installation guide 2020 | duplicate of 9c9a96c11c94 | content-dup of 9c9a96c11c94"
  },
  {
   "FileID": "d77bcd01e2ab",
@@ -135127,7 +135127,7 @@
   "ArchiveUploaded": "2026-11-29",
   "ArchiveVerified": "",
   "ArchiveThumbnail": "2026-09-11",
-  "ArchiveSize": "12718681",
+  "ArchiveSize": "12718619",
   "RepoUpdated": "2026-09-11",
   "Pages": "130",
   "Fingerprint": "1670615804898658312",
@@ -135400,7 +135400,7 @@
   "ArchiveUploaded": "2026-11-29",
   "ArchiveVerified": "",
   "ArchiveThumbnail": "2026-09-11",
-  "ArchiveSize": "2230280",
+  "ArchiveSize": "3653120",
   "RepoUpdated": "2026-09-11",
   "Pages": "163",
   "Fingerprint": "2965401797582731585",
@@ -136424,7 +136424,7 @@
  {
   "FileID": "da51a6abbdc7",
   "RawPath": "s3-upload/learncamerarepair.com/downloads/pdf/Nikon-MB22-service-manual.pdf",
-  "State": "corrected",
+  "State": "processed",
   "Recompute": "",
   "ProductType": "camera-accessories",
   "DocType": "repair-manual",
@@ -136770,7 +136770,7 @@
   "Pages": "2",
   "Fingerprint": "3536217477286476840",
   "DuplicateOf": "",
-  "Notes": "claude: from filename: Sears Tower Reflex is an Edixa rebadge; guessed | content-dup of 794fe8763204 | duplicate of 794fe8763204"
+  "Notes": "claude: from filename: Sears Tower Reflex is an Edixa rebadge; guessed | duplicate of 794fe8763204 | content-dup of 794fe8763204"
  },
  {
   "FileID": "db322a651b0a",
@@ -136809,7 +136809,7 @@
   "Pages": "4",
   "Fingerprint": "1239955775052657973",
   "DuplicateOf": "",
-  "Notes": "claude: from filename: lens-headline | content-dup of d53ae70844f1 | duplicate of d53ae70844f1"
+  "Notes": "claude: from filename: lens-headline | duplicate of d53ae70844f1 | content-dup of d53ae70844f1"
  },
  {
   "FileID": "db418bd3bd88",
@@ -136848,7 +136848,7 @@
   "Pages": "7",
   "Fingerprint": "12741337561586285516",
   "DuplicateOf": "",
-  "Notes": "claude: from filename | content-dup of 8d0318a5fb00 | duplicate of 8d0318a5fb00"
+  "Notes": "claude: from filename | duplicate of 8d0318a5fb00 | content-dup of 8d0318a5fb00"
  },
  {
   "FileID": "db454d9fea8e",
@@ -137199,7 +137199,7 @@
   "Pages": "5",
   "Fingerprint": "1228371148109802766",
   "DuplicateOf": "",
-  "Notes": "claude: from filename | content-dup of db239592cb8c | duplicate of db239592cb8c"
+  "Notes": "claude: from filename | duplicate of db239592cb8c | content-dup of db239592cb8c"
  },
  {
   "FileID": "db9de80f83bb",
@@ -137511,7 +137511,7 @@
   "Pages": "1",
   "Fingerprint": "2181822969392898881",
   "DuplicateOf": "",
-  "Notes": "claude: from filename: lens-headline | content-dup of 449cb36da569 | duplicate of 449cb36da569"
+  "Notes": "claude: from filename: lens-headline | duplicate of 449cb36da569 | content-dup of 449cb36da569"
  },
  {
   "FileID": "dc00673677df",
@@ -138018,7 +138018,7 @@
   "Pages": "1",
   "Fingerprint": "1104311460307497783",
   "DuplicateOf": "",
-  "Notes": "claude: from filename: standalone-accessory | content-dup of 330756d02932 | duplicate of 330756d02932"
+  "Notes": "claude: from filename: standalone-accessory | duplicate of 330756d02932 | content-dup of 330756d02932"
  },
  {
   "FileID": "dcd0901e250e",
@@ -138369,7 +138369,7 @@
   "Pages": "4",
   "Fingerprint": "6996633586541089109",
   "DuplicateOf": "",
-  "Notes": "claude: from filename | content-dup of 2970940b9ada | content-dup of 6f0aeb691a83 | content-dup of 9ef307e5bddf | duplicate of 9ef307e5bddf"
+  "Notes": "claude: from filename | duplicate of 9ef307e5bddf | content-dup of 2970940b9ada | content-dup of 6f0aeb691a83 | content-dup of 9ef307e5bddf"
  },
  {
   "FileID": "dd1d3e12283d",
@@ -138915,7 +138915,7 @@
   "Pages": "2",
   "Fingerprint": "3112875091640671539",
   "DuplicateOf": "",
-  "Notes": "claude: from filename: lens-headline | content-dup of 1b7fb1a553fe | duplicate of 1b7fb1a553fe"
+  "Notes": "claude: from filename: lens-headline | duplicate of 1b7fb1a553fe | content-dup of 1b7fb1a553fe"
  },
  {
   "FileID": "de18d1356798",
@@ -139209,12 +139209,12 @@
   "Title": "Nikon F Photomic Tn Finder Service Manual",
   "Author": "Nikon",
   "Description": "Service Manual for the Nikon F Photomic Tn Finder",
-  "NewFilename": "nikon-photomic-tn-service-manual",
+  "NewFilename": "nikon-f-photomic-tn-finder-repair-manual",
   "AuthorOverride": "",
   "TitleOverride": "",
   "DescriptionOverride": "",
   "Keywords": "Nikon, service-manual, cameras, manual, repaircameras.org",
-  "OutputPath": "cameras/Nikon/nikon-f-service-manual.pdf",
+  "OutputPath": "cameras/Nikon/nikon-photomic-tn-service-manual.pdf",
   "IssueMonth": "",
   "IssueLabel": "",
   "PublishedPath": "nikon/nikon-f-photomic-tn-finder-repair-manual.pdf",
@@ -139349,7 +139349,7 @@
  {
   "FileID": "df258f973101",
   "RawPath": "f2-gdrive/MD-1 repair manual and parts list.pdf",
-  "State": "corrected",
+  "State": "processed",
   "Recompute": "",
   "ProductType": "camera-accessories",
   "DocType": "repair-manual",
@@ -140046,7 +140046,7 @@
   "Pages": "3",
   "Fingerprint": "2531969803694314304",
   "DuplicateOf": "",
-  "Notes": "claude: new-make Kowa; accessory: BrightScreen focusing screen installation guide (Rick Oleson); low confidence: DocType | content-dup of 2b1f943393c6 | duplicate of 2b1f943393c6"
+  "Notes": "claude: new-make Kowa; accessory: BrightScreen focusing screen installation guide (Rick Oleson); low confidence: DocType | duplicate of 2b1f943393c6 | content-dup of 2b1f943393c6"
  },
  {
   "FileID": "e0293038588f",
@@ -140363,7 +140363,7 @@
  {
   "FileID": "e09e01b5f501",
   "RawPath": "f2-gdrive/Data Exchange Nikon DP-1 Meter.pdf",
-  "State": "corrected",
+  "State": "processed",
   "Recompute": "",
   "ProductType": "meters",
   "DocType": "article",
@@ -140734,7 +140734,7 @@
   "AuthorOverride": "",
   "TitleOverride": "",
   "DescriptionOverride": "",
-  "Keywords": "Rollei, Rollei 35, national-camera-article, film-cameras, repaircameras.org",
+  "Keywords": "Rollei, Rollei 35, article, national-camera, film-cameras, repaircameras.org",
   "OutputPath": "film-cameras/Rollei/rollei-35-national-camera-article.pdf",
   "IssueMonth": "",
   "IssueLabel": "",
@@ -140826,7 +140826,7 @@
   "Pages": "6",
   "Fingerprint": "15841932277509455615",
   "DuplicateOf": "",
-  "Notes": "claude: 6 captioned photos: replacement focusing screen install + viewing-lens focus adjustment; no author named; low confidence: DocType (repair-guide vs guide) | content-dup of 7c102fe2b555 | duplicate of 7c102fe2b555"
+  "Notes": "claude: 6 captioned photos: replacement focusing screen install + viewing-lens focus adjustment; no author named; low confidence: DocType (repair-guide vs guide) | duplicate of 7c102fe2b555 | content-dup of 7c102fe2b555"
  },
  {
   "FileID": "e1bed0546ad3",
@@ -140929,7 +140929,7 @@
   "AuthorOverride": "",
   "TitleOverride": "",
   "DescriptionOverride": "",
-  "Keywords": "national-camera-article, shutters, repaircameras.org",
+  "Keywords": "article, national-camera, shutters, repaircameras.org",
   "OutputPath": "shutters/unknown/national-camera-article.pdf",
   "IssueMonth": "",
   "IssueLabel": "",
@@ -141182,7 +141182,7 @@
  {
   "FileID": "e22668615b88",
   "RawPath": "s3-upload/learncamerarepair.com/downloads/pdf/nikon-F-Photomic-FTN-service.pdf",
-  "State": "corrected",
+  "State": "processed",
   "Recompute": "",
   "ProductType": "camera-accessories",
   "DocType": "service-manual",
@@ -141918,7 +141918,7 @@
   "Pages": "2",
   "Fingerprint": "2163735112878624603",
   "DuplicateOf": "",
-  "Notes": "claude: from filename: lens-headline | content-dup of 9569a5333873 | duplicate of 9569a5333873"
+  "Notes": "claude: from filename: lens-headline | duplicate of 9569a5333873 | content-dup of 9569a5333873"
  },
  {
   "FileID": "e36c5c52be2f",
@@ -141952,7 +141952,7 @@
   "ArchiveUploaded": "2026-11-29",
   "ArchiveVerified": "",
   "ArchiveThumbnail": "2026-08-14",
-  "ArchiveSize": "3596581",
+  "ArchiveSize": "5686478",
   "RepoUpdated": "2026-08-14",
   "Pages": "147",
   "Fingerprint": "1084930758400434739",
@@ -142152,7 +142152,7 @@
   "Pages": "1",
   "Fingerprint": "5298811977522299417",
   "DuplicateOf": "",
-  "Notes": "claude: from filename | content-dup of 04bebb863f17 | duplicate of 04bebb863f17"
+  "Notes": "claude: from filename | duplicate of 04bebb863f17 | content-dup of 04bebb863f17"
  },
  {
   "FileID": "e3c7aca684b8",
@@ -142191,7 +142191,7 @@
   "Pages": "3",
   "Fingerprint": "2097564854860591928",
   "DuplicateOf": "",
-  "Notes": "claude: from filename: lens-headline | content-dup of ad3e9d2f9d91 | duplicate of ad3e9d2f9d91"
+  "Notes": "claude: from filename: lens-headline | duplicate of ad3e9d2f9d91 | content-dup of ad3e9d2f9d91"
  },
  {
   "FileID": "e3d056cf0f7d",
@@ -142274,7 +142274,7 @@
  {
   "FileID": "e407e2b079ff",
   "RawPath": "s3-upload/learncamerarepair.com/downloads/pdf/Fujica-AZ1-Service-Parts.pdf",
-  "State": "processed",
+  "State": "corrected",
   "Recompute": "",
   "ProductType": "film-cameras",
   "DocType": "service-manual",
@@ -142290,7 +142290,7 @@
   "Title": "Fuji Fujica AZ-1 Service Manual",
   "Author": "Fuji",
   "Description": "Service Manual for the Fuji Fujica AZ-1",
-  "NewFilename": "",
+  "NewFilename": "fuji-fujica-az-1-repair-manual",
   "AuthorOverride": "",
   "TitleOverride": "",
   "DescriptionOverride": "",
@@ -142303,7 +142303,7 @@
   "ArchiveUploaded": "2026-11-29",
   "ArchiveVerified": "",
   "ArchiveThumbnail": "2026-08-13",
-  "ArchiveSize": "28302916",
+  "ArchiveSize": "28641348",
   "RepoUpdated": "2026-08-12",
   "Pages": "256",
   "Fingerprint": "1227809310294147080",
@@ -142450,7 +142450,7 @@
   "AuthorOverride": "",
   "TitleOverride": "",
   "DescriptionOverride": "",
-  "Keywords": "Minolta, Minolta XD-11, ccm-article, film-cameras, repaircameras.org",
+  "Keywords": "Minolta, Minolta XD-11, article, camera-craftsman, film-cameras, repaircameras.org",
   "OutputPath": "publications/camera-craftsman-magazine/minolta-xd-11-camera-craftsman-magazine.pdf",
   "IssueMonth": "",
   "IssueLabel": "",
@@ -142645,7 +142645,7 @@
   "AuthorOverride": "",
   "TitleOverride": "",
   "DescriptionOverride": "",
-  "Keywords": "National Camera, repair course, lesson, national-camera-lessons, manual, repaircameras.org",
+  "Keywords": "National Camera, repair course, lesson, national-camera, manual, repaircameras.org",
   "OutputPath": "courses/national-camera/national-camera-lesson-03-study-procedures.pdf",
   "IssueMonth": "",
   "IssueLabel": "",
@@ -143049,7 +143049,7 @@
   "Pages": "4",
   "Fingerprint": "4403692902836549377",
   "DuplicateOf": "",
-  "Notes": "claude: from filename: ProSeal precut (leatherette covering kit?) ; DocType unsure | dup: oleson-tech-notes/000 - Jon Goodman ProSeal installation instructions/ProSeal Nikkormat EL-precut.pdf | content-dup of 34735c386d3b | duplicate of 34735c386d3b"
+  "Notes": "claude: from filename: ProSeal precut (leatherette covering kit?) ; DocType unsure | dup: oleson-tech-notes/000 - Jon Goodman ProSeal installation instructions/ProSeal Nikkormat EL-precut.pdf | duplicate of 34735c386d3b | content-dup of 34735c386d3b"
  },
  {
   "FileID": "e5761febb70c",
@@ -143088,7 +143088,7 @@
   "Pages": "3",
   "Fingerprint": "3115153090111078400",
   "DuplicateOf": "",
-  "Notes": "claude: BrightScreen focusing-screen installation guide | content-dup of d90f30d5a322 | duplicate of d90f30d5a322"
+  "Notes": "claude: BrightScreen focusing-screen installation guide | duplicate of d90f30d5a322 | content-dup of d90f30d5a322"
  },
  {
   "FileID": "e577d02dd186",
@@ -143361,7 +143361,7 @@
   "Pages": "1",
   "Fingerprint": "949737283468340806",
   "DuplicateOf": "",
-  "Notes": "claude: from filename | content-dup of 221b859f4406 | duplicate of 221b859f4406"
+  "Notes": "claude: from filename | duplicate of 221b859f4406 | content-dup of 221b859f4406"
  },
  {
   "FileID": "e5bee15fc5f9",
@@ -144726,7 +144726,7 @@
   "Pages": "4",
   "Fingerprint": "1967842408475069477",
   "DuplicateOf": "",
-  "Notes": "claude: from filename | content-dup of af17b619ce7f | duplicate of af17b619ce7f"
+  "Notes": "claude: from filename | duplicate of af17b619ce7f | content-dup of af17b619ce7f"
  },
  {
   "FileID": "e7e9dc707f16",
@@ -145389,7 +145389,7 @@
   "Pages": "1",
   "Fingerprint": "1662682914875457323",
   "DuplicateOf": "",
-  "Notes": "claude: from filename: shutter notes | content-dup of afa7578f8b22 | duplicate of afa7578f8b22"
+  "Notes": "claude: from filename: shutter notes | duplicate of afa7578f8b22 | content-dup of afa7578f8b22"
  },
  {
   "FileID": "e8ec23603b9c",
@@ -145584,7 +145584,7 @@
   "Pages": "4",
   "Fingerprint": "5826704498912457314",
   "DuplicateOf": "",
-  "Notes": "claude: from filename | content-dup of 10c2b080251c | duplicate of 10c2b080251c"
+  "Notes": "claude: from filename | duplicate of 10c2b080251c | content-dup of 10c2b080251c"
  },
  {
   "FileID": "e94ee478014c",
@@ -145818,7 +145818,7 @@
   "Pages": "3",
   "Fingerprint": "950553418724478748",
   "DuplicateOf": "",
-  "Notes": "claude: hand-drawn notes on the Graphex/Wollensak Rapax shutter of the Graflex 22 TLR, signed 'RAO' 2001 | content-dup of 0894ebe583f4 | content-dup of 8a9cda5bf6dc | content-dup of b569c2e111fa | duplicate of 8a9cda5bf6dc"
+  "Notes": "claude: hand-drawn notes on the Graphex/Wollensak Rapax shutter of the Graflex 22 TLR, signed 'RAO' 2001 | duplicate of 8a9cda5bf6dc | content-dup of 0894ebe583f4 | content-dup of 8a9cda5bf6dc | content-dup of b569c2e111fa"
  },
  {
   "FileID": "e98ff658fc3f",
@@ -146125,7 +146125,7 @@
   "ArchiveUploaded": "2026-11-29",
   "ArchiveVerified": "",
   "ArchiveThumbnail": "2026-08-14",
-  "ArchiveSize": "2772765",
+  "ArchiveSize": "4509122",
   "RepoUpdated": "2026-08-14",
   "Pages": "150",
   "Fingerprint": "10406738138739117325",
@@ -146447,7 +146447,7 @@
  {
   "FileID": "ea7ee9967b86",
   "RawPath": "s3-upload/learncamerarepair.com/downloads/pdf/Nikon-MD4-service-manual.pdf",
-  "State": "corrected",
+  "State": "processed",
   "Recompute": "",
   "ProductType": "camera-accessories",
   "DocType": "repair-manual",
@@ -146632,7 +146632,7 @@
   "ArchiveUploaded": "2026-11-29",
   "ArchiveVerified": "",
   "ArchiveThumbnail": "2026-08-14",
-  "ArchiveSize": "24027525",
+  "ArchiveSize": "24779968",
   "RepoUpdated": "2026-08-14",
   "Pages": "120",
   "Fingerprint": "2170202438468388936",
@@ -146749,7 +146749,7 @@
   "ArchiveUploaded": "2026-11-29",
   "ArchiveVerified": "",
   "ArchiveThumbnail": "2026-08-14",
-  "ArchiveSize": "1548302",
+  "ArchiveSize": "2376993",
   "RepoUpdated": "2026-08-14",
   "Pages": "110",
   "Fingerprint": "3182658517066255936",
@@ -147295,7 +147295,7 @@
   "ArchiveUploaded": "2026-11-29",
   "ArchiveVerified": "",
   "ArchiveThumbnail": "2026-11-28",
-  "ArchiveSize": "20941762",
+  "ArchiveSize": "20938976",
   "RepoUpdated": "2026-11-28",
   "Pages": "212",
   "Fingerprint": "3250530337044141418",
@@ -147325,7 +147325,7 @@
   "AuthorOverride": "",
   "TitleOverride": "",
   "DescriptionOverride": "",
-  "Keywords": "Fuji, Fuji Fujica ST901, spt-article, film-cameras, repaircameras.org",
+  "Keywords": "Fuji, Fuji Fujica ST901, article, spt-journal, film-cameras, repaircameras.org",
   "OutputPath": "publications/spt-journal/fuji-fujica-st901-spt-journal.pdf",
   "IssueMonth": "",
   "IssueLabel": "",
@@ -147890,7 +147890,7 @@
  {
   "FileID": "ecee4c256554",
   "RawPath": "s3-upload/learncamerarepair.com/downloads/pdf/NatCam-Canon-AE1-Guide.pdf",
-  "State": "corrected",
+  "State": "processed",
   "Recompute": "",
   "ProductType": "film-cameras",
   "DocType": "article",
@@ -148803,12 +148803,12 @@
   "Title": "Nikon F3 DW-3 Finder Exploded Diagram",
   "Author": "Nikon",
   "Description": "Exploded diagrams for the Nikon F3 DW-3 Finder",
-  "NewFilename": "nikon-dw-3-exploded-diagram",
+  "NewFilename": "nikon-f3-dw-3-finder-exploded-diagram",
   "AuthorOverride": "",
   "TitleOverride": "",
   "DescriptionOverride": "",
   "Keywords": "Nikon, Nikon F3, exploded-diagram, cameras, manual, repaircameras.org",
-  "OutputPath": "cameras/Nikon/nikon-f3-exploded-diagram.pdf",
+  "OutputPath": "cameras/Nikon/nikon-dw-3-exploded-diagram.pdf",
   "IssueMonth": "",
   "IssueLabel": "",
   "PublishedPath": "nikon/nikon-f3-dw-3-finder-exploded-diagram.pdf",
@@ -148972,7 +148972,7 @@
   "ArchiveUploaded": "2026-11-29",
   "ArchiveVerified": "",
   "ArchiveThumbnail": "2026-08-13",
-  "ArchiveSize": "29085415",
+  "ArchiveSize": "29065782",
   "RepoUpdated": "2026-08-13",
   "Pages": "279",
   "Fingerprint": "4118268128348078152",
@@ -149197,7 +149197,7 @@
   "AuthorOverride": "",
   "TitleOverride": "",
   "DescriptionOverride": "",
-  "Keywords": "National Camera, repair course, lesson, national-camera-lessons, manual, repaircameras.org",
+  "Keywords": "National Camera, repair course, lesson, national-camera, manual, repaircameras.org",
   "OutputPath": "courses/national-camera/national-camera-lesson-06-study-procedures.pdf",
   "IssueMonth": "",
   "IssueLabel": "",
@@ -149645,7 +149645,7 @@
  {
   "FileID": "ef543bd8176b",
   "RawPath": "s3-upload/learncamerarepair.com/downloads/pdf/leica-m2-govt-training.pdf",
-  "State": "processed",
+  "State": "corrected",
   "Recompute": "",
   "ProductType": "film-cameras",
   "DocType": "repair-guide",
@@ -149661,7 +149661,7 @@
   "Title": "Leica M2 Government Training Repair Guide",
   "Author": "Leica",
   "Description": "Government Training Repair Guide for the Leica M2",
-  "NewFilename": "",
+  "NewFilename": "leica-m2-repair-manual",
   "AuthorOverride": "",
   "TitleOverride": "",
   "DescriptionOverride": "",
@@ -149674,7 +149674,7 @@
   "ArchiveUploaded": "2026-11-29",
   "ArchiveVerified": "",
   "ArchiveThumbnail": "2026-08-14",
-  "ArchiveSize": "3270061",
+  "ArchiveSize": "8153827",
   "RepoUpdated": "2026-08-14",
   "Pages": "160",
   "Fingerprint": "8750316080107306555",
@@ -149718,7 +149718,7 @@
   "Pages": "4",
   "Fingerprint": "5289842024083319625",
   "DuplicateOf": "",
-  "Notes": "claude: from filename | content-dup of 3dbc890373f4 | duplicate of 3dbc890373f4"
+  "Notes": "claude: from filename | duplicate of 3dbc890373f4 | content-dup of 3dbc890373f4"
  },
  {
   "FileID": "ef7d02346d85",
@@ -149869,7 +149869,7 @@
   "ArchiveUploaded": "2026-11-29",
   "ArchiveVerified": "",
   "ArchiveThumbnail": "2026-08-14",
-  "ArchiveSize": "8052896",
+  "ArchiveSize": "5372385",
   "RepoUpdated": "2026-08-14",
   "Pages": "160",
   "Fingerprint": "5843758273666703725",
@@ -150186,7 +150186,7 @@
   "Pages": "1",
   "Fingerprint": "4341223033342730015",
   "DuplicateOf": "",
-  "Notes": "claude: from filename: frozen focus threads, general | content-dup of 92b8ef04b11c | content-dup of cdbd781fef80 | duplicate of cdbd781fef80"
+  "Notes": "claude: from filename: frozen focus threads, general | duplicate of cdbd781fef80 | content-dup of 92b8ef04b11c | content-dup of cdbd781fef80"
  },
  {
   "FileID": "f02d2cb7277e",
@@ -150264,7 +150264,7 @@
   "Pages": "182",
   "Fingerprint": "310019635094113928",
   "DuplicateOf": "91d3cafd2811",
-  "Notes": "content-dup of 91d3cafd2811 | claude: filename says 16 CL but document is the GS-1200 service manual; same page count as 91d3cafd2811 (likely duplicate)"
+  "Notes": "claude: filename says 16 CL but document is the GS-1200 service manual; same page count as 91d3cafd2811 (likely duplicate) | content-dup of 91d3cafd2811"
  },
  {
   "FileID": "f0480452bec6",
@@ -150771,7 +150771,7 @@
   "Pages": "1",
   "Fingerprint": "382327994793228151",
   "DuplicateOf": "",
-  "Notes": "claude: from filename | content-dup of 2b51dd171329 | content-dup of 4f7b0f6625a0 | content-dup of b9a139d98261 | duplicate of 4f7b0f6625a0"
+  "Notes": "claude: from filename | duplicate of 4f7b0f6625a0 | content-dup of 2b51dd171329 | content-dup of 4f7b0f6625a0 | content-dup of b9a139d98261"
  },
  {
   "FileID": "f1022bb0337a",
@@ -152253,7 +152253,7 @@
   "Pages": "1",
   "Fingerprint": "1241089360550823430",
   "DuplicateOf": "",
-  "Notes": "claude: from filename | content-dup of 6bf68b021938 | duplicate of 6bf68b021938"
+  "Notes": "claude: from filename | duplicate of 6bf68b021938 | content-dup of 6bf68b021938"
  },
  {
   "FileID": "f372f2e0b36b",
@@ -152317,7 +152317,7 @@
   "AuthorOverride": "",
   "TitleOverride": "",
   "DescriptionOverride": "",
-  "Keywords": "National Camera, repair course, lesson, national-camera-lessons, manual, repaircameras.org",
+  "Keywords": "National Camera, repair course, lesson, national-camera, manual, repaircameras.org",
   "OutputPath": "courses/national-camera/national-camera-lesson-08-study-procedures.pdf",
   "IssueMonth": "",
   "IssueLabel": "",
@@ -152352,7 +152352,7 @@
   "Title": "Pentax Spotmatic National Camera Guide",
   "Author": "National Camera",
   "Description": "National Camera Guide for the Pentax Spotmatic",
-  "NewFilename": "pentax-spotmatic-national-camera-article",
+  "NewFilename": "pentax-spotmatic-national-camera-service-manual",
   "AuthorOverride": "",
   "TitleOverride": "",
   "DescriptionOverride": "",
@@ -153194,7 +153194,7 @@
  {
   "FileID": "f52924d75cbf",
   "RawPath": "s3-upload/learncamerarepair.com/downloads/pdf/Bronica-ETRS-Lenses-Parts.pdf",
-  "State": "corrected",
+  "State": "processed",
   "Recompute": "",
   "ProductType": "lenses",
   "DocType": "parts-list",
@@ -153579,7 +153579,7 @@
   "Pages": "1",
   "Fingerprint": "5498131299276004121",
   "DuplicateOf": "",
-  "Notes": "claude: from filename: new-make; DocType unclear | content-dup of 1b976a7f53de | duplicate of 1b976a7f53de"
+  "Notes": "claude: from filename: new-make; DocType unclear | duplicate of 1b976a7f53de | content-dup of 1b976a7f53de"
  },
  {
   "FileID": "f6159505a680",
@@ -153760,7 +153760,7 @@
   "AuthorOverride": "",
   "TitleOverride": "",
   "DescriptionOverride": "",
-  "Keywords": "National Camera, repair course, lesson, national-camera-lessons, manual, repaircameras.org",
+  "Keywords": "National Camera, repair course, lesson, national-camera, manual, repaircameras.org",
   "OutputPath": "courses/national-camera/national-camera-lesson-08-text.pdf",
   "IssueMonth": "",
   "IssueLabel": "",
@@ -153813,7 +153813,7 @@
   "Pages": "1",
   "Fingerprint": "3115113439512439603",
   "DuplicateOf": "",
-  "Notes": "claude: from filename | content-dup of 7c738caf61d2 | duplicate of 7c738caf61d2"
+  "Notes": "claude: from filename | duplicate of 7c738caf61d2 | content-dup of 7c738caf61d2"
  },
  {
   "FileID": "f63a8f08dc64",
@@ -154515,7 +154515,7 @@
   "Pages": "12",
   "Fingerprint": "11828256680245373417",
   "DuplicateOf": "",
-  "Notes": "content-dup of b44c655e3c2c | withdrawn: replaced on the site by 967ddc64b47a (kodak-retina-iiis-parts-list), a clean 24-page scan of the same parts list No. 5525"
+  "Notes": "withdrawn: replaced on the site by 967ddc64b47a (kodak-retina-iiis-parts-list), a clean 24-page scan of the same parts list No. 5525 | content-dup of b44c655e3c2c"
  },
  {
   "FileID": "f745ac41c308",
@@ -154593,12 +154593,12 @@
   "Pages": "8",
   "Fingerprint": "14830102034528887913",
   "DuplicateOf": "",
-  "Notes": "claude: from filename | content-dup of 7102a16d050d | duplicate of 7102a16d050d"
+  "Notes": "claude: from filename | duplicate of 7102a16d050d | content-dup of 7102a16d050d"
  },
  {
   "FileID": "f74c70361165",
   "RawPath": "found-files/Olympus-OM-2N-Electronic-Troubleshooting.pdf",
-  "State": "processed",
+  "State": "corrected",
   "Recompute": "",
   "ProductType": "film-cameras",
   "DocType": "article",
@@ -154614,7 +154614,7 @@
   "Title": "Olympus OM-2n Electronic Troubleshooting Guide",
   "Author": "C&C Associates",
   "Description": "Electronic Troubleshooting Guide for the Olympus OM-2n",
-  "NewFilename": "",
+  "NewFilename": "olympus-om-2n-electronic-troubleshooting-guide",
   "AuthorOverride": "",
   "TitleOverride": "",
   "DescriptionOverride": "",
@@ -154735,7 +154735,7 @@
   "AuthorOverride": "",
   "TitleOverride": "",
   "DescriptionOverride": "",
-  "Keywords": "National Camera, repair course, lesson, national-camera-lessons, manual, repaircameras.org",
+  "Keywords": "National Camera, repair course, lesson, national-camera, manual, repaircameras.org",
   "OutputPath": "courses/national-camera/national-camera-lesson-05-text.pdf",
   "IssueMonth": "",
   "IssueLabel": "",
@@ -155646,7 +155646,7 @@
   "Pages": "6",
   "Fingerprint": "800243302024027904",
   "DuplicateOf": "",
-  "Notes": "claude: from filename: installation guide 2020; 4+ range unsure | content-dup of 6422bff0d4f5 | duplicate of 6422bff0d4f5"
+  "Notes": "claude: from filename: installation guide 2020; 4+ range unsure | duplicate of 6422bff0d4f5 | content-dup of 6422bff0d4f5"
  },
  {
   "FileID": "f851e1de67d3",
@@ -156148,7 +156148,7 @@
   "ArchiveUploaded": "2026-11-29",
   "ArchiveVerified": "",
   "ArchiveThumbnail": "2026-08-14",
-  "ArchiveSize": "2827083",
+  "ArchiveSize": "4599657",
   "RepoUpdated": "2026-08-14",
   "Pages": "163",
   "Fingerprint": "3690474662873475401",
@@ -156192,7 +156192,7 @@
   "Pages": "4",
   "Fingerprint": "5136147873526672749",
   "DuplicateOf": "",
-  "Notes": "claude: from filename | content-dup of 8986f6e15530 | duplicate of 8986f6e15530"
+  "Notes": "claude: from filename | duplicate of 8986f6e15530 | content-dup of 8986f6e15530"
  },
  {
   "FileID": "f966ef5fba34",
@@ -156392,7 +156392,7 @@
  {
   "FileID": "f9a809fad81f",
   "RawPath": "s3-upload/learncamerarepair.com/downloads/pdf/Nikon-MD3-service-manual.pdf",
-  "State": "corrected",
+  "State": "processed",
   "Recompute": "",
   "ProductType": "camera-accessories",
   "DocType": "service-manual",
@@ -157114,7 +157114,7 @@
   "AuthorOverride": "",
   "TitleOverride": "",
   "DescriptionOverride": "",
-  "Keywords": "National Camera, repair course, lesson, national-camera-lessons, manual, repaircameras.org",
+  "Keywords": "National Camera, repair course, lesson, national-camera, manual, repaircameras.org",
   "OutputPath": "courses/national-camera/national-camera-lesson-03-text.pdf",
   "IssueMonth": "",
   "IssueLabel": "",
@@ -157253,9 +157253,9 @@
   "State": "new",
   "Recompute": "",
   "ProductType": "film-cameras",
-  "DocType": "",
+  "DocType": "adjustment-guide",
   "Series": "",
-  "Source": "",
+  "Source": "official",
   "Manufacturer": "",
   "Model": "",
   "IssueDate": "",
@@ -157263,14 +157263,14 @@
   "LessonPart": "",
   "LessonTitle": "",
   "CamerasCovered": "",
-  "Title": "",
+  "Title": "Adjustment Guide",
   "Author": "",
-  "Description": "Document",
+  "Description": "Adjustment Guide",
   "NewFilename": "",
   "AuthorOverride": "",
   "TitleOverride": "",
   "DescriptionOverride": "",
-  "Keywords": "film-cameras, repaircameras.org",
+  "Keywords": "adjustment-guide, film-cameras, manual, repaircameras.org",
   "OutputPath": "film-cameras/unknown/document.pdf",
   "IssueMonth": "",
   "IssueLabel": "",
@@ -157660,7 +157660,7 @@
   "AuthorOverride": "",
   "TitleOverride": "",
   "DescriptionOverride": "",
-  "Keywords": "Canon, Canon AE-1, ccm-article, film-cameras, repaircameras.org",
+  "Keywords": "Canon, Canon AE-1, article, camera-craftsman, film-cameras, repaircameras.org",
   "OutputPath": "publications/camera-craftsman-magazine/canon-ae-1-camera-craftsman-magazine.pdf",
   "IssueMonth": "",
   "IssueLabel": "",
@@ -158142,7 +158142,7 @@
   "Pages": "5",
   "Fingerprint": "1097536041923843840",
   "DuplicateOf": "",
-  "Notes": "claude: from filename: installation guide | content-dup of 0710d280f554 | content-dup of 423807ae735b | content-dup of bc4c1b413bcd | content-dup of fca34e42a3c2 | duplicate of bc4c1b413bcd"
+  "Notes": "claude: from filename: installation guide | duplicate of bc4c1b413bcd | content-dup of 0710d280f554 | content-dup of 423807ae735b | content-dup of bc4c1b413bcd | content-dup of fca34e42a3c2"
  },
  {
   "FileID": "fd06f36c0b9a",
@@ -158215,7 +158215,7 @@
   "ArchiveUploaded": "2026-11-29",
   "ArchiveVerified": "",
   "ArchiveThumbnail": "2026-11-27",
-  "ArchiveSize": "58075550",
+  "ArchiveSize": "58075551",
   "RepoUpdated": "2026-11-27",
   "Pages": "243",
   "Fingerprint": "14500909982549591245",
@@ -158337,7 +158337,7 @@
   "Pages": "2",
   "Fingerprint": "5267826295786890308",
   "DuplicateOf": "",
-  "Notes": "claude: from filename: Palpeur (finder) part; model unknown | content-dup of 3638a93b1276 | duplicate of 3638a93b1276"
+  "Notes": "claude: from filename: Palpeur (finder) part; model unknown | duplicate of 3638a93b1276 | content-dup of 3638a93b1276"
  },
  {
   "FileID": "fd4071bd25ba",
@@ -158654,7 +158654,7 @@
  {
   "FileID": "fdca7a2c3e63",
   "RawPath": "originals-missing/prontor-s-sv-svs1-repair-manual-part2.pdf",
-  "State": "processed",
+  "State": "corrected",
   "Recompute": "",
   "ProductType": "shutters",
   "DocType": "repair-manual",
@@ -158670,7 +158670,7 @@
   "Title": "Prontor S Sv Svs1 Repair Manual (Part 2)",
   "Author": "Prontor",
   "Description": "Repair manual for the Prontor S",
-  "NewFilename": "",
+  "NewFilename": "prontor-s-sv-svs1-repair-manual-part2",
   "AuthorOverride": "",
   "TitleOverride": "",
   "DescriptionOverride": "",
@@ -159078,7 +159078,7 @@
   "Pages": "1",
   "Fingerprint": "868959640065667926",
   "DuplicateOf": "",
-  "Notes": "claude: from filename | content-dup of 4ffc6fd5b3e1 | duplicate of 4ffc6fd5b3e1"
+  "Notes": "claude: from filename | duplicate of 4ffc6fd5b3e1 | content-dup of 4ffc6fd5b3e1"
  },
  {
   "FileID": "fe70eb3da939",
@@ -159429,7 +159429,7 @@
   "Pages": "1",
   "Fingerprint": "7586671279953757454",
   "DuplicateOf": "",
-  "Notes": "claude: from filename: part 1 | content-dup of 3347090a4db0 | duplicate of 3347090a4db0"
+  "Notes": "claude: from filename: part 1 | duplicate of 3347090a4db0 | content-dup of 3347090a4db0"
  },
  {
   "FileID": "fee6cc041dad",
@@ -159727,7 +159727,7 @@
   "AuthorOverride": "",
   "TitleOverride": "",
   "DescriptionOverride": "",
-  "Keywords": "National Camera, repair course, lesson, national-camera-lessons, manual, repaircameras.org",
+  "Keywords": "National Camera, repair course, lesson, national-camera, manual, repaircameras.org",
   "OutputPath": "courses/national-camera/national-camera-lesson-12-text.pdf",
   "IssueMonth": "",
   "IssueLabel": "",
@@ -159766,7 +159766,7 @@
   "AuthorOverride": "",
   "TitleOverride": "",
   "DescriptionOverride": "",
-  "Keywords": "National Camera, repair course, lesson, national-camera-lessons, manual, repaircameras.org",
+  "Keywords": "National Camera, repair course, lesson, national-camera, manual, repaircameras.org",
   "OutputPath": "courses/national-camera/national-camera-lesson-07-study-procedures.pdf",
   "IssueMonth": "",
   "IssueLabel": "",
@@ -159970,7 +159970,7 @@
   "ArchiveUploaded": "2026-11-29",
   "ArchiveVerified": "",
   "ArchiveThumbnail": "2026-11-27",
-  "ArchiveSize": "2511934",
+  "ArchiveSize": "2511933",
   "RepoUpdated": "2026-11-27",
   "Pages": "135",
   "Fingerprint": "2385512565389921589",
