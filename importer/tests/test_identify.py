@@ -376,3 +376,11 @@ def test_answers_null_is_blank_not_text(library, capsys, tmp_path):
     assert cli(capsys, "--quick", "--answers", str(answers))[0] == 0
     row = read_library()["aaa000000001"]
     assert (row["ProductType"], row["Model"]) == ("film-cameras", "F3HP")
+
+
+def test_a_make_with_no_record_is_warned_about_but_a_lens_maker_is_not():
+    # Sigma has a make record but no guessed models (lenses are left out)
+    assert identify.vocabulary_warnings({"Manufacturer": "Sigma"}) == []
+    assert identify.vocabulary_warnings({"Manufacturer": "Nikon"}) == []
+    assert identify.vocabulary_warnings({"Manufacturer": "Acme"}) == [
+        "Manufacturer 'Acme' has no make record in data/makes/ (new make?)"]

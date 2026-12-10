@@ -2,64 +2,52 @@
   {
     "slug": "film-cameras",
     "label": "Film cameras",
-    "section": "cameras",
     "legacySlugs": [
       "cameras"
     ]
   },
   {
     "slug": "digital-cameras",
-    "label": "Digital cameras",
-    "section": "cameras"
+    "label": "Digital cameras"
   },
   {
     "slug": "cine-cameras",
-    "label": "Cine cameras",
-    "section": "cameras"
+    "label": "Cine cameras"
   },
   {
     "slug": "lenses",
-    "label": "Lenses",
-    "section": "lenses"
+    "label": "Lenses"
   },
   {
     "slug": "shutters",
-    "label": "Shutters",
-    "section": "shutters"
+    "label": "Shutters"
   },
   {
     "slug": "flashes",
-    "label": "Flashes",
-    "section": "cameras"
+    "label": "Flashes"
   },
   {
     "slug": "meters",
-    "label": "Light meters",
-    "section": "cameras"
+    "label": "Light meters"
   },
   {
     "slug": "camera-accessories",
-    "label": "Camera accessories",
-    "section": "cameras"
+    "label": "Camera accessories"
   },
   {
     "slug": "projectors",
-    "label": "Projectors",
-    "section": "cameras"
+    "label": "Projectors"
   },
   {
     "slug": "darkroom",
-    "label": "Darkroom",
-    "section": "cameras"
+    "label": "Darkroom"
   },
   {
     "slug": "scanners-printers",
-    "label": "Scanners and printers",
-    "section": "cameras"
+    "label": "Scanners and printers"
   },
   {
     "slug": "tools",
-    "label": "Tools",
-    "section": "cameras"
+    "label": "Tools"
   }
 ]

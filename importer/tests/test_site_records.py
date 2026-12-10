@@ -1,7 +1,5 @@
 """pipeline/site_records: what the importer reads from the repo's data/ records."""
 
-import json
-
 import pytest
 
 import process_library as pl
@@ -58,11 +56,10 @@ def test_make_model_pairs_name_the_make_and_leave_out_lenses(tmp_path):
                                          ["Voigtländer", "Bessamatic"]]
 
 
-def test_rebuild_taxonomy_writes_the_pairs(tmp_path):
-    root = records(tmp_path)
-    out = tmp_path / "taxonomy.json"
-    assert pl.rebuild_taxonomy(str(root), str(out)) == 3
-    assert json.loads(out.read_text())["pairs"][0] == ["Nikon", "F2"]
+def test_models_are_guessed_from_the_product_records(tmp_path):
+    tax = pl.Taxonomy(sr.make_model_pairs(records(tmp_path)))
+    assert tax.best_model_in_make("nikon md 3 instructions", "Nikon") == "MD-3"
+    assert tax.global_model("bessamatic repair") == ("Voigtländer", "Bessamatic")
 
 
 # -- names -------------------------------------------------------------------------

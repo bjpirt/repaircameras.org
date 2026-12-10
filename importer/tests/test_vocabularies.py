@@ -101,7 +101,7 @@ def test_a_series_category_overrides_its_doc_types():
 
 
 def test_makes_are_guessed_with_their_aliases():
-    tax = pl.Taxonomy(pl.TAXONOMY_PATH, makes=[{"name": "Fuji", "aliases": ["Fujica"]},
+    tax = pl.Taxonomy([["Fuji", "ST801"]], makes=[{"name": "Fuji", "aliases": ["Fujica"]},
                                                {"name": "Sigma"}])
     assert tax.find_make("fujica st801 service manual") == "Fuji"
     assert tax.find_make("sigma 24mm parts") == "Sigma"
@@ -109,7 +109,7 @@ def test_makes_are_guessed_with_their_aliases():
 
 
 def test_makes_without_camera_pages_are_guessed():
-    # Lens makers have make records, though taxonomy.json has no models for them.
+    # Lens makers have make records, though no models are guessed for them.
     assert pl.guess_make_model("Sigma-SA7n-Parts.pdf", "")[0] == "Sigma"
 
 

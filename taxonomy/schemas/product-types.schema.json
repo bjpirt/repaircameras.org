@@ -12,11 +12,6 @@
         "type": "string",
         "minLength": 1
       },
-      "section": {
-        "type": "string",
-        "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
-        "description": "The site section its pages live under"
-      },
       "legacySlugs": {
         "description": "Older slugs mapped to this one when the importer reads library.json",
         "type": "array",
@@ -28,8 +23,7 @@
     },
     "required": [
       "slug",
-      "label",
-      "section"
+      "label"
     ],
     "additionalProperties": false
   }

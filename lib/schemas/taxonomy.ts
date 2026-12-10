@@ -23,7 +23,6 @@ const category = z
 export const ProductTypeSchema = z.strictObject({
   slug,
   label: z.string().min(1),
-  section: slug.describe("The site section its pages live under"),
   legacySlugs: z
     .array(z.string().min(1))
     .optional()

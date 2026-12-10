@@ -100,8 +100,8 @@ def vocabulary_warnings(values: dict) -> list:
             warnings.append(f"{col} {v!r} is not one of: {', '.join(options)}")
     make = values.get("Manufacturer", "")
     tax = pl._taxonomy()
-    if make and tax.ok and make not in tax.models_by_make:
-        warnings.append(f"Manufacturer {make!r} is not in taxonomy.json (new make?)")
+    if make and tax.ok and make not in tax.man_terms.values():
+        warnings.append(f"Manufacturer {make!r} has no make record in data/makes/ (new make?)")
     issue = values.get("IssueDate", "")
     if issue and not pl.parse_issue_date(issue)[0]:
         warnings.append(f"IssueDate {issue!r} isn't a date (expected e.g. 1975-0910)")
@@ -418,8 +418,9 @@ uv run python process_library.py identify <FileID> \\
 {series}
 - **Source**: {' or '.join(f'`{s}`' for s in pl.SOURCES)} (made by the camera's
   manufacturer or its service organisation, or not); leave unset if you can't tell.
-- **Manufacturer**: the make, spelled as in `taxonomy.json` (`pairs`, and `aliases`
-  e.g. Fujica→Fuji, Nikkormat→Nikon). A make not in it is fine; mention it in the note.
+- **Manufacturer**: the make, spelled as its record in `data/makes/` names it (its
+  `aliases` map other names: Fujica→Fuji, Nikkormat→Nikon). A make with no record is
+  fine; mention it in the note.
 - **Model**: house style, as printed: `OM-1`, `EOS 1N RS`, `KR-10M`, `67II`.
   - Several bodies: the headline body as Model plus all of them in CamerasCovered,
     or Model `Various` + CamerasCovered when there's no headline body.

@@ -2,7 +2,7 @@ import { describe, it, expect } from "vitest";
 import { DocTypeSchema, SeriesSchema, taxonomyProblems, type Taxonomy } from "./taxonomy";
 
 const minimal = (): Taxonomy => ({
-  "product-types": [{ slug: "film-cameras", label: "Film cameras", section: "cameras" }],
+  "product-types": [{ slug: "film-cameras", label: "Film cameras" }],
   "product-type-guesses": { rules: [{ productType: "film-cameras", pattern: "camera" }], fallback: "film-cameras" },
   "doc-types": [
     { slug: "article", display: "Article", category: "articles", hint: "an article" },
