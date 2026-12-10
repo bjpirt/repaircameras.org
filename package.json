@@ -18,6 +18,7 @@
     "@11ty/eleventy": "^3.0.0",
     "@11ty/eleventy-img": "^6.0.2",
     "jsx-async-runtime": "^1.0.0",
+    "markdown-it": "^14.3.3",
     "pdf-lib": "^1.17.1",
     "prettier": "^3.5.3",
     "sass": "^1.86.3",
@@ -25,5 +26,8 @@
     "typescript": "^5.8.3",
     "yaml": "^2.8.2",
     "zod": "^4.3.6"
+  },
+  "devDependencies": {
+    "@types/markdown-it": "^14.2.0"
   }
 }
