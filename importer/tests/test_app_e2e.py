@@ -461,3 +461,29 @@ def test_state_dropdown_offers_no_pipeline_states(page, base):
     options = page.locator("#f-State option").all_inner_texts()
     assert "guessed" in options and "ready" in options
     assert not {"uploaded", "archived", "processed", "corrected"} & set(options)
+
+
+def test_products_preview_and_confirm_fill_it(page, base, tmp_path):
+    import json
+    from pipeline import config
+    root = tmp_path / "repo"
+    (root / "data/makes").mkdir(parents=True)
+    (root / "data/makes/canon.md").write_text("---\nname: Canon\n---\n")
+    (root / "data/products/canon").mkdir(parents=True)
+    (root / "data/products/canon/ae-1.md").write_text(
+        "---\nmodel: AE-1\nproductType: film-cameras\n---\n")
+    with open(config.CONFIG_PATH, "w") as fh:
+        json.dump({"repo_path": str(root)}, fh)
+
+    open_edit(page, base, "aaa000000003")
+    products = page.locator("#preview dd[data-col='Products']")
+    expect(products).to_contain_text("canon/ae-1")
+    expect(products).to_contain_text("(film-cameras)")
+    page.fill("#f-Model", "AE-1 Program")
+    expect(products).to_contain_text("canon/ae-1-program")
+    expect(products).to_contain_text("new: made when it goes live")
+    page.fill("#f-Model", "AE-1")
+    expect(products).not_to_contain_text("program")
+    page.click("#confirm")
+    expect(page).to_have_url(re.compile(r"/edit/aaa000000004"))                  # saved, moved on
+    assert read_library()["aaa000000003"]["Products"] == "canon/ae-1"

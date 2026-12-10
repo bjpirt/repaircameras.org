@@ -312,3 +312,78 @@ def test_a_withdrawn_row_keeps_its_identifier_from_others():
     import clashes
     mine = make_row("n1", "b.pdf", "ready", ArchiveId="repaircameras-x")
     assert clashes.clashes(mine, [processed_row("withdrawn"), mine])
+
+
+# -- Products ------------------------------------------------------------------------
+
+@pytest.fixture
+def checkout(tmp_path):
+    """A checkout with a few records, named in config.json as process finds it."""
+    import json
+    from pipeline import config
+    root = tmp_path / "repo"
+    for path, text in {
+        "data/makes/nikon.md": "---\nname: Nikon\n---\n",
+        "data/products/nikon/f2.md": "---\nmodel: F2\nproductType: film-cameras\n---\n",
+        "data/products/nikon/f3.md": "---\nmodel: F3\nproductType: film-cameras\n---\n",
+    }.items():
+        (root / path).parent.mkdir(parents=True, exist_ok=True)
+        (root / path).write_text(text)
+    with open(config.CONFIG_PATH, "w") as fh:
+        json.dump({"repo_path": str(root)}, fh)
+    return root
+
+
+def test_confirm_fills_a_blank_products(checkout):
+    row = guessed(CamerasCovered="(Nikon, F2), (Nikon, F9)")
+    records.apply_edit(row, {}, "confirm", records=records.registry())
+    assert row["Products"] == "nikon/f3, nikon/f2"
+
+
+def test_confirm_keeps_typed_products(checkout):
+    row = guessed()
+    records.apply_edit(row, {"Products": "nikon/f2 ,nikon/f2, nikon/f3"}, "confirm",
+                       records=records.registry())
+    assert row["Products"] == "nikon/f2, nikon/f3"                 # tidied, as typed
+
+
+def test_saving_a_guessed_row_leaves_products_blank(checkout):
+    row = guessed()
+    records.apply_edit(row, {}, "save", records=records.registry())
+    assert row["Products"] == ""
+
+
+def test_products_must_be_ids():
+    with pytest.raises(records.EditError, match="isn't a product id"):
+        records.apply_edit(guessed(), {"Products": "Nikon F2"}, "save")
+
+
+def test_preview_shows_the_products_confirming_would_fill(checkout):
+    row = guessed(CamerasCovered="(Nikon, F2), (Nikon, F9)")
+    result = records.preview(row, {"Model": "F3HP"}, [row])
+    assert [(p["id"], p["new"], p["known"]) for p in result["products"]] == \
+        [("nikon/f3hp", True, False), ("nikon/f2", False, True)]
+    assert any("no product record matches Nikon F9" in w for w in result["warnings"])
+
+
+def test_preview_warns_about_products_not_led_by_the_headline(checkout):
+    row = guessed()
+    result = records.preview(row, {"Products": "nikon/f2, nikon/f9"}, [row])
+    assert any("leads with nikon/f2, but Manufacturer + Model name nikon/f3" in w
+               for w in result["warnings"])
+    assert any("nikon/f9 has no record" in w for w in result["warnings"])
+
+
+def test_preview_says_a_correction_reclassifies_the_product(checkout):
+    row = guessed(ArchiveId="repaircameras-x", Products="nikon/f3")
+    row["State"] = "processed"
+    result = records.preview(row, {"ProductType": "camera-accessories"}, [row])
+    assert any("makes nikon/f3 a camera-accessories product (it's film-cameras)" in w
+               for w in result["warnings"])
+
+
+def test_preview_without_a_checkout_says_so():
+    row = guessed()
+    result = records.preview(row, {}, [row])
+    assert result["products"] == []
+    assert any("can't find the repaircameras.org checkout" in w for w in result["warnings"])

@@ -66,7 +66,7 @@ the app back up for themselves (`backup_library()`). Backups are gitignored.
   after a change that mustn't alter them, and diff the two.
 - `tools/set_products.py DOCUMENT-PRODUCTS.json` fills the `Products` column (product
   ids, headline first, `", "`-separated; records in the repo's `data/products/`) from
-  the product migration. Re-run at cutover; nothing else writes Products yet.
+  the product migration. The app fills it for new rows (below).
 - One-off scripts (the xlsx→JSON migration, backfills, the pipeline-state migration)
   were deleted once run; they're in git history. Delete new one-offs once they've done
   their job too.
@@ -218,8 +218,9 @@ State says where a row is; the date columns (`ArchiveUploaded`,
   sends the staged file itself), so its size is `ArchiveSize`. `process` ends with
   `pipeline/consistency.py`, which reports any processed row whose PDF isn't named
   after its item, whose staged copy is missing or another size, whose OutputPath
-  another published row shares, whose thumbnail is missing, or whose Products name a
-  product with no record. It only reports.
+  another published row shares, whose thumbnail is missing, whose Products name a
+  product with no record, or whose ProductType isn't its headline product's. It only
+  reports.
 - **`ArchiveSize`** (bytes of that PDF, as IA lists it) is set when a row is linked or
   renamed. **`IssueMonth`/`IssueLabel`** (`1972-05`, `May-June`) are derived from
   IssueDate for journal issues (`publication_fields`). The site reads these as stored.
@@ -319,8 +320,8 @@ State says where a row is; the date columns (`ArchiveUploaded`,
   value as stored, and works nothing out. So linking writes no page or descriptor (the
   `site/_data/ia/*.json` descriptors and the camera/lens pages are gone).
 - Runs on `archived` rows: checks the item holds the row's PDF (`remote_pdf`, recording
-  `ArchiveSize`), checks every id in `Products` has a record in `data/products/`
-  (`site_records.py`), fetches IA's thumbnail to `site/_data/ia/<stem>.jpg` (the stem is
+  `ArchiveSize`), writes a new headline's records, checks every other id in `Products`
+  has a record in `data/products/` (`site_records.py`), fetches IA's thumbnail to `site/_data/ia/<stem>.jpg` (the stem is
   `document_id`, the identifier without its prefix, so a rename never moves it), then
   sets `RepoUpdated` and `State = processed`. Thumbnails are left uncommitted for you to
   commit with library.json.
@@ -328,11 +329,27 @@ State says where a row is; the date columns (`ArchiveUploaded`,
   pages list a document. **A product with no record fails the site's build**, so link
   leaves such a row `archived`, the correct stage leaves it `corrected`, and the
   consistency check reports it. An empty Products links but is reported: only the
-  document's own `/files/` page shows it. Nothing fills it for new rows yet.
+  document's own `/files/` page shows it.
+- **Filling Products** (`site_records.Registry.suggest`): the app fills a blank one on
+  confirm and correct, from the headline (Manufacturer + Model) then each CamerasCovered
+  pair, matched with `name_key` over make names/aliases and product models/aliases/slugs,
+  as the migration matched (it reproduces the migrated Products). Typed values win.
+- **New products** are the headline only (covered names are prose and don't slug
+  reliably): a new id is `<make>/<slugify(Model)>` (`slugify` ports `lib/slug.ts`), and
+  `create_headline` writes the record (and a new make's, named as `makes.json` has it)
+  **when the row goes live** (link, or correct for a corrected row), never at confirm, so
+  set-aside rows leave no empty pages. It only writes when Products leads with that id.
+- **The product record owns the type** (which `/<type>/` listings show it). The correct
+  stage reclassifies the headline product only when the correction changed `producttype`
+  on IA (`reclassify`): a row that merely disagrees (the Pentax 67 manual marked
+  `lenses`) must not move its product, so consistency reports it instead.
 - Journal issues reach the site through their series: `data/series/<Series>.md` must
   exist and `IssueMonth` be set, or it appears nowhere; both are reported.
-- Product records belong to the site: the importer only reads their frontmatter's flat
-  scalars (`site_records.frontmatter`, no YAML dependency).
+- The importer reads records' frontmatter without a YAML dependency
+  (`site_records.frontmatter`: flat scalars and string lists), writes new ones whole
+  (`write_record`) and changes one line of an existing one (`set_field`), so hand-written
+  bodies are never re-dumped. `yaml_scalar` quotes what YAML would otherwise read as a
+  number, boolean or syntax (`model: "139"`).
 
 ## Duplicates
 

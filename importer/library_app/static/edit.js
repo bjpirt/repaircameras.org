@@ -39,6 +39,8 @@ function fieldDefinitions() {
     { key: "LessonTitle", label: "Lesson title", placeholder: "35mm Disassembly Technique",
       onlyFor: meta.lesson_doc_types },
     { key: "CamerasCovered", label: "Cameras covered", placeholder: "(Make, Model), (Make, Model)" },
+    { key: "Products", label: "Products on the site (headline first)",
+      placeholder: "blank = worked out from the make, model and cameras covered on confirm" },
     { key: "TitleOverride", label: "Title (edit to override the generated one)",
       placeholder: "blank = generated from the fields above" },
     { key: "AuthorOverride", label: "Author (overrides the generated one)",
@@ -232,8 +234,18 @@ function showPreview(result) {
   showCurrent(result.derived);
   document.getElementById("preview").innerHTML = meta.derived.map((col) =>
     `<dt>${escapeHtml(col)}</dt><dd data-col="${col}">${escapeHtml(result.derived[col]) || "—"}</dd>`
-  ).join("");
+  ).join("") + (result.products ? productsHtml(result.products) : "");
   showMessages(result.warnings);
+}
+
+// The products the row is (or, with Products blank, would be) listed under.
+function productsHtml(products) {
+  const items = products.map((p) => {
+    const note = p.new ? " (new: made when it goes live)"
+      : p.known ? ` (${p.productType})` : " (no record)";
+    return `<div>${escapeHtml(p.id)}<span class="muted">${escapeHtml(note)}</span></div>`;
+  });
+  return `<dt>Products</dt><dd data-col="Products">${items.join("") || "—"}</dd>`;
 }
 
 function showMessages(warnings, extra) {

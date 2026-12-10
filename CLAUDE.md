@@ -158,7 +158,7 @@ Routes mirror the site's URLs, so a page's "Edit this page" link is `/admin` + i
 
 ### Adding a product
 
-Products are created by the importer when a document that names a new one is confirmed (phase 3, not built yet). Until then, by hand: add `data/products/{make}/{model}.md` (and `data/makes/{make}.md` for a new make), then list its id in the `Products` column of the documents about it, through the library app.
+The importer creates products: confirming a document in the library app fills its `Products` column, giving a new id to a headline (make + model) with no record, and `process` writes `data/products/{make}/{model}.md` (and `data/makes/{make}.md` for a new make) when the document goes live. Add a description to the new record's body when committing it. To list a document under an existing product, edit its `Products` in the app. A product's type lives in its record; correcting a document's product type in the app reclassifies its headline product (see `importer/README.md`, "Which pages list a document").
 
 ### Adding files
 

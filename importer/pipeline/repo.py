@@ -6,8 +6,11 @@ the repo's data/ (lib/catalog.ts), so linking writes no page or descriptor. For
 each archived row it:
 
   * checks the item holds the row's PDF (remote_pdf) and records its size
-  * checks every id in Products has a record in data/products/: one that
-    doesn't would fail the site's build, so the row waits
+  * writes the records for its headline product (and make) if it's new: the
+    first id in Products, when it's the one Manufacturer + Model name
+    (site_records.create_headline)
+  * checks every other id in Products has a record in data/products/: one
+    that doesn't would fail the site's build, so the row waits
   * fetches IA's thumbnail to site/_data/ia/<stem>.jpg
   * sets RepoUpdated and State = processed
 
@@ -90,7 +93,10 @@ def link(ctx):
         ctx.progress.item(n, stem)
         try:
             remote = remote_pdf(identifier, row)
-            missing = site_records.missing_products(repo_root, row)
+            # Checked before the headline's record is written, so a row that
+            # waits leaves nothing behind.
+            created = site_records.create_headline(repo_root, row, dry_run=True)
+            missing = site_records.unmade_products(repo_root, row)
             if missing:
                 raise RuntimeError(f"Products names {', '.join(missing)}, with no record in "
                                    f"{site_records.PRODUCTS_DIR}/: add it, or correct the row")
@@ -98,6 +104,8 @@ def link(ctx):
             print(f"  {'would link' if ctx.dry_run else 'link'}  {stem}  "
                   f"({remote['name']}, {size} bytes on IA)")
             print(f"        + {REPO_IA_SUBDIR}/{stem}.jpg   (IA thumbnail)")
+            for path in created:
+                print(f"        + {path}   (new record)")
             products = site_records.product_ids(row)
             # An issue reaches the site through its series; without the series'
             # record or an issue month it appears nowhere, so say so.
@@ -128,6 +136,7 @@ def link(ctx):
                 raise RuntimeError("IA returned an empty thumbnail")
             with open(thumbnail_path(repo_root, row), "wb") as fh:
                 fh.write(resp.content)
+            site_records.create_headline(repo_root, row)
 
             # Only once the thumbnail is written.
             row["ArchiveSize"] = str(size)
@@ -157,5 +166,5 @@ def link(ctx):
         for stem in unlisted:
             print(f"           - {stem}")
     if done and not ctx.dry_run:
-        print("         Thumbnails and library.json are left uncommitted: review with "
+        print("         Thumbnails, new records and library.json are left uncommitted: review with "
               f"`git -C {repo_root} status` and commit them yourself.")
