@@ -25,6 +25,11 @@ Editing rules:
     aside would strand an IA item.
   * Values outside a vocabulary are allowed with a warning (a new make is
     legitimate); an unknown State is refused.
+  * Products (the site's product ids, headline first) is worked out from the
+    make, model and cameras covered against the repo's records
+    (pipeline/site_records.py) when a row is confirmed or corrected with it
+    blank; typing it overrides that. A headline with no record yet gets a new
+    id, and `process` writes its record when the row goes live.
 """
 
 import os
@@ -33,6 +38,7 @@ import clashes
 import course_lessons
 import duplicates
 import process_library as pl
+from pipeline import config, site_records
 from pipeline.archive import settled_state
 from pipeline.rename import wanted_file
 from library_store import LibraryStore
@@ -40,7 +46,7 @@ from library_store import LibraryStore
 EDITABLE = ["ProductType", "DocType", "Series", "Source", "Manufacturer", "Model", "IssueDate",
             "Lesson", "LessonPart", "LessonTitle", "CamerasCovered",
             "TitleOverride", "AuthorOverride", "DescriptionOverride", "NewFilename",
-            "Notes", "State"]
+            "Products", "Notes", "State"]
 DERIVED = [col for col, _ in pl.DERIVERS]
 # On IA and not being corrected: only process changes these.
 READ_ONLY_STATES = tuple(s for s in pl.ON_ARCHIVE_STATES if s != pl.CORRECTED) + (pl.WITHDRAWN,)
@@ -188,9 +194,22 @@ def metadata(rows) -> dict:
 # Editing
 # --------------------------------------------------------------------------- #
 
-def apply_edit(row: dict, fields: dict, action: str = "save"):
+def registry():
+    """The repo's make and product records, or None when the app can't find
+    the checkout (config.json's repo_path, as process uses)."""
+    try:
+        root = config.repo_root()
+    except config.ConfigError:
+        return None
+    if not root or not os.path.isdir(os.path.join(root, site_records.PRODUCTS_DIR)):
+        return None
+    return site_records.Registry(root)
+
+
+def apply_edit(row: dict, fields: dict, action: str = "save", records=None):
     """Apply a form submission to `row` in place. Returns warnings (a list of str).
-    Raises EditError when the edit can't be made at all."""
+    Raises EditError when the edit can't be made at all. `records` (a
+    site_records.Registry) fills a blank Products on confirm and correct."""
     if action not in ACTIONS:
         raise EditError(f"unknown action {action!r}")
     # A correction: the row is on IA, so its State is not the form's to change.
@@ -220,6 +239,8 @@ def apply_edit(row: dict, fields: dict, action: str = "save"):
                 value = pl.issue_slug(value)
             else:
                 warnings.append(f"IssueDate {value!r} isn't a date (e.g. 1975-0910)")
+        if col == "Products":
+            value = normalise_products(value)
         row[col] = value
 
     if correcting and row.get("NewFilename") and row.get("ArchiveId"):
@@ -239,6 +260,8 @@ def apply_edit(row: dict, fields: dict, action: str = "save"):
             raise EditError("a row is withdrawn with the Withdraw button, once processed")
     row["State"] = state
 
+    if records is not None and state in ("ready", pl.CORRECTED) and not row.get("Products"):
+        row["Products"] = site_records.join_products(records.suggest(row)[0])
     warnings += vocabulary_warnings(row)
     if derives:
         pl.derive_row(row)
@@ -247,6 +270,50 @@ def apply_edit(row: dict, fields: dict, action: str = "save"):
             if pl.override(row, col):
                 row[col] = pl.override(row, col)
     return warnings
+
+
+def normalise_products(value: str) -> str:
+    """Products as typed: ids split on commas, deduplicated, ", "-joined. An id
+    is a product record's path under data/products/ (`nikon/f2`)."""
+    ids = site_records.product_ids({"Products": value})
+    bad = [i for i in ids if not site_records.ID_PATTERN.fullmatch(i)]
+    if bad:
+        raise EditError(f"Products: {', '.join(bad)} isn't a product id "
+                        "(make/model, lowercase, as in data/products/nikon/f2.md)")
+    return site_records.join_products(ids)
+
+
+def products_view(row: dict, draft: dict, records) -> tuple:
+    """(each product the draft will be listed under, warnings). A blank
+    Products shows what confirming would fill in."""
+    if records is None:
+        return [], ["can't find the repaircameras.org checkout (repo_path in config.json), "
+                    "so Products can't be worked out or checked"]
+    suggested, unresolved = records.suggest(draft)
+    ids = site_records.product_ids(draft) or suggested
+    head = records.headline(draft)
+    warnings = [f"no product record matches {name} in Cameras covered: add its id to "
+                "Products by hand if it has one" for name in unresolved]
+    shown = []
+    for i, pid in enumerate(ids):
+        record = records.products.get(pid)
+        new = record is None and i == 0 and head is not None and head["id"] == pid
+        if record is None and not new:
+            warnings.append(f"Products: {pid} has no record in data/products/, and only "
+                            "the headline (Manufacturer + Model) gets one made")
+        shown.append({"id": pid, "new": new, "known": record is not None,
+                      "productType": (record or {}).get("productType", "")})
+    if draft.get("Products") and head and ids[0] != head["id"]:
+        warnings.append(f"Products leads with {ids[0]}, but Manufacturer + Model name "
+                        f"{head['id']}: clear Products to work it out again")
+    if (head and not head["new_product"] and row.get("State") in pl.ON_ARCHIVE_STATES
+            and draft.get("ProductType") != row.get("ProductType")):
+        old = records.products[head["id"]].get("productType")
+        wanted = site_records.product_type(draft)
+        if old != wanted:
+            warnings.append(f"sending this correction makes {head['id']} a {wanted} "
+                            f"product (it's {old}): every document listing it moves too")
+    return shown, warnings
 
 
 def _withdraw_or_restore(row: dict, fields: dict, action: str) -> list:
@@ -283,12 +350,15 @@ def preview(row: dict, fields: dict, rows) -> dict:
     draft = dict(row)
     action = "correct" if row.get("State") in pl.ON_ARCHIVE_STATES else "save"
     warnings = apply_edit(draft, fields, action)
+    products, notes = products_view(row, draft, registry())
+    warnings += notes
     # Any other live row, not just those with a claim: worth knowing early.
     for why in clashes.clashes(draft, rows, among=None):
         warnings.append(f"{why} — set a New filename")
     return {"derived": {c: draft.get(c, "") for c in DERIVED},
             "generated": generated(row, draft),
             "derives": row.get("State") in pl.DERIVED_STATES,
+            "products": products,
             "warnings": warnings}
 
 
@@ -309,7 +379,7 @@ def save_edit(file_id: str, fields: dict, action: str) -> dict:
     store, rows = open_library()
     row = find(rows, file_id)
     draft = dict(row)                     # refused edits leave the row as it was
-    warnings = apply_edit(draft, fields, action)
+    warnings = apply_edit(draft, fields, action, records=registry())
     if draft.get("State") == "ready":
         taken = clashes.clashes(draft, rows)
         if taken:

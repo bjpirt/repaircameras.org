@@ -538,13 +538,63 @@ def test_linking_lists_the_products(ia, configured, capsys):
 
 
 def test_linking_refuses_a_product_with_no_record(ia, configured, capsys):
-    """The site's build would fail on it."""
-    save(nikon("archived", ArchiveId=ID, ArchiveThumbnail="2026-11-20", Products="nikon/f3"))
+    """The site's build would fail on it. Only the headline gets a record made,
+    and not while the row waits."""
+    save(nikon("archived", ArchiveId=ID, ArchiveThumbnail="2026-11-20",
+               Products="nikon/f3, nikon/md-4"))
     ia.add(ID, f"{STEM}.pdf", 10, thumb=True)
     process()
     assert row_n1()["State"] == "archived"
     assert not (configured / "site/_data/ia" / f"{STEM}.jpg").exists()
-    assert "Products names nikon/f3, with no record" in capsys.readouterr().out
+    assert not (configured / "data/products/nikon/f3.md").exists()
+    assert "Products names nikon/md-4, with no record" in capsys.readouterr().out
+
+
+def test_linking_a_new_headline_writes_its_product_and_make(ia, configured, capsys):
+    save(nikon("archived", ArchiveId=ID, ArchiveThumbnail="2026-11-20", Products="nikon/f3"))
+    ia.add(ID, f"{STEM}.pdf", 10, thumb=True)
+    process()
+    assert row_n1()["State"] == "processed"
+    assert (configured / "data/products/nikon/f3.md").read_text() == \
+        "---\nmodel: F3\nproductType: film-cameras\n---\n\n\n"
+    make = (configured / "data/makes/nikon.md").read_text()
+    assert make.startswith("---\nname: Nikon\naliases:\n  - Nikkormat\n")   # from makes.json
+    assert "data/products/nikon/f3.md   (new record)" in capsys.readouterr().out
+
+
+def test_a_dry_run_link_writes_no_record(ia, configured, capsys):
+    save(nikon("archived", ArchiveId=ID, ArchiveThumbnail="2026-11-20", Products="nikon/f3"))
+    ia.add(ID, f"{STEM}.pdf", 10, thumb=True)
+    process("--dry-run")
+    assert not (configured / "data/products/nikon/f3.md").exists()
+    assert "data/products/nikon/f3.md   (new record)" in capsys.readouterr().out
+
+
+def test_correcting_the_product_type_reclassifies_the_headline(ia, configured, capsys):
+    row = nikon("processed", ArchiveId=ID, ArchiveThumbnail="2026-11-20",
+                RepoUpdated="2026-11-21", Products="nikon/f3")
+    ia.add(ID, f"{STEM}.pdf", 10, thumb=True, metadata=pl.build_ia_metadata(row))
+    product_record(configured, "nikon/f3")
+    row.update(State="corrected", ProductType="camera-accessories")
+    save(row)
+    process()
+    assert row_n1()["State"] == "processed"
+    assert "productType: camera-accessories" in \
+        (configured / "data/products/nikon/f3.md").read_text()
+    assert "make nikon/f3 a camera-accessories product (was film-cameras)" in \
+        capsys.readouterr().out
+
+
+def test_correcting_anything_else_leaves_the_product_type(ia, configured):
+    """The row may simply disagree with its product: only changing the type moves it."""
+    row = nikon("processed", ArchiveId=ID, ArchiveThumbnail="2026-11-20",
+                RepoUpdated="2026-11-21", Products="nikon/f3", ProductType="lenses")
+    ia.add(ID, f"{STEM}.pdf", 10, thumb=True, metadata=pl.build_ia_metadata(row))
+    product_record(configured, "nikon/f3")
+    row.update(State="corrected", TitleOverride="Retitled")
+    save(row)
+    process()
+    assert "productType: film-cameras" in (configured / "data/products/nikon/f3.md").read_text()
 
 
 def test_linking_a_row_with_no_products_says_nothing_lists_it(ia, configured, capsys):

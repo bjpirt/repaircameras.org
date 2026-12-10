@@ -15,6 +15,8 @@ For a processed row it expects:
     without one)
   * a record in data/products/ for every id in Products (the site's build
     fails without one)
+  * its headline product of the row's ProductType: the product's record decides
+    where it's listed, so a disagreement means one of them is wrong
 """
 
 import os
@@ -57,6 +59,10 @@ def _row_problems(ctx, row, identifier, by_path):
         yield f"no thumbnail {repo.REPO_IA_SUBDIR}/{repo.document_id(row)}.jpg"
     for product in site_records.missing_products(ctx.repo_root, row):
         yield f"Products names {product}, which has no record in {site_records.PRODUCTS_DIR}/"
+    mismatch = site_records.type_mismatch(ctx.repo_root, row)
+    if mismatch:
+        yield (f"ProductType {site_records.product_type(row)}, but its product {mismatch[0]} "
+               f"is {mismatch[1]}: correct whichever is wrong")
 
 
 def report(ctx) -> int:

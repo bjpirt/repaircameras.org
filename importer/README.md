@@ -342,13 +342,38 @@ document's **`Products`** column lists the product ids it's listed under, headli
 `nikon/md-3, nikon/f2` puts it on `/products/nikon/md-3/` and `/products/nikon/f2/`. A
 product id is its record's path under `data/products/` (`data/products/nikon/f2.md`).
 
-A product with no record would fail the site's build, so the link stage leaves such a row
-`archived` and the correct stage leaves it `corrected`, saying which id is missing: add the
-record, or correct the row. A row with no Products still links, but only its own
-`/files/<stem>/` page shows it, so the summary lists those rows.
+**Working it out.** The edit page's preview shows the products a row will be listed under.
+When you **Confirm** a row (or save a correction) with Products blank, the app fills it in:
 
-Nothing fills Products for new rows yet (`tools/set_products.py` filled the published ones
-from the product migration): set it before a row is processed.
+- the **headline**, from Manufacturer + Model, matched against the records the way the
+  product migration matched them: case, spaces, hyphens and accents don't matter
+  (`AE1` = `AE-1`, `Voigtlander` = `Voigtländer`), and a make's aliases and a product's
+  aliases count. `Model = Various`, an issue or a lesson has no headline;
+- then each `CamerasCovered` pair that matches a record. One that doesn't is shown as a
+  warning: add its id by hand if it has a record under another name.
+
+Type in Products to override it (ids, comma-separated; the app tidies them). Clear it to have
+it worked out again. The preview warns when Products doesn't lead with the headline.
+
+**New products.** A headline with no record gets a new id, `<make>/<model slugged>`
+(`Nikon`, `F3HP` → `nikon/f3hp`), marked *new* in the preview. Its record is written when the
+row goes live, not when it's confirmed, so a row you set aside leaves no empty page behind:
+the link stage (or the correct stage, for a corrected row) writes
+`data/products/<make>/<model>.md` with the model and the row's ProductType, plus
+`data/makes/<make>.md` for a new make (named as `taxonomy/makes.json` spells it, with its
+aliases). Write a description in the record's body when you commit it. Only the headline gets
+a record: covered names are prose.
+
+**Missing records.** Any other id with no record would fail the site's build, so the link
+stage leaves the row `archived` and the correct stage leaves it `corrected`, saying which id
+is missing: add the record, or correct the row. A row with no Products still links, but only
+its own `/files/<stem>/` page shows it, so the summary lists those rows.
+
+**Product types.** A product's record says which `/<product-type>/` listings it's in. A
+correction that changes a row's ProductType (so the type sent to IA changes) reclassifies its
+headline product too, and the preview says so first. Correcting anything else leaves the
+product alone, and the consistency check reports a row whose ProductType disagrees with its
+headline product.
 
 #### Issues of a journal
 
@@ -412,7 +437,9 @@ The next `process` run, in its **correct** stage:
 - compares the item field by field and sends **only what differs**, so it won't churn
   items that are already correct; fields the pipeline has since stopped writing (e.g. the
   old `cameramanufacturer`) are cleared
-- refuses a row whose Products name a product with no record (it stays `corrected`)
+- refuses a row whose Products name a product with no record (it stays `corrected`), and
+  writes its headline's record if that's new
+- reclassifies the headline product if the correction changed the row's ProductType
 - returns the row to the state its dates say it had reached: `processed` if it has
   `RepoUpdated`, else `archived` if it has `ArchiveThumbnail`, else `uploaded`
 
@@ -440,8 +467,8 @@ Every `process` ends with a consistency check of the published rows. It reports 
 whose PDF isn't named after its item, whose staged copy under `processed-files/` is
 missing or isn't the uploaded file (a different size from the item's), whose
 OutputPath another published row shares, whose thumbnail `site/_data/ia/<stem>.jpg` is
-missing (the site shows a placeholder), or whose Products name a product with no record.
-It changes nothing.
+missing (the site shows a placeholder), whose Products name a product with no record, or
+whose ProductType isn't its headline product's. It changes nothing.
 
 #### Withdrawing a published document
 
@@ -461,7 +488,8 @@ Once a row is `archived` — on IA *and* with its thumbnail — the link stage p
 site. Per file it:
 
 - checks the item holds the row's PDF, and records its size in `ArchiveSize`
-- checks every id in `Products` has a record (see "Which pages list a document" above)
+- writes the records for a new headline product (and make), and checks every other id in
+  `Products` has one (see "Which pages list a document" above)
 - downloads IA's own `__ia_thumb.jpg` to `site/_data/ia/<stem>.jpg`, where `<stem>` is the
   identifier without `repaircameras-`
 - stamps `RepoUpdated` and sets the row `processed`
