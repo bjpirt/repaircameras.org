@@ -1,5 +1,5 @@
 ---
-model: iii
+model: III
 productType: film-cameras
 ---
 

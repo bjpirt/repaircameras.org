@@ -1,5 +1,5 @@
 ---
-model: No 0. Shutter
+model: No. 0 Shutter
 productType: shutters
 ---
 

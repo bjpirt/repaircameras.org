@@ -1,5 +1,5 @@
 ---
-model: iiig
+model: IIIg
 productType: film-cameras
 ---
 
