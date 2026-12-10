@@ -35,11 +35,7 @@ export default function ResourceList({ kind }: { kind: keyof typeof KINDS }) {
           <p className="content-list-note">Files come from the library: new ones arrive as they're published.</p>
         )}
         {kind === "publications" && (
-          <div className="content-list-actions">
-            <Link to="/publications/new" className="btn-primary">
-              New publication
-            </Link>
-          </div>
+          <p className="content-list-note">Publications are periodical series: new ones come from the importer.</p>
         )}
       </div>
 

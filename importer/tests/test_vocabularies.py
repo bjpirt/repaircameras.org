@@ -19,9 +19,31 @@ def taxonomy_copy(tmp_path):
 
 
 def test_every_file_loads():
-    for name in ["product-types", "product-type-guesses", "doc-types", "series",
+    for name in ["product-types", "product-type-guesses", "doc-types",
                  "doc-type-guesses", "makes", "topics"]:
         vocabularies.load(name)
+
+
+def test_series_come_from_their_records_with_their_slugs_and_no_cover():
+    series = {s["slug"]: s for s in vocabularies.SERIES}
+    assert list(series) == ["camera-craftsman", "national-camera", "spt-journal",
+                            "spt-service-notes"]
+    assert series["spt-journal"]["importer"]["folder"] == "spt-journal"
+    assert series["national-camera"]["categories"] == {"guide": "manuals"}
+    assert not any("cover" in s for s in vocabularies.SERIES)
+
+
+def test_an_invalid_series_record_names_itself_and_the_problem(tmp_path):
+    (tmp_path / "ok.md").write_text("---\ntitle: OK\nhint: h\ndocTypes:\n  - lesson\n"
+                                    "kind: course\ncover: x\n---\n\nAbout it.\n")
+    assert vocabularies.load_series(str(tmp_path)) == [
+        {"slug": "ok", "title": "OK", "hint": "h", "docTypes": ["lesson"], "kind": "course"}]
+
+    (tmp_path / "bad.md").write_text("---\ntitle: Bad\nhint: h\ndocTypes:\n  - issue\n"
+                                     "kind: periodical\n---\n")
+    with pytest.raises(vocabularies.TaxonomyError) as error:
+        vocabularies.load_series(str(tmp_path))
+    assert str(error.value).startswith(f"{tmp_path / 'bad.md'} is invalid: ")
 
 
 def test_an_invalid_file_names_itself_and_the_problem(taxonomy_copy):

@@ -3,11 +3,21 @@ import fs from "fs";
 import Path from "path";
 import { readRecords } from "./records";
 import { readTaxonomy } from "./taxonomy";
+import { parseSeriesFile, serializeSeriesFile, seriesPath } from "../recordFiles";
 
 const DATA = Path.resolve(__dirname, "../../data");
 const TAXONOMY = Path.resolve(__dirname, "../../taxonomy");
 
 describe("the records in data/", () => {
+  it("writes every series record back as it was", () => {
+    const ids = fs.readdirSync(Path.join(DATA, "series")).map((f: string) => f.replace(/\.md$/, ""));
+    expect(ids).toContain("spt-journal");
+    for (const id of ids) {
+      const text = fs.readFileSync(Path.join(DATA, "..", seriesPath(id)), "utf8");
+      expect(serializeSeriesFile(parseSeriesFile(seriesPath(id), text)), id).toBe(text);
+    }
+  });
+
   it("are valid, and name makes and product types that exist", async () => {
     const records = readRecords(DATA, await readTaxonomy(TAXONOMY));
     expect(records.makes.nikon.name).toBe("Nikon");

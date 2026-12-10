@@ -1,5 +1,18 @@
 import IaFile from "./types/IaFile";
 import Publication from "./types/Publication";
+import type { Series } from "./schemas/records";
+
+// The publications with pages at /publications/{id}/: the periodical series
+// (data/series), keyed by id. A course has no page yet.
+export const publicationsFromSeries = (series: Series[]): Record<string, Publication> =>
+  Object.fromEntries(
+    series
+      .filter((s) => s.kind === "periodical")
+      .map(({ id, title, body, cover }) => [
+        id,
+        { id, title, description: body, ...(cover ? { cover } : {}), url: `/publications/${id}/` },
+      ]),
+  );
 
 // An archived file that belongs to a publication, so it can be dated and
 // grouped. Files without a date can't be placed in the run and are skipped.

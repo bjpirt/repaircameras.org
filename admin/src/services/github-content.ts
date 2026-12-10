@@ -1,28 +1,26 @@
 import { LinkEntrySchema, serializeLinkEntry, type LinkEntry } from "@shared/schemas/link";
-import {
-  PublicationEntrySchema,
-  serializePublicationEntry,
-  type PublicationEntry,
-} from "@shared/schemas/publication";
 import { parseEntry } from "@shared/schemas/parseEntry";
 import {
   makePath,
   parseMakeFile,
   parseProductFile,
+  parseSeriesFile,
   productPath,
   serializeMakeFile,
   serializeProductFile,
+  serializeSeriesFile,
+  seriesPath,
   type MakeFile,
   type ProductFile,
+  type SeriesFile,
 } from "@shared/recordFiles";
 import { fetchTextFile, type ContentSource, type FileChange } from "./github";
 
-// Reads and writes make and product records, links and publications. Functions
+// Reads and writes make, product and series records, and links. Functions
 // here only work out which files change; the draft commits them. Documents
 // (Internet Archive files) belong to the importer: the admin only shows them.
 
 const LINKS_PATH = "site/_data/links";
-const PUBLICATIONS_PATH = "site/_data/publications";
 
 export interface NewLinkEntry {
   id: string;
@@ -30,14 +28,6 @@ export interface NewLinkEntry {
   url: string;
   description: string;
   thumbnailBlob: Blob;
-}
-
-export async function pathExists(
-  token: string,
-  source: ContentSource,
-  path: string,
-): Promise<boolean> {
-  return (await fetchTextFile(token, path, source)) !== null;
 }
 
 // --- Make and product records ---
@@ -84,21 +74,15 @@ export const linkEntryChanges = (id: string, entry: LinkEntry, thumbnail: Blob |
   ...(thumbnail ? [{ path: `${LINKS_PATH}/${id}.jpg`, binary: thumbnail }] : []),
 ];
 
-// --- Publications ---
+// --- Publications: the periodical series (data/series/{id}.md) ---
 
-export const publicationEntryPath = (id: string) => `${PUBLICATIONS_PATH}/${id}.json`;
-
-export async function fetchPublicationEntry(
-  token: string,
-  source: ContentSource,
-  id: string,
-): Promise<PublicationEntry> {
-  const path = publicationEntryPath(id);
+export async function fetchSeriesRecord(token: string, source: ContentSource, id: string): Promise<SeriesFile> {
+  const path = seriesPath(id);
   const file = await fetchTextFile(token, path, source);
-  if (!file) throw new Error(`There's no publication at ${path}`);
-  return parseEntry(PublicationEntrySchema, path, JSON.parse(file.text));
+  if (!file) throw new Error(`There's no series at ${path}`);
+  return parseSeriesFile(path, file.text);
 }
 
-export const publicationEntryChanges = (id: string, entry: PublicationEntry): FileChange[] => [
-  { path: publicationEntryPath(id), text: serializePublicationEntry(entry) },
+export const seriesRecordChanges = (id: string, series: SeriesFile): FileChange[] => [
+  { path: seriesPath(id), text: serializeSeriesFile(series) },
 ];

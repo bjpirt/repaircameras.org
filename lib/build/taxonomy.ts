@@ -1,15 +1,21 @@
-// Build-time only (Node): reads and checks the shared vocabularies in taxonomy/
+// Build-time only (Node): reads and checks the shared vocabularies in taxonomy/,
+// and the series, whose records are in data/series
 import fs from "fs";
 import Path from "path";
+import { fileURLToPath } from "url";
 import { z } from "zod";
 import { parseEntry } from "../schemas/parseEntry.ts";
+import { SeriesRecordSchema } from "../schemas/records.ts";
 import { TAXONOMY_FILES, taxonomyProblems, type Taxonomy } from "../schemas/taxonomy.ts";
+import { readSeriesRecords, seriesVocabulary } from "./records.ts";
 
 export const TAXONOMY_DIR = "taxonomy";
+// Found from this file, so tests that read a copy of taxonomy/ still find the records
+export const SERIES_DIR = Path.resolve(Path.dirname(fileURLToPath(import.meta.url)), "../../data/series");
 
-// Reads every taxonomy file, failing with the file and the problem if one is
-// invalid or the files disagree with each other
-export async function readTaxonomy(dir: string = TAXONOMY_DIR): Promise<Taxonomy> {
+// Reads every taxonomy file and the series records, failing with the file and
+// the problem if one is invalid or they disagree with each other
+export async function readTaxonomy(dir: string = TAXONOMY_DIR, seriesDir: string = SERIES_DIR): Promise<Taxonomy> {
   const entries = await Promise.all(
     Object.entries(TAXONOMY_FILES).map(async ([name, schema]) => {
       const path = Path.join(dir, `${name}.json`);
@@ -17,7 +23,10 @@ export async function readTaxonomy(dir: string = TAXONOMY_DIR): Promise<Taxonomy
       return [name, parseEntry(schema, path, raw)];
     }),
   );
-  const taxonomy = Object.fromEntries(entries) as Taxonomy;
+  const taxonomy = {
+    ...Object.fromEntries(entries),
+    series: seriesVocabulary(readSeriesRecords(seriesDir)),
+  } as Taxonomy;
 
   const problems = taxonomyProblems(taxonomy);
   if (problems.length > 0) {
@@ -26,10 +35,13 @@ export async function readTaxonomy(dir: string = TAXONOMY_DIR): Promise<Taxonomy
   return taxonomy;
 }
 
-// Each taxonomy file's schema as JSON Schema, as written to taxonomy/schemas/
+// The schemas the importer (Python) checks the same files against, as JSON
+// Schema, as written to taxonomy/schemas/: one per taxonomy file, and
+// series.schema.json for a series record's frontmatter
 export function taxonomyJsonSchemas(): Record<string, string> {
+  const schemas: Record<string, z.ZodType> = { ...TAXONOMY_FILES, series: SeriesRecordSchema };
   return Object.fromEntries(
-    Object.entries(TAXONOMY_FILES).map(([name, schema]) => [
+    Object.entries(schemas).map(([name, schema]) => [
       `${name}.schema.json`,
       JSON.stringify(z.toJSONSchema(schema, { io: "input" }), null, 2) + "\n",
     ]),

@@ -588,7 +588,7 @@ an unknown value until the row is reclassified. An accessory's **Model is its ow
 `spt-journal`, `spt-service-notes`, `camera-craftsman` or `national-camera` (blank for
 everything else). An SPT article is DocType `article` + Series `spt-journal`; a Camera
 Craftsman issue is `issue` + `camera-craftsman`; a course lesson is `lesson` +
-`national-camera`. A series lists the doc types it has (`taxonomy/series.json`); any other
+`national-camera`. A series lists the doc types it has (its record, `data/series/<slug>.md`); any other
 pairing is treated as a document with no series.
 
 Guessing is **priority-ordered** (`taxonomy/doc-type-guesses.json`): the first rule whose keyword appears
@@ -905,8 +905,9 @@ you'd rather not copy in what you already have.
   `recompute`, `process` and the app take their own.)
 - `raw-files/` — input tree (gitignored).
 - `taxonomy.json` — make/model pairs, for guessing models.
-- `vocabularies.py` — loads and validates the repo's shared `taxonomy/*.json`: product
-  types, doc types, series, makes and aliases, topics, and the guessing rules.
+- `vocabularies.py` — loads and validates the repo's shared `taxonomy/*.json` (product
+  types, doc types, makes and aliases, topics, and the guessing rules) and the series
+  records in `data/series/`.
 - `find_duplicates.py` — page-level duplicate / containment / overlap detection over any
   tree of PDFs. Read-only; caches to `page-fingerprint-cache.json`.
 - `archive_queue.py` — reports where our IA derive tasks sit in the global queue. Read-only.

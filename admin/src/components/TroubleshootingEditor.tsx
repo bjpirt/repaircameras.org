@@ -1,4 +1,4 @@
-import type { TroubleshootingEntry } from "@shared/types/itemPage";
+import type { TroubleshootingEntry } from "@shared/schemas/records";
 import "./TroubleshootingEditor.css";
 
 interface TroubleshootingEditorProps {

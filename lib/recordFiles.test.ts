@@ -1,5 +1,13 @@
 import { describe, it, expect } from "vitest";
-import { parseMakeFile, parseProductFile, productPath, serializeMakeFile, serializeProductFile } from "./recordFiles";
+import {
+  parseMakeFile,
+  parseProductFile,
+  parseSeriesFile,
+  productPath,
+  serializeMakeFile,
+  serializeProductFile,
+  serializeSeriesFile,
+} from "./recordFiles";
 
 describe("record files", () => {
   it("reads a product, with a numeric model as text", () => {
@@ -37,6 +45,17 @@ describe("record files", () => {
     const make = { name: "Nikon", aliases: ["Nikkormat"], body: "" };
     expect(parseMakeFile("x", serializeMakeFile(make))).toEqual(make);
     expect(serializeMakeFile({ name: "Agfa", aliases: [], body: "" })).toBe("---\nname: Agfa\n---\n\n\n");
+  });
+
+  it("changes a series' title, description and cover and keeps its other fields where they were", () => {
+    const text =
+      "---\ntitle: SPT Journal\nhint: Its issues\ndocTypes:\n  - issue\nkind: periodical\n" +
+      "importer:\n  folder: spt-journal\n  issueProse: SPT Journal\ncover: issue-1\n---\n\nOld.\n";
+    const series = parseSeriesFile("x", text);
+    expect(serializeSeriesFile({ ...series, title: "The SPT Journal", cover: undefined, body: "New." })).toBe(
+      "---\ntitle: The SPT Journal\nhint: Its issues\ndocTypes:\n  - issue\nkind: periodical\n" +
+        "importer:\n  folder: spt-journal\n  issueProse: SPT Journal\n---\n\nNew.\n",
+    );
   });
 
   it("names the file when a record is invalid", () => {

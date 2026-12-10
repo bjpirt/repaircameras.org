@@ -88,7 +88,7 @@ describe("admin routes", () => {
 
   it("lists publications", async () => {
     renderAt("/publications");
-    expect(await screen.findByRole("link", { name: "New publication" })).toHaveAttribute("href", "/publications/new");
+    expect(await screen.findByText(/new ones come from the importer/)).toBeInTheDocument();
   });
 
   it("goes back to the page being opened once signed in", async () => {

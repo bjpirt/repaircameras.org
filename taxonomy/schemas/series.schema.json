@@ -1,162 +1,159 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "type": "array",
-  "items": {
-    "oneOf": [
-      {
-        "type": "object",
-        "properties": {
-          "slug": {
+  "oneOf": [
+    {
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "hint": {
+          "type": "string",
+          "minLength": 1,
+          "description": "How to recognise one, for the identify brief"
+        },
+        "docTypes": {
+          "minItems": 1,
+          "type": "array",
+          "items": {
             "type": "string",
             "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
           },
-          "title": {
+          "description": "The kinds of document the series has"
+        },
+        "author": {
+          "description": "The author of every document in the series",
+          "type": "string",
+          "minLength": 1
+        },
+        "categories": {
+          "description": "Overrides a doc type's category within the series",
+          "type": "object",
+          "propertyNames": {
             "type": "string",
-            "minLength": 1
+            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
           },
-          "hint": {
+          "additionalProperties": {
             "type": "string",
-            "minLength": 1,
-            "description": "How to recognise one, for the identify brief"
-          },
-          "docTypes": {
-            "minItems": 1,
-            "type": "array",
-            "items": {
-              "type": "string",
-              "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
-            },
-            "description": "The kinds of document the series has"
-          },
-          "author": {
-            "description": "The author of every document in the series",
-            "type": "string",
-            "minLength": 1
-          },
-          "categories": {
-            "description": "Overrides a doc type's category within the series",
-            "type": "object",
-            "propertyNames": {
-              "type": "string",
-              "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
-            },
-            "additionalProperties": {
-              "type": "string",
-              "enum": [
-                "manuals",
-                "articles"
-              ],
-              "description": "The coarse category a document of this kind belongs to"
-            }
-          },
-          "kind": {
-            "type": "string",
-            "const": "periodical",
-            "description": "A journal or magazine: its documents are publications"
-          },
-          "importer": {
-            "type": "object",
-            "properties": {
-              "folder": {
-                "type": "string",
-                "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
-                "description": "Its folder under processed-files/publications/, which two series may share"
-              },
-              "issueProse": {
-                "type": "string",
-                "minLength": 1,
-                "description": "How an issue's description names it ('The May 1976 issue of the SPT Journal')"
-              },
-              "articleProse": {
-                "description": "How an article's description names it ('SPT Journal article on the Nikon FG')",
-                "type": "string",
-                "minLength": 1
-              },
-              "articleTitleSuffix": {
-                "description": "Follows an article's subject in its title ('Nikon FG SPT Article')",
-                "type": "string",
-                "minLength": 1
-              }
-            },
-            "required": [
-              "folder",
-              "issueProse"
+            "enum": [
+              "manuals",
+              "articles"
             ],
-            "additionalProperties": false,
-            "description": "How the importer files and words its documents, matching what's already published"
+            "description": "The coarse category a document of this kind belongs to"
           }
         },
-        "required": [
-          "slug",
-          "title",
-          "hint",
-          "docTypes",
-          "kind",
-          "importer"
-        ],
-        "additionalProperties": false
+        "kind": {
+          "type": "string",
+          "const": "periodical",
+          "description": "A journal or magazine: its documents are publications"
+        },
+        "importer": {
+          "type": "object",
+          "properties": {
+            "folder": {
+              "type": "string",
+              "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+              "description": "Its folder under processed-files/publications/, which two series may share"
+            },
+            "issueProse": {
+              "type": "string",
+              "minLength": 1,
+              "description": "How an issue's description names it ('The May 1976 issue of the SPT Journal')"
+            },
+            "articleProse": {
+              "description": "How an article's description names it ('SPT Journal article on the Nikon FG')",
+              "type": "string",
+              "minLength": 1
+            },
+            "articleTitleSuffix": {
+              "description": "Follows an article's subject in its title ('Nikon FG SPT Article')",
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "folder",
+            "issueProse"
+          ],
+          "additionalProperties": false,
+          "description": "How the importer files and words its documents, matching what's already published"
+        },
+        "cover": {
+          "description": "Id of the issue whose thumbnail represents it; defaults to the first issue",
+          "type": "string",
+          "minLength": 1
+        }
       },
-      {
-        "type": "object",
-        "properties": {
-          "slug": {
+      "required": [
+        "title",
+        "hint",
+        "docTypes",
+        "kind",
+        "importer"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "hint": {
+          "type": "string",
+          "minLength": 1,
+          "description": "How to recognise one, for the identify brief"
+        },
+        "docTypes": {
+          "minItems": 1,
+          "type": "array",
+          "items": {
             "type": "string",
             "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
           },
-          "title": {
+          "description": "The kinds of document the series has"
+        },
+        "author": {
+          "description": "The author of every document in the series",
+          "type": "string",
+          "minLength": 1
+        },
+        "categories": {
+          "description": "Overrides a doc type's category within the series",
+          "type": "object",
+          "propertyNames": {
             "type": "string",
-            "minLength": 1
+            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
           },
-          "hint": {
+          "additionalProperties": {
             "type": "string",
-            "minLength": 1,
-            "description": "How to recognise one, for the identify brief"
-          },
-          "docTypes": {
-            "minItems": 1,
-            "type": "array",
-            "items": {
-              "type": "string",
-              "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
-            },
-            "description": "The kinds of document the series has"
-          },
-          "author": {
-            "description": "The author of every document in the series",
-            "type": "string",
-            "minLength": 1
-          },
-          "categories": {
-            "description": "Overrides a doc type's category within the series",
-            "type": "object",
-            "propertyNames": {
-              "type": "string",
-              "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
-            },
-            "additionalProperties": {
-              "type": "string",
-              "enum": [
-                "manuals",
-                "articles"
-              ],
-              "description": "The coarse category a document of this kind belongs to"
-            }
-          },
-          "kind": {
-            "type": "string",
-            "const": "course",
-            "description": "A course: its documents are filed with manuals and articles"
+            "enum": [
+              "manuals",
+              "articles"
+            ],
+            "description": "The coarse category a document of this kind belongs to"
           }
         },
-        "required": [
-          "slug",
-          "title",
-          "hint",
-          "docTypes",
-          "kind"
-        ],
-        "additionalProperties": false
-      }
-    ]
-  }
+        "kind": {
+          "type": "string",
+          "const": "course",
+          "description": "A course: its documents are filed with manuals and articles"
+        },
+        "cover": {
+          "description": "Id of the issue whose thumbnail represents it; defaults to the first issue",
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "title",
+        "hint",
+        "docTypes",
+        "kind"
+      ],
+      "additionalProperties": false
+    }
+  ]
 }

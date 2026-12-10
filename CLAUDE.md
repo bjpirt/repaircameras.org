@@ -36,7 +36,7 @@ The site's pages are generated from records and the importer's library (phase 3 
 - **Records** in `data/`, markdown with frontmatter whose body is the page's description, read and checked by `lib/build/records.ts` (schemas in `lib/schemas/records.ts`):
   - `data/makes/{make}.md`: `name`, `aliases`
   - `data/products/{make}/{model}.md`: `model`, `productType` (a slug from `taxonomy/product-types.json`), `aliases`, `relatedLinks`, `troubleshooting`. Its id is `{make}/{model}`
-  - `data/series/{slug}.md`: periodicals and courses (not used by the site yet)
+  - `data/series/{slug}.md`: periodicals and courses: `title`, `hint`, `docTypes`, `kind`, the importer's fields and an optional `cover`. A periodical gets a page at `/publications/{slug}/`; a course has none yet
 - **Documents**: the published rows of `importer/library.json`. A row's `Products` column lists the product ids it's listed under, the headline first. The importer writes every value; the site only reads them (`lib/documents.ts`). Thumbnails are `site/_data/ia/{id}.jpg`, where `{id}` is the archive.org identifier without `repaircameras-`
 - **Pages** (`lib/catalog.ts` works out which and holds the URL rules, `site/_data/catalog.js` builds it):
   - `/products/{make}/{model}/`: a product and the documents that list it, alphabetically by title. The URL is the product's id, so reclassifying it never moves the page; its breadcrumbs still show the type (Home › Film cameras › Nikon › F2) from the page's `trail` data (`site/products.11ty.tsx`)
@@ -45,7 +45,7 @@ The site's pages are generated from records and the importer's library (phase 3 
   - `/files/{id}/` for each document (`iaFiles.11ty.tsx`)
 - Static assets: `site/static/`
 
-Old URLs (`/cameras/…` and the old lens pages) redirect through `site/_data/redirects.json`, which the product migration writes.
+Old URLs (`/cameras/…` and the old lens pages) redirect through `site/_data/redirects.json`, which the product migration wrote.
 
 ### Templates and Components
 
@@ -68,11 +68,11 @@ The site uses Eleventy's global data system (`site/_data/`) to load files and ex
 
 - **`ia.js`**: Reads the published rows of `importer/library.json` (State `processed` or `corrected`, validated by `LibraryRowSchema`) through `lib/documents.ts`, which only reads the values the importer stored, with an optional `site/_data/ia/{id}.jpg` thumbnail. The old `site/_data/ia/{id}.json` descriptors have been removed
 - **`links.js`**: Reads JSON files from `site/_data/links/` (validated by `LinkEntrySchema`), pairs with corresponding JPG thumbnails, processes images for display
-- **`publications.js`**: Reads JSON files from `site/_data/publications/` (validated by `PublicationEntrySchema`), one per publication (e.g. a journal). Issues are not listed here — they are `site/_data/ia/` entries tagged with `publication` and `date`, joined at render time by `lib/publications.ts`
+- **`publications.js`**: The periodical series records in `data/series/` (`publicationsFromSeries` in `lib/publications.ts`): title, description (the body) and cover. Issues are not listed here — they are documents whose library row has a Series and IssueMonth, joined at render time by `lib/publications.ts`
 
 These data files are available globally in all templates as `ia`, `links` and `publications` objects, each keyed by its JSON file name.
 
-**Shared vocabularies**: `taxonomy/*.json` holds the vocabularies the site and the importer share: product types (with their site section), doc types, series, makes with their aliases, topics, and the importer's rules for guessing a product type and doc type from a filename. `lib/schemas/taxonomy.ts` defines their format with Zod and checks the files against each other. `site/_data/taxonomy.js` validates them at build time, so a bad file fails the build. After changing a schema, run `npx tsx bin/export-taxonomy-schemas.ts` to rewrite `taxonomy/schemas/*.schema.json`, which the importer (Python) validates against. A test fails while those files are out of date.
+**Shared vocabularies**: `taxonomy/*.json` holds the vocabularies the site and the importer share: product types (with their site section), doc types, makes with their aliases, topics, and the importer's rules for guessing a product type and doc type from a filename. The series are records in `data/series/`, which `lib/build/taxonomy.ts` adds to the taxonomy as `series`. `lib/schemas/taxonomy.ts` defines their format with Zod and checks the files against each other. `site/_data/taxonomy.js` validates them at build time, so a bad file fails the build. After changing a schema, run `npx tsx bin/export-taxonomy-schemas.ts` to rewrite `taxonomy/schemas/*.schema.json`, which the importer (Python) validates against (`series.schema.json` is a series record's frontmatter). A test fails while those files are out of date.
 
 `npx tsx bin/check-links.ts` (run in CI) checks that every product's links exist and every redirect goes to a page the site builds, and warns about published documents and links that no product lists. A document listing a product with no record fails the build.
 
@@ -91,10 +91,10 @@ A missing thumbnail doesn't fail the build: it logs a warning and the page shows
 ### Shared Library (`lib/`)
 
 - Type definitions: `lib/types/` — `File.ts`, `Link.ts`, `PageMetadata.ts`, `ImageMetadata.ts`, `itemPage.ts`
-- Data file schemas: `lib/schemas/` — `iaEntry.ts`, `link.ts`, `publication.ts`, plus `parseEntry.ts` for validating a file with a helpful error
-- `lib/frontmatter.ts` — generic YAML frontmatter parse/stringify; `lib/recordFiles.ts` — reads and writes one make or product record as text (the admin's saves; every record round-trips unchanged)
+- Data file schemas: `lib/schemas/` — `records.ts`, `taxonomy.ts`, `iaEntry.ts`, `link.ts`, plus `parseEntry.ts` for validating a file with a helpful error
+- `lib/frontmatter.ts` — generic YAML frontmatter parse/stringify; `lib/recordFiles.ts` — reads and writes one make, product or series record as text (the admin's saves; every record round-trips unchanged)
 - `lib/contentIndex.ts` — the admin's content index (product types, makes, products, files with their products, links, publications), built from the catalog
-- `lib/itemPage.ts`, `lib/manufacturerPage.ts`, `lib/sections.ts` — the old camera and lens pages, kept only for the product migration (`lib/migration/`, `bin/migrate-products.ts`) until this branch merges; `lib/slug.ts` — slugs (the importer's `site_records.slugify` ports it)
+- `lib/slug.ts` — slugs (the importer's `site_records.slugify` ports it)
 - `lib/build/` — Node-only helpers for the Eleventy data files (reading JSON entries, generating thumbnails); never imported by the admin
 - Shared between site (via tsx at runtime) and admin (via `@shared/*` path alias). Site data files import from `lib/` with the `.ts` extension
 
@@ -118,8 +118,8 @@ A React single-page app for managing site content via GitHub's API. Built with V
 
 - **Providers** (set up by the auth gate in `App.tsx`): `SessionProvider` (`useSession()` for the token and username), `ContentIndexProvider` (`useContentIndex()`), `DraftProvider` (`useDraft()` to read pages from the draft with `source`, and `saveChanges()` to commit to it)
 - **Editors**: `useReducer` with a reducer file per editor (`productEditorReducer.ts`, `makeEditorReducer.ts`), each with a `buildAndValidate()` using the record schemas; `useRecordLoader()` loads the record from the draft. Editors work out the `FileChange`s a save writes and hand them to `saveChanges()`; `useUnsavedEdits()` guards unsaved changes
-- **GitHub service layer**: `github.ts` (Git tree API, reading files from a `ContentSource`, and `commitToBranch()`), `github-content.ts` (reading make and product records, links and publications, and the changes a save writes)
-- **Who owns what**: the admin edits make and product records (`data/`), links and publications. Makes and products are created by the importer, and documents (their details and which products list them) belong to the library, so the admin only shows them. A record's id is its path and its page's URL, so renaming a make or model never moves anything
+- **GitHub service layer**: `github.ts` (Git tree API, reading files from a `ContentSource`, and `commitToBranch()`), `github-content.ts` (reading make, product and series records and links, and the changes a save writes)
+- **Who owns what**: the admin edits make and product records (`data/`), links, and publications (the title, description and cover of a periodical's series record). Makes, products and series are created by the importer or by hand, and documents (their details and which products list them) belong to the library, so the admin only shows them. A record's id is its path and its page's URL, so renaming a make or model never moves anything
 - **Path alias**: `@shared/*` maps to `../lib/*` (configured in both `tsconfig.json` and `vite.config.ts`)
 - **Page tests** use `renderRoutes()` and `fakeDraft()` from `src/test-utils.tsx`, mocking `useDraft()` to check what was saved
 
@@ -151,7 +151,7 @@ Routes mirror the site's URLs, so a page's "Edit this page" link is `/admin` + i
 - `/files`, `/files/{id}` — Search and view documents: details, where they are on the archive, and the products listing them (corrected in the library app)
 - `/cameras/*`, `/lenses/*` — the old addresses, sent to `/products`
 - `/links`, `/links/{id}` — Search and edit links
-- `/publications`, `/publications/new`, `/publications/{id}` — Create and edit publications (title, description, cover); issues are set in the file editor
+- `/publications`, `/publications/{id}` — Edit publications: the title, description and cover in their series record (`data/series/{id}.md`); issues are set in the library app
 
 ## Adding New Content
 
@@ -165,20 +165,9 @@ Documents come from the importer (`importer/`): it uploads them to the Internet 
 
 ### Adding a publication issue
 
-*Out of date on this branch: this describes the admin's descriptor-based flow, which phase 3 replaces (issues now come from library rows with IssueMonth/IssueLabel; submissions become a queue of URLs).*
+Publications (e.g. SPT Journal) are the periodical series in `data/series/`, runs of issues hosted on the Internet Archive. An issue is a library row with DocType `issue`, the series as its `Series`, and `IssueMonth` (`YYYY-MM`, which sets the year group and the sort order) and `IssueLabel` (shown under the year heading), set in the library app. `site/publications/index.md` lists the publications at `/publications/`, and `site/publications/publications.11ty.tsx` renders each one at `/publications/{id}/` with its issues grouped by year.
 
-Publications (e.g. SPT Journal) are runs of issues hosted on the Internet Archive. In the admin, set a file's publication, date and issue label in the file editor, and edit the publication itself at `/admin/publications/{id}`. `site/publications/index.md` lists them all at `/publications/`, and `site/publications/publications.11ty.tsx` renders each one at `/publications/{id}/` with its issues grouped by year.
-
-1. Add the issue as an Internet Archive file in `site/_data/ia/` as usual, with these extra fields:
-   ```json
-   {
-     "publication": "spt-journal",
-     "date": "1972-05",
-     "issue": "May-June"
-   }
-   ```
-   `date` (`YYYY-MM`) sets the year group and the sort order; `issue` is the label shown under the year heading
-2. To start a new publication, add `site/_data/publications/{id}.json` with `title`, `description` and optionally `cover` (the id of the issue whose thumbnail represents it). It appears in the home page Publications section automatically
+A publication's title, description (its record's body) and `cover` (the id of the issue whose thumbnail represents it; the first issue otherwise) are edited at `/admin/publications/{id}`, which leaves the record's importer fields alone. A new series needs those fields, so it's added as a record by hand, not in the admin.
 
 ### Files shared by contributors
 

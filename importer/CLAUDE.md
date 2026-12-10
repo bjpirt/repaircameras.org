@@ -71,18 +71,21 @@ the app back up for themselves (`backup_library()`). Backups are gitignored.
   were deleted once run; they're in git history. Delete new one-offs once they've done
   their job too.
 
-## The shared vocabularies (`taxonomy/`)
+## The shared vocabularies (`taxonomy/`, `data/series/`)
 
-Product types (with their site section), doc types, series, makes with their
-aliases, topics, and the rules for guessing a product type and a doc type from a
-filename live in `taxonomy/*.json` at the repo root, shared with the site. **To add
-or change one, edit the JSON** — the brief, the app, guessing and derivation follow.
+Product types (with their site section), doc types, makes with their aliases, topics,
+and the rules for guessing a product type and a doc type from a filename live in
+`taxonomy/*.json` at the repo root, shared with the site. The series are records,
+`data/series/<slug>.md`, whose body and `cover` are their publication page's. **To add
+or change one, edit the JSON or the record** — the brief, the app, guessing and
+derivation follow.
 `process_library.py` builds its tables (`PRODUCT_TYPES`, `DOC_TYPES`, `SERIES_DOCS`,
 `CATEGORY_MAP`, `PUBLICATION_*`, `DOCTYPE_AUTHORS`, `PRODUCT_TYPE_HINTS`…) from them.
 
 - The format is the Zod schemas in `lib/schemas/taxonomy.ts`. After changing one, run
   `npx tsx bin/export-taxonomy-schemas.ts`: `vocabularies.py` validates each file
-  against the exported `taxonomy/schemas/*.schema.json`, and fails on a bad edit.
+  against the exported `taxonomy/schemas/*.schema.json` (a series record's frontmatter
+  against `series.schema.json`, read with PyYAML), and fails on a bad edit.
   Checks between files (a rule naming an unknown doc type) run in the site's tests and
   build. The JSON Schema step only bridges the languages until the importer is ported.
 - A series is a `periodical` (its documents are publications, filed by journal) or a
