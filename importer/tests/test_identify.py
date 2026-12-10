@@ -177,6 +177,13 @@ def test_list_exclude_filters_on_the_filename(library, capsys):
     assert len(items) == 3
 
 
+def test_list_guessed_rows_to_identify_again(library, capsys):
+    items = json.loads(cli(capsys, "--list", "100", "--state", "guessed")[1])
+    assert [i["FileID"] for i in items] == ["aaa000000003", "aaa000000004", "aaa000000005"]
+    assert cli(capsys, "--list", "100", "--state", "guessed", "--quick")[0] == 1
+    assert cli(capsys, "--list", "100", "--state", "ready")[0] == 2      # argparse refuses
+
+
 def test_list_no_duplicates_leaves_out_suspects(library, capsys):
     store = pl.LibraryStore(pl.LIBRARY_PATH, pl.COLUMNS)
     rows = store.load()
