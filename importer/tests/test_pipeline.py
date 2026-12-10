@@ -408,9 +408,12 @@ def moves(ia, monkeypatch):
     from pipeline import rename
     done = []
 
-    def move(identifier, old, new):
+    def move(identifier, old, new, copied=False):
         done.append((identifier, old, new))
-        for f in ia.items[identifier]["files"]:
+        files = ia.items[identifier]["files"]
+        if copied:                                    # new is there already: drop old
+            files[:] = [f for f in files if f["name"] != old]
+        for f in files:
             if f["name"] == old:
                 f["name"] = new
     monkeypatch.setattr(rename, "move_on_archive", move)
@@ -672,17 +675,14 @@ def test_describe_and_parse():
     assert progress.parse(progress.PREFIX + '{"stage": "x"}') == {"stage": "x"}
 
 
-def test_moving_a_file_copies_it_within_the_item_then_deletes_the_old(monkeypatch):
+@pytest.fixture
+def ia_session(monkeypatch):
+    """internetarchive's session, recording each request it's asked to send."""
     import internetarchive
-    from pipeline import rename
-    sent, deleted = [], []
+    sent = []
 
     class File:
         metadata = {"source": "original"}
-
-        def delete(self, cascade_delete=None, headers=None):
-            deleted.append((cascade_delete, headers))
-            return Response(204)
 
     class Item:
         def get_file(self, name):
@@ -694,18 +694,47 @@ def test_moving_a_file_copies_it_within_the_item_then_deletes_the_old(monkeypatc
         def get_item(self, identifier):
             return Item()
 
-        def send(self, prepared):
-            sent.append(prepared)
-            return Response(200)
+        def prepare_request(self, request):
+            return request.prepare()
+
+        def send(self, prepared, timeout=None):
+            sent.append((prepared, timeout))
+            return Response(200 if prepared.method == "PUT" else 204)
 
     monkeypatch.setattr(internetarchive, "get_session", lambda: Session())
+    return sent
+
+
+def test_moving_a_file_copies_it_within_the_item_then_deletes_the_old(ia_session):
+    from pipeline import rename
     rename.move_on_archive(ID, "old name.pdf", "new.pdf")
-    (request,) = sent
-    assert request.method == "PUT"
-    assert request.url == f"https://s3.us.archive.org/{ID}/new.pdf"
-    assert request.headers["x-amz-copy-source"] == f"/{ID}/old%20name.pdf"
-    assert request.headers["x-amz-metadata-directive"] == "COPY"
-    assert deleted == [(True, {"x-archive-keep-old-version": "1"})]
+    (copy, t1), (delete, t2) = ia_session
+    assert copy.method == "PUT"
+    assert copy.url == f"https://s3.us.archive.org/{ID}/new.pdf"
+    assert copy.headers["x-amz-copy-source"] == f"/{ID}/old%20name.pdf"
+    assert copy.headers["x-amz-metadata-directive"] == "COPY"
+    assert delete.method == "DELETE"
+    assert delete.url == f"https://s3.us.archive.org/{ID}/old%20name.pdf"
+    assert delete.headers["x-archive-cascade-delete"] == "1"
+    assert delete.headers["x-archive-keep-old-version"] == "1"
+    assert t1 == t2 == rename.TIMEOUT                 # never waits for ever
+
+
+def test_finishing_a_cut_short_move_only_deletes(ia_session):
+    from pipeline import rename
+    rename.move_on_archive(ID, "old.pdf", "new.pdf", copied=True)
+    assert [p.method for p, _ in ia_session] == ["DELETE"]
+
+
+def test_a_move_cut_short_is_finished_by_the_next_run(ia, configured, moves, capsys):
+    row, descriptor = published(configured, ia)
+    ia.items[ID]["files"].append({"name": NEW, "source": "original", "size": "10"})
+    row.update(State="corrected")
+    save(row)
+    process()
+    assert moves == [(ID, OLD, NEW)] and row_n1()["State"] == "processed"
+    assert f"finish renaming {OLD} -> {NEW}" in capsys.readouterr().out
+    assert json.loads(descriptor.read_text())["file"] == NEW
 
 
 # -- consistency (the last stage) -----------------------------------------------------
