@@ -16,6 +16,8 @@ Stages, in the order run.py runs them:
   check      uploaded rows whose thumbnail IA has generated       → archived
              (--rederive re-submits the derive for stuck items)
   link       archived rows: the site points at IA, its PDF goes   → processed
+  consistency  every processed row: PDF named after its item, staged copy and
+             descriptor agree (reports only; pipeline/consistency.py)
 
 Each stage is its own module; run.py holds the order and the shared Context.
 """

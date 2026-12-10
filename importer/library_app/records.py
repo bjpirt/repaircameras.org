@@ -34,6 +34,7 @@ import course_lessons
 import duplicates
 import process_library as pl
 from pipeline.archive import settled_state
+from pipeline.rename import wanted_file
 from library_store import LibraryStore
 
 EDITABLE = ["ProductType", "DocType", "Series", "Source", "Manufacturer", "Model", "IssueDate",
@@ -221,6 +222,11 @@ def apply_edit(row: dict, fields: dict, action: str = "save"):
                 warnings.append(f"IssueDate {value!r} isn't a date (e.g. 1975-0910)")
         row[col] = value
 
+    if correcting and row.get("NewFilename") and row.get("ArchiveId"):
+        wanted = wanted_file(row["ArchiveId"])
+        if pl.normalise_filename(row["NewFilename"]) != wanted:
+            raise EditError(f"a published PDF is named after its item: New filename can only "
+                            f"be {wanted.removesuffix('.pdf')!r} (another name needs a new item)")
     if correcting:
         state = pl.CORRECTED
     else:

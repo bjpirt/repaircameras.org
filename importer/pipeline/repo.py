@@ -61,15 +61,15 @@ def original_pdfs(identifier: str) -> list:
 
 def remote_pdf(identifier: str, row: dict) -> dict:
     """Our PDF in the item's own listing: the one named as OutputPath's file.
-    Anything else means the row and the item disagree, which a correction with
-    a New filename puts right, so say so rather than guess."""
+    Anything else means the row and the item disagree, which correcting the
+    row puts right (rename.py), so say so rather than guess."""
     originals = original_pdfs(identifier)
     want = output_file(row)
     remote = next((f for f in originals if f.get("name") == want), None)
     if remote is None:
         raise RuntimeError(f"{identifier} has no {want!r} (it has "
-                           f"{[f.get('name') for f in originals]}): set the row's New "
-                           "filename to the name it should have and correct it")
+                           f"{[f.get('name') for f in originals]}): correct the row to rename "
+                           "its PDF after the item")
     return remote
 
 

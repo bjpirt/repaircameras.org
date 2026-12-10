@@ -2269,10 +2269,12 @@ def reconcile_output_paths(rows, dry_run=False):
 
     The file is located by BASENAME across the whole tree rather than assumed to
     sit at the old OutputPath, so a file already moved by hand is still found.
-    Rows with an ArchiveId are skipped: their OutputPath is the record of the
-    name the file was uploaded under, and for a never-published row it is also
-    what the site descriptor is keyed by — changing it (a slug rule changing is
-    enough) would point the site at a stem that doesn't match the item.
+    Only `ready` rows are reconciled: they're the frozen rows still to be
+    uploaded. A row on IA's OutputPath records the name in its item (see
+    pipeline/rename.py), and a set-aside row is never uploaded — a duplicate
+    shares its file name with the copy it duplicates, so reconciling it would
+    carry off that row's staged file. For the same reason a staged file that is
+    another row's OutputPath is never moved.
 
     Returns (paths_changed, files_moved, failures).
     """
@@ -2284,12 +2286,16 @@ def reconcile_output_paths(rows, dry_run=False):
         for k, v in list(ambiguous.items())[:5]:
             print(f"        {k} -> {v}")
 
+    owned = {}
+    for row in rows:
+        path = strip_output_root(row.get("OutputPath")).lower()
+        if path:
+            owned.setdefault(path, set()).add(row.get("FileID"))
+
     changed = moved = failed = 0
     for row in rows:
-        if row.get("State") in DERIVED_STATES:
-            continue                    # scan's derivation already owns these
-        if (row.get("ArchiveId") or "").strip():
-            continue                    # on IA: OutputPath records the upload
+        if row.get("State") != "ready" or (row.get("ArchiveId") or "").strip():
+            continue
         new = build_output_path(row)
         if (row.get("OutputPath") or "").strip() != new:
             if not dry_run:
@@ -2299,6 +2305,8 @@ def reconcile_output_paths(rows, dry_run=False):
         where = staged.get(os.path.basename(new).lower())
         if not where or len(where) > 1 or where[0] == new:
             continue
+        if owned.get(where[0].lower(), set()) - {row.get("FileID")}:
+            continue                    # another row's staged file
         moved += 1
         if dry_run:
             continue
