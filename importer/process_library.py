@@ -586,7 +586,7 @@ def guess_product_type(name: str) -> str:
 # Make/model guessing driven by the repaircameras.org taxonomy, baked into
 # taxonomy.json next to this script (make/model pairs from the repo's product
 # records; rebuild it with:  process_library.py rebuild-taxonomy --site <path>)
-# and the makes and their aliases in taxonomy/makes.json.
+# and the makes and their aliases in the repo's make records (data/makes/).
 #
 # Matching strategy, tuned for PRECISION over recall (a wrong guess costs Ben a
 # correction; a blank he just fills in):
@@ -623,7 +623,7 @@ class Taxonomy:
 
     def __init__(self, path: str, makes=None):
         """Models from the make/model pairs in `path` (taxonomy.json); makes and
-        their aliases from taxonomy/makes.json, or `makes` in its shape."""
+        their aliases from the make records (vocabularies.MAKES), or `makes` in its shape."""
         self.ok = False
         self.man_terms = {}       # lowercase term -> canonical make
         self.models_by_make = {}  # make -> [(display, regex, alnum_len)]
@@ -715,7 +715,7 @@ def rebuild_taxonomy(site_root: str, out_path: str = TAXONOMY_PATH) -> int:
     data = {
         "_comment": "Make/model pairs from repaircameras.org's product records (lenses "
                     "left out), for guessing models. Makes and their aliases are in "
-                    "taxonomy/makes.json. Regenerate: process_library.py rebuild-taxonomy "
+                    "the make records, data/makes/. Regenerate: process_library.py rebuild-taxonomy "
                     "--site <path>",
         "pairs": site_records.make_model_pairs(site_root),
     }

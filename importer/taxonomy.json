@@ -1,5 +1,5 @@
 {
- "_comment": "Make/model pairs from repaircameras.org's product records (lenses left out), for guessing models. Makes and their aliases are in taxonomy/makes.json. Regenerate: process_library.py rebuild-taxonomy --site <path>",
+ "_comment": "Make/model pairs from repaircameras.org's product records (lenses left out), for guessing models. Makes and their aliases are in the make records, data/makes/. Regenerate: process_library.py rebuild-taxonomy --site <path>",
  "pairs": [
   [
    "Agfa",

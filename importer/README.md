@@ -89,7 +89,7 @@ file itself.
 | `uv run python process_library.py recompute` | Rebuild the derived columns on rows you've ticked `Recompute`, whatever their `State`. The per-row way to pick up an improved deriver without unfreezing everything. |
 | `uv run python process_library.py process` | **Run 2.** Move every row as far as it can go: scan, send corrections, upload `ready` rows, check `uploaded` ones for IA's thumbnail, link `archived` ones on the site. Re-run (or click the button) until everything is `processed`. |
 | `uv run python process_library.py archive-status` | Show IA's current rate-limit view for your account. |
-| `uv run python process_library.py rebuild-taxonomy --site <path>` | Regenerate `taxonomy.json`'s make/model pairs from the checkout's product records (`data/products/`, lenses left out). Makes and aliases are in `../taxonomy/makes.json`. |
+| `uv run python process_library.py rebuild-taxonomy --site <path>` | Regenerate `taxonomy.json`'s make/model pairs from the checkout's product records (`data/products/`, lenses left out). Makes and aliases are in the make records, `../data/makes/`. |
 
 ### process
 
@@ -360,8 +360,8 @@ it worked out again. The preview warns when Products doesn't lead with the headl
 row goes live, not when it's confirmed, so a row you set aside leaves no empty page behind:
 the link stage (or the correct stage, for a corrected row) writes
 `data/products/<make>/<model>.md` with the model and the row's ProductType, plus
-`data/makes/<make>.md` for a new make (named as `taxonomy/makes.json` spells it, with its
-aliases). Write a description in the record's body when you commit it. Only the headline gets
+`data/makes/<make>.md` for a new make (named as the row spells its Manufacturer; add any
+aliases to it). Write a description in the record's body when you commit it. Only the headline gets
 a record: covered names are prose.
 
 **Missing records.** Any other id with no record would fail the site's build, so the link

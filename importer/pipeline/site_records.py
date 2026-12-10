@@ -33,7 +33,6 @@ import unicodedata
 
 import course_lessons
 import process_library as pl
-import vocabularies
 
 PRODUCTS_DIR = os.path.join("data", "products")
 MAKES_DIR = os.path.join("data", "makes")
@@ -227,7 +226,7 @@ class Registry:
                 or pl.is_publication_issue(row) or course_lessons.is_lesson(row)):
             return None
         make = self.make_id(manufacturer)
-        make_name = self.makes[make].get("name") if make else _known_make_name(manufacturer)
+        make_name = self.makes[make].get("name") if make else manufacturer
         make = make or slugify(make_name)
         found = self.product_id(make, model)
         product = found or f"{make}/{slugify(model)}"
@@ -255,16 +254,6 @@ def _listdir(path: str) -> list:
     return os.listdir(path) if os.path.isdir(path) else []
 
 
-def _known_make_name(manufacturer: str) -> str:
-    """A make with no record: its name as taxonomy/makes.json spells it, if
-    that lists it, else as the row does."""
-    key = name_key(manufacturer)
-    for entry in vocabularies.MAKES:
-        if key in {name_key(n) for n in [entry["name"], *entry.get("aliases", [])]}:
-            return entry["name"]
-    return manufacturer
-
-
 def create_headline(repo_root: str, row: dict, dry_run: bool = False) -> list:
     """Write the records for a row's headline product (and its make) when it has
     none: only the headline, and only when Products leads with it. Returns the
@@ -277,10 +266,9 @@ def create_headline(repo_root: str, row: dict, dry_run: bool = False) -> list:
         return []
     written = []
     if head["new_make"]:
-        entry = next((m for m in vocabularies.MAKES if m["name"] == head["make_name"]), {})
         path = make_path(repo_root, head["make"])
         if not dry_run:
-            write_record(path, {"name": head["make_name"], "aliases": entry.get("aliases", [])})
+            write_record(path, {"name": head["make_name"]})
         written.append(os.path.relpath(path, repo_root))
     path = product_path(repo_root, head["id"])
     if not dry_run:

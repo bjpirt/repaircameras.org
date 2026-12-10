@@ -125,16 +125,6 @@ export const DocTypeGuessesSchema = z.strictObject({
     .describe("Tried in order; the first rule with a matching keyword wins"),
 });
 
-// taxonomy/makes.json: canonical manufacturer names and what else they're called
-export const MakeSchema = z.strictObject({
-  name: z.string().min(1),
-  aliases: z
-    .array(z.string().min(1))
-    .optional()
-    .describe("Other names in filenames that mean this make (Fujica means Fuji)"),
-});
-export const MakesSchema = z.array(MakeSchema);
-
 // taxonomy/topics.json: subjects a document can be about, beyond its products
 export const TopicSchema = z.strictObject({
   slug,
@@ -148,7 +138,6 @@ export const TAXONOMY_FILES = {
   "product-type-guesses": ProductTypeGuessesSchema,
   "doc-types": DocTypesSchema,
   "doc-type-guesses": DocTypeGuessesSchema,
-  makes: MakesSchema,
   topics: TopicsSchema,
 } as const;
 
@@ -183,10 +172,6 @@ export function taxonomyProblems(taxonomy: Taxonomy): string[] {
   duplicates(
     "document key",
     [...docTypes, ...taxonomy.series.flatMap((s) => s.docTypes.map((d) => `${s.slug}-${d}`))],
-  );
-  duplicates(
-    "make or alias",
-    taxonomy.makes.flatMap((m) => [m.name, ...(m.aliases ?? [])].map((n) => n.toLowerCase())),
   );
 
   const guesses = taxonomy["product-type-guesses"];
