@@ -260,8 +260,9 @@ def pdf_info(path: str) -> dict:
 
 def rows_to_identify(rows, limit: int, only: str = None, product_type: str = None,
                      quick: bool = False, exclude: str = None,
-                     no_duplicates: bool = False) -> list:
-    """The next `limit` new rows, in RawPath order so batches are predictable.
+                     no_duplicates: bool = False, state: str = "new") -> list:
+    """The next `limit` rows in `state` (new, or guessed to identify them again),
+    in RawPath order so batches are predictable.
 
     `product_type` matches the type of the row's current headline product, which
     on a new row is only what the filename identified — so it narrows the batch,
@@ -272,7 +273,7 @@ def rows_to_identify(rows, limit: int, only: str = None, product_type: str = Non
     `no_duplicates` leaves out rows with a suspected duplicate (DuplicateOf), which
     may well be set aside rather than needing reading.
     """
-    todo = [r for r in rows if r.get("State") == "new"
+    todo = [r for r in rows if r.get("State") == state
             and not (quick and is_quick_answered(r))
             and not (no_duplicates and r.get("DuplicateOf"))
             and not (exclude and exclude.lower()
@@ -510,6 +511,10 @@ def add_arguments(parser):
                                        "earlier note in Notes")
     parser.add_argument("--list", type=int, metavar="N",
                         help="print the next N new rows as JSON (takes a backup)")
+    parser.add_argument("--state", choices=IDENTIFIABLE_STATES, default="new",
+                        help="with --list: list rows in this state; guessed rows are "
+                             "identified again (they stay guessed, so take the whole list "
+                             "once rather than the next N each batch)")
     parser.add_argument("--only", help="with --list: only rows whose RawPath contains this")
     parser.add_argument("--exclude", metavar="S",
                         help="with --list: leave out rows whose filename contains this "
@@ -537,9 +542,11 @@ def run(args) -> int:
             print(build_brief(pl.load_library(), quick=args.quick))
             return 0
         if args.list is not None:
+            if args.quick and args.state != "new":
+                raise IdentifyError("--quick only answers new rows")
             rows = pl.load_library()
             todo = rows_to_identify(rows, args.list, args.only, args.product_type, args.quick,
-                                    args.exclude, args.no_duplicates)
+                                    args.exclude, args.no_duplicates, args.state)
             if todo:
                 pl.backup_library("pre-quick-identify" if args.quick else "pre-identify")
             item = quick_work_item if args.quick else work_item

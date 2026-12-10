@@ -1,6 +1,6 @@
 ---
 name: identify
-description: Identify the next batch of `new` library rows by reading their PDFs, writing each answer into library.json (State → guessed) for review in the library app. Usage — /identify [N=60] [agents=4] [type=film-cameras] [exclude=S] [nodups], or /identify 5h=80 7d=70 [type=…] [exclude=S] [nodups] to keep going in batches of 10 until plan usage reaches a limit
+description: Identify the next batch of `new` library rows by reading their PDFs, writing each answer into library.json (State → guessed) for review in the library app. Usage — /identify [N=60] [agents=4] [type=film-cameras] [exclude=S] [nodups] [state=guessed], or /identify 5h=80 7d=70 [type=…] [exclude=S] [nodups] [state=guessed] to keep going in batches of 10 until plan usage reaches a limit
 ---
 
 # /identify — Claude identifies new rows
@@ -28,6 +28,13 @@ Everything happens through `process_library.py identify`, which keeps the rules
   that already have one (from `scan` or `/quick-identify`); agents still correct it as
   usual — a "lens" that turns out to be a camera gets the camera's id or proposal in
   `Products`. When the filtered list comes back `[]`, that type has no `new` rows left: stop.
+- **Identify guessed rows again** — add `state=guessed` to either mode: pass
+  `--state guessed` to `--list`. Re-identified rows stay `guessed`, so "the next N"
+  would return the same rows every time: take the **whole list once**
+  (`--list 100000 --state guessed …`) and work through it in slices of N (or of 10 in
+  limit mode), stopping when the list is used up. Tell the agents the current values
+  came from an earlier identification, to be checked against the document and
+  overwritten where wrong.
 
 ### The usage check (limit mode only)
 
