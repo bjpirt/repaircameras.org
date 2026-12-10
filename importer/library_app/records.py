@@ -185,6 +185,8 @@ def metadata(rows) -> dict:
         # The doc types whose own fields (IssueDate; Lesson…) the form shows.
         "issue_doc_types": pl.ISSUE_DOC_TYPES,
         "lesson_doc_types": [course_lessons.DOCTYPE],
+        # Series only means something for these (the series records' docTypes).
+        "series_doc_types": pl.SERIES_DOC_TYPES,
         # Never offered in the State dropdown: process (or a correction) sets them.
         "pipeline_states": list(pl.HAS_ARCHIVE_ITEM_STATES),
         "product_types": pl.PRODUCT_TYPES,

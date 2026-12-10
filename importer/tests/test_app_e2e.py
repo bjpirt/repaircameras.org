@@ -322,10 +322,13 @@ def test_editing_the_title_back_to_the_generated_one_saves_no_override(page, bas
 
 def test_issue_and_lesson_fields_only_for_their_doc_types(page, base):
     open_edit(page, base, "aaa000000003")              # a service manual
-    for field in ("IssueDate", "Lesson", "LessonPart", "LessonTitle"):
+    for field in ("Series", "IssueDate", "Lesson", "LessonPart", "LessonTitle"):
         expect(page.locator(f"#f-{field}")).to_be_hidden()
         expect(page.locator(f"label[for='f-{field}']")).to_be_hidden()
+    page.select_option("#f-DocType", "article")
+    expect(page.locator("#f-Series")).to_be_visible()
     page.select_option("#f-DocType", "issue")
+    expect(page.locator("#f-Series")).to_be_visible()
     expect(page.locator("#f-IssueDate")).to_be_visible()
     expect(page.locator("#f-Lesson")).to_be_hidden()
     page.fill("#f-IssueDate", "1976-05")
