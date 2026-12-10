@@ -1,6 +1,6 @@
 import "tsx/esm";
 import { jsxToString } from "jsx-async-runtime";
-import sass from "sass";
+import * as sass from "sass";
 import { resolve } from "path";
 
 export async function eleventySetup(eleventyConfig) {
