@@ -1,0 +1,6 @@
+---
+model: Optoscan
+productType: darkroom
+---
+
+
