@@ -1,0 +1,6 @@
+---
+model: Pictochrom+
+productType: darkroom
+---
+
+
