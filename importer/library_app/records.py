@@ -449,7 +449,7 @@ def preview(row: dict, fields: dict, rows) -> dict:
     for why in clashes.clashes(draft, rows, among=None):
         warnings.append(f"{why} — give it a different Filename")
     return {"derived": {c: draft.get(c, "") for c in DERIVED},
-            "generated": generated(row, draft),
+            "generated": generated(row, draft, records),
             "derives": row.get("State") in pl.DERIVED_STATES,
             "products": products,
             "product": product(draft, records),
@@ -462,16 +462,17 @@ def filename_stem(path: str) -> str:
     return os.path.splitext(os.path.basename(path or ""))[0]
 
 
-def generated(row: dict, draft: dict) -> dict:
+def generated(row: dict, draft: dict, records=None) -> dict:
     """Each overridable column as it would be WITHOUT its override: what the
     edit page's Title field compares against to tell an edit from the default.
     `Filename` is the filename without a NewFilename (from the title, which
     keeps its own override). A row that derives builds them from the draft's
-    keys; a frozen row's are its saved values, since nothing would regenerate them."""
+    keys; a frozen row's are its saved values, since nothing would regenerate them.
+    `records` are the make and product records (registry() when None)."""
     if row.get("State") not in pl.DERIVED_STATES:
         return {**{col: row.get(col, "") for col in pl.OVERRIDES},
                 "Filename": filename_stem(row.get("OutputPath"))}
-    records = registry()
+    records = records or registry()
     plain = {**draft, **{o: "" for o in pl.OVERRIDES.values()}}
     pl.derive_row(plain, cols=list(pl.OVERRIDES), registry=records)
     unnamed = {**draft, "NewFilename": ""}
