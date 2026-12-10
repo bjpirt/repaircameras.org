@@ -9,6 +9,7 @@ import type { MakeRecord, ProductRecord, SeriesRecord } from "../schemas/records
 import type { Taxonomy } from "../schemas/taxonomy";
 import type { Redirect } from "../redirects";
 import { slugify } from "../slug";
+import { MAKES_URL, makeTypeUrl, makeUrl, productUrl, typeUrl } from "../catalog";
 
 export type OldSection = "cameras" | "lenses";
 
@@ -372,13 +373,13 @@ export function migrate(inputs: MigrationInputs): MigrationResult {
   }
 
   // --- Redirects (Q7, Q8) ---------------------------------------------------
-  const newUrl = (id: string) => `/${products[id].record.productType}/${id}/`;
-  const newUrls = new Set<string>(["/makes/"]);
+  const newUrl = productUrl;
+  const newUrls = new Set<string>([MAKES_URL]);
   const typesOfMake = new Map<string, Set<string>>();
   for (const id of Object.keys(products)) {
     const make = id.split("/")[0];
     const type = products[id].record.productType;
-    newUrls.add(newUrl(id)).add(`/${type}/`).add(`/${type}/${make}/`).add(`/makes/${make}/`);
+    newUrls.add(newUrl(id)).add(typeUrl(type)).add(makeTypeUrl(type, make)).add(makeUrl(make));
     typesOfMake.set(make, new Set([...(typesOfMake.get(make) ?? []), type]));
   }
 
@@ -386,10 +387,10 @@ export function migrate(inputs: MigrationInputs): MigrationResult {
   for (const [id, from] of oldUrl) if (from !== newUrl(id)) moved.set(from, newUrl(id));
   for (const { section, make } of inputs.makeIndexes) {
     const from = `/${section}/${make}/`;
-    const to = section === "lenses" && typesOfMake.get(make)?.has("lenses") ? from : `/makes/${make}/`;
+    const to = section === "lenses" && typesOfMake.get(make)?.has("lenses") ? from : makeUrl(make);
     if (from !== to) moved.set(from, to);
   }
-  if (!newUrls.has("/cameras/")) moved.set("/cameras/", "/film-cameras/");
+  if (!newUrls.has("/cameras/")) moved.set("/cameras/", typeUrl("film-cameras"));
   // Earlier redirects follow the pages they point to, so none chains
   for (const { from, to } of inputs.redirects) moved.set(from, moved.get(to) ?? to);
 

@@ -1,4 +1,4 @@
-import type { Catalog } from "./catalog";
+import { MAKES_URL, type Catalog } from "./catalog";
 import type { Document } from "./documents";
 import type { Redirect } from "./redirects";
 
@@ -31,7 +31,7 @@ export function checkCatalog(
     ...catalog.makeTypes.map((m) => m.url),
     ...catalog.types.map((t) => t.url),
     ...catalog.makes.map((m) => m.url),
-    "/makes/",
+    MAKES_URL,
     ...documents.map((d) => `/files/${d.id}/`),
     ...otherPages,
   ]);

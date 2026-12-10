@@ -20,10 +20,10 @@ const catalog = buildCatalog(records, types, documents);
 
 describe("checkCatalog", () => {
   const redirects = [
-    { from: "/cameras/nikon/f2/", to: "/film-cameras/nikon/f2/" },
-    { from: "/cameras/nikon/", to: "/makes/nikon/" },
+    { from: "/cameras/nikon/f2/", to: "/products/nikon/f2/" },
+    { from: "/cameras/nikon/", to: "/products/nikon/" },
     { from: "/old-file/", to: "/files/f2-manual/" },
-    { from: "/cameras/nikon/f3/", to: "/film-cameras/nikon/f3/" },
+    { from: "/cameras/nikon/f3/", to: "/products/nikon/f3/" },
     { from: "/old-about/", to: "/about/" },
   ];
   const { broken, unused } = checkCatalog(catalog, documents, ["f2-video", "spare"], redirects, ["/about/"]);
@@ -31,7 +31,7 @@ describe("checkCatalog", () => {
   it("reports a missing link and a redirect to a page that isn't built", () => {
     expect(broken).toEqual([
       "data/products/nikon/f2.md lists link gone, which isn't in site/_data/links/",
-      "redirect /cameras/nikon/f3/ goes to /film-cameras/nikon/f3/, which the site doesn't build",
+      "redirect /cameras/nikon/f3/ goes to /products/nikon/f3/, which the site doesn't build",
     ]);
   });
 

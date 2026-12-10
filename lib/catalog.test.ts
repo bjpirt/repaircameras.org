@@ -38,13 +38,13 @@ describe("buildCatalog", () => {
 
   it("gives each product its page, title and the documents that list it", () => {
     expect(catalog.products["nikon/f2"]).toMatchObject({
-      url: "/film-cameras/nikon/f2/",
+      url: "/products/nikon/f2/",
       title: "Nikon F2",
       documents: ["nikon-f2-repair-manual", "nikon-md-3-manual"],
     });
     expect(catalog.products["nikon/fm"].documents).toEqual(["nikon-md-3-manual"]);
     expect(catalog.products["canon/f-1"].documents).toEqual([]);
-    expect(catalog.products["nikon/nikkor-50mm"].url).toBe("/lenses/nikon/nikkor-50mm/");
+    expect(catalog.products["nikon/nikkor-50mm"].url).toBe("/products/nikon/nikkor-50mm/");
   });
 
   it("lists a type's makes by name, and only types that have products", () => {
@@ -60,7 +60,7 @@ describe("buildCatalog", () => {
   });
 
   it("gives each make a page with its products grouped by type", () => {
-    const nikon = catalog.makes.find((m) => m.url === "/makes/nikon/")!;
+    const nikon = catalog.makes.find((m) => m.url === "/products/nikon/")!;
     expect(nikon.types.map((t) => [t.type.slug, t.products.length])).toEqual([
       ["film-cameras", 4],
       ["lenses", 1],

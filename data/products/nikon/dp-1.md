@@ -1,6 +1,6 @@
 ---
 model: DP-1
-productType: meters
+productType: camera-accessories
 ---
 
 

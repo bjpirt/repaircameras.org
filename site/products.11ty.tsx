@@ -1,6 +1,6 @@
 import { item } from "../_layouts/item.11ty.tsx";
 import { renderMarkdown } from "../lib/markdown.ts";
-import type { ProductPage } from "../lib/catalog.ts";
+import { makeTypeUrl, typeUrl, type ProductPage } from "../lib/catalog.ts";
 
 // A product's page: its description, the documents that list it and its links
 export const data = {
@@ -9,6 +9,11 @@ export const data = {
     permalink: ({ productPage }: { productPage: ProductPage }) => productPage.url,
     title: ({ productPage }: { productPage: ProductPage }) => productPage.title,
     breadcrumb: ({ productPage }: { productPage: ProductPage }) => productPage.product.model,
+    // Its URL leaves out its type, so the trail says it: Home › Film cameras › Nikon › F2
+    trail: ({ productPage }: { productPage: ProductPage }) => [
+      { title: productPage.type.label, url: typeUrl(productPage.type.slug) },
+      { title: productPage.make.name, url: makeTypeUrl(productPage.type.slug, productPage.make.id) },
+    ],
   },
 };
 
