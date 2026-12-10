@@ -926,10 +926,6 @@ you'd rather not copy in what you already have.
   (the products a document is about, the headline first: `nikon/md-3, nikon/f2`) from the
   product migration's `document-products.json` (`npx tsx bin/migrate-products.ts --out DIR`
   at the repo root). Run again at cutover on fresh data. Backs up the library first.
-- `tools/migrate_products_related.py --report OUT.md [--apply]` — moves the retired
-  `CamerasCovered` column into `Products` and `RelatedProducts`: a report first, decisions
-  from reviewing it in `migrate_products_related.overrides.json`, then `--apply` (stop the
-  app first; backs the library up). Deleted once it has run.
 - One-off scripts are deleted once they've run; git history has them.
 
 ## Quick first pass from filenames

@@ -1,0 +1,6 @@
+---
+model: Super 8 Model 812
+productType: cine-cameras
+---
+
+
