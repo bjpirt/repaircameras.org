@@ -1,5 +1,5 @@
 ---
-model: compur rapid shutter
+model: Compur Rapid Shutter
 productType: shutters
 ---
 

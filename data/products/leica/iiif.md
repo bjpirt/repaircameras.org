@@ -1,5 +1,5 @@
 ---
-model: iiif
+model: IIIf
 productType: film-cameras
 ---
 
