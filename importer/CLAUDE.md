@@ -24,6 +24,10 @@ the PDFs at the repo root — `raw-files/` (`INCOMING`) and `processed-files/`
   That's what lets scan/process, parallel agents and the app write at once. Never
   write the file any other way. (It replaced `library.xlsx` for exactly this, plus
   readable diffs.)
+- Reads are cached in the process by the file's inode, size and times, so the app's
+  requests don't each parse it; any write (every save replaces the file) or hand edit
+  is read again. The app's records come from `site_records.current_registry`, read again
+  when any make or product record file changes.
 - `tests/conftest.py` fails the session if the real `library.json` changes.
 
 **ALWAYS back up before anything that rewrites it** (`scan`, a one-off):

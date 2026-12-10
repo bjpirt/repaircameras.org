@@ -34,6 +34,7 @@ import json
 from contextlib import contextmanager
 import os
 import re
+import threading
 import unicodedata
 
 import course_lessons
@@ -304,6 +305,43 @@ class Registry:
 
 def _listdir(path: str) -> list:
     return os.listdir(path) if os.path.isdir(path) else []
+
+
+_CURRENT = {}                 # {repo root: (signature, Registry)}
+_CURRENT_LOCK = threading.Lock()
+
+
+def records_signature(repo_root: str) -> tuple:
+    """Every make and product record file with its size and times: changes when
+    any is added, removed or edited (by the importer, the admin or by hand)."""
+    out = []
+    for folder in [os.path.join(repo_root, MAKES_DIR)] + [
+            os.path.join(repo_root, PRODUCTS_DIR, m)
+            for m in sorted(_listdir(os.path.join(repo_root, PRODUCTS_DIR)))]:
+        try:
+            entries = list(os.scandir(folder))
+        except (FileNotFoundError, NotADirectoryError):
+            continue
+        for e in entries:
+            if e.name.endswith(".md"):
+                st = e.stat()
+                out.append((e.path, st.st_size, st.st_mtime_ns, st.st_ctime_ns))
+    return tuple(sorted(out))
+
+
+def current_registry(repo_root: str) -> Registry:
+    """The records as they are on disk now, read again only when a record file
+    has changed (records_signature). For a long-running reader such as the
+    library app; a Registry is never changed once built, so it can be shared."""
+    signature = records_signature(repo_root)
+    with _CURRENT_LOCK:
+        cached = _CURRENT.get(repo_root)
+    if cached and cached[0] == signature:
+        return cached[1]
+    registry = Registry(repo_root)
+    with _CURRENT_LOCK:
+        _CURRENT[repo_root] = (signature, registry)
+    return registry
 
 
 # --------------------------------------------------------------------------- #

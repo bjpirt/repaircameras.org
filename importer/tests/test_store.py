@@ -78,6 +78,30 @@ def test_missing_file_loads_empty(store):
     assert store.load() == []
 
 
+def test_reads_are_cached_until_the_file_changes(store, monkeypatch):
+    s = seed(store, [row("a", Model="F3")])
+    s.load()
+    opened = []
+    real_open = open
+    monkeypatch.setattr("builtins.open", lambda *a, **k: opened.append(a[0]) or real_open(*a, **k))
+    first = s.load()
+    first[0]["Model"] = "changed in memory"               # a copy: the cache is untouched
+    assert s.load()[0]["Model"] == "F3" and opened == []
+
+    other = LibraryStore(store.path, store.columns)       # another writer saves
+    other.load()
+    other.save([row("a", Model="F2")])
+    assert s.load()[0]["Model"] == "F2"
+
+
+def test_a_file_rewritten_in_place_is_read_again(store):
+    s = seed(store, [row("a", Model="F3")])
+    s.load()
+    with open(store.path, "w", encoding="utf-8") as f:   # same inode, by hand
+        json.dump([row("a", Model="FM")], f)
+    assert s.load()[0]["Model"] == "FM"
+
+
 def test_rejects_duplicate_or_blank_ids(store):
     store.load()
     with pytest.raises(ValueError):
