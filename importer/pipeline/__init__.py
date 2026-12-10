@@ -10,14 +10,15 @@ Stages, in the order run.py runs them:
   reconcile  staged files follow any OutputPath change
   adopt      (--adopt) a ready row whose upload reached IA but was never recorded
   correct    a `corrected` row (edited in the app since upload): its changed metadata
-             goes to IA (and to the site's descriptor, if it's linked), then it
+             goes to IA (the site reads the row itself), then it
              returns to the state its dates say it had reached
   upload     ready rows: compress if needed, tag, upload          → uploaded
   check      uploaded rows whose thumbnail IA has generated       → archived
              (--rederive re-submits the derive for stuck items)
-  link       archived rows: the site points at IA, its PDF goes   → processed
-  consistency  every processed row: PDF named after its item, staged copy and
-             descriptor agree (reports only; pipeline/consistency.py)
+  link       archived rows: Products checked against data/products/,
+             IA's thumbnail fetched for the site                   → processed
+  consistency  every processed row: PDF named after its item, staged copy,
+             thumbnail and product records agree (reports only; pipeline/consistency.py)
 
 Each stage is its own module; run.py holds the order and the shared Context.
 """

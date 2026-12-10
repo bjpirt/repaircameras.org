@@ -92,9 +92,15 @@ def ia(monkeypatch):
 def repo(tmp_path):
     root = tmp_path / "repo"
     (root / "site" / "_data" / "ia").mkdir(parents=True)
-    (root / "site" / "cameras").mkdir()
-    (root / "site" / "lenses").mkdir()
+    (root / "data" / "products").mkdir(parents=True)
+    (root / "data" / "series").mkdir()
     return root
+
+
+def product_record(repo, product_id, model="F3"):
+    path = repo / "data" / "products" / f"{product_id}.md"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(f"---\nmodel: {model}\nproductType: film-cameras\n---\n")
 
 
 @pytest.fixture
@@ -168,8 +174,8 @@ def test_a_row_goes_all_the_way_across_runs(ia, configured, capsys):
     r = row_n1()
     assert (r["State"], bool(r["ArchiveThumbnail"]), bool(r["RepoUpdated"])) == \
         ("processed", True, True)
-    descriptor = json.loads((configured / "site/_data/ia" / f"{STEM}.json").read_text())
-    assert descriptor["title"] == "Nikon F3 Repair Manual"
+    assert (configured / "site/_data/ia" / f"{STEM}.jpg").read_bytes() == Response().content
+    assert not (configured / "site/_data/ia" / f"{STEM}.json").exists()     # no descriptor
     assert ia.uploads == [ID]                 # never uploaded twice
 
 
@@ -328,23 +334,17 @@ def test_corrected_row_sends_only_changed_fields_and_returns(ia, configured):
     assert row_n1()["State"] == "processed" and ia.uploads == []
 
 
-def test_correcting_a_processed_row_rewrites_its_descriptor(ia, configured):
+def test_correcting_a_processed_row_sends_it_and_writes_nothing_to_the_site(ia, configured):
     row = nikon("processed", ArchiveId=ID, ArchiveThumbnail="2026-11-20",
                 RepoUpdated="2026-11-21")
     ia.add(ID, f"{STEM}.pdf", 10, thumb=True, metadata=pl.build_ia_metadata(row))
-    descriptor = configured / "site/_data/ia" / f"{STEM}.json"
-    descriptor.parent.mkdir(parents=True, exist_ok=True)
-    descriptor.write_text(json.dumps({"identifier": ID, "file": f"{STEM}.pdf",
-                                      "title": row["Title"], "description": row["Description"],
-                                      "size": 10}))
     row.update(State="corrected", DescriptionOverride="Russian edition")
     pl.derive_row(row)
     save(row)
     process()
     assert row_n1()["State"] == "processed"
-    data = json.loads(descriptor.read_text())
-    assert data["description"] == "Russian edition" and data["file"] == f"{STEM}.pdf"
     assert ia.patches == [(ID, {"description": "Russian edition"})]
+    assert os.listdir(configured / "site/_data/ia") == []
 
 
 def test_correction_never_sends_the_collection(ia, configured):
@@ -361,15 +361,10 @@ def test_correction_never_sends_the_collection(ia, configured):
     assert ia.patches == [(ID, {"title": "Nikon F3 Repair Manual (Russian)"})]
 
 
-def test_site_is_left_alone_when_ia_refuses_the_correction(ia, configured, monkeypatch, capsys):
+def test_a_correction_ia_refuses_stays_corrected_until_it_takes_it(ia, configured, monkeypatch):
     row = nikon("processed", ArchiveId=ID, ArchiveThumbnail="2026-11-20",
                 RepoUpdated="2026-11-21")
     ia.add(ID, f"{STEM}.pdf", 10, thumb=True, metadata=pl.build_ia_metadata(row))
-    descriptor = configured / "site/_data/ia" / f"{STEM}.json"
-    descriptor.parent.mkdir(parents=True, exist_ok=True)
-    original = json.dumps({"identifier": ID, "title": row["Title"],
-                           "description": row["Description"]})
-    descriptor.write_text(original)
     row.update(State="corrected", TitleOverride="New title")
     pl.derive_row(row)
     save(row)
@@ -378,22 +373,25 @@ def test_site_is_left_alone_when_ia_refuses_the_correction(ia, configured, monke
     monkeypatch.setattr(archive, "send_patch", lambda identifier, patch: (_ for _ in ()).throw(
         RuntimeError("HTTP 400: refused")))
     process()
-    assert descriptor.read_text() == original and row_n1()["State"] == "corrected"
+    assert row_n1()["State"] == "corrected"
 
     monkeypatch.setattr(archive, "send_patch", accept)          # IA takes it this time
-    capsys.readouterr()
     process()
-    assert json.loads(descriptor.read_text())["title"] == "New title"
-    assert "site: site/_data/ia/" in capsys.readouterr().out
     assert row_n1()["State"] == "processed"
 
 
-def test_failed_correction_stays_corrected(ia, configured):
-    row = nikon("corrected", ArchiveId=ID, RepoUpdated="2026-11-21")   # no descriptor on disk
-    ia.add(ID, f"{STEM}.pdf", 10, thumb=True)
+def test_a_correction_naming_a_product_with_no_record_waits(ia, configured, capsys):
+    """The site would fail to build, so nothing goes to IA either."""
+    row = nikon("processed", ArchiveId=ID, ArchiveThumbnail="2026-11-20",
+                RepoUpdated="2026-11-21")
+    ia.add(ID, f"{STEM}.pdf", 10, thumb=True, metadata=pl.build_ia_metadata(row))
+    product_record(configured, "nikon/f3")
+    row.update(State="corrected", TitleOverride="New title", Products="nikon/f3, nikon/md-4")
+    pl.derive_row(row)
     save(row)
     process()
     assert row_n1()["State"] == "corrected" and ia.patches == []
+    assert "Products names nikon/md-4, with no record" in capsys.readouterr().out
 
 
 # -- naming a published PDF after its item (pipeline/rename.py) ---------------------
@@ -421,19 +419,16 @@ def moves(ia, monkeypatch):
 
 
 def published(configured, ia, file=OLD, size=10, **kw):
-    """A processed row whose item holds `file`, with its descriptor and the
-    row's OutputPath still naming the old file."""
+    """A processed row whose item holds `file`, with the row's OutputPath still
+    naming the old file."""
     row = nikon("processed", ArchiveId=ID, ArchiveThumbnail="2026-11-20",
                 RepoUpdated="2026-11-21", OutputPath=f"cameras/Nikon/{OLD}", **kw)
     ia.add(ID, file, size, thumb=True, metadata=pl.build_ia_metadata(row))
-    descriptor = configured / "site/_data/ia" / f"{STEM}.json"
-    descriptor.write_text(json.dumps({"identifier": ID, "file": file, "title": row["Title"],
-                                      "description": row["Description"], "size": size}))
-    return row, descriptor
+    return row
 
 
 def test_a_correction_names_the_pdf_after_its_item(ia, configured, moves):
-    row, descriptor = published(configured, ia)
+    row = published(configured, ia)
     staged = stage_file(row, b"x" * 10)
     row.update(State="corrected")                     # no New filename needed
     save(row)
@@ -444,24 +439,20 @@ def test_a_correction_names_the_pdf_after_its_item(ia, configured, moves):
         ("processed", f"cameras/Nikon/{NEW}", "10", ID)          # only the file name changes
     assert not os.path.exists(staged)
     assert os.path.isfile(os.path.join(pl.PROCESSED, "cameras/Nikon", NEW))
-    data = json.loads(descriptor.read_text())         # same descriptor, new file name
-    assert (data["file"], data["size"]) == (NEW, 10)
     assert ia.patches == []                           # the metadata already matched
 
 
 def test_a_new_filename_other_than_the_items_is_refused(ia, configured, moves, capsys):
-    row, descriptor = published(configured, ia)
+    row = published(configured, ia)
     row.update(State="corrected", NewFilename="nikon-f3-guide-2")
     save(row)
-    before = descriptor.read_text()
     process()
     assert row_n1()["State"] == "corrected" and moves == [] and ia.patches == []
-    assert descriptor.read_text() == before
     assert "named after its item" in capsys.readouterr().out
 
 
 def test_a_new_filename_matching_the_item_is_accepted(ia, configured, moves):
-    row, _ = published(configured, ia)
+    row = published(configured, ia)
     row.update(State="corrected", NewFilename=STEM)
     save(row)
     process()
@@ -470,7 +461,7 @@ def test_a_new_filename_matching_the_item_is_accepted(ia, configured, moves):
 
 def test_an_item_already_holding_its_name_beside_another_pdf_is_refused(ia, configured, moves,
                                                                          capsys):
-    row, _ = published(configured, ia)
+    row = published(configured, ia)
     ia.items[ID]["files"].append({"name": NEW, "source": "original", "size": "5"})
     row.update(State="corrected")
     save(row)
@@ -480,7 +471,7 @@ def test_an_item_already_holding_its_name_beside_another_pdf_is_refused(ia, conf
 
 
 def test_a_rename_never_takes_another_rows_path(ia, configured, moves, capsys):
-    row, _ = published(configured, ia)
+    row = published(configured, ia)
     other = make_row("n2", "o.pdf", "processed", ArchiveId="repaircameras-other",
                      OutputPath=f"cameras/Nikon/{NEW}")
     row.update(State="corrected")
@@ -492,23 +483,19 @@ def test_a_rename_never_takes_another_rows_path(ia, configured, moves, capsys):
 
 
 def test_a_dry_run_renames_nothing(ia, configured, moves, capsys):
-    row, _ = published(configured, ia)
+    row = published(configured, ia)
     row.update(State="corrected")
     save(row)
     process("--dry-run")
     assert moves == [] and row_n1()["OutputPath"] == f"cameras/Nikon/{OLD}"
     out = capsys.readouterr().out
     assert f"would rename {OLD} -> {NEW}" in out
-    assert f"file: '{OLD}' -> '{NEW}'" in out               # the descriptor as it would be
 
 
 def test_a_correction_with_an_unchanged_new_filename_moves_nothing(ia, configured, moves):
     row = nikon("processed", ArchiveId=ID, ArchiveThumbnail="2026-11-20",
                 RepoUpdated="2026-11-21", NewFilename=STEM, OutputPath=f"cameras/Nikon/{STEM}.pdf")
     ia.add(ID, f"{STEM}.pdf", 10, thumb=True, metadata=pl.build_ia_metadata(row))
-    (configured / "site/_data/ia" / f"{STEM}.json").write_text(json.dumps(
-        {"identifier": ID, "file": f"{STEM}.pdf", "title": row["Title"],
-         "description": row["Description"], "size": 10}))
     staged = stage_file(row)
     row.update(State="corrected", TitleOverride="Retitled")
     save(row)
@@ -518,7 +505,7 @@ def test_a_correction_with_an_unchanged_new_filename_moves_nothing(ia, configure
 
 
 def test_a_shared_staged_path_moves_only_the_copy_of_the_right_size(ia, configured, moves):
-    row, _ = published(configured, ia, size=10)
+    row = published(configured, ia, size=10)
     staged = stage_file(row, b"y" * 7)                # another row's copy at the same path
     row.update(State="corrected")
     save(row)
@@ -539,6 +526,46 @@ def test_linking_records_the_size(ia, configured):
     ia.add(ID, f"{STEM}.pdf", 1234, thumb=True)
     process()
     assert (row_n1()["State"], row_n1()["ArchiveSize"]) == ("processed", "1234")
+
+
+def test_linking_lists_the_products(ia, configured, capsys):
+    product_record(configured, "nikon/f3")
+    save(nikon("archived", ArchiveId=ID, ArchiveThumbnail="2026-11-20", Products="nikon/f3"))
+    ia.add(ID, f"{STEM}.pdf", 10, thumb=True)
+    process()
+    assert row_n1()["State"] == "processed"
+    assert "listed on nikon/f3" in capsys.readouterr().out
+
+
+def test_linking_refuses_a_product_with_no_record(ia, configured, capsys):
+    """The site's build would fail on it."""
+    save(nikon("archived", ArchiveId=ID, ArchiveThumbnail="2026-11-20", Products="nikon/f3"))
+    ia.add(ID, f"{STEM}.pdf", 10, thumb=True)
+    process()
+    assert row_n1()["State"] == "archived"
+    assert not (configured / "site/_data/ia" / f"{STEM}.jpg").exists()
+    assert "Products names nikon/f3, with no record" in capsys.readouterr().out
+
+
+def test_linking_a_row_with_no_products_says_nothing_lists_it(ia, configured, capsys):
+    save(nikon("archived", ArchiveId=ID, ArchiveThumbnail="2026-11-20"))
+    ia.add(ID, f"{STEM}.pdf", 10, thumb=True)
+    process()
+    assert row_n1()["State"] == "processed"
+    assert "1 file(s) list no product" in capsys.readouterr().out
+
+
+def test_linking_an_issue_checks_its_series_has_a_record(ia, configured, capsys):
+    row = nikon("archived", ArchiveId=ID, ArchiveThumbnail="2026-11-20",
+                DocType="issue", Series="spt-journal", IssueDate="1972-0506")
+    ia.add(ID, f"{STEM}.pdf", 10, thumb=True)
+    row["OutputPath"] = f"publications/spt-journal/{STEM}.pdf"
+    save(row)
+    process()
+    out = capsys.readouterr().out
+    assert row_n1()["State"] == "processed"
+    assert "issue of spt-journal" in out and "no data/series/spt-journal.md" in out
+    assert "list no product" not in out                    # an issue is listed by its run
 
 
 @pytest.mark.parametrize("dates,state", [({}, "uploaded"),
@@ -727,32 +754,33 @@ def test_finishing_a_cut_short_move_only_deletes(ia_session):
 
 
 def test_a_move_cut_short_is_finished_by_the_next_run(ia, configured, moves, capsys):
-    row, descriptor = published(configured, ia)
+    row = published(configured, ia)
     ia.items[ID]["files"].append({"name": NEW, "source": "original", "size": "10"})
     row.update(State="corrected")
     save(row)
     process()
     assert moves == [(ID, OLD, NEW)] and row_n1()["State"] == "processed"
     assert f"finish renaming {OLD} -> {NEW}" in capsys.readouterr().out
-    assert json.loads(descriptor.read_text())["file"] == NEW
 
 
 # -- consistency (the last stage) -----------------------------------------------------
 
 def consistent(configured, **kw):
-    """A published row whose staged copy and descriptor agree with it."""
+    """A published row whose staged copy, thumbnail and products agree with it."""
     row = nikon("processed", ArchiveId=ID, ArchiveThumbnail="d", RepoUpdated="d",
-                OutputPath=f"cameras/Nikon/{STEM}.pdf", ArchiveSize="10", **kw)
+                OutputPath=f"cameras/Nikon/{STEM}.pdf", ArchiveSize="10",
+                **{"Products": "nikon/f3", **kw})
     stage_file(row, b"x" * 10)
-    (configured / "site/_data/ia" / f"{STEM}.json").write_text(json.dumps(
-        {"identifier": ID, "file": f"{STEM}.pdf", "title": row["Title"]}))
+    (configured / "site/_data/ia" / f"{STEM}.jpg").write_bytes(b"jpeg")
+    product_record(configured, "nikon/f3")
     return row
 
 
 def test_consistency_passes_when_everything_agrees(ia, configured, capsys):
     save(consistent(configured))
     process()
-    assert "every published row, staged copy and descriptor agree" in capsys.readouterr().out
+    assert "every published row, staged copy, thumbnail and product agree" in \
+        capsys.readouterr().out
 
 
 def test_consistency_reports_a_pdf_not_named_after_its_item(ia, configured, capsys):
@@ -772,23 +800,20 @@ def test_consistency_reports_a_staged_copy_that_isnt_the_upload(ia, configured, 
     assert "staged copy is 7 bytes, the item's 10" in capsys.readouterr().out
 
 
-def test_consistency_reports_a_missing_staged_copy_and_descriptor(ia, configured, capsys):
+def test_consistency_reports_a_missing_staged_copy_and_thumbnail(ia, configured, capsys):
     row = consistent(configured)
     os.remove(pl.resolve_output_path(row))
-    (configured / "site/_data/ia" / f"{STEM}.json").unlink()
+    (configured / "site/_data/ia" / f"{STEM}.jpg").unlink()
     save(row)
     process()
     out = capsys.readouterr().out
-    assert "no staged copy" in out and f"no site/_data/ia/{STEM}.json" in out
+    assert "no staged copy" in out and f"no thumbnail site/_data/ia/{STEM}.jpg" in out
 
 
-def test_consistency_reports_a_descriptor_naming_another_file(ia, configured, capsys):
-    row = consistent(configured)
-    (configured / "site/_data/ia" / f"{STEM}.json").write_text(json.dumps(
-        {"identifier": ID, "file": OLD}))
-    save(row)
+def test_consistency_reports_a_product_with_no_record(ia, configured, capsys):
+    save(consistent(configured, Products="nikon/f3, nikon/md-4"))
     process()
-    assert f"names file '{OLD}'" in capsys.readouterr().out
+    assert "Products names nikon/md-4, which has no record" in capsys.readouterr().out
 
 
 def test_consistency_reports_two_published_rows_on_one_path(ia, configured, capsys):

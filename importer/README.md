@@ -89,7 +89,7 @@ file itself.
 | `uv run python process_library.py recompute` | Rebuild the derived columns on rows you've ticked `Recompute`, whatever their `State`. The per-row way to pick up an improved deriver without unfreezing everything. |
 | `uv run python process_library.py process` | **Run 2.** Move every row as far as it can go: scan, send corrections, upload `ready` rows, check `uploaded` ones for IA's thumbnail, link `archived` ones on the site. Re-run (or click the button) until everything is `processed`. |
 | `uv run python process_library.py archive-status` | Show IA's current rate-limit view for your account. |
-| `uv run python process_library.py rebuild-taxonomy --site <path>` | Regenerate `taxonomy.json`'s make/model pairs from the repaircameras.org checkout. Makes and aliases are in `../taxonomy/makes.json`. |
+| `uv run python process_library.py rebuild-taxonomy --site <path>` | Regenerate `taxonomy.json`'s make/model pairs from the checkout's product records (`data/products/`, lenses left out). Makes and aliases are in `../taxonomy/makes.json`. |
 
 ### process
 
@@ -106,11 +106,12 @@ through these stages in order, each picking its own rows by State:
 
 1. **scan** — as `scan` above (`--no-scan` skips it; `--no-fingerprint` speeds it up).
 2. **reconcile** — staged files follow any OutputPath change (below).
-3. **correct** — `corrected` rows: the changed fields go to IA (and the site's
-   descriptor), then the row returns to where it was.
+3. **correct** — `corrected` rows: the changed fields go to IA, then the row returns to
+   where it was. The site reads the row itself.
 4. **upload** — `ready` rows: compress if needed, tag, upload → `uploaded`.
 5. **check** — `uploaded` rows: once IA lists the file and has made the thumbnail → `archived`.
-6. **link** — `archived` rows: the site points at IA, its PDF is deleted → `processed`.
+6. **link** — `archived` rows: Products checked, IA's thumbnail fetched for the site → `processed`.
+7. **consistency** — every `processed` row checked against its item, staged copy, thumbnail and product records (reports only).
 
 So a single run can take a corrected row all the way back to `processed`,
 and a file uploaded today is usually picked up by a run an hour or two later. Nothing is
@@ -230,7 +231,7 @@ The staged file (`processed-files/<OutputPath>`) and the IA identifier
 (`repaircameras-<filename>`) both come from the filename, which comes from Manufacturer,
 Model and DocType — so two F2 accessories with Model `F2`, or two `Various` parts lists,
 get the same one. Uploading the second would send the first's PDF, replace a published
-item's file, and overwrite its site descriptor. So a row whose OutputPath or identifier
+item's file, and put two documents on one site page. So a row whose OutputPath or identifier
 another `ready` or on-Archive row already has is skipped (and never adopted), and the app
 won't let you confirm it:
 
@@ -253,8 +254,7 @@ for — and publications don't use `ProductType` either, since they're filed und
 row that's already been staged, its `OutputPath` is stale — derivation doesn't reach
 `ready` rows. Every run recomputes the paths and moves the staged PDFs to match, pruning
 emptied folders. It's a no-op once everything agrees. Rows already on IA are left alone:
-their OutputPath records the name they were uploaded under, and the site descriptor of a
-never-published file is keyed by it.
+their OutputPath records the name they were uploaded under.
 
 `--limit` counts **uploads only**, and rows held back don't count against it — so
 `--limit 10` uploads ten new files. The check and link stages always cover every row, so
@@ -334,79 +334,39 @@ Items with a task already queued or running are left alone rather than piled on.
 derives queue like anything else — watch with `archive_queue.py`; a later `process` run
 picks the thumbnails up.
 
-#### Linking a file from its pages
+#### Which pages list a document
 
-The site once hosted PDFs itself (`site/files/`, listed in a page's `relatedFiles`); the
-link stage was built to replace each with an Archive link, keyed off `PublishedPath`. All
-of those are done. `PublishedPath` still names their descriptors; any other row's `<stem>`
-comes from `OutputPath`.
+The site builds its pages from the published rows of `library.json` (State `processed` or
+`corrected`) and the records in the repo's `data/`, so linking writes no pages. A
+document's **`Products`** column lists the product ids it's listed under, headline first:
+`nikon/md-3, nikon/f2` puts it on `/products/nikon/md-3/` and `/products/nikon/f2/`. A
+product id is its record's path under `data/products/` (`data/products/nikon/f2.md`).
 
-**Writing `_data/ia/<stem>.json` does not make the file appear on the site** — it also has
-to be named in a camera or lens page's `relatedArchives` list, so the link stage adds the
-link itself:
+A product with no record would fail the site's build, so the link stage leaves such a row
+`archived` and the correct stage leaves it `corrected`, saying which id is missing: add the
+record, or correct the row. A row with no Products still links, but only its own
+`/files/<stem>/` page shows it, so the summary lists those rows.
 
-The pages it links from are the headline camera (`Manufacturer` + `Model`) **plus every
-camera in `CamerasCovered`** — a document that covers six bodies is listed on all six, which
-is how the site already works (35 published files are referenced from more than one page).
-For a journal issue the covered list is the only way in, since an issue has no `Manufacturer`.
-
-**Lenses go in the lens section.** A row with ProductType `lenses` gets its page at
-`site/lenses/<make>/<model>.md`. If the make has no lens pages yet, it also gets a
-manufacturer index with `itemCollection: lenses`. The model slug drops the aperture's
-`/`, so `SMC Takumar 50mm f/1.4` becomes `smc-takumar-50mm-f1-4.md`. A lens that already
-has a page under `site/cameras/` (a few older ones do) is linked there instead of getting
-a second page. A covered body, e.g. `(Mamiya, M645)` on a Sekor lens, still links from
-its camera page.
-
-**Shutters go in the shutter section** the same way: ProductType `shutters` →
-`site/shutters/<make>/<model>.md`, with an index carrying `itemCollection: shutters`. The
-site itself still needs a `/shutters/` top-level index and nav link for that section.
-
-- Page already names the stem → left alone.
-- Page exists → `- <stem>` appended to its `relatedArchives`.
-- Page missing, and it's the **headline** camera → **created**, with `index.md` too if the
-  manufacturer is new.
-- Page missing, and it came from `CamerasCovered` → listed for you to link by hand, never
-  created. Those names are prose and don't always slug to the site's filename: `Yashica FRII`
-  gives `frii` where the page is `fr-iI.md`, and creating it would put a duplicate next to the
-  real page. Fix it in the library — `FR II` slugs to `fr-ii`, which matches.
-- Nothing nameable at all → listed for you to link by hand.
-
-`Model = Various` never names a page: it's the library's shorthand for "see `CamerasCovered`",
-so the covered list does the work and no `<make>/various.md` gets created.
-
-The path is `site/cameras/<make>/<model>.md` with both halves slugged the same way the
-existing filenames are (`Retina IIIs` → `retina-iiis`). Every type except lenses and
-shutters lives there — flashes, meters, accessories, projectors and the rest. A created page carries only frontmatter — no description — which matches the 213 of
-432 existing pages that have no body. Re-running is safe: adding a stem that's already
-listed is a no-op.
+Nothing fills Products for new rows yet (`tools/set_products.py` filled the published ones
+from the product migration): set it before a row is processed.
 
 #### Issues of a journal
 
-An issue doesn't reach the site through a camera page at all — it reaches it through its
-publication. So its descriptor gets three more fields:
+An issue reaches the site through its series rather than a product page. Its place in the
+run comes from two stored columns, derived from `IssueDate`: `IssueMonth` (`1972-05`, which
+sorts the issues and groups them by year) and `IssueLabel` (`May-June`, shown under the
+year heading; blank for an annual index, where the site falls back to the full title). The
+series is the row's `Series`, not its output folder: SPT Service Notes shares the SPT
+Journal's folder but is a separate run.
 
-```json
-"publication": "spt-journal",
-"date": "1972-05",
-"issue": "May-June"
-```
+Two things leave an issue showing up nowhere, so both are warned about per row and in the
+summary:
 
-`publication` is the id of a run in `site/_data/publications/<id>.json` (the run's title,
-description and cover — hand-written site copy, not generated from the library). It's the
-**series**, not the output folder: SPT Service Notes shares the SPT Journal's folder but
-gets `spt-service-notes`, because it's a separate run. `date` sorts the issues and groups
-them by year; `issue` is the label shown under that year heading, and is left out for an
-annual index, where the site falls back to the full title.
+- no `data/series/<id>.md` for the series it claims
+- no `IssueMonth`: the site can't place it in the run
 
-Two things will build cleanly and leave an issue showing up nowhere, so both are warned
-about per row and in the summary:
-
-- no `site/_data/publications/<id>.json` for the run it claims
-- no usable `IssueDate` — the site skips an issue it can't place in the run
-
-Articles get none of these fields: an article is a document about a camera that happened to
-appear in a journal, not a number of it, so it links from a camera page like anything else.
+Articles aren't placed in a run: an article is a document about a camera that happened to
+appear in a journal, so it's listed on its products' pages like anything else.
 
 `--adopt` checks `ready` rows with no `ArchiveId` **before** uploading, and records one if
 the file turns out to be on IA already — use it if an upload succeeded but the library
@@ -452,8 +412,7 @@ The next `process` run, in its **correct** stage:
 - compares the item field by field and sends **only what differs**, so it won't churn
   items that are already correct; fields the pipeline has since stopped writing (e.g. the
   old `cameramanufacturer`) are cleared
-- for a row that had been `processed`, rewrites the title, description and issue fields in
-  its `site/_data/ia/<stem>.json`
+- refuses a row whose Products name a product with no record (it stays `corrected`)
 - returns the row to the state its dates say it had reached: `processed` if it has
   `RepoUpdated`, else `archived` if it has `ArchiveThumbnail`, else `uploaded`
 
@@ -469,7 +428,7 @@ published PDF is always named after its item: `repaircameras-nikon-f3-repair-man
 holds `nikon-f3-repair-manual.pdf`. Some old uploads hold a PDF under another name. To
 put one right, Reopen the row and save it (no New filename needed): the next `process`
 moves the file to the item's name inside the item, sets OutputPath and the staged copy
-under `processed-files/` to match, and updates the site's descriptor. Only links
+under `processed-files/` to match. Only links
 straight to the old PDF name stop working.
 
 The name can't be chosen: a New filename on a published row can only be the item's.
@@ -480,8 +439,9 @@ message says to correct the row.
 Every `process` ends with a consistency check of the published rows. It reports any
 whose PDF isn't named after its item, whose staged copy under `processed-files/` is
 missing or isn't the uploaded file (a different size from the item's), whose
-OutputPath another published row shares, or whose site descriptor names another
-identifier or file. It changes nothing.
+OutputPath another published row shares, whose thumbnail `site/_data/ia/<stem>.jpg` is
+missing (the site shows a placeholder), or whose Products name a product with no record.
+It changes nothing.
 
 #### Withdrawing a published document
 
@@ -490,8 +450,8 @@ parts list, say), the old one stays on the Archive but shouldn't be on the site.
 in the app and click **Withdraw**: it asks why — name the copy that replaces it — and
 saves that to Notes with State `withdrawn`. A withdrawn row is read-only, `process`
 never picks it up, it's never pruned, and no other row can take its IA identifier.
-**Restore** returns it to `processed`. Withdrawing doesn't change the site yet: remove the
-document's `site/_data/ia/<stem>.json` and its page listings by hand.
+**Restore** returns it to `processed`. The site shows only `processed` and `corrected`
+rows, so the next build drops a withdrawn one.
 
 Rows not yet uploaded need nothing — `process` sends the current metadata when it uploads.
 
@@ -500,12 +460,13 @@ Rows not yet uploaded need nothing — `process` sends the current metadata when
 Once a row is `archived` — on IA *and* with its thumbnail — the link stage puts it on the
 site. Per file it:
 
-- writes `site/_data/ia/<stem>.json` (identifier, file, title, description, size) and
-  `<stem>.jpg`, downloaded from IA's own `__ia_thumb.jpg`
-- for an issue of a journal, adds `publication`, `date` and `issue` to that JSON so the
-  site can place it in its run — see "Issues of a journal" above
-- links it from its camera or lens pages' `relatedArchives`
+- checks the item holds the row's PDF, and records its size in `ArchiveSize`
+- checks every id in `Products` has a record (see "Which pages list a document" above)
+- downloads IA's own `__ia_thumb.jpg` to `site/_data/ia/<stem>.jpg`, where `<stem>` is the
+  identifier without `repaircameras-`
 - stamps `RepoUpdated` and sets the row `processed`
+
+The site reads everything else (title, description, file, issue fields) from the row.
 
 **Changes are left uncommitted** in the checkout so you can review them:
 
@@ -901,7 +862,7 @@ you'd rather not copy in what you already have.
   `../.claude/skills/quick-identify/` — `/quick-identify`, the filename-only pass.
 - `pipeline/` — the `process` command, one module per stage: `run.py` (order, shared
   context, reconcile), `upload.py`, `archive.py` (adopt, correct, check, rederive),
-  `repo.py` (linking the site) and `site_pages.py` (which pages it edits), `pdf_repair.py`
+  `repo.py` (linking the site), `site_records.py` (reading `data/`), `consistency.py`, `pdf_repair.py`
   (strips encryption and empty/broken forms that break pdfCompress's page join or IA's
   PDF check), plus `config.py` (`config.json`) and `progress.py` (the `@@status` lines).
 - `config.json` — per-machine settings for `process` (`repo_path`). Gitignored.

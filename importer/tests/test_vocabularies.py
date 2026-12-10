@@ -8,7 +8,6 @@ import pytest
 
 import process_library as pl
 import vocabularies
-from pipeline import site_pages
 
 
 @pytest.fixture
@@ -86,9 +85,3 @@ def test_makes_without_camera_pages_are_guessed():
 ])
 def test_product_type_guesses(name, expected):
     assert pl.guess_product_type(name) == expected
-
-
-def test_site_sections_come_from_product_types():
-    assert site_pages.SECTION_BY_TYPE["lenses"] == site_pages.LENSES
-    assert site_pages.SECTION_BY_TYPE["shutters"] == site_pages.SHUTTERS
-    assert site_pages.SECTION_BY_TYPE["flashes"] == site_pages.CAMERAS

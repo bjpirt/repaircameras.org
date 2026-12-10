@@ -69,8 +69,9 @@ PROCESSED = os.path.join(REPO_ROOT, "processed-files")
 # prefixes stripped off on load so old sheets self-heal.
 LEGACY_OUTPUT_ROOTS = ("processed-files", "processed")
 # PublishedPath is where a row's PDF sat under the site's retired site/files/ before
-# it moved to IA. Every such row is processed; the column stays because it names
-# their site descriptors (pipeline/repo.py descriptor_stem).
+# it moved to IA. Every such row is processed; the column is kept as a record.
+# The site knows a document by its identifier without the prefix
+# (pipeline/repo.py document_id).
 # The library: one JSON file, the source of truth. See library_store.py for the
 # format and for how concurrent writers are kept from undoing each other.
 LIBRARY_PATH = os.path.join(MANUALS_ROOT, "library.json")
@@ -164,8 +165,8 @@ GUESSED_KEY_COLUMNS = ["ProductType", "DocType", "Series", "Source", "Manufactur
 #   archived   — the thumbnail is there; the next process run links it on the site
 #   processed  — the site points at the IA copy. The published ledger.
 #   corrected  — one of those three, edited in the app since (Reopen → Save).
-#                `process` sends the changed metadata to IA (and the site's
-#                descriptor) and returns it to where its dates say it was.
+#                `process` sends the changed metadata to IA (the site reads the
+#                row itself) and returns it to where its dates say it was.
 # Those four are ON_ARCHIVE_STATES: their metadata is on IA, so nothing
 # re-derives them, scan and prune leave them alone, and the app edits them only
 # as a correction. Only `process` sets uploaded/archived/processed.
@@ -173,7 +174,8 @@ GUESSED_KEY_COLUMNS = ["ProductType", "DocType", "Series", "Source", "Manufactur
 #                better copy (Notes say which). Set and undone only with the app's
 #                Withdraw / Restore. process never selects it; like the four above
 #                it's never pruned and keeps its IA identifier, so no other row
-#                can take it. Before cutover, remove its site descriptor by hand.
+#                can take it. The site shows only processed and corrected rows,
+#                so withdrawing takes it off the site at the next build.
 # The rest are sidings: a row parked in one is never picked up, since scan only
 # touches "new" and process only acts on "ready" onwards.
 #   guessed    — Claude has identified it (`identify`); you review it in the app
@@ -582,8 +584,8 @@ def guess_product_type(name: str) -> str:
 
 # ---- The one taxonomy-dependent function ---------------------------------- #
 # Make/model guessing driven by the repaircameras.org taxonomy, baked into
-# taxonomy.json next to this script (make/model pairs from every camera page's
-# frontmatter; rebuild it with:  process_library.py rebuild-taxonomy --site <path>)
+# taxonomy.json next to this script (make/model pairs from the repo's product
+# records; rebuild it with:  process_library.py rebuild-taxonomy --site <path>)
 # and the makes and their aliases in taxonomy/makes.json.
 #
 # Matching strategy, tuned for PRECISION over recall (a wrong guess costs Ben a
@@ -707,28 +709,19 @@ def guess_make_model(name: str, path: str):
 
 
 def rebuild_taxonomy(site_root: str, out_path: str = TAXONOMY_PATH) -> int:
-    """Regenerate taxonomy.json from repaircameras.org camera frontmatter."""
-    cameras_dir = os.path.join(site_root, "site", "cameras")
-    if not os.path.isdir(cameras_dir):
-        cameras_dir = site_root  # allow pointing directly at the cameras dir
-    pairs = []
-    for dp, _dn, fns in os.walk(cameras_dir):
-        for f in fns:
-            if not f.endswith(".md") or f == "index.md":
-                continue
-            txt = open(os.path.join(dp, f), encoding="utf-8", errors="ignore").read()
-            man = re.search(r"^manufacturer:\s*(.+)$", txt, re.M)
-            mod = re.search(r"^model:\s*(.+)$", txt, re.M)
-            if man and mod:
-                pairs.append([man.group(1).strip(), mod.group(1).strip()])
+    """Regenerate taxonomy.json from the repo's product records (data/products/)."""
+    from pipeline import site_records
+
     data = {
-        "_comment": "Camera make/model pairs from repaircameras.org frontmatter, for "
-                    "guessing models. Makes and their aliases are in taxonomy/makes.json. "
-                    "Regenerate: process_library.py rebuild-taxonomy --site <path>",
-        "pairs": pairs,
+        "_comment": "Make/model pairs from repaircameras.org's product records (lenses "
+                    "left out), for guessing models. Makes and their aliases are in "
+                    "taxonomy/makes.json. Regenerate: process_library.py rebuild-taxonomy "
+                    "--site <path>",
+        "pairs": site_records.make_model_pairs(site_root),
     }
-    json.dump(data, open(out_path, "w", encoding="utf-8"), indent=1, ensure_ascii=False)
-    return len(pairs)
+    with open(out_path, "w", encoding="utf-8") as fh:
+        json.dump(data, fh, indent=1, ensure_ascii=False)
+    return len(data["pairs"])
 
 
 # --------------------------------------------------------------------------- #
@@ -884,10 +877,11 @@ def issue_covered(row: dict):
 
 
 def publication_fields(row: dict) -> dict:
-    """The publication half of a repo IA descriptor, for an issue of a journal.
+    """Where an issue of a journal sits in its run: the series, the month and the
+    label (IssueMonth and IssueLabel are stored from these).
 
-    The site models a publication as a run of issues — site/_data/publications/
-    <id>.json holds the run's title and description, and the issues join to it on
+    The site models a publication as a run of issues — data/series/<id>.md
+    holds the run's title and description, and the issues join to it on
     this `publication` id (lib/publications.ts). So the id has to be the *series*
     slug, not the folder: SPT Service Notes shares the SPT Journal's folder but
     is a separate run with its own title and cover, the same distinction
@@ -2509,9 +2503,9 @@ def main(argv=None):
     pi.set_defaults(func=cmd_identify)
 
     pt = sub.add_parser("rebuild-taxonomy",
-                        help="regenerate taxonomy.json from the repaircameras.org site")
+                        help="regenerate taxonomy.json from the repo's product records")
     pt.add_argument("--site", required=True,
-                    help="path to the repaircameras.org checkout (or its site/cameras dir)")
+                    help="path to the repaircameras.org checkout")
     pt.set_defaults(func=cmd_rebuild_taxonomy)
 
     args = p.parse_args(argv)
