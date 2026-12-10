@@ -89,7 +89,6 @@ file itself.
 | `uv run python process_library.py recompute` | Rebuild the derived columns on rows you've ticked `Recompute`, whatever their `State`. The per-row way to pick up an improved deriver without unfreezing everything. |
 | `uv run python process_library.py process` | **Run 2.** Move every row as far as it can go: scan, send corrections, upload `ready` rows, check `uploaded` ones for IA's thumbnail, link `archived` ones on the site. Re-run (or click the button) until everything is `processed`. |
 | `uv run python process_library.py archive-status` | Show IA's current rate-limit view for your account. |
-| `uv run python process_library.py rebuild-taxonomy --site <path>` | Regenerate `taxonomy.json`'s make/model pairs from the checkout's product records (`data/products/`, lenses left out). Makes and aliases are in the make records, `../data/makes/`. |
 
 ### process
 
@@ -904,10 +903,10 @@ you'd rather not copy in what you already have.
   Timestamp first so the folder sorts chronologically. Gitignored. (`identify --list`,
   `recompute`, `process` and the app take their own.)
 - `raw-files/` — input tree (gitignored).
-- `taxonomy.json` — make/model pairs, for guessing models.
 - `vocabularies.py` — loads and validates the repo's shared `taxonomy/*.json` (product
-  types, doc types, makes and aliases, topics, and the guessing rules) and the series
-  records in `data/series/`.
+  types, doc types, topics, and the guessing rules) and the make and series records in
+  `data/makes/` and `data/series/`. Guessing a make and model from a filename reads the
+  make and product records (lenses left out), once per run.
 - `find_duplicates.py` — page-level duplicate / containment / overlap detection over any
   tree of PDFs. Read-only; caches to `page-fingerprint-cache.json`.
 - `archive_queue.py` — reports where our IA derive tasks sit in the global queue. Read-only.

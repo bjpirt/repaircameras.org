@@ -3,7 +3,7 @@ import { buildCatalog } from "./catalog";
 import { checkCatalog } from "./catalogChecks";
 import type { Document } from "./documents";
 
-const types = [{ slug: "film-cameras", label: "Film cameras", section: "cameras" }];
+const types = [{ slug: "film-cameras", label: "Film cameras" }];
 const records = {
   makes: { nikon: { id: "nikon", name: "Nikon", aliases: [], body: "" } },
   products: {

@@ -25,8 +25,8 @@ const withThumbnail: ImageCollection = {
 };
 
 const productTypes: ProductType[] = [
-  { slug: "film-cameras", label: "Film cameras", section: "cameras" },
-  { slug: "lenses", label: "Lenses", section: "lenses" },
+  { slug: "film-cameras", label: "Film cameras" },
+  { slug: "lenses", label: "Lenses" },
 ];
 const make = (id: string, name: string, aliases: string[] = []): Make => ({ id, name, aliases, body: "" });
 const product = (id: string, model: string, extra: Partial<Product> = {}): Product => ({

@@ -584,9 +584,8 @@ def guess_product_type(name: str) -> str:
 
 # ---- The one taxonomy-dependent function ---------------------------------- #
 # Make/model guessing driven by the repaircameras.org taxonomy, baked into
-# taxonomy.json next to this script (make/model pairs from the repo's product
-# records; rebuild it with:  process_library.py rebuild-taxonomy --site <path>)
-# and the makes and their aliases in the repo's make records (data/makes/).
+# the repo's records: the make/model pairs of its product records (data/products/,
+# lenses left out) and the makes with their aliases (data/makes/).
 #
 # Matching strategy, tuned for PRECISION over recall (a wrong guess costs Ben a
 # correction; a blank he just fills in):
@@ -600,9 +599,6 @@ def guess_product_type(name: str) -> str:
 #   * If no make is detected, fall back to a global search over *specific*
 #     models only (>= 4 alnum chars, or an alphanumeric model like "K1000"),
 #     and infer the make from the winning model.
-
-TAXONOMY_PATH = os.path.join(MANUALS_ROOT, "taxonomy.json")
-
 
 def _spaced(s: str) -> str:
     return re.sub(r"[^a-z0-9]+", " ", s.lower()).strip()
@@ -621,20 +617,14 @@ def _model_regex(model: str):
 class Taxonomy:
     """Loaded once, reused for every guess."""
 
-    def __init__(self, path: str, makes=None):
-        """Models from the make/model pairs in `path` (taxonomy.json); makes and
-        their aliases from the make records (vocabularies.MAKES), or `makes` in its shape."""
+    def __init__(self, pairs: list, makes=None):
+        """Models from `pairs`, [[make name, model]…] (site_records.make_model_pairs);
+        makes and their aliases from the make records (vocabularies.MAKES), or
+        `makes` in its shape."""
         self.ok = False
         self.man_terms = {}       # lowercase term -> canonical make
         self.models_by_make = {}  # make -> [(display, regex, alnum_len)]
         self.all_models = []      # (make, display, regex, alnum_len, has_digit)
-        if not os.path.exists(path):
-            return
-        try:
-            data = json.load(open(path, encoding="utf-8"))
-        except Exception:
-            return
-        pairs = data.get("pairs", [])
         makes = vocabularies.MAKES if makes is None else makes
         for make in makes:
             self.man_terms[make["name"].lower()] = make["name"]
@@ -684,14 +674,17 @@ _TAXONOMY = None
 
 
 def _taxonomy() -> "Taxonomy":
+    """The guessing tables, read from the records once per run (a product created
+    during the run is guessed from the next run on)."""
     global _TAXONOMY
     if _TAXONOMY is None:
-        _TAXONOMY = Taxonomy(TAXONOMY_PATH)
+        from pipeline import site_records
+        _TAXONOMY = Taxonomy(site_records.make_model_pairs(vocabularies.REPO_ROOT))
     return _TAXONOMY
 
 
 def guess_make_model(name: str, path: str):
-    """Return (manufacturer, model) using the repaircameras.org taxonomy."""
+    """Return (manufacturer, model) guessed from the filename by the records."""
     tax = _taxonomy()
     if not tax.ok:
         return "", ""
@@ -706,22 +699,6 @@ def guess_make_model(name: str, path: str):
             if make == gmake:
                 model = gmodel
     return make, model
-
-
-def rebuild_taxonomy(site_root: str, out_path: str = TAXONOMY_PATH) -> int:
-    """Regenerate taxonomy.json from the repo's product records (data/products/)."""
-    from pipeline import site_records
-
-    data = {
-        "_comment": "Make/model pairs from repaircameras.org's product records (lenses "
-                    "left out), for guessing models. Makes and their aliases are in "
-                    "the make records, data/makes/. Regenerate: process_library.py rebuild-taxonomy "
-                    "--site <path>",
-        "pairs": site_records.make_model_pairs(site_root),
-    }
-    with open(out_path, "w", encoding="utf-8") as fh:
-        json.dump(data, fh, indent=1, ensure_ascii=False)
-    return len(data["pairs"])
 
 
 # --------------------------------------------------------------------------- #
@@ -2369,13 +2346,6 @@ def cmd_archive_status(args):
     print("against it is uploading fewer items in a burst -- use --limit.")
 
 
-def cmd_rebuild_taxonomy(args):
-    n = rebuild_taxonomy(args.site)
-    global _TAXONOMY
-    _TAXONOMY = None  # force reload on next guess
-    print(f"rebuild-taxonomy: wrote {n} make/model pairs -> {TAXONOMY_PATH}")
-
-
 # --------------------------------------------------------------------------- #
 
 def identify_arguments(parser):
@@ -2502,11 +2472,6 @@ def main(argv=None):
     identify_arguments(pi)
     pi.set_defaults(func=cmd_identify)
 
-    pt = sub.add_parser("rebuild-taxonomy",
-                        help="regenerate taxonomy.json from the repo's product records")
-    pt.add_argument("--site", required=True,
-                    help="path to the repaircameras.org checkout")
-    pt.set_defaults(func=cmd_rebuild_taxonomy)
 
     args = p.parse_args(argv)
     # Commands that can refuse to act return non-zero so a shell `&&` chain

@@ -5,9 +5,9 @@ import type { Document } from "./documents";
 import type { ProductType } from "./schemas/taxonomy";
 
 const types: ProductType[] = [
-  { slug: "film-cameras", label: "Film cameras", section: "cameras" },
-  { slug: "lenses", label: "Lenses", section: "lenses" },
-  { slug: "flashes", label: "Flashes", section: "flashes" },
+  { slug: "film-cameras", label: "Film cameras" },
+  { slug: "lenses", label: "Lenses" },
+  { slug: "flashes", label: "Flashes" },
 ];
 
 const make = (id: string, name: string): Make => ({ id, name, aliases: [], body: "" });

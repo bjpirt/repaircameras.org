@@ -58,9 +58,7 @@ the app back up for themselves (`backup_library()`). Backups are gitignored.
   files run (a `process --status-lines` subprocess), `server.py` routes only, `static/`
   pages.
 - `vocabularies.py` — loads the repo's shared `taxonomy/*.json` (see below).
-- `taxonomy.json` (make/model pairs for guessing models, from `rebuild-taxonomy`, which
-  reads the product records in `data/products/`, lenses left out),
-  fingerprint caches, `page-duplicates.json` (gitignored; absolute paths).
+- fingerprint caches, `page-duplicates.json` (gitignored; absolute paths).
 - `tools/derive_snapshot.py OUT.json [LIBRARY.json]` dumps every row's derived columns,
   IA metadata and filename guesses. Snapshot a saved copy of library.json before and
   after a change that mustn't alter them, and diff the two.
@@ -73,7 +71,7 @@ the app back up for themselves (`backup_library()`). Backups are gitignored.
 
 ## The shared vocabularies (`taxonomy/`, `data/makes/`, `data/series/`)
 
-Product types (with their site section), doc types, topics, and the rules for guessing
+Product types, doc types, topics, and the rules for guessing
 a product type and a doc type from a filename live in `taxonomy/*.json` at the repo
 root, shared with the site. The makes with their aliases and the series are records,
 `data/makes/<make>.md` and `data/series/<slug>.md` (a series' body and `cover` are its
@@ -95,8 +93,9 @@ brief, the app, guessing and derivation follow.
   National Camera guide's or article's key (`national-camera-guide`) is in its
   filename and IA identifier.
 - The rules carry a `note` saying why they're in their order; keep it when moving one.
-- Makes come from the make records (every make the site has, cameras and lenses); the
-  models come from `taxonomy.json`'s pairs, rebuilt from the product records.
+- Guessing a make and model from a filename reads the records directly: makes from the
+  make records (every make the site has, cameras and lenses) and models from the
+  product records (`site_records.make_model_pairs`, lenses left out), once per run.
 
 ## States and derivation
 
