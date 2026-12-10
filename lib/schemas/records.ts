@@ -1,5 +1,4 @@
 import { z } from "zod";
-import { TroubleshootingEntrySchema } from "../types/itemPage";
 import { SeriesSchema } from "./taxonomy";
 
 // The records the site's make, product and series pages are generated from:
@@ -19,6 +18,14 @@ export const MakeRecordSchema = z.strictObject({
     .describe("Other names in filenames and documents that mean this make (Fujica means Fuji)"),
 });
 
+// A known fault on a product page, with its cause and fix
+export const TroubleshootingEntrySchema = z.object({
+  symptom: z.string().min(1, "Symptom is required"),
+  cause: z.string().min(1, "Cause is required"),
+  solution: z.string().min(1, "Solution is required"),
+});
+export type TroubleshootingEntry = z.infer<typeof TroubleshootingEntrySchema>;
+
 // data/products/{make}/{model}.md — one product, of one product type. Its id is
 // "{make}/{model}", and its make's name comes from the make record.
 export const ProductRecordSchema = z.strictObject({
@@ -37,7 +44,7 @@ export const ProductRecordSchema = z.strictObject({
 });
 
 // data/series/{slug}.md — a periodical or course: the vocabulary the importer
-// uses (as in taxonomy/series.json) plus what its page shows
+// uses (taxonomy.series, read from these records) plus what its page shows
 const cover = z
   .string()
   .min(1)

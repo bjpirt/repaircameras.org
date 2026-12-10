@@ -1,6 +1,6 @@
 import { ProductRecordSchema } from "@shared/schemas/records";
 import type { ProductFile } from "@shared/recordFiles";
-import type { TroubleshootingEntry } from "@shared/types/itemPage";
+import type { TroubleshootingEntry } from "@shared/schemas/records";
 
 // State for editing a product's record (data/products/{make}/{model}.md).
 // Products are created by the importer with the first document about them;

@@ -62,7 +62,8 @@ export const DocTypeSchema = z.strictObject({
 });
 export const DocTypesSchema = z.array(DocTypeSchema);
 
-// taxonomy/series.json: the periodicals and courses a document can belong to.
+// The periodicals and courses a document can belong to: data/series/{slug}.md
+// records (lib/schemas/records.ts), listed here with their slugs.
 // A document's DocType says what it is and its Series whose it is; a pair the
 // series doesn't list is treated as a document with no series.
 const seriesFields = {
@@ -106,7 +107,6 @@ export const SeriesSchema = z.discriminatedUnion("kind", [
     kind: z.literal("course").describe("A course: its documents are filed with manuals and articles"),
   }),
 ]);
-export const SeriesListSchema = z.array(SeriesSchema);
 
 // taxonomy/doc-type-guesses.json: guessing a doc type (and series) from a filename
 export const DocTypeGuessesSchema = z.strictObject({
@@ -147,15 +147,17 @@ export const TAXONOMY_FILES = {
   "product-types": ProductTypesSchema,
   "product-type-guesses": ProductTypeGuessesSchema,
   "doc-types": DocTypesSchema,
-  series: SeriesListSchema,
   "doc-type-guesses": DocTypeGuessesSchema,
   makes: MakesSchema,
   topics: TopicsSchema,
 } as const;
 
+export type Series = z.infer<typeof SeriesSchema>;
+
+// The taxonomy files, plus the series from their records
 export type Taxonomy = {
   [Name in keyof typeof TAXONOMY_FILES]: z.infer<(typeof TAXONOMY_FILES)[Name]>;
-};
+} & { series: Series[] };
 
 // Problems no single file's schema can see: references between the files,
 // and slugs or names used twice

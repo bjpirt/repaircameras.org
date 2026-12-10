@@ -5,15 +5,14 @@ import PublicationEditor, { publicationErrors } from "./PublicationEditor";
 import { fakeDraft, indexedFile, renderRoutes, testIndex } from "../test-utils";
 import type { DraftContextValue } from "../drafts/DraftContext";
 import type { FileChange } from "../services/github";
-import { fetchPublicationEntry, pathExists } from "../services/github-content";
+import { fetchSeriesRecord } from "../services/github-content";
 
 const draftState = vi.hoisted(() => ({ current: null as DraftContextValue | null }));
 vi.mock("../drafts/DraftContext", () => ({ useDraft: () => draftState.current }));
 
 vi.mock("../services/github-content", async (importOriginal) => ({
   ...(await importOriginal<typeof import("../services/github-content")>()),
-  fetchPublicationEntry: vi.fn(),
-  pathExists: vi.fn(),
+  fetchSeriesRecord: vi.fn(),
 }));
 
 vi.mock("../config", () => ({
@@ -29,40 +28,35 @@ const index = testIndex({
   ],
 });
 
-const routes = [
-  { path: "/publications/new", element: <PublicationEditor /> },
-  { path: "/publications/:id", element: <PublicationEditor /> },
-];
+const routes = [{ path: "/publications/:id", element: <PublicationEditor /> }];
 
 const saved = () => {
   const [changes, message] = vi.mocked(draftState.current!.saveChanges).mock.calls[0];
   const change = (changes as FileChange[])[0] as { path: string; text: string };
-  return { path: change.path, json: JSON.parse(change.text), message };
+  return { path: change.path, text: change.text, message };
 };
 
 beforeEach(() => {
   draftState.current = fakeDraft();
-  vi.mocked(fetchPublicationEntry).mockReset().mockResolvedValue({
+  vi.mocked(fetchSeriesRecord).mockReset().mockResolvedValue({
     title: "SPT Journal",
-    description: "For repair technicians.",
+    hint: "SPT Journal issues",
+    docTypes: ["issue"],
+    kind: "periodical",
+    importer: { folder: "spt-journal", issueProse: "SPT Journal" },
+    body: "For repair technicians.",
   });
-  vi.mocked(pathExists).mockReset().mockResolvedValue(false);
 });
 
 describe("publicationErrors", () => {
-  it("needs a title, and a free, well-formed address for a new publication", () => {
-    expect(publicationErrors({ title: "", description: "" }, null, new Set())).toEqual(["Title is required"]);
-    expect(publicationErrors({ title: "SPT", description: "" }, "spt-journal", new Set(["spt-journal"]))).toEqual([
-      'There\'s already a publication at "spt-journal"',
-    ]);
-    expect(publicationErrors({ title: "SPT", description: "" }, "SPT", new Set())).toEqual([
-      "Address must be lowercase letters and numbers separated by hyphens",
-    ]);
+  it("needs a title", () => {
+    expect(publicationErrors({ title: " " })).toEqual(["Title is required"]);
+    expect(publicationErrors({ title: "SPT" })).toEqual([]);
   });
 });
 
 describe("PublicationEditor", () => {
-  it("lists the publication's issues, oldest first, with links to edit them", async () => {
+  it("lists the publication's issues, oldest first, with links to them", async () => {
     renderRoutes(routes, "/publications/spt-journal", { index });
 
     expect(await screen.findByDisplayValue("SPT Journal")).toBeInTheDocument();
@@ -70,7 +64,7 @@ describe("PublicationEditor", () => {
     expect(issueLinks.map((a) => a.textContent)).toEqual(["SPT Journal 1972, May-June", "SPT Journal 1980, July-August"]);
   });
 
-  it("saves a new cover and description", async () => {
+  it("saves a new cover and description to the series record, keeping the importer's fields", async () => {
     const user = userEvent.setup();
     renderRoutes(routes, "/publications/spt-journal", { index });
 
@@ -80,44 +74,30 @@ describe("PublicationEditor", () => {
 
     await waitFor(() => expect(draftState.current!.saveChanges).toHaveBeenCalled());
     expect(saved()).toEqual({
-      path: "site/_data/publications/spt-journal.json",
-      json: { title: "SPT Journal", description: "For repair technicians. Published from 1972.", cover: "spt-1980-07" },
+      path: "data/series/spt-journal.md",
+      text:
+        "---\ntitle: SPT Journal\nhint: SPT Journal issues\ndocTypes:\n  - issue\nkind: periodical\n" +
+        "importer:\n  folder: spt-journal\n  issueProse: SPT Journal\ncover: spt-1980-07\n---\n\n" +
+        "For repair technicians. Published from 1972.\n",
       message: "Update publication: SPT Journal",
     });
   });
 
-  it("creates a publication and carries on editing it at its address", async () => {
+  it("won't save without a title", async () => {
     const user = userEvent.setup();
-    renderRoutes(
-      [
-        { path: "/publications/new", element: <PublicationEditor /> },
-        { path: "/publications/:id", element: <p>Now editing it</p> },
-      ],
-      "/publications/new",
-      { index },
-    );
+    renderRoutes(routes, "/publications/spt-journal", { index });
 
-    await user.type(screen.getByLabelText("Title"), "Camera Craftsman");
-    expect(screen.getByLabelText("Address")).toHaveValue("camera-craftsman");
+    await user.clear(await screen.findByLabelText("Title"));
     await user.click(screen.getByText("Save to draft"));
 
-    await waitFor(() => expect(draftState.current!.saveChanges).toHaveBeenCalled());
-    expect(saved()).toMatchObject({
-      path: "site/_data/publications/camera-craftsman.json",
-      message: "Add publication: Camera Craftsman",
-    });
-    expect(pathExists).toHaveBeenCalledWith("test-token", { owner: "test-owner", ref: "main" }, "site/_data/publications/camera-craftsman.json");
-    expect(await screen.findByText("Now editing it")).toBeInTheDocument();
+    expect(screen.getByText("Title is required")).toBeInTheDocument();
+    expect(draftState.current!.saveChanges).not.toHaveBeenCalled();
   });
 
-  it("won't create a publication that already exists", async () => {
-    const user = userEvent.setup();
-    renderRoutes(routes, "/publications/new", { index });
+  it("says when there's no such series", async () => {
+    vi.mocked(fetchSeriesRecord).mockRejectedValue(new Error("There's no series at data/series/x.md"));
+    renderRoutes(routes, "/publications/x", { index });
 
-    await user.type(screen.getByLabelText("Title"), "SPT Journal");
-    await user.click(screen.getByText("Save to draft"));
-
-    expect(screen.getByText('There\'s already a publication at "spt-journal"')).toBeInTheDocument();
-    expect(draftState.current!.saveChanges).not.toHaveBeenCalled();
+    expect(await screen.findByText("There's no series at data/series/x.md")).toBeInTheDocument();
   });
 });

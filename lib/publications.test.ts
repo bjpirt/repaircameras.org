@@ -7,7 +7,9 @@ import {
   issueLabel,
   issuesForPublication,
   PublicationIssue,
+  publicationsFromSeries,
 } from "./publications";
+import type { Series } from "./schemas/records";
 
 const iaFile = (overrides: Partial<IaFile> & { id: string }): IaFile => ({
   identifier: `repaircameras-${overrides.id}`,
@@ -155,5 +157,42 @@ describe("coverIssue", () => {
 
   it("returns nothing when there are no issues", () => {
     expect(coverIssue(publication, [])).toBeUndefined();
+  });
+});
+
+describe("publicationsFromSeries", () => {
+  const series = (id: string, fields: Partial<Series>): Series =>
+    ({ id, title: id, hint: "h", docTypes: ["issue"], body: "", ...fields }) as Series;
+
+  it("gives each periodical a page with its record's title, description and cover", () => {
+    const publications = publicationsFromSeries([
+      series("spt-journal", {
+        kind: "periodical",
+        title: "SPT Journal",
+        body: "The journal.",
+        cover: "issue-1",
+        importer: { folder: "spt-journal", issueProse: "SPT Journal" },
+      }),
+      series("camera-craftsman", {
+        kind: "periodical",
+        importer: { folder: "ccm", issueProse: "Camera Craftsman" },
+      }),
+      series("national-camera", { kind: "course", docTypes: ["lesson"] }),
+    ]);
+    expect(publications).toEqual({
+      "spt-journal": {
+        id: "spt-journal",
+        title: "SPT Journal",
+        description: "The journal.",
+        cover: "issue-1",
+        url: "/publications/spt-journal/",
+      },
+      "camera-craftsman": {
+        id: "camera-craftsman",
+        title: "camera-craftsman",
+        description: "",
+        url: "/publications/camera-craftsman/",
+      },
+    });
   });
 });

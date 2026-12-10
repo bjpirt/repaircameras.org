@@ -16,6 +16,8 @@ dependencies = [
     # Validates the shared vocabularies in ../taxonomy/ against the JSON Schemas
     # exported from the site's Zod schemas (lib/schemas/taxonomy.ts).
     "jsonschema>=4.23",
+    # Reads the series records in ../data/series/, whose frontmatter is nested.
+    "pyyaml>=6.0",
 ]
 
 [tool.uv]

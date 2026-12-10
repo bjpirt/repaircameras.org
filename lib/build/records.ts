@@ -16,7 +16,7 @@ import {
   type Series,
   type SeriesRecord,
 } from "../schemas/records.ts";
-import type { Taxonomy } from "../schemas/taxonomy.ts";
+import type { Series as SeriesEntry, Taxonomy } from "../schemas/taxonomy.ts";
 
 export const RECORDS_DIR = "data";
 
@@ -58,8 +58,15 @@ export function readRecords(dir: string, taxonomy: Taxonomy): Records {
     }
     products[p.id] = { ...p, make };
   }
-  const series = Object.fromEntries(
-    readFolder<SeriesRecord>(Path.join(dir, "series"), SeriesRecordSchema).map((s) => [s.id, s]),
-  );
+  const series = Object.fromEntries(readSeriesRecords(Path.join(dir, "series")).map((s) => [s.id, s]));
   return { makes, products, series };
 }
+
+// The series records alone (data/series), by id
+export const readSeriesRecords = (dir: string = Path.join(RECORDS_DIR, "series")): Series[] =>
+  readFolder<SeriesRecord>(dir, SeriesRecordSchema);
+
+// The series as the shared vocabulary lists them: each record's frontmatter and
+// its slug, without what only its page uses (the cover and description)
+export const seriesVocabulary = (records: Series[]): SeriesEntry[] =>
+  records.map(({ id, body: _body, cover: _cover, ...fields }) => ({ slug: id, ...fields }) as SeriesEntry);

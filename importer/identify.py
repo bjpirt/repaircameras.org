@@ -55,7 +55,7 @@ NOTE_PREFIX = "claude: "
 NOTE_SEPARATOR = " | "
 
 # What each DocType and Series means, for the brief: the `hint` each one has in
-# taxonomy/doc-types.json and series.json (the schema requires one), so adding a
+# taxonomy/doc-types.json and data/series/ (the schema requires one), so adding a
 # DocType forces a decision about how Claude should recognise it.
 DOC_TYPE_HINTS = {d["slug"]: d["hint"] for d in vocabularies.DOC_TYPES}
 SERIES_HINTS = {s["slug"]: s["hint"] for s in vocabularies.SERIES}

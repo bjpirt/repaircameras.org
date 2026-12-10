@@ -1,7 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { isPendingUpload, parseIaEntry, serializeIaEntry } from "./iaEntry";
 import { LinkEntrySchema, serializeLinkEntry } from "./link";
-import { PublicationEntrySchema, serializePublicationEntry } from "./publication";
 import { parseEntry } from "./parseEntry";
 
 const iaEntry = {
@@ -76,16 +75,6 @@ describe("isPendingUpload", () => {
   });
 });
 
-describe("PublicationEntrySchema", () => {
-  it("defaults the description and keeps an optional cover", () => {
-    expect(PublicationEntrySchema.parse({ title: "SPT Journal", cover: "issue-1" })).toEqual({
-      title: "SPT Journal",
-      description: "",
-      cover: "issue-1",
-    });
-  });
-});
-
 describe("serializeIaEntry", () => {
   it("writes the fields in the existing files' order, leaving out unset ones", () => {
     const json = serializeIaEntry({ title: "Issue", size: 10, file: "x.pdf", identifier: "item", date: "1972-05" });
@@ -105,19 +94,5 @@ describe("serializeLinkEntry", () => {
       url: "https://x.com",
       description: "D",
     });
-  });
-});
-
-describe("serializePublicationEntry", () => {
-  it("writes the title, description and cover, leaving out an unset cover", () => {
-    expect(JSON.parse(serializePublicationEntry({ title: "SPT Journal", description: "D", cover: "issue-1" }))).toEqual({
-      title: "SPT Journal",
-      description: "D",
-      cover: "issue-1",
-    });
-    expect(Object.keys(JSON.parse(serializePublicationEntry({ title: "T", description: "" })))).toEqual([
-      "title",
-      "description",
-    ]);
   });
 });

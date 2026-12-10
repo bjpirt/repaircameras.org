@@ -3,11 +3,11 @@ import {
   fetchLinkEntry,
   fetchMakeRecord,
   fetchProductRecord,
-  fetchPublicationEntry,
+  fetchSeriesRecord,
   linkEntryChanges,
   makeRecordChanges,
   productRecordChanges,
-  publicationEntryChanges,
+  seriesRecordChanges,
 } from "./github-content";
 import { fetchTextFile, type FileChange } from "./github";
 
@@ -94,15 +94,18 @@ describe("links", () => {
   });
 });
 
-describe("publications", () => {
-  it("reads and writes a publication", async () => {
-    vi.mocked(fetchTextFile).mockResolvedValue({ text: '{"title":"SPT Journal","description":"D"}', sha: "s" });
-    const publication = await fetchPublicationEntry("token", source, "spt-journal");
-    expect(publication).toEqual({ title: "SPT Journal", description: "D" });
-    expect(fetchTextFile).toHaveBeenCalledWith("token", "site/_data/publications/spt-journal.json", source);
+describe("series", () => {
+  it("reads and writes a series record, keeping the importer's fields", async () => {
+    const text =
+      "---\ntitle: SPT Journal\nhint: Its issues\ndocTypes:\n  - issue\nkind: periodical\n" +
+      "importer:\n  folder: spt-journal\n  issueProse: SPT Journal\n---\n\nD\n";
+    vi.mocked(fetchTextFile).mockResolvedValue({ text, sha: "s" });
+    const series = await fetchSeriesRecord("token", source, "spt-journal");
+    expect(series).toMatchObject({ title: "SPT Journal", body: "D", kind: "periodical" });
+    expect(fetchTextFile).toHaveBeenCalledWith("token", "data/series/spt-journal.md", source);
 
-    expect(publicationEntryChanges("spt-journal", { ...publication, cover: "issue" })).toEqual([
-      { path: "site/_data/publications/spt-journal.json", text: expect.stringContaining('"cover": "issue"') },
+    expect(seriesRecordChanges("spt-journal", { ...series, cover: "issue" })).toEqual([
+      { path: "data/series/spt-journal.md", text: text.replace("---\n\nD", "cover: issue\n---\n\nD") },
     ]);
   });
 });

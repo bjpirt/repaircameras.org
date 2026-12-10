@@ -227,7 +227,7 @@ SOURCES = ["official", "third-party"]
 CATEGORIES = ["manuals", "articles", "publications"]
 
 # --------------------------------------------------------------------------- #
-# Taxonomy: document types and series (taxonomy/doc-types.json, series.json)
+# Taxonomy: document types and series (taxonomy/doc-types.json, data/series/)
 # --------------------------------------------------------------------------- #
 
 # Every derivation table below is keyed by a *document key*: the DocType, or for

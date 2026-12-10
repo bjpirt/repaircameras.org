@@ -163,7 +163,6 @@ export const appRoutes: RouteObject[] = [
       { path: "links", element: <ResourceList kind="links" /> },
       { path: "links/:id", element: <LinkRoute /> },
       { path: "publications", element: <ResourceList kind="publications" /> },
-      { path: "publications/new", element: <PublicationEditor /> },
       { path: "publications/:id", element: <PublicationRoute /> },
       // The old camera and lens pages are products now
       { path: "cameras/*", element: <Navigate to="/products" replace /> },
