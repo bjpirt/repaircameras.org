@@ -15,7 +15,7 @@ from dataclasses import dataclass, field
 
 import process_library as pl
 
-from . import archive, config, consistency, repo, upload
+from . import archive, config, consistency, repo, site_records, upload
 from .progress import Progress
 
 # The columns --only searches, so one needle finds a row at any stage.
@@ -63,10 +63,11 @@ def run(args) -> int:
         print("process: where is the repaircameras.org checkout? Set repo_path in "
               f"{config.CONFIG_PATH} or pass --repo.")
         return 1
-    if not os.path.isdir(os.path.join(repo_root, repo.REPO_IA_SUBDIR)):
-        print(f"process: {repo_root} doesn't look like the repaircameras.org checkout "
-              f"(no {repo.REPO_IA_SUBDIR}/)")
-        return 1
+    for needed in (repo.REPO_IA_SUBDIR, site_records.PRODUCTS_DIR):
+        if not os.path.isdir(os.path.join(repo_root, needed)):
+            print(f"process: {repo_root} doesn't look like the repaircameras.org checkout "
+                  f"(no {needed}/)")
+            return 1
 
     uses_ia = not args.skip_upload
     if uses_ia and not args.dry_run:
@@ -109,7 +110,7 @@ def run(args) -> int:
         section("link — archived → processed")
         repo.link(ctx)
 
-    section("consistency — published rows, staged copies and descriptors")
+    section("consistency — published rows, staged copies, thumbnails and products")
     consistency.report(ctx)
 
     progress.stage("done", "Finished")

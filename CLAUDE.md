@@ -214,8 +214,9 @@ The build fails while `identifier` or `file` is blank, so the pull request can't
 ## Importer (`importer/`)
 
 `importer/` is the Python pipeline that ingests camera-repair PDFs, tracks them in
-`importer/library.json`, uploads them to the Internet Archive and links them from the
-site (`site/_data/ia/`, `relatedArchives`). It's its own uv project with its own
+`importer/library.json` (which the site reads), uploads them to the Internet Archive
+and fetches each one's thumbnail into `site/_data/ia/`. Linking checks a row's
+`Products` against `data/products/`, since a missing record fails the build. It's its own uv project with its own
 [CLAUDE.md](importer/CLAUDE.md) and [README](importer/README.md): read those before
 touching it, and run its commands from `importer/` (`uv sync`, `uv run pytest`).
 Its Claude skills, `/identify` and `/quick-identify`, are in `.claude/skills/` here

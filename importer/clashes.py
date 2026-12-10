@@ -4,7 +4,7 @@ Two rows must never share a staged file or an Internet Archive item.
 Both come from the filename: the staged copy is processed-files/<OutputPath>, and
 the IA identifier is repaircameras-<stem> (build_archive_id). When two rows
 share either, `process` would upload one row's PDF under the other's metadata,
-replace a published item's file, overwrite its site descriptor, or (--adopt)
+replace a published item's file, put two documents on one site page, or (--adopt)
 claim someone else's item. So:
 
   * `process` holds back a row that clashes (upload, adopt) and says why;

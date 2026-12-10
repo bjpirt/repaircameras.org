@@ -4,8 +4,9 @@ The Internet Archive side of `process`, apart from the upload itself:
   adopt    (--adopt) a ready row whose upload reached IA but whose ArchiveId was
            never recorded — claimed only once IA lists our file
   correct  a `corrected` row: edited in the app since it went to IA. Only the
-           fields that differ go to IA, the site's descriptor follows if the
-           row is linked, and it returns to the state its dates record
+           fields that differ go to IA (the site reads the row itself), and it
+           returns to the state its dates record. A row naming a product with
+           no record waits, since the site would fail to build
   check    uploaded → archived once IA has generated the thumbnail the site needs.
            IA never says how long that takes, so a row just waits here, reported
            with its age. --rederive re-submits the derive for stuck items
@@ -19,7 +20,7 @@ import datetime as dt
 import clashes
 import process_library as pl
 
-from . import rename, repo
+from . import rename, site_records
 
 # An item IA still doesn't have this long after upload almost certainly didn't
 # stick; younger than this, "missing" is normally just IA being slow.
@@ -135,6 +136,12 @@ def correct(ctx):
                 if taken:
                     raise RuntimeError("; ".join(taken)
                                        + " — the row that has it needs looking at first")
+            # The site lists a processed row on its Products' pages, and fails
+            # to build if one has no record, so that's checked before IA is.
+            missing = site_records.missing_products(ctx.repo_root, row)
+            if missing:
+                raise RuntimeError(f"Products names {', '.join(missing)}, with no record "
+                                   f"in {site_records.PRODUCTS_DIR}/")
             patch, live = metadata_patch(identifier, row)
             if patch:
                 print(f"  {'would update' if ctx.dry_run else 'update'} {identifier}")
@@ -145,20 +152,12 @@ def correct(ctx):
                 print(f"  ok     {identifier}: IA already matches")
             else:
                 print(f"  rename {identifier}")
-            # The site follows IA, never leads it: check its descriptor is there
-            # first, but write it only once IA has taken the patch.
-            linked = back_to == "processed"
-            if linked:
-                repo.descriptor_path(ctx, row, must_exist=True)
+            # The site reads the row itself, so once IA has it there's nothing
+            # more to send.
             if patch and not ctx.dry_run:
                 send_patch(identifier, patch)
-            # On a dry run the row is left as it is, so show the descriptor as
-            # the rename would leave it.
-            shown = row
             if step:
-                shown = {**row, **rename.apply(ctx, identifier, row, step)}
-            if linked and not repo.refresh_descriptor(ctx, shown):   # writes nothing on a dry run
-                print(f"         site: {repo.descriptor_name(row)} already matches")
+                rename.apply(ctx, identifier, row, step)      # changes nothing on a dry run
         except Exception as exc:                        # noqa: BLE001
             # Left corrected, so the next run tries again.
             print(f"  FAILED {identifier}: {exc}")
@@ -214,7 +213,7 @@ def check(ctx):
             row["ArchiveVerified"] = row.get("ArchiveVerified") or ctx.today
         if has_thumb and not ctx.dry_run:
             row["ArchiveThumbnail"] = ctx.today
-        # Linking needs both: the file listed (the descriptor names it) and the
+        # Linking needs both: the file listed (its size is recorded) and the
         # thumbnail (the site shows it).
         if status == "indexed" and has_thumb:
             archived += 1

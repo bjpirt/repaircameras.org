@@ -41,7 +41,8 @@ the app back up for themselves (`backup_library()`). Backups are gitignored.
   module (as below), and prefer a flag on an existing command to a new subcommand.
 - `pipeline/` — the `process` command, a module per stage: `run.py` (order, `Context`,
   reconcile), `upload.py`, `archive.py` (adopt/correct/check/rederive), `repo.py`
-  (linking the site) with `site_pages.py` (the site pages it writes), `pdf_repair.py`
+  (linking the site), `site_records.py` (reading the repo's `data/` records),
+  `consistency.py` (the last stage), `pdf_repair.py`
   (cleans a PDF before compressing/tagging), `config.py` (`config.json`: `repo_path`),
   `progress.py` (`@@status` lines). It imports `process_library`; the reverse only
   lazily, inside functions (`cmd_process`, compression and tagging use `pdf_repair`).
@@ -57,7 +58,8 @@ the app back up for themselves (`backup_library()`). Backups are gitignored.
   files run (a `process --status-lines` subprocess), `server.py` routes only, `static/`
   pages.
 - `vocabularies.py` — loads the repo's shared `taxonomy/*.json` (see below).
-- `taxonomy.json` (make/model pairs for guessing models, from `rebuild-taxonomy`),
+- `taxonomy.json` (make/model pairs for guessing models, from `rebuild-taxonomy`, which
+  reads the product records in `data/products/`, lenses left out),
   fingerprint caches, `page-duplicates.json` (gitignored; absolute paths).
 - `tools/derive_snapshot.py OUT.json [LIBRARY.json]` dumps every row's derived columns,
   IA metadata and filename guesses. Snapshot a saved copy of library.json before and
@@ -131,8 +133,8 @@ State says where a row is; the date columns (`ArchiveUploaded`,
   (and the site). To change one: **Reopen** in the app (unlocks the form only — nothing
   saved, Cancel undoes it), edit, Save → the edits + State `corrected` in one request
   (the `correct` action). `corrected` is editable; the app's `READ_ONLY_STATES` are the
-  other three. `process` sends only the changed fields, rewrites the site descriptor if
-  linked, and returns it to `settled_state()` (from the dates). Until then the app keeps
+  other three. `process` sends only the changed fields (the site reads the row itself)
+  and returns it to `settled_state()` (from the dates). Until then the app keeps
   it `corrected` — setting it aside would strand an IA item. The State dropdown never
   offers `ON_ARCHIVE_STATES`; the server refuses them by hand.
 - **`withdrawn`** (`HAS_ARCHIVE_ITEM_STATES` = `ON_ARCHIVE_STATES` + it): a `processed`
@@ -141,8 +143,8 @@ State says where a row is; the date columns (`ArchiveUploaded`,
   (processed rows only; the reason, naming the replacement, goes in Notes) and
   **Restore** (back to `settled_state()`) move a row in or out; it's read-only
   between. `process` never selects it, `clashes.py` still counts its identifier as
-  taken, and the product migration skips it. Withdrawing doesn't touch the site:
-  until the site reads library.json, remove its descriptor and page listing by hand.
+  taken, and the product migration skips it. The site shows only `processed` and
+  `corrected` rows, so its next build drops a withdrawn one.
 - Prune: a row whose file left `raw-files/` is dropped, except `HAS_ARCHIVE_ITEM_STATES` (flagged).
 - `scan` walks every PDF under `raw-files/` — there's no allow-list, so don't leave
   anything there you don't want a row for.
@@ -205,7 +207,7 @@ State says where a row is; the date columns (`ArchiveUploaded`,
   the row puts a mismatch right: the correct stage moves the file inside the item
   (`pipeline/rename.py`: IA's copy, then delete with its derived files, as `ia move`
   does), gives OutputPath that name (its folder stays), moves the staged copy (found
-  by size, since stale OutputPaths can be shared) and updates the descriptor. Checked
+  by size, since stale OutputPaths can be shared). Checked
   against `clashes.py` first. Both requests time out (`rename.TIMEOUT`); a move cut
   short after the copy (the same file under both names) is finished by the next run,
   which only deletes the old name. The name can't be chosen: a New filename on a published
@@ -216,8 +218,8 @@ State says where a row is; the date columns (`ArchiveUploaded`,
   sends the staged file itself), so its size is `ArchiveSize`. `process` ends with
   `pipeline/consistency.py`, which reports any processed row whose PDF isn't named
   after its item, whose staged copy is missing or another size, whose OutputPath
-  another published row shares, or whose descriptor names another identifier or file.
-  It only reports.
+  another published row shares, whose thumbnail is missing, or whose Products name a
+  product with no record. It only reports.
 - **`ArchiveSize`** (bytes of that PDF, as IA lists it) is set when a row is linked or
   renamed. **`IssueMonth`/`IssueLabel`** (`1972-05`, `May-June`) are derived from
   IssueDate for journal issues (`publication_fields`). The site reads these as stored.
@@ -258,13 +260,12 @@ State says where a row is; the date columns (`ArchiveUploaded`,
   and the app refuses to make it `ready` (409, "set a New filename"). Both come from the
   filename, so Manufacturer + Model + DocType alone collide easily (accessories with
   Model = body, `Various`, unknown makes). Without it, upload reuses the other row's
-  staged PDF, replaces a published item's file and overwrites its site descriptor.
+  staged PDF and replaces a published item's file.
 - `REQUIRED_FOR_PROCESS` holds back incomplete rows (an issue needs only Title and
   Description). Held-back and already-uploaded rows are excluded **before** `--limit`.
 - `reconcile_output_paths()` runs first over every frozen row **without an ArchiveId**,
   moving staged files whose OutputPath changed (found by basename). Rows on IA are
-  skipped: their OutputPath is the uploaded name, and keys a never-published row's
-  site descriptor. `_prune_empty_dirs` walks
+  skipped: their OutputPath is the uploaded name. `_prune_empty_dirs` walks
   `topdown=False` and **must not be wrapped in `sorted()`**, or nothing is pruned.
 - **Compression** shells out to the separate `pdfCompress` project
   (`find_pdfcompress()`; never imported). Output goes via a temp dir — it drops a
@@ -313,29 +314,25 @@ State says where a row is; the date columns (`ArchiveUploaded`,
 
 ## Linking the site (`pipeline/repo.py`)
 
-- Runs on `archived` rows. Writes `site/_data/ia/<stem>.json` + `.jpg` (the stem is
-  the identifier without its prefix, so a rename never moves it), links it from
-  its pages' `relatedArchives`, then sets `RepoUpdated` and `State = processed`.
-  The site's own PDFs (`site/files/`, listed in `relatedFiles`) are gone: every row
-  with a `PublishedPath` is processed, and the column only names their descriptors. Changes are left uncommitted for you to review and commit
-  (the plan is for `process` to commit them locally; it never pushes). Nothing yet re-checks the repo (a `verify-repo` would).
-- A correction to a `processed` row rewrites only its descriptor's text fields, plus
-  `file`/`size` after a rename (`refresh_descriptor`); a missing descriptor fails it,
-  leaving the row `ready`.
-- Journal issues also get `publication`, `date`, `issue` (`publication_fields`);
-  the id is the series slug. Missing `_data/publications/<id>.json` or no IssueDate
-  means it builds but appears nowhere — both are reported.
-- **Page linking** (`pipeline/site_pages.py`): targets are the headline (Manufacturer +
-  Model) plus every CamerasCovered pair. **Only the headline may create a page**
-  (and the make's `index.md`) — covered names are prose and don't slug reliably, so
-  a missing one is reported. `Model = Various` is never a headline.
-- Sections (`SECTION_BY_TYPE`): `lenses` → `site/lenses/<make>/`, `shutters` →
-  `site/shutters/<make>/` (the site still needs its own index/nav for it), everything
-  else → `site/cameras/<make>/`; an existing page in any section is used first (some old
-  lens pages live under cameras). Lens slugs drop the aperture `/`
-  (`f/1.4` → `f1-4`). Lens indexes carry `itemCollection: lenses` / `itemLabel: Lens`.
-- Pages are edited **as lines, never parsed and re-dumped** — they're hand-written
-  and a YAML round-trip would rewrite them. `add_related_archive` is idempotent.
+- The site builds its pages from library.json's published rows (`processed`,
+  `corrected`) and the records in the repo's `data/` (`lib/catalog.ts`): it reads every
+  value as stored, and works nothing out. So linking writes no page or descriptor (the
+  `site/_data/ia/*.json` descriptors and the camera/lens pages are gone).
+- Runs on `archived` rows: checks the item holds the row's PDF (`remote_pdf`, recording
+  `ArchiveSize`), checks every id in `Products` has a record in `data/products/`
+  (`site_records.py`), fetches IA's thumbnail to `site/_data/ia/<stem>.jpg` (the stem is
+  `document_id`, the identifier without its prefix, so a rename never moves it), then
+  sets `RepoUpdated` and `State = processed`. Thumbnails are left uncommitted for you to
+  commit with library.json.
+- **`Products`** (product ids, headline first, `", "`-separated) decides which product
+  pages list a document. **A product with no record fails the site's build**, so link
+  leaves such a row `archived`, the correct stage leaves it `corrected`, and the
+  consistency check reports it. An empty Products links but is reported: only the
+  document's own `/files/` page shows it. Nothing fills it for new rows yet.
+- Journal issues reach the site through their series: `data/series/<Series>.md` must
+  exist and `IssueMonth` be set, or it appears nowhere; both are reported.
+- Product records belong to the site: the importer only reads their frontmatter's flat
+  scalars (`site_records.frontmatter`, no YAML dependency).
 
 ## Duplicates
 
