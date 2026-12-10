@@ -103,7 +103,7 @@ def test_set_field_changes_one_line_only(tmp_path):
 # -- the registry --------------------------------------------------------------------
 
 def row(**kw):
-    return {"ProductType": "film-cameras", "DocType": "repair-manual", **kw}
+    return {"DocType": "repair-manual", **kw}
 
 
 def test_resolve_folds_names_and_uses_aliases(tmp_path):
@@ -113,20 +113,11 @@ def test_resolve_folds_names_and_uses_aliases(tmp_path):
     assert reg.resolve("Nikon", "Various") is None and reg.resolve("Canon", "F2") is None
 
 
-def test_suggest_is_the_typed_headline_as_an_id_or_a_proposal(tmp_path):
-    reg = sr.Registry(str(records(tmp_path)))
-    assert reg.suggest(row(Manufacturer="Nikkormat", Model="F-2")) == "nikon/f2"
-    assert reg.suggest(row(Manufacturer="nikon", Model="F3HP")) == "(Nikon, F3HP, film-cameras)"
-    assert reg.suggest(row(Manufacturer="Gossen", Model="Lunasix 3", ProductType="meters")) == \
-        "(Gossen, Lunasix 3, meters)"
-
-
-@pytest.mark.parametrize("kw", [dict(Manufacturer="Nikon", Model="Various"),
-                                dict(Manufacturer="", Model="F2"),
-                                dict(Manufacturer="SPT", Model="x", DocType="issue",
-                                     Series="spt-journal")])
-def test_some_rows_name_no_headline(tmp_path, kw):
-    assert sr.Registry(str(records(tmp_path))).suggest(row(**kw)) == ""
+@pytest.mark.parametrize("kw", [dict(Products=""),
+                                dict(Products="nikon/f2", DocType="issue", Series="spt-journal"),
+                                dict(Products="nikon/f9")])          # an id with no record
+def test_some_rows_are_about_no_product(tmp_path, kw):
+    assert sr.product_of(row(**kw), sr.Registry(str(records(tmp_path)))) == ("", "", "")
 
 
 def test_entries_are_ids_and_proposals():
@@ -149,21 +140,24 @@ def test_missing_products_cover_both_lists(tmp_path):
         == ["nikon/f3"]
 
 
-def test_the_headline_owns_make_model_and_type(tmp_path):
+def test_a_row_is_about_its_first_product(tmp_path):
     reg = sr.Registry(str(records(tmp_path)))
-    r = row(Manufacturer="nikkormat", Model="md3", ProductType="film-cameras",
-            Products="nikon/md-3, nikon/f2")
-    assert sr.apply_headline(r, reg) == ["Manufacturer", "Model", "ProductType"]
-    assert (r["Manufacturer"], r["Model"], r["ProductType"]) == \
-        ("Nikon", "MD-3", "camera-accessories")
+    r = row(Products="nikon/md-3, nikon/f2")
+    assert sr.product_of(r, reg) == ("Nikon", "MD-3", "camera-accessories")
     assert sr.covered_names(r, reg) == [("Nikon", "F2")]
-    # A proposed headline gives its own names; Various keeps what's typed
-    r = row(Manufacturer="x", Model="y", Products="(Gossen, Lunasix 3, meters), nikon/f2")
-    sr.apply_headline(r, reg)
-    assert (r["Manufacturer"], r["Model"], r["ProductType"]) == ("Gossen", "Lunasix 3", "meters")
-    r = row(Manufacturer="Nikon", Model="Various", Products="nikon/f2, nikon/md-3")
-    assert sr.apply_headline(r, reg) == []
+    # A proposal gives its own names
+    r = row(Products="(Gossen, Lunasix 3, meters), nikon/f2")
+    assert sr.product_of(r, reg) == ("Gossen", "Lunasix 3", "meters")
+    # An issue covers all its products, about none of them
+    r = row(DocType="issue", Series="spt-journal", Products="nikon/f2, nikon/md-3")
     assert sr.covered_names(r, reg) == [("Nikon", "F2"), ("Nikon", "MD-3")]
+
+
+def test_using_reads_rows_from_other_records(tmp_path):
+    reg = sr.Registry(str(records(tmp_path)))
+    with sr.using(reg):
+        assert sr.product_of(row(Products="nikon/f2")) == ("Nikon", "F2", "film-cameras")
+    assert sr.default_registry() is not reg
 
 
 def test_create_product_resolves_first_then_writes(tmp_path):

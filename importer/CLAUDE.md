@@ -116,8 +116,9 @@ State says where a row is; the date columns (`ArchiveUploaded`,
 | `withdrawn` | nothing — on IA but kept off the site: a processed row replaced by a better copy. Never pruned, keeps its IA identifier |
 | `error` / `out-of-scope` / `duplicate` / `multifile` | nothing — sidings set by hand. `out-of-scope` = a fine file that isn't a repair document (owner's manual, brochure); `error` = something wrong with the file |
 
-- Key columns (`IDENTIFIED_KEY_COLUMNS`): ProductType, DocType, Source, Manufacturer,
-  Model, IssueDate, Products, RelatedProducts. Derived (`DERIVERS`): Category, Title, Author,
+- Key columns (`IDENTIFIED_KEY_COLUMNS`): DocType, Series, Source, IssueDate, the lesson
+  columns, Products, RelatedProducts. There are no make, model or product-type columns:
+  a row's are its first product's (`site_records.product_of`), never stored. Derived (`DERIVERS`): Category, Title, Author,
   Description, Keywords, OutputPath, IssueMonth, IssueLabel — pure functions of the keys, in
   `DERIVED_STATES`. Don't hand-edit a derived column; fix the key it comes from.
   `NewFilename` overrides the filename; `TitleOverride`, `AuthorOverride` and
@@ -165,9 +166,11 @@ State says where a row is; the date columns (`ArchiveUploaded`,
   segments are kept. Non-repair documents get `claude: suggests out-of-scope: …`,
   unreadable files `claude: suggests error: …`; both still go to `guessed`, and the app
   offers **Mark out of scope** / **Mark error** to match.
-- Lenses: ProductType `lenses`, Model = the lens designation. Anything else that
-  isn't a body (motor drive, flash, shutter…): Model = its own name, the bodies it
-  fits in RelatedProducts — Model = body made it collide with the body's manual.
+- Identifying a row means finding its product: Products gets ids from `data/products/`,
+  or proposals. A lens is its own product (type `lenses`, model = the lens designation);
+  so is anything else that isn't a body (motor drive, flash, shutter…), with the bodies
+  it fits in RelatedProducts. A row whose make is known but not its product stays
+  unidentified, the make in Claude's note (`make: Contax`).
 - The app re-derives on save only for `DERIVED_STATES` rows; `ON_ARCHIVE_STATES` are
   read-only (409) apart from the `correct` action. Confirm/Later/Error/etc. save and open the next record still in the
   filtered list.
@@ -192,17 +195,18 @@ State says where a row is; the date columns (`ArchiveUploaded`,
   `nikon-fg-spt-journal.pdf`, title `Nikon FG SPT Article` (short suffixes on purpose
   — they match the published titles). SPT Journal and Service Notes share one folder
   but are separate series (`PUBLICATION_SERIES`, keyed by document key).
-- **`Model = Various`** means "see Products": no headline, every product covered. A
-  specific Model always wins as the headline.
+- **The first product names the document.** No `Various`: a document covering several
+  products equally lists the most representative first, or gets a TitleOverride. Issues
+  and lessons have no headline; their titles come from the series, issue or lesson.
 - **OutputPath** is relative to `processed-files/`:
   `<producttype>/<manufacturer>/<file>`, `publications/<publication>/<file>`, or
   `courses/national-camera/<file>` for the repair course.
-  Category is deliberately not a path level. ProductType (`PRODUCT_TYPES`) is the kind
+  Category is deliberately not a path level. The product type (`PRODUCT_TYPES`, from the
+  first product's record or proposal) is the kind
   of equipment — film/digital/cine cameras, lenses, shutters, flashes, meters,
   camera-accessories, projectors, darkroom, scanners-printers, tools — and the top
   path level; `digital-cameras` is only ever hand-set. `cameras` is mapped to
-  `film-cameras` on read (frozen OutputPaths keep `cameras/`); `accessories` has no
-  successor and stays until each row is reclassified.
+  `film-cameras` in frozen OutputPaths (they keep `cameras/`).
 - **A published PDF is named after its item**: `<identifier without repaircameras->.pdf`
   (`rename.wanted_file`), and the row's OutputPath names it (one PDF per item).
   Linking refuses a row where item and row disagree rather than assuming which is right. Correcting
@@ -221,13 +225,12 @@ State says where a row is; the date columns (`ArchiveUploaded`,
   `pipeline/consistency.py`, which reports any processed row whose PDF isn't named
   after its item, whose staged copy is missing or another size, whose OutputPath
   another published row shares, whose thumbnail is missing, whose Products name a
-  product with no record, or whose ProductType isn't its headline product's. It only
-  reports.
+  product with no record, or still hold a proposal. It only reports.
 - **`ArchiveSize`** (bytes of that PDF, as IA lists it) is set when a row is linked or
   renamed. **`IssueMonth`/`IssueLabel`** (`1972-05`, `May-June`) are derived from
   IssueDate for journal issues (`publication_fields`). The site reads these as stored.
 - **Author**: AuthorOverride, else `National Camera` for its documents
-  (`DOCTYPE_AUTHORS`, by key), else Manufacturer for manuals, the series for publications,
+  (`DOCTYPE_AUTHORS`, by key), else the first product's make for manuals, the series for publications,
   blank for articles/guides.
 - **The National Camera repair course** (`course_lessons.py`) is DocType `lesson`,
   Series `national-camera`. Its rule sits above `service-manual`/`repair-manual` in
@@ -239,8 +242,8 @@ State says where a row is; the date columns (`ArchiveUploaded`,
   fill). Title `National Camera Lesson 13: 35mm Disassembly Technique (Study
   Procedures)`; filename `national-camera-lesson-13-study-procedures.pdf`, the number
   zero-padded so it sorts. The course is named in the stem because the stem is also
-  the IA identifier. No Manufacturer is needed (`REQUIRED_FOR_COURSE_LESSON`), and
-  ProductType is ignored. Unnumbered course booklets use the same DocType with
+  the IA identifier. No product is needed (`REQUIRED_FOR_COURSE_LESSON`); Products
+  lists cameras only when the part is about particular ones. Unnumbered course booklets use the same DocType with
   `Lesson` blank and are told apart by `LessonTitle`.
 
 ## process
@@ -261,8 +264,8 @@ State says where a row is; the date columns (`ArchiveUploaded`,
 - **No two rows share a staged file or IA item** (`clashes.py`): a row whose OutputPath
   or identifier another `ready`/on-IA row has is held back by upload and never adopted,
   and the app refuses to make it `ready` (409, "set a New filename"). Both come from the
-  filename, so Manufacturer + Model + DocType alone collide easily (accessories with
-  Model = body, `Various`, unknown makes). Without it, upload reuses the other row's
+  filename, so make + model + DocType alone collide easily (two manuals for one
+  product). Without it, upload reuses the other row's
   staged PDF and replaces a published item's file.
 - `REQUIRED_FOR_PROCESS` holds back incomplete rows (an issue needs only Title and
   Description). Held-back and already-uploaded rows are excluded **before** `--limit`.
@@ -338,16 +341,13 @@ State says where a row is; the date columns (`ArchiveUploaded`,
   record yet (`site_records.parse_entries`). Confirm/correct in the app makes each into a
   record (`realise_proposals`, which resolves by name and alias first) and swaps in its
   id; link and correct do the same for one left over. Published rows hold ids only.
-- **The headline record owns Manufacturer, Model and ProductType**
-  (`site_records.apply_headline`, first thing `derive_row` does). No headline when Model
-  is `Various`, the row is an issue or a lesson, or Products is blank: then they're typed.
+- **A row's make, model and type are its headline's**, worked out when needed and never
+  stored (`site_records.product_of`; `process_library.row_product`): the record's for an
+  id, the proposal's own, or blank for an issue, a lesson, no products or an id with no
+  record. `derive_row(row, registry=…)` reads them from other records (`site_records.using`).
   Reclassifying a product means changing its record's `productType` (the app's type menu,
-  `set_product_type`); rows follow when next derived. Consistency reports a published row
-  whose ProductType disagrees with its headline (it only changes on a correction).
-- **Filling Products** (`site_records.Registry.suggest`): the app fills a blank one on
-  confirm and correct with the typed headline (Manufacturer + Model), matched with
-  `name_key` over make names/aliases and product models/aliases/slugs: its id, or a
-  proposal with the row's ProductType. Typed values win.
+  `set_product_type`); unpublished rows follow when next derived, published ones keep their
+  stored outputs until corrected. The app's table and preview show the computed values.
 - **New products**: an id is `<make>/<slugify(Model)>` (`slugify` ports `lib/slug.ts`).
   `create_product` resolves first, then writes the record (and a new make's). The app's
   "Add a product" panel calls it straight away (`POST /api/products`).

@@ -75,7 +75,7 @@ def test_rows(base):
 def test_row(base):
     status, view = get_json(base, "/api/row/aaa000000004")
     assert status == 200
-    assert view["row"]["Model"] == "X-700"
+    assert view["product"]["Model"] == "X-700"
     assert view["claude_note"] == "suggests out-of-scope: owner's manual"
     assert (view["read_only"], view["derives"]) == (False, True)
     assert get_json(base, "/api/row/aaa000000007")[1]["read_only"] is True
@@ -105,7 +105,7 @@ def test_pdf_outside_raw_files_refused(base):
 
 def test_preview_does_not_write(base):
     before = open(pl.LIBRARY_PATH, "rb").read()
-    status, result = post_json(base, "/api/preview/aaa000000003", {"fields": {"Model": "AE-1P"}})
+    status, result = post_json(base, "/api/preview/aaa000000003", {"fields": {"Products": "(Canon, AE-1P, film-cameras)"}})
     assert status == 200
     assert result["derived"]["Title"] == "Canon AE-1P Service Manual"
     assert open(pl.LIBRARY_PATH, "rb").read() == before
@@ -114,7 +114,7 @@ def test_preview_does_not_write(base):
 def test_preview_flags_output_path_clash(base):
     rows = read_library()
     fields = {c: rows["aaa000000005"][c] for c in
-              ("ProductType", "DocType", "Manufacturer", "Model")}
+              ("DocType", "Products")}
     status, result = post_json(base, "/api/preview/aaa000000003", {"fields": fields})
     assert any("aaa000000005" in w for w in result["warnings"])
 
@@ -123,10 +123,10 @@ def test_preview_flags_output_path_clash(base):
 
 def test_save_keeps_state(base):
     status, result = post_json(base, "/api/row/aaa000000003",
-                               {"fields": {"Model": "AE-1 Program"}, "action": "save"})
+                               {"fields": {"Products": "(Canon, AE-1 Program, film-cameras)"}, "action": "save"})
     assert status == 200
     row = read_library()["aaa000000003"]
-    assert (row["State"], row["Model"]) == ("guessed", "AE-1 Program")
+    assert (row["State"], row["Products"]) == ("guessed", "(Canon, AE-1 Program, film-cameras)")
     assert row["Title"] == "Canon AE-1 Program Service Manual"
     assert result["row"]["Title"] == row["Title"]
 
@@ -149,7 +149,7 @@ def test_non_editable_fields_ignored(base):
 
 def test_processed_save_refused(base):
     before = read_library()["aaa000000007"]
-    status, result = post_json(base, "/api/row/aaa000000007", {"fields": {"Model": "x"}})
+    status, result = post_json(base, "/api/row/aaa000000007", {"fields": {"Products": "kodak/x"}})
     assert status == 409 and "read-only" in result["error"]
     assert read_library()["aaa000000007"] == before
 
@@ -165,12 +165,12 @@ def test_save_merges_with_other_writer(base):
     """Someone else (an agent, scan) edits a different row between our loads."""
     other = LibraryStore(pl.LIBRARY_PATH, pl.COLUMNS)
     rows = other.load()
-    status, _ = post_json(base, "/api/row/aaa000000003", {"fields": {"Model": "AE-1P"}})
-    next(r for r in rows if r["FileID"] == "aaa000000001")["Model"] = "F3/T"
+    status, _ = post_json(base, "/api/row/aaa000000003", {"fields": {"Products": "(Canon, AE-1P, film-cameras)"}})
+    next(r for r in rows if r["FileID"] == "aaa000000001")["Notes"] = "F3/T"
     other.save(rows)
     lib = read_library()
-    assert lib["aaa000000003"]["Model"] == "AE-1P"
-    assert lib["aaa000000001"]["Model"] == "F3/T"
+    assert lib["aaa000000003"]["Products"] == "(Canon, AE-1P, film-cameras)"
+    assert lib["aaa000000001"]["Notes"] == "F3/T"
 
 
 def test_binds_to_localhost_only(app_server):

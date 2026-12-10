@@ -599,7 +599,9 @@ def test_correcting_anything_else_leaves_the_product_type(ia, configured):
 
 
 def test_linking_a_row_with_no_products_says_nothing_lists_it(ia, configured, capsys):
-    save(nikon("archived", ArchiveId=ID, ArchiveThumbnail="2026-11-20"))
+    row = nikon("archived", ArchiveId=ID, ArchiveThumbnail="2026-11-20")
+    row["Products"] = ""                # its file was named before Products was cleared
+    save(row)
     ia.add(ID, f"{STEM}.pdf", 10, thumb=True)
     process()
     assert row_n1()["State"] == "processed"
@@ -867,14 +869,11 @@ def test_consistency_reports_a_product_with_no_record(ia, configured, capsys):
     assert "lists nikon/md-4, which has no record" in capsys.readouterr().out
 
 
-def test_consistency_reports_proposals_and_a_type_its_headline_disagrees_with(
-        ia, configured, capsys):
-    save(consistent(configured, ProductType="lenses",
-                    RelatedProducts="(Nikon, MD-4, camera-accessories)"))
+def test_consistency_reports_proposals(ia, configured, capsys):
+    save(consistent(configured, RelatedProducts="(Nikon, MD-4, camera-accessories)"))
     process()
     out = capsys.readouterr().out
     assert "proposes (Nikon, MD-4, camera-accessories), which has no record yet" in out
-    assert "ProductType lenses, but its product nikon/f3 is film-cameras" in out
 
 
 def test_consistency_reports_two_published_rows_on_one_path(ia, configured, capsys):

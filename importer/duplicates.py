@@ -83,9 +83,10 @@ SEPARATOR = ", "
 
 
 def model_key(row: dict):
-    """(make, model) normalised so 'OM-10' matches 'OM10', or None if either is blank."""
-    make = _norm(row.get("Manufacturer", ""))
-    model = _norm(row.get("Model", ""))
+    """(make, model) of the row's headline product, normalised so 'OM-10' matches
+    'OM10', or None until its product is identified."""
+    make, model, _type = pl.row_product(row)
+    make, model = _norm(make), _norm(model)
     return (make, model) if make and model else None
 
 

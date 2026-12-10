@@ -67,18 +67,19 @@ def test_filter_survives_reload(page, base):
 def test_edit_preview_and_save(page, base):
     open_edit(page, base, "aaa000000003")
     expect(page.locator("#pdf")).to_have_attribute("src", "/pdf/aaa000000003")
-    expect(page.locator("#f-Model")).to_have_value("AE-1")
+    expect(page.locator("#f-Products")).to_have_value("(Canon, AE-1, film-cameras)")
+    expect(page.locator("#preview dd[data-col='product']")).to_have_text(re.compile("Canon AE-1"))
     expect(page.locator("#filename")).to_have_text("found/canon_camera_ae1.pdf")  # path in raw-files/
 
-    page.fill("#f-Model", "AE-1 Program")
+    page.fill("#f-Products", "(Canon, AE-1 Program, film-cameras)")
     expect(page.locator("#preview dd[data-col='Title']")).to_have_text(
         "Canon AE-1 Program Service Manual")
-    assert read_library()["aaa000000003"]["Model"] == "AE-1"       # preview doesn't save
+    assert read_library()["aaa000000003"]["Products"] == "(Canon, AE-1, film-cameras)"   # preview doesn't save
 
     page.click("#save")
     expect(page.locator("#messages .saved")).to_have_text("Saved.")
     row = read_library()["aaa000000003"]
-    assert (row["State"], row["Model"]) == ("guessed", "AE-1 Program")
+    assert (row["State"], row["Products"]) == ("guessed", "(Canon, AE-1 Program, film-cameras)")
     expect(page).to_have_url(re.compile(r"/edit/aaa000000003"))   # save stays put
 
 
@@ -147,7 +148,7 @@ def test_no_banner_without_claude_note(page, base):
 def test_processed_record_is_read_only(page, base):
     open_edit(page, base, "aaa000000007", query="")
     expect(page.locator("#readonly")).to_be_visible()
-    expect(page.locator("#f-Model")).to_be_disabled()
+    expect(page.locator("#f-Products")).to_be_disabled()
     expect(page.locator("#confirm")).to_be_disabled()
 
 
@@ -277,7 +278,7 @@ def test_title_field_shows_the_title_without_making_it_an_override(page, base):
     expect(title).to_have_value("Canon AE-1 Service Manual")
     expect(page.locator("#f-DescriptionOverride")).to_have_value(
         re.compile(r"Canon AE-1"))
-    page.fill("#f-Model", "A-1")                       # untouched: it follows the keys
+    page.fill("#f-Products", "(Canon, A-1, film-cameras)")       # untouched: it follows the keys
     expect(title).to_have_value("Canon A-1 Service Manual")
     page.click("#save")
     expect(page.locator("#messages .saved")).to_have_text("Saved.")
@@ -325,7 +326,7 @@ def test_dropdown_back_to_all_clears_that_filter(page, base):
 def test_retired_product_type_is_still_filterable(page, base):
     store = pl.LibraryStore(pl.LIBRARY_PATH, pl.COLUMNS)
     rows = store.load()
-    next(r for r in rows if r["FileID"] == "aaa000000001")["ProductType"] = "accessories"
+    next(r for r in rows if r["FileID"] == "aaa000000001")["Products"] = "(Nikon, F3, accessories)"
     store.save(rows)
     pl._STORE = None
     page.goto(base + "/")
@@ -382,7 +383,7 @@ def test_reopen_a_record_on_the_archive(page, base):
     open_edit(page, base, "aaa000000007", "")
     expect(page.locator("#readonly")).to_be_visible()
     expect(page.locator("#readonly-state")).to_have_text("processed")
-    expect(page.locator("#f-Model")).to_be_disabled()
+    expect(page.locator("#f-Products")).to_be_disabled()
     before = read_library()["aaa000000007"]
     page.click("#reopen")
     expect(page.locator("#readonly")).to_be_hidden()
@@ -414,7 +415,7 @@ def test_withdraw_and_restore_a_processed_record(page, base):
     expect(page.locator("#messages .saved")).to_have_text("Withdrawn.")
     expect(page.locator("#withdrawn")).to_be_visible()
     expect(page.locator("#readonly")).to_be_hidden()
-    expect(page.locator("#f-Model")).to_be_disabled()
+    expect(page.locator("#f-Products")).to_be_disabled()
     row = read_library()["aaa000000007"]
     assert row["State"] == "withdrawn"
     assert row["Notes"].endswith("withdrawn: replaced by a better scan")
@@ -479,10 +480,10 @@ def test_products_preview_and_confirm_fill_it(page, base, tmp_path):
     products = page.locator("#preview dd[data-col='Products']")
     expect(products).to_contain_text("canon/ae-1")
     expect(products.locator("select.retype")).to_have_value("film-cameras")
-    page.fill("#f-Model", "AE-1 Program")
+    page.fill("#f-Products", "(Canon, AE-1 Program, film-cameras)")
     expect(products).to_contain_text("(Canon, AE-1 Program, film-cameras)")
     expect(products).to_contain_text("new: made when you confirm")
-    page.fill("#f-Model", "AE-1")
+    page.fill("#f-Products", "(Canon, AE-1, film-cameras)")
     expect(products).not_to_contain_text("program")
     page.click("#confirm")
     expect(page).to_have_url(re.compile(r"/edit/aaa000000004"))                  # saved, moved on

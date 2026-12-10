@@ -62,17 +62,6 @@ def test_identify_product_type(name, expected):
     assert expected in pl.PRODUCT_TYPES
 
 
-def test_old_cameras_value_is_mapped_on_read_but_not_accessories():
-    row = make_row("aaa111111111", "a.pdf", "processed", ProductType="cameras",
-                   OutputPath="cameras/Nikon/nikon-f3-repair-manual.pdf")
-    pl.normalise_legacy_values(row)
-    assert row["ProductType"] == "film-cameras"
-    assert row["OutputPath"] == "cameras/Nikon/nikon-f3-repair-manual.pdf"   # frozen
-    row = make_row("aaa111111112", "b.pdf", "new", ProductType="accessories")
-    pl.normalise_legacy_values(row)
-    assert row["ProductType"] == "accessories"          # split six ways: reclassified
-
-
 # -- DocType + Series ----------------------------------------------------------------
 
 @pytest.mark.parametrize("doctype, series, key", [

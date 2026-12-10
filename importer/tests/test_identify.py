@@ -25,37 +25,37 @@ def cli(capsys, *argv):
 # --------------------------------------------------------------------------- #
 
 def test_overwrites_sets_guessed_and_rederives():
-    row = make_row("x1", "a.pdf", "new", ProductType="film-cameras", Manufacturer="Pentax",
-                   Model="6x7", DocType="repair-manual")
+    row = make_row("x1", "a.pdf", "new", Manufacturer="Pentax", Model="6x7",
+                   DocType="repair-manual")
     pl.derive_row(row)
-    changes = identify.apply_answer(row, {"Model": "67II", "DocType": "service-manual"})
+    changes = identify.apply_answer(row, {"Products": "(Pentax, 67II, film-cameras)", "DocType": "service-manual"})
     assert row["State"] == "guessed"
-    assert row["Model"] == "67II"
+    assert row["Products"] == "(Pentax, 67II, film-cameras)"
     assert row["Title"] == "Pentax 67II Service Manual"
     assert "67ii" in row["OutputPath"]
-    assert changes["Model"] == ("6x7", "67II")
+    assert changes["Products"] == ("(Pentax, 6x7, film-cameras)", "(Pentax, 67II, film-cameras)")
     assert changes["State"] == ("new", "guessed")
 
 
 def test_blank_never_clears():
-    row = make_row("x1", "a.pdf", "new", Model="F3")
-    identify.apply_answer(row, {"Model": "", "Manufacturer": "Nikon"})
-    assert row["Model"] == "F3"
-    assert row["Manufacturer"] == "Nikon"
+    row = make_row("x1", "a.pdf", "new", Products="nikon/f3")
+    identify.apply_answer(row, {"Products": "", "Source": "official"})
+    assert row["Products"] == "nikon/f3"
+    assert row["Source"] == "official"
 
 
 def test_guessed_rows_can_be_reidentified():
-    row = make_row("x1", "a.pdf", "guessed", Model="F3")
-    identify.apply_answer(row, {"Model": "F3HP"})
-    assert row["Model"] == "F3HP"
+    row = make_row("x1", "a.pdf", "guessed", Products="nikon/f3")
+    identify.apply_answer(row, {"Products": "nikon/f3hp"})
+    assert row["Products"] == "nikon/f3hp"
 
 
 @pytest.mark.parametrize("state", ["ready", "processed", "error", "out-of-scope", "duplicate"])
 def test_refuses_reviewed_rows(state):
-    row = make_row("x1", "a.pdf", state, Model="F3")
+    row = make_row("x1", "a.pdf", state, Products="nikon/f3")
     with pytest.raises(identify.IdentifyError):
-        identify.apply_answer(row, {"Model": "F4"})
-    assert row["Model"] == "F3"
+        identify.apply_answer(row, {"Products": "nikon/f4"})
+    assert row["Products"] == "nikon/f3"
 
 
 def test_issue_date_normalised():
@@ -73,21 +73,21 @@ def test_note_replaces_claude_segment_and_keeps_others():
 
 
 def test_parse_assignments():
-    assert identify.parse_assignments(["Model=EOS 1N RS", "Products=(A, B=c, lenses)"]) == {
-        "Model": "EOS 1N RS", "Products": "(A, B=c, lenses)"}
+    assert identify.parse_assignments(["DocType=parts-list", "Products=(A, B=c, lenses)"]) == {
+        "DocType": "parts-list", "Products": "(A, B=c, lenses)"}
     with pytest.raises(identify.IdentifyError, match="can.t set Title"):
         identify.parse_assignments(["Title=Nope"])
+    with pytest.raises(identify.IdentifyError, match="can.t set Model"):
+        identify.parse_assignments(["Model=F3"])
     with pytest.raises(identify.IdentifyError, match="COLUMN=VALUE"):
-        identify.parse_assignments(["Model"])
+        identify.parse_assignments(["Products"])
 
 
 def test_vocabulary_warnings():
-    assert identify.vocabulary_warnings(
-        {"DocType": "service-manual", "ProductType": "lenses", "Manufacturer": "Nikon"}) == []
-    w = identify.vocabulary_warnings({"DocType": "brochure", "ProductType": "cine",
-                                      "Source": "maybe", "Manufacturer": "Sunpak",
+    assert identify.vocabulary_warnings({"DocType": "service-manual", "Source": "official"}) == []
+    w = identify.vocabulary_warnings({"DocType": "brochure", "Source": "maybe",
                                       "IssueDate": "soon"})
-    assert len(w) == 5
+    assert len(w) == 3
 
 
 def test_every_doctype_has_a_hint():
@@ -100,19 +100,20 @@ def test_every_doctype_has_a_hint():
 # --------------------------------------------------------------------------- #
 
 def test_set_writes_row(library, capsys):
-    code, out = cli(capsys, "aaa000000002", "--set", "Model=67II", "DocType=service-manual",
-                    "--note", "low confidence: Source")
+    code, out = cli(capsys, "aaa000000002", "--set", "Products=(Pentax, 67II, film-cameras)",
+                    "DocType=service-manual", "--note", "low confidence: Source")
     assert code == 0
-    assert "'6x7' -> '67II'" in out
+    assert "'(Pentax, 6x7, film-cameras)' -> '(Pentax, 67II, film-cameras)'" in out
     row = read_library()["aaa000000002"]
-    assert (row["State"], row["Model"], row["DocType"]) == ("guessed", "67II", "service-manual")
+    assert (row["State"], row["Products"], row["DocType"]) == ("guessed", "(Pentax, 67II, film-cameras)",
+                                                               "service-manual")
     assert row["Title"] == "Pentax 67II Service Manual"
     assert row["Notes"] == "dup: s3/copy.pdf | claude: low confidence: Source"
 
 
 def test_set_on_ready_row_refused_and_unchanged(library, capsys):
     before = read_library()["aaa000000006"]
-    code, out = cli(capsys, "aaa000000006", "--set", "Model=M2")
+    code, out = cli(capsys, "aaa000000006", "--set", "Products=(Leica, M2, film-cameras)")
     assert code == 1 and "identify only touches" in out
     assert read_library()["aaa000000006"] == before
 
@@ -124,12 +125,12 @@ def test_later_rows_are_left_for_you(library, capsys):
     store.save(rows)
     listed = [i["FileID"] for i in json.loads(cli(capsys, "--list", "100")[1])]
     assert "aaa000000001" not in listed
-    code, out = cli(capsys, "aaa000000001", "--set", "Model=F3HP")
+    code, out = cli(capsys, "aaa000000001", "--set", "Products=(Nikon, F3HP, film-cameras)")
     assert code == 1 and "identify only touches" in out
 
 
 def test_set_unknown_row_or_column_fails(library, capsys):
-    assert cli(capsys, "nope", "--set", "Model=x")[0] == 1
+    assert cli(capsys, "nope", "--set", "DocType=guide")[0] == 1
     assert cli(capsys, "aaa000000001", "--set", "Title=x")[0] == 1
 
 
@@ -217,13 +218,13 @@ def test_concurrent_set_calls_all_persist(library):
         import process_library as pl
         pl.LIBRARY_PATH = {pl.LIBRARY_PATH!r}
         pl.BACKUP_DIR = {pl.BACKUP_DIR!r}
-        pl.main(["identify", sys.argv[1], "--set", "Model=M-" + sys.argv[1]])
+        pl.main(["identify", sys.argv[1], "--set", "Products=(Acme, M-" + sys.argv[1] + ", film-cameras)"])
     """)
     procs = [subprocess.Popen([sys.executable, "-c", script, i]) for i in ids]
     assert [p.wait(60) for p in procs] == [0, 0, 0]
     rows = read_library()
     for i in ids:
-        assert rows[i]["Model"] == f"M-{i}" and rows[i]["State"] == "guessed"
+        assert rows[i]["Products"] == f"(Acme, M-{i}, film-cameras)" and rows[i]["State"] == "guessed"
 
 
 def test_author_override_can_be_set(library):
@@ -261,7 +262,7 @@ def test_brief_sends_owners_manuals_to_out_of_scope(library):
 
 def test_quick_answer_keeps_row_new_and_marks_note():
     row = make_row("x1", "Nikon/Nikon F4 - repair manual.pdf", "new", Notes="dup: a.pdf")
-    changes = identify.apply_answer(row, {"Manufacturer": "Nikon", "Model": "F4"},
+    changes = identify.apply_answer(row, {"Products": "(Nikon, F4, film-cameras)"},
                                     "low confidence: DocType", quick=True)
     assert row["State"] == "new" and "State" not in changes
     assert row["Title"].startswith("Nikon F4")                  # still re-derived
@@ -276,23 +277,23 @@ def test_quick_answer_without_note_still_marked():
 
 
 def test_quick_never_touches_guessed_rows():
-    row = make_row("x1", "a.pdf", "guessed", Model="F3HP")
+    row = make_row("x1", "a.pdf", "guessed", Products="(Nikon, F3HP, film-cameras)")
     with pytest.raises(identify.IdentifyError, match="--quick"):
-        identify.apply_answer(row, {"Model": "F3"}, quick=True)
-    assert row["Model"] == "F3HP"
+        identify.apply_answer(row, {"Products": "(Nikon, F3, film-cameras)"}, quick=True)
+    assert row["Products"] == "(Nikon, F3HP, film-cameras)"
 
 
 def test_full_identify_replaces_quick_note():
     row = make_row("x1", "a.pdf", "new")
-    identify.apply_answer(row, {"Model": "F3"}, quick=True)
-    identify.apply_answer(row, {"Model": "F3HP"}, "read it")
+    identify.apply_answer(row, {"Products": "(Nikon, F3, film-cameras)"}, quick=True)
+    identify.apply_answer(row, {"Products": "(Nikon, F3HP, film-cameras)"}, "read it")
     assert (row["State"], row["Notes"]) == ("guessed", "claude: read it")
 
 
 def test_full_identify_without_a_note_drops_the_quick_marker():
     row = make_row("x1", "a.pdf", "new", Notes="dup: a.pdf")
-    identify.apply_answer(row, {"Model": "F3"}, "unsure", quick=True)
-    identify.apply_answer(row, {"Model": "F3HP"})
+    identify.apply_answer(row, {"Products": "(Nikon, F3, film-cameras)"}, "unsure", quick=True)
+    identify.apply_answer(row, {"Products": "(Nikon, F3HP, film-cameras)"})
     assert (row["State"], row["Notes"]) == ("guessed", "dup: a.pdf")
 
 
@@ -302,7 +303,7 @@ def test_quick_list_gives_names_only_and_skips_answered(library, capsys):
     assert set(items[0]) == {"FileID", "RawPath", "current"}
     assert all(v for i in items for v in i["current"].values())   # blanks left out
     assert os.listdir(pl.BACKUP_DIR)[0].endswith("-pre-quick-identify.json")
-    identify.set_answer("aaa000000001", {"Model": "F3"}, quick=True)
+    identify.set_answer("aaa000000001", {"Products": "(Nikon, F3, film-cameras)"}, quick=True)
     listed = [i["FileID"] for i in json.loads(cli(capsys, "--list", "100", "--quick")[1])]
     assert "aaa000000001" not in listed and len(listed) == 2
     # the full /identify still lists it: it's still new
@@ -310,37 +311,37 @@ def test_quick_list_gives_names_only_and_skips_answered(library, capsys):
 
 
 def test_quick_set_via_cli(library, capsys):
-    code, out = cli(capsys, "aaa000000002", "--quick", "--set", "Model=67II")
+    code, out = cli(capsys, "aaa000000002", "--quick", "--set", "Products=(Pentax, 67II, film-cameras)")
     assert code == 0
     row = read_library()["aaa000000002"]
-    assert (row["State"], row["Model"]) == ("new", "67II")
+    assert (row["State"], row["Products"]) == ("new", "(Pentax, 67II, film-cameras)")
     assert row["Notes"] == "dup: s3/copy.pdf | claude: from filename"
 
 
 def test_answers_file_applies_many_in_one_save(library, capsys, tmp_path):
     answers = tmp_path / "answers.json"
     answers.write_text(json.dumps([
-        {"FileID": "aaa000000001", "set": {"Model": "F3HP", "DocType": "brochure"},
+        {"FileID": "aaa000000001", "set": {"Products": "(Nikon, F3HP, film-cameras)", "DocType": "brochure"},
          "note": "suggests out-of-scope: brochure"},
         {"FileID": "aaa000000002", "set": {}},
-        {"FileID": "aaa000000003", "set": {"Model": "ZZ-9"}},      # guessed: skipped
-        {"FileID": "nope", "set": {"Model": "x"}},
+        {"FileID": "aaa000000003", "set": {"Products": "(Canon, ZZ-9, film-cameras)"}},      # guessed: skipped
+        {"FileID": "nope", "set": {"DocType": "guide"}},
     ]))
     code, out = cli(capsys, "--quick", "--answers", str(answers))
     assert code == 0
     assert "2 saved, 2 skipped" in out
     assert "warning: aaa000000001: DocType 'brochure'" in out
     rows = read_library()
-    assert (rows["aaa000000001"]["State"], rows["aaa000000001"]["Model"]) == ("new", "F3HP")
+    assert (rows["aaa000000001"]["State"], rows["aaa000000001"]["Products"]) == ("new", "(Nikon, F3HP, film-cameras)")
     assert rows["aaa000000001"]["Notes"].endswith(
         "claude: from filename: suggests out-of-scope: brochure")
     assert identify.is_quick_answered(rows["aaa000000002"])
-    assert rows["aaa000000003"]["Model"] != "ZZ-9"
+    assert "ZZ-9" not in rows["aaa000000003"]["Products"]
 
 
 def test_answers_without_quick_set_guessed(library, capsys, tmp_path):
     answers = tmp_path / "answers.json"
-    answers.write_text(json.dumps([{"FileID": "aaa000000001", "set": {"Model": "F3HP"},
+    answers.write_text(json.dumps([{"FileID": "aaa000000001", "set": {"Products": "(Nikon, F3HP, film-cameras)"},
                                     "note": "read"}]))
     assert cli(capsys, "--answers", str(answers))[0] == 0
     row = read_library()["aaa000000001"]
@@ -372,18 +373,21 @@ def test_quick_brief_is_filename_only(library, capsys):
 def test_answers_null_is_blank_not_text(library, capsys, tmp_path):
     answers = tmp_path / "answers.json"
     answers.write_text(json.dumps([{"FileID": "aaa000000001",
-                                    "set": {"ProductType": None, "Model": "F3HP"}}]))
+                                    "set": {"Source": None, "Products": "(Nikon, F3HP, film-cameras)"}}]))
     assert cli(capsys, "--quick", "--answers", str(answers))[0] == 0
     row = read_library()["aaa000000001"]
-    assert (row["ProductType"], row["Model"]) == ("film-cameras", "F3HP")
+    assert (row["Source"], row["Products"]) == ("", "(Nikon, F3HP, film-cameras)")
 
 
-def test_a_make_with_no_record_is_warned_about_but_a_lens_maker_is_not():
-    # Sigma has a make record but no models identified from filenames (lenses are left out)
-    assert identify.vocabulary_warnings({"Manufacturer": "Sigma"}) == []
-    assert identify.vocabulary_warnings({"Manufacturer": "Nikon"}) == []
-    assert identify.vocabulary_warnings({"Manufacturer": "Acme"}) == [
-        "Manufacturer 'Acme' has no make record in data/makes/ (new make?)"]
+def test_a_proposal_naming_a_make_with_no_record_is_warned_about(tmp_path, monkeypatch):
+    from pipeline import site_records as sr
+    (tmp_path / "data/makes").mkdir(parents=True)
+    (tmp_path / "data/makes/nikon.md").write_text("---\nname: Nikon\naliases:\n  - Nikkor\n---\n")
+    monkeypatch.setitem(sr._REGISTRY, "default", sr.Registry(str(tmp_path)))
+    assert identify.product_warnings({"Products": "(Nikkor, F9, film-cameras)"}) == []
+    assert identify.product_warnings({"Products": "(Acme, X1, film-cameras)"}) == [
+        "Products: (Acme, X1, film-cameras) names a make with no record in data/makes/ "
+        "(new make? check its spelling)"]
 
 
 def test_product_warnings_point_at_ids_and_proposals(tmp_path, monkeypatch):

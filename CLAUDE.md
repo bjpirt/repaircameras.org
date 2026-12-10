@@ -157,7 +157,7 @@ Routes mirror the site's URLs, so a page's "Edit this page" link is `/admin` + i
 
 ### Adding a product
 
-The importer creates products. In the library app, a row's `Products` and `RelatedProducts` hold ids, or proposals `(Make, Model, product-type)` for products with no record; confirming the row writes `data/products/{make}/{model}.md` for each proposal (and `data/makes/{make}.md` for a new make) and swaps in its id. The app's "Add a product" panel writes one straight away. Add a description to the new record's body when committing it. A row's Manufacturer, Model and ProductType are its headline product's, and a product's type lives in its record: the app's type menu on a product reclassifies it (see `importer/README.md`, "Which pages list a document").
+The importer creates products. In the library app, a row's `Products` and `RelatedProducts` hold ids, or proposals `(Make, Model, product-type)` for products with no record; confirming the row writes `data/products/{make}/{model}.md` for each proposal (and `data/makes/{make}.md` for a new make) and swaps in its id. The app's "Add a product" panel writes one straight away. Add a description to the new record's body when committing it. A row has no make, model or type of its own: the first product in `Products` names the document (issues and lessons have none), and a product's type lives in its record: the app's type menu on a product reclassifies it (see `importer/README.md`, "Which pages list a document").
 
 ### Adding files
 

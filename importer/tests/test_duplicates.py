@@ -80,7 +80,7 @@ def test_dismiss_keeps_other_notes_and_accumulates():
 def test_scan_fills_duplicate_of(raw_pdfs):
     fid = raw_pdfs["found/olympus_om1.pdf"]
     rows = pl.load_library()
-    next(r for r in rows if r["FileID"] == fid).update(Manufacturer="Leica", Model="M3")
+    next(r for r in rows if r["FileID"] == fid).update(Products="(Leica, M3, film-cameras)")
     pl.save_library(rows)
     pl._STORE = None
     try:
@@ -91,7 +91,7 @@ def test_scan_fills_duplicate_of(raw_pdfs):
 
 
 def test_identify_fills_duplicate_of(library):
-    identify.set_answer("aaa000000005", {"Manufacturer": "Leica", "Model": "M3"})
+    identify.set_answer("aaa000000005", {"Products": "(Leica, M3, film-cameras)"})
     assert read_library()["aaa000000005"]["DuplicateOf"] == "aaa000000006"
 
 

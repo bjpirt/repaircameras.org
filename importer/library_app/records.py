@@ -28,9 +28,9 @@ Editing rules:
   * Products (what the document covers, headline first) and RelatedProducts
     (what it's useful for) hold product ids, or proposals "(Make, Model, type)"
     for products with no record (pipeline/site_records.py). Confirming (or
-    correcting) a row with Products blank fills it from the typed Manufacturer +
-    Model; then each proposal is made a record and its id put in its place. The
-    headline's record sets Manufacturer, Model and ProductType.
+    correcting) a row makes each proposal a record and puts its id in its place.
+    A row's make, model and type are its headline's, read from the records and
+    never stored (`product`).
 """
 
 import os
@@ -44,8 +44,7 @@ from pipeline.archive import settled_state
 from pipeline.rename import wanted_file
 from library_store import LibraryStore
 
-EDITABLE = ["ProductType", "DocType", "Series", "Source", "Manufacturer", "Model", "IssueDate",
-            "Lesson", "LessonPart", "LessonTitle",
+EDITABLE = ["DocType", "Series", "Source", "IssueDate", "Lesson", "LessonPart", "LessonTitle",
             "TitleOverride", "AuthorOverride", "DescriptionOverride", "NewFilename",
             "Products", "RelatedProducts", "Notes", "State"]
 DERIVED = [col for col, _ in pl.DERIVERS]
@@ -60,10 +59,21 @@ ACTIONS = {"save": None, "confirm": "ready", "later": "later", "error": "error",
            # A processed row replaced by a better copy: kept on IA, off the site.
            # Only Notes (the reason) is taken from the form. Restore undoes it.
            "withdraw": pl.WITHDRAWN, "restore": None}
-# Columns the table page needs; the full row is fetched per record.
-TABLE_COLUMNS = ["FileID", "RawPath", "State", "ProductType", "DocType", "Source",
-                 "Manufacturer", "Model", "Title", "ArchiveId", "Pages", "DuplicateOf",
-                 "Notes"]
+# Columns the table page needs; the full row is fetched per record. Make, Model
+# and ProductType are added to each, worked out from its headline (`product`).
+TABLE_COLUMNS = ["FileID", "RawPath", "State", "DocType", "Source", "Title", "ArchiveId",
+                 "Pages", "DuplicateOf", "Notes"]
+PRODUCT_KEYS = ("Manufacturer", "Model", "ProductType")
+
+
+def product(row: dict, records=None) -> dict:
+    """The row's make, model and type as the page shows them: its headline's
+    (site_records.product_of), blank until its product is identified."""
+    if records is None:
+        records = registry()
+    if records is None and not isinstance(site_records.headline_entry(row), tuple):
+        return dict.fromkeys(PRODUCT_KEYS, "")      # an id needs the records to name it
+    return dict(zip(PRODUCT_KEYS, site_records.product_of(row, records)))
 
 
 class EditError(Exception):
@@ -102,7 +112,8 @@ def table_rows(rows) -> list:
     """The table's columns, plus DuplicateLevels: {suspect FileID: certain /
     probable / possible} for each FileID in DuplicateOf."""
     rated = duplicates.all_levels(rows)
-    return [{**{c: r.get(c, "") for c in TABLE_COLUMNS},
+    records = registry()
+    return [{**{c: r.get(c, "") for c in TABLE_COLUMNS}, **product(r, records),
              "DuplicateLevels": {oid: v["level"]
                                  for oid, v in rated.get(r["FileID"], {}).items()}}
             for r in rows]
@@ -121,6 +132,9 @@ def record_view(row: dict, rows=None) -> dict:
         # A correction waiting for process: the state it will return to.
         "returns_to": settled_state(row) if row.get("State") == pl.CORRECTED else "",
         "derives": row.get("State") in pl.DERIVED_STATES,
+        "product": product(row),
+        # What the filename suggests a new product's type is, for "Add a product"
+        "identified_type": pl.identify_product_type(os.path.basename(row.get("RawPath") or "")),
         "claude_note": claude_note(row.get("Notes", "")),
         # Its item on the Internet Archive, once it has one.
         "archive_url": pl.archive_url((row.get("ArchiveId") or "").strip()),
@@ -136,10 +150,9 @@ def record_view(row: dict, rows=None) -> dict:
 
 def published_for_camera(row: dict, rows) -> list:
     """Other records on the Archive for the same camera (make + model, matched as
-    loosely as duplicates are: 'OM-10' = 'OM10'), newest-published last. A Model
-    of `Various` names no camera, so it matches nothing."""
+    loosely as duplicates are: 'OM-10' = 'OM10'), newest-published last."""
     key = duplicates.model_key(row)
-    if key is None or key[1] == "various":
+    if key is None:
         return []
     return sorted((r for r in rows
                    if r is not row and r.get("State") in pl.ON_ARCHIVE_STATES
@@ -167,11 +180,6 @@ def metadata(rows) -> dict:
     if tax.ok:
         for make, entries in tax.models_by_make.items():
             models.setdefault(make, set()).update(disp for disp, *_ in entries)
-    for r in rows:
-        if r.get("Manufacturer"):
-            models.setdefault(r["Manufacturer"], set())
-            if r.get("Model"):
-                models[r["Manufacturer"]].add(r["Model"])
     return {
         "states": pl.STATES,
         # The doc types whose own fields (IssueDate; Lesson…) the form shows.
@@ -211,9 +219,8 @@ def apply_edit(row: dict, fields: dict, action: str = "save", records=None,
                create: bool = True):
     """Apply a form submission to `row` in place. Returns warnings (a list of str).
     Raises EditError when the edit can't be made at all. `records` (a
-    site_records.Registry) gives the headline's make, model and type, and on
-    confirm and correct fills a blank Products and, with `create`, makes its
-    proposals records."""
+    site_records.Registry) are the records the row's products are read from; on
+    confirm and correct, with `create`, its proposals are made records."""
     if action not in ACTIONS:
         raise EditError(f"unknown action {action!r}")
     # A correction: the row is on IA, so its State is not the form's to change.
@@ -265,8 +272,6 @@ def apply_edit(row: dict, fields: dict, action: str = "save", records=None,
     row["State"] = state
 
     if records is not None and state in ("ready", pl.CORRECTED):
-        if not row.get("Products"):
-            row["Products"] = records.suggest(row)
         if create and site_records.proposals(row):
             try:
                 made = site_records.realise_proposals(records.repo_root, row)
@@ -274,8 +279,6 @@ def apply_edit(row: dict, fields: dict, action: str = "save", records=None,
                 raise EditError(f"can't make the proposed product: {e}")
             warnings += [f"made {path}" for path in made]
             records = site_records.Registry(records.repo_root)
-    if records is not None:
-        site_records.apply_headline(row, records)
     warnings += vocabulary_warnings(row)
     if derives:
         pl.derive_row(row, registry=records)
@@ -306,16 +309,14 @@ def normalise_products(value: str, column: str = "Products") -> str:
 
 
 def products_view(row: dict, draft: dict, records) -> tuple:
-    """({column: each entry the draft lists}, warnings). A blank Products shows
-    what confirming would fill in."""
+    """({column: each entry the draft lists}, warnings)."""
     if records is None:
         return {}, ["can't find the repaircameras.org checkout (repo_path in config.json), "
                     "so Products can't be worked out or checked"]
     warnings, shown = [], {}
     for col in site_records.LISTS:
-        value = draft.get(col) or (records.suggest(draft) if col == "Products" else "")
         items = []
-        for e in site_records.parse_entries(value):
+        for e in site_records.parse_entries(draft.get(col)):
             if isinstance(e, tuple):
                 found = records.resolve_entry(e)
                 if found:
@@ -331,10 +332,9 @@ def products_view(row: dict, draft: dict, records) -> tuple:
                 items.append({"id": e, "new": False, "known": record is not None,
                               "productType": (record or {}).get("productType", "")})
         shown[col] = items
-    if (site_records.has_headline(draft) and draft.get("Manufacturer")
-            and not draft.get("Products") and not records.suggest(draft)):
-        warnings.append("no headline product: pick one in Products, or set Model to "
-                        "Various if the document covers several")
+    if site_records.has_headline(draft) and not shown["Products"]:
+        warnings.append("no product yet: add what the document is about to Products, "
+                        "its main product first")
     return shown, warnings
 
 
@@ -420,8 +420,7 @@ def _withdraw_or_restore(row: dict, fields: dict, action: str) -> list:
 
 
 def vocabulary_warnings(row: dict) -> list:
-    allowed = {"ProductType": pl.PRODUCT_TYPES,
-               "DocType": [slug for slug, *_ in pl.DOC_TYPES],
+    allowed = {"DocType": [slug for slug, *_ in pl.DOC_TYPES],
                "Series": pl.SERIES,
                "Source": pl.SOURCES}
     return [f"{col} {row[col]!r} is not one of the listed values"
@@ -436,15 +435,6 @@ def preview(row: dict, fields: dict, rows) -> dict:
     warnings = apply_edit(draft, fields, action, records=records, create=False)
     products, notes = products_view(row, draft, records)
     warnings += notes
-    # The headline owns these: say so when what's typed gives way to it.
-    head = site_records.headline_entry(draft)
-    typed = fields if isinstance(fields, dict) else {}
-    for col in ("Manufacturer", "Model", "ProductType"):
-        if head is not None and col in typed and \
-                str(typed[col] or "").strip() != (draft.get(col) or ""):
-            warnings.append(f"{col} comes from the headline, {site_records.format_entry(head)}: "
-                            f"it will be {draft.get(col)!r}. Change the first product (or its "
-                            "type) instead, or set Model to Various if there's no headline")
     # Any other live row, not just those with a claim: worth knowing early.
     for why in clashes.clashes(draft, rows, among=None):
         warnings.append(f"{why} — set a New filename")
@@ -452,6 +442,7 @@ def preview(row: dict, fields: dict, rows) -> dict:
             "generated": generated(row, draft),
             "derives": row.get("State") in pl.DERIVED_STATES,
             "products": products,
+            "product": product(draft, records),
             "warnings": warnings}
 
 
@@ -463,7 +454,7 @@ def generated(row: dict, draft: dict) -> dict:
     if row.get("State") not in pl.DERIVED_STATES:
         return {col: row.get(col, "") for col in pl.OVERRIDES}
     plain = {**draft, **{o: "" for o in pl.OVERRIDES.values()}}
-    pl.derive_row(plain, cols=list(pl.OVERRIDES))
+    pl.derive_row(plain, cols=list(pl.OVERRIDES), registry=registry())
     return {col: plain.get(col, "") for col in pl.OVERRIDES}
 
 

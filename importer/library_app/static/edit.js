@@ -22,14 +22,11 @@ let touched = new Set(), generated = {};
 
 function fieldDefinitions() {
   return [
-    { key: "ProductType", label: "Product type", options: meta.product_types },
     { key: "DocType", label: "Doc type",
       options: meta.doc_types.map(([slug, display]) => [slug, `${display} (${slug})`]) },
     { key: "Series", label: "Series",
       options: meta.series.map(([slug, display]) => [slug, `${display} (${slug})`]) },
     { key: "Source", label: "Source", options: meta.sources },
-    { key: "Manufacturer", label: "Manufacturer", list: "makes" },
-    { key: "Model", label: "Model", list: "models" },
     { key: "IssueDate", label: "Issue date", placeholder: "1975-0910",
       onlyFor: meta.issue_doc_types },
     { key: "Lesson", label: "Lesson", placeholder: "13, or 16-17",
@@ -38,8 +35,8 @@ function fieldDefinitions() {
       onlyFor: meta.lesson_doc_types },
     { key: "LessonTitle", label: "Lesson title", placeholder: "35mm Disassembly Technique",
       onlyFor: meta.lesson_doc_types },
-    { key: "Products", label: "Products it covers (headline first)",
-      placeholder: "nikon/f2, (Nikon, F2AS, film-cameras) — blank = the make and model, on confirm" },
+    { key: "Products", label: "Products it covers (the main one first: it names the document)",
+      placeholder: "nikon/f2, (Nikon, F2AS, film-cameras)" },
     { key: "RelatedProducts", label: "Related products (useful for, not covered)",
       placeholder: "e.g. a motor drive's bodies: nikon/f2" },
     { key: "TitleOverride", label: "Title (edit to override the generated one)",
@@ -80,14 +77,12 @@ function buildForm(row) {
   form_only = fieldDefinitions().filter((d) => d.onlyFor);
   const makes = meta.makes.map((m) => `<option value="${escapeHtml(m)}">`).join("");
   const form = document.getElementById("form");
-  form.innerHTML = html + `<datalist id="makes">${makes}</datalist><datalist id="models"></datalist>`;
-  updateModelList();
+  form.innerHTML = html + `<datalist id="makes">${makes}</datalist>`;
   showTypeFields();
   form.addEventListener("input", (e) => {
     dirty = true;
     if (e.target.name === "DocType") showTypeFields();
     if (e.target.name in SHOWN) touched.add(e.target.name);
-    if (e.target.name === "Manufacturer") updateModelList();
     schedulePreview();
   });
   form.addEventListener("submit", (e) => e.preventDefault());
@@ -108,8 +103,9 @@ function buildAddProduct() {
       <button type="button" id="ap-covered">Add to Products</button>
       <button type="button" id="ap-related">Add to Related</button>
     </div>`;
-  document.getElementById("ap-make").value = document.getElementById("f-Manufacturer").value;
-  document.getElementById("ap-type").value = document.getElementById("f-ProductType").value || "film-cameras";
+  // Start from the row's make, and the type its filename suggests
+  document.getElementById("ap-make").value = view.product.Manufacturer || "";
+  document.getElementById("ap-type").value = view.product.ProductType || view.identified_type || "film-cameras";
   document.getElementById("ap-covered").addEventListener("click", () => addProduct("Products"));
   document.getElementById("ap-related").addEventListener("click", () => addProduct("RelatedProducts"));
 }
@@ -163,13 +159,6 @@ function showTypeFields() {
     input.hidden = !show;
     document.querySelector(`label[for="f-${def.key}"]`).hidden = !show;
   }
-}
-
-function updateModelList() {
-  const make = document.getElementById("f-Manufacturer").value;
-  const models = meta.models_by_make[make] || [];
-  document.getElementById("models").innerHTML =
-    models.map((m) => `<option value="${escapeHtml(m)}">`).join("");
 }
 
 function formValues() {
@@ -291,17 +280,27 @@ function showNav() {
 function showPreview(result) {
   if (result.generated) generated = result.generated;
   showCurrent(result.derived);
-  document.getElementById("preview").innerHTML = meta.derived.map((col) =>
-    `<dt>${escapeHtml(col)}</dt><dd data-col="${col}">${escapeHtml(result.derived[col]) || "—"}</dd>`
-  ).join("") + (result.products ? productsHtml(result.products) : "");
+  document.getElementById("preview").innerHTML = productHtml(result.product) +
+    meta.derived.map((col) =>
+      `<dt>${escapeHtml(col)}</dt><dd data-col="${col}">${escapeHtml(result.derived[col]) || "—"}</dd>`
+    ).join("") + (result.products ? productsHtml(result.products) : "");
   for (const select of document.querySelectorAll("#preview select.retype")) {
     select.addEventListener("change", () => retypeProduct(select.dataset.id, select.value));
   }
   showMessages(result.warnings);
 }
 
-// The products the row lists (with Products blank, what confirming would fill
-// in): a known product's type can be changed here, which reclassifies it.
+// What the document is about: its main product's make, model and type, which
+// the title, folder and Internet Archive fields are built from.
+function productHtml(product) {
+  if (!product) return "";
+  const text = [product.Manufacturer, product.Model].filter(Boolean).join(" ");
+  const shown = text ? `${text}${product.ProductType ? ` (${product.ProductType})` : ""}` : "—";
+  return `<dt>About</dt><dd data-col="product">${escapeHtml(shown)}</dd>`;
+}
+
+// The products the row lists: a known product's type can be changed here,
+// which reclassifies it.
 function productsHtml(lists) {
   const types = meta.product_types;
   return [["Products", "Products"], ["RelatedProducts", "Related"]].map(([col, label]) => {
@@ -332,7 +331,7 @@ function schedulePreview() {
 
 async function refreshPreview() {
   if (view.read_only && !correcting) {
-    showPreview({ derived: view.row, warnings: [] });
+    showPreview({ derived: view.row, product: view.product, warnings: [] });
     return;
   }
   try {
@@ -424,7 +423,6 @@ function cancelCorrection() {
   for (const el of document.getElementById("form").elements) {
     if (el.name) el.value = view.row[el.name] || "";
   }
-  updateModelList();
   showTypeFields();
   showRecord();
   refreshPreview();

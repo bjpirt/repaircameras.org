@@ -16,9 +16,10 @@ with no record yet, a proposal "(Make, Model, product-type)". Proposals are made
 into records when the row is made ready (`realise_proposals`); a published row
 holds ids only, and one naming a product with no record fails the site's build.
 
-The headline record owns a row's Manufacturer, Model and ProductType
-(`apply_headline`). A row has no headline when it's an issue or a lesson, when
-Model is `Various`, or when Products is blank: those three columns are then typed.
+A row's make, model and product type are its headline's: the first entry in
+Products, its record's names and type or the proposal's own (`product_of`). The
+library stores none of the three. Issues and lessons have no headline, and a row
+with no products isn't identified yet.
 
 Names are matched as the product migration matched them (`name_key`: "AE-1" =
 "AE1", "Voigtländer" = "voigtlander"), over each make's name and aliases and each
@@ -30,6 +31,7 @@ single fields the same way.
 """
 
 import json
+from contextlib import contextmanager
 import os
 import re
 import unicodedata
@@ -299,30 +301,6 @@ class Registry:
             return entry
         return self.resolve(entry[0], entry[1])
 
-    def typed_headline(self, row: dict):
-        """The entry a row's typed Manufacturer + Model name, for a row whose
-        Products is still blank: an existing id, or a proposal. None when they
-        name no product (no Manufacturer, Model blank or `Various`, an issue or a
-        lesson)."""
-        if not has_headline(row):
-            return None
-        manufacturer = (row.get("Manufacturer") or "").strip()
-        model = (row.get("Model") or "").strip()
-        if not manufacturer or not slugify(model):
-            return None
-        found = self.resolve(manufacturer, model)
-        if found:
-            return found
-        make = self.make_id(manufacturer)
-        name = self.makes[make].get("name") if make else manufacturer
-        return (name, model, product_type(row))
-
-    def suggest(self, row: dict) -> str:
-        """Products for a row that has none: the headline its Manufacturer +
-        Model name, as an id or a proposal ("" when they name none)."""
-        head = self.typed_headline(row)
-        return join_entries([head]) if head else ""
-
 
 def _listdir(path: str) -> list:
     return os.listdir(path) if os.path.isdir(path) else []
@@ -333,10 +311,9 @@ def _listdir(path: str) -> list:
 # --------------------------------------------------------------------------- #
 
 def has_headline(row: dict) -> bool:
-    """Whether the row can have a headline product: not an issue, a lesson or a
-    `Various` (several products, none the main one)."""
-    return not (name_key(row.get("Model")) == "various"
-                or pl.is_publication_issue(row) or course_lessons.is_lesson(row))
+    """Whether the row's first product is its headline: every row but an issue
+    or a lesson, which are about their series or course."""
+    return not (pl.is_publication_issue(row) or course_lessons.is_lesson(row))
 
 
 def headline_entry(row: dict):
@@ -347,35 +324,20 @@ def headline_entry(row: dict):
     return entries[0] if entries else None
 
 
-def headline_fields(row: dict, registry) -> dict:
-    """Manufacturer, Model and ProductType as the headline gives them: its
-    record's, or the proposal's. {} when the row has no headline, or its id has
-    no record (that's reported elsewhere)."""
+def product_of(row: dict, registry=None) -> tuple:
+    """(make, model, product type) of the row's headline: its record's, or the
+    proposal's own. Blank for an issue, a lesson, a row with no products yet, or
+    an id with no record (that's reported elsewhere)."""
     head = headline_entry(row)
     if head is None:
-        return {}
+        return "", "", ""
     if isinstance(head, tuple):
-        make, model, ptype = head
-    else:
-        names = registry.names(head)
-        if names is None:
-            return {}
-        (make, model), ptype = names, registry.products[head].get("productType", "")
-    fields = {"Manufacturer": make, "Model": model}
-    if ptype:
-        fields["ProductType"] = ptype
-    return fields
-
-
-def apply_headline(row: dict, registry=None) -> list:
-    """Set the row's Manufacturer, Model and ProductType from its headline.
-    Returns the columns that changed."""
-    changed = []
-    for col, value in headline_fields(row, registry or default_registry()).items():
-        if (row.get(col) or "") != value:
-            row[col] = value
-            changed.append(col)
-    return changed
+        return head
+    registry = registry or default_registry()
+    names = registry.names(head)
+    if names is None:
+        return "", "", ""
+    return names[0], names[1], str(registry.products[head].get("productType") or "")
 
 
 def covered_names(row: dict, registry=None) -> list:
@@ -407,6 +369,21 @@ def default_registry():
 
 def forget_registry():
     _REGISTRY.clear()
+
+
+@contextmanager
+def using(registry):
+    """Read rows' products from these records for a while (a migration's or a
+    test's), instead of the checkout's."""
+    saved = _REGISTRY.get("default")
+    _REGISTRY["default"] = registry
+    try:
+        yield registry
+    finally:
+        if saved is None:
+            _REGISTRY.pop("default", None)
+        else:
+            _REGISTRY["default"] = saved
 
 
 # --------------------------------------------------------------------------- #
@@ -483,12 +460,6 @@ def add_aliases(repo_root: str, product_id: str, names) -> list:
         set_list(path, "aliases", list(record.get("aliases") or []) + new)
         forget_registry()
     return new
-
-
-def product_type(row: dict) -> str:
-    """The row's ProductType as a product record takes it (legacy slugs mapped)."""
-    value = (row.get("ProductType") or "").strip()
-    return pl.LEGACY_PRODUCT_TYPES.get(value, value)
 
 
 def make_model_pairs(repo_root: str, skip_types=("lenses",)) -> list:

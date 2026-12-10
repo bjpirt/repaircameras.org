@@ -3,12 +3,12 @@
 import pytest
 
 import process_library as pl
-from conftest import make_row
+from conftest import about, make_row
 from library_app import records
 
 
 def guessed(**kw):
-    row = make_row("g1", "a.pdf", "guessed", ProductType="film-cameras", DocType="repair-manual",
+    row = make_row("g1", "a.pdf", "guessed", DocType="repair-manual",
                    Manufacturer="Nikon", Model="F3", **kw)
     pl.derive_row(row)
     return row
@@ -16,7 +16,7 @@ def guessed(**kw):
 
 def test_save_keeps_state_and_rederives():
     row = guessed()
-    records.apply_edit(row, {"Model": "F3HP"}, "save")
+    records.apply_edit(row, {"Products": about("Nikon", "F3HP")}, "save")
     assert row["State"] == "guessed"
     assert row["Title"] == "Nikon F3HP Repair Manual"
 
@@ -33,29 +33,30 @@ def test_actions_set_state(action, state):
 def test_later_row_still_derives_on_edit():
     row = guessed()
     records.apply_edit(row, {}, "later")
-    records.apply_edit(row, {"Model": "FM2"}, "save")
+    records.apply_edit(row, {"Products": about("Nikon", "FM2")}, "save")
     assert (row["State"], row["Title"]) == ("later", "Nikon FM2 Repair Manual")
 
 
 def test_confirm_derives_before_freezing():
     row = guessed()
-    records.apply_edit(row, {"Model": "F4"}, "confirm")
+    records.apply_edit(row, {"Products": about("Nikon", "F4")}, "confirm")
     assert (row["State"], row["Title"]) == ("ready", "Nikon F4 Repair Manual")
 
 
 def test_ready_rows_keep_hand_written_derived_columns():
     row = make_row("r1", "a.pdf", "ready", Manufacturer="Leica", Model="M3",
                    DocType="service-manual", Title="Leica M3 (hand)", Description="Hand")
-    records.apply_edit(row, {"Model": "M2"}, "save")
-    assert (row["Model"], row["Title"], row["Description"]) == ("M2", "Leica M3 (hand)", "Hand")
+    records.apply_edit(row, {"Products": about("Leica", "M2")}, "save")
+    assert (row["Products"], row["Title"], row["Description"]) == (
+        about("Leica", "M2"), "Leica M3 (hand)", "Hand")
 
 
 @pytest.mark.parametrize("state", ["uploaded", "archived", "processed"])
 def test_rows_on_the_archive_are_read_only(state):
-    row = make_row("p1", "a.pdf", state, Model="M3", ArchiveId="repaircameras-x")
+    row = make_row("p1", "a.pdf", state, Products="leica/m3", ArchiveId="repaircameras-x")
     with pytest.raises(records.EditError) as e:
-        records.apply_edit(row, {"Model": "M2"}, "save")
-    assert e.value.status == 409 and row["Model"] == "M3"
+        records.apply_edit(row, {"Products": "leica/m2"}, "save")
+    assert e.value.status == 409 and row["Products"] == "leica/m3"
     assert records.record_view(row)["read_only"]
 
 
@@ -67,7 +68,7 @@ def test_cannot_set_an_archive_state_by_hand(state):
 
 
 def archived_row(**kw):
-    return make_row("p1", "a.pdf", "archived", Model="M3", ArchiveId="repaircameras-x",
+    return make_row("p1", "a.pdf", "archived", Products="leica/m3", ArchiveId="repaircameras-x",
                     ArchiveThumbnail="2026-11-20", Title="Hand title", **kw)
 
 
@@ -128,15 +129,16 @@ def test_cannot_set_unknown_state():
 def test_only_editable_columns_change():
     row = guessed(ArchiveId="")
     records.apply_edit(row, {"FileID": "hacked", "ArchiveId": "x", "Title": "Mine",
-                             "Model": "F2"}, "save")
+                             "Products": about("Nikon", "F2")}, "save")
     assert row["FileID"] == "g1" and row["ArchiveId"] == ""
     assert row["Title"] == "Nikon F2 Repair Manual"            # derived, not taken from input
 
 
 def test_values_trimmed_and_issue_date_normalised():
     row = make_row("i1", "a.pdf", "guessed", DocType="issue", Series="camera-craftsman")
-    warnings = records.apply_edit(row, {"IssueDate": " May-June 1960 ", "Model": "  x "}, "save")
-    assert row["IssueDate"] == "1960-0506" and row["Model"] == "x" and warnings == []
+    warnings = records.apply_edit(row, {"IssueDate": " May-June 1960 ", "Source": "  official "},
+                                "save")
+    assert row["IssueDate"] == "1960-0506" and row["Source"] == "official" and warnings == []
     warnings = records.apply_edit(row, {"IssueDate": "someday"}, "save")
     assert any("IssueDate" in w for w in warnings)
 
@@ -152,7 +154,7 @@ def test_preview_does_not_change_row_and_flags_clash():
     other = guessed()
     other["FileID"] = "g2"
     before = dict(row)
-    result = records.preview(row, {"Model": "F3HP"}, [row, other])
+    result = records.preview(row, {"Products": about("Nikon", "F3HP")}, [row, other])
     assert row == before
     assert result["derived"]["Title"] == "Nikon F3HP Repair Manual"
     result = records.preview(row, {}, [row, other])
@@ -205,7 +207,7 @@ def test_author_override_wins_and_is_kept():
     assert row["Author"] == ""                                   # a guide: blank by default
     records.apply_edit(row, {"AuthorOverride": "Mel Parker Jones"}, "save")
     assert row["Author"] == "Mel Parker Jones"
-    records.apply_edit(row, {"Model": "F4"}, "save")             # re-derivation keeps it
+    records.apply_edit(row, {"Products": about("Nikon", "F4")}, "save")             # re-derivation keeps it
     assert row["Author"] == "Mel Parker Jones"
     records.apply_edit(row, {"AuthorOverride": ""}, "save")      # blank = generated again
     assert row["Author"] == ""
@@ -223,7 +225,7 @@ def test_title_and_description_overrides_follow_edits_and_clear():
     records.apply_edit(row, {"TitleOverride": "Nikon F3 Manual (Russian)",
                              "DescriptionOverride": "In Russian"}, "save")
     assert (row["Title"], row["Description"]) == ("Nikon F3 Manual (Russian)", "In Russian")
-    records.apply_edit(row, {"Model": "F4"}, "save")             # re-derivation keeps them
+    records.apply_edit(row, {"Products": about("Nikon", "F4")}, "save")             # re-derivation keeps them
     assert row["Title"] == "Nikon F3 Manual (Russian)"
     records.apply_edit(row, {"TitleOverride": "", "DescriptionOverride": ""}, "save")
     assert (row["Title"], row["Description"]) == ("Nikon F4 Repair Manual",
@@ -260,14 +262,14 @@ def test_a_frozen_rows_generated_title_is_its_saved_one():
 # --- Withdrawn: on IA, kept off the site ------------------------------------ #
 
 def processed_row(state="processed", **kw):
-    return make_row("p1", "a.pdf", state, Model="M3", ArchiveId="repaircameras-x",
+    return make_row("p1", "a.pdf", state, Products="leica/m3", ArchiveId="repaircameras-x",
                     ArchiveThumbnail="2026-11-20", RepoUpdated="2026-11-21", **kw)
 
 
 def test_withdraw_a_processed_row_with_its_reason():
     row = processed_row(Notes="earlier")
-    records.apply_edit(row, {"Notes": "earlier | withdrawn: replaced by p2", "Model": "X"}, "withdraw")
-    assert (row["State"], row["Notes"], row["Model"]) == ("withdrawn", "earlier | withdrawn: replaced by p2", "M3")
+    records.apply_edit(row, {"Notes": "earlier | withdrawn: replaced by p2", "Products": "leica/m2"}, "withdraw")
+    assert (row["State"], row["Notes"], row["Products"]) == ("withdrawn", "earlier | withdrawn: replaced by p2", "leica/m3")
     view = records.record_view(row)
     assert view["read_only"] and view["withdrawn"]
     assert not view["correctable"] and not view["withdrawable"]
@@ -290,8 +292,8 @@ def test_a_withdrawn_row_is_read_only_and_cannot_be_corrected():
     row = processed_row("withdrawn")
     for action in ("save", "correct"):
         with pytest.raises(records.EditError):
-            records.apply_edit(row, {"Model": "M2"}, action)
-    assert (row["State"], row["Model"]) == ("withdrawn", "M3")
+            records.apply_edit(row, {"Products": "leica/m2"}, action)
+    assert (row["State"], row["Products"]) == ("withdrawn", "leica/m3")
 
 
 def test_restore_returns_it_to_where_its_dates_say():
@@ -334,7 +336,7 @@ def checkout(tmp_path):
     return root
 
 
-def test_confirm_fills_a_blank_products(checkout):
+def test_confirm_swaps_a_proposal_with_a_record_for_its_id(checkout):
     row = guessed()
     records.apply_edit(row, {}, "confirm", records=records.registry())
     assert row["Products"] == "nikon/f3"
@@ -350,15 +352,15 @@ def test_confirm_makes_the_proposed_products(checkout):
     assert row["RelatedProducts"] == "nikon/md-4"
     assert (checkout / "data/products/nikon/f3hp.md").exists()
     assert "made data/products/nikon/md-4.md" in warnings
-    assert (row["Model"], row["Title"]) == ("F3HP", "Nikon F3HP Repair Manual")
+    assert row["Title"] == "Nikon F3HP Repair Manual"
 
 
-def test_saving_keeps_proposals_and_takes_the_headlines_names(checkout):
+def test_saving_keeps_proposals_and_names_the_document_after_the_first(checkout):
     row = guessed()
     records.apply_edit(row, {"Products": "(Nikon, F3HP, film-cameras)"}, "save",
                        records=records.registry())
     assert row["Products"] == "(Nikon, F3HP, film-cameras)"
-    assert row["Model"] == "F3HP"
+    assert row["Title"] == "Nikon F3HP Repair Manual"
     assert not (checkout / "data/products/nikon/f3hp.md").exists()
 
 
@@ -367,13 +369,7 @@ def test_confirm_keeps_typed_products(checkout):
     records.apply_edit(row, {"Products": "nikon/f2 ,nikon/f2, nikon/f3"}, "confirm",
                        records=records.registry())
     assert row["Products"] == "nikon/f2, nikon/f3"                 # tidied, as typed
-    assert row["Model"] == "F2"                                    # the headline's
-
-
-def test_saving_a_guessed_row_leaves_products_blank(checkout):
-    row = guessed()
-    records.apply_edit(row, {}, "save", records=records.registry())
-    assert row["Products"] == ""
+    assert row["Title"] == "Nikon F2 Repair Manual"                # the first names it
 
 
 def test_products_must_be_ids_or_proposals():
@@ -385,7 +381,7 @@ def test_products_must_be_ids_or_proposals():
 
 def test_preview_shows_the_products_confirming_would_fill(checkout):
     row = guessed(RelatedProducts="nikon/f2")
-    result = records.preview(row, {"Model": "F3HP"}, [row])
+    result = records.preview(row, {"Products": about("Nikon", "F3HP")}, [row])
     assert [(p["id"], p["new"], p["known"]) for p in result["products"]["Products"]] == \
         [("(Nikon, F3HP, film-cameras)", True, False)]
     assert [p["id"] for p in result["products"]["RelatedProducts"]] == ["nikon/f2"]
@@ -399,14 +395,15 @@ def test_preview_warns_about_unknown_ids_and_proposals_with_records(checkout):
     assert any("(Nikon, F-2, film-cameras) is nikon/f2" in w for w in result["warnings"])
 
 
-def test_preview_says_the_headline_owns_make_model_and_type(checkout):
+def test_preview_says_what_the_document_is_about(checkout):
     row = guessed()
-    result = records.preview(row, {"Products": "nikon/f2", "Model": "F2AS"}, [row])
-    assert any("Model comes from the headline, nikon/f2: it will be 'F2'" in w
-               for w in result["warnings"])
-    # Changing the headline itself isn't typing over it
-    result = records.preview(row, {"Products": "nikon/f2"}, [row])
-    assert not any("comes from the headline" in w for w in result["warnings"])
+    result = records.preview(row, {"Products": "nikon/f2, nikon/f3"}, [row])
+    assert result["product"] == {"Manufacturer": "Nikon", "Model": "F2",
+                                 "ProductType": "film-cameras"}
+    issue = make_row("i1", "a.pdf", "guessed", DocType="issue", Series="camera-craftsman",
+                     Products="nikon/f2")
+    assert records.preview(issue, {}, [issue])["product"] == {
+        "Manufacturer": "", "Model": "", "ProductType": ""}
 
 
 def test_adding_finding_and_retyping_products(checkout):

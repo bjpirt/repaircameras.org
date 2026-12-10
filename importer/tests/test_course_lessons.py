@@ -129,7 +129,7 @@ def test_scan_identifies_lesson_columns(raw_pdfs, isolate_paths):
     assert e.value.code == 0
     row = next(r for r in read_library().values()
                if r["RawPath"].endswith("Lesson-16-17-Study-Procedures.pdf"))
-    assert (row["DocType"], row["Lesson"], row["LessonPart"], row["ProductType"]) == (
+    assert (row["DocType"], row["Lesson"], row["LessonPart"], row["Products"]) == (
         LESSON, "16-17", "Study Procedures", "")
     assert row["OutputPath"] == ("courses/national-camera/"
                                  "national-camera-lesson-16-17-study-procedures.pdf")

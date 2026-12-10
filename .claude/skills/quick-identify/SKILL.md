@@ -1,6 +1,6 @@
 ---
 name: quick-identify
-description: First-pass identify every `new` library row from its filename and folder alone (no PDF reading) — make, model, ProductType, DocType and whatever else the name supports — leaving the rows `new` for /identify and review. Usage — /quick-identify [only=S] [agents=4] [scan=no]
+description: First-pass identify every `new` library row from its filename and folder alone (no PDF reading) — its Products (ids, or proposals for products with no record), DocType and whatever else the name supports — leaving the rows `new` for /identify and review. Usage — /quick-identify [only=S] [agents=4] [scan=no]
 ---
 
 # /quick-identify — fill `new` rows from their filenames
@@ -75,7 +75,7 @@ A row an agent misses is simply listed again by the next run.
   `uv run python process_library.py identify --list 100000 --quick [--only S]`
   should print `[]` (it takes no backup when there's nothing to do).
 - Rows the answers flagged `suggests out-of-scope` or with an empty answer —
-  a quick count by DocType/Manufacturer blanks is enough.
+  a quick count of blank DocTypes and Products is enough (a make with no product goes in the note, `make: Contax`).
 - Conventions the agents were unsure about, worth a decision before `/identify`.
 - Next steps: review in `uv run python -m library_app` (filter State = new), or
   `/identify` to have the PDFs read.

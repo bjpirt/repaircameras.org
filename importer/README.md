@@ -82,8 +82,8 @@ file itself.
 | Command | What it does |
 | --- | --- |
 | `uv run python process_library.py scan` | **Run 1.** Add a row for every new PDF anywhere under `raw-files/`, identify the key columns from the filename, and derive Category / Author / Description / Keywords / OutputPath from them. State = `new`. Also prunes rows for deleted files and flags content-duplicates. Safe to re-run. (`process` runs it too.) `--settle-duplicates` also sets aside *certain* duplicates (see "How sure a duplicate is"); `--dry-run` writes nothing, so `scan --settle-duplicates --dry-run` lists what it would set aside; `--prefer FOLDER` keeps that folder's copies. |
-| `/identify [N]` (Claude Code) | Claude reads the next N `new` PDFs and writes make, model, DocType etc. into each row, setting `State = guessed`. `/identify 5h=80 7d=70` instead runs batches of 10 until plan usage reaches either limit; add `type=cameras` (any ProductType) to either form to work on one product type, `exclude=S` to skip files whose name contains `S`, and `nodups` to skip rows with a suspected duplicate. See "Identify with Claude, then review" below. |
-| `/quick-identify [only=S]` (Claude Code) | Claude fills every `new` row's make, model, ProductType, DocType etc. from its **filename and folder only** (no PDF reading), leaving it `new` and noting `claude: from filename` in Notes. Cheap first pass over a big import; scans first unless `scan=no`. See "Quick first pass from filenames" below. |
+| `/identify [N]` (Claude Code) | Claude reads the next N `new` PDFs and writes Products, DocType etc. into each row, setting `State = guessed`. `/identify 5h=80 7d=70` instead runs batches of 10 until plan usage reaches either limit; add `type=film-cameras` (any product type) to either form to work on one product type, `exclude=S` to skip files whose name contains `S`, and `nodups` to skip rows with a suspected duplicate. See "Identify with Claude, then review" below. |
+| `/quick-identify [only=S]` (Claude Code) | Claude fills every `new` row's Products, DocType etc. from its **filename and folder only** (no PDF reading), leaving it `new` and noting `claude: from filename` in Notes. Cheap first pass over a big import; scans first unless `scan=no`. See "Quick first pass from filenames" below. |
 | `uv run python -m library_app` | The library app: a searchable table of every record, an edit page with the PDF beside its fields (Confirm moves a row to `ready`), and a **Process files** button that runs `process`. |
 | `uv run python process_library.py identify …` | What `/identify` drives: `--list N [--only S] [--exclude S] [--no-duplicates] [--product-type T]` (`--exclude` matches the filename; `--no-duplicates` skips rows with a DuplicateOf), `--brief`, `<FileID> --set Col=Val …` to write one row, and `--answers FILE` to write many in one save. `--quick` (what `/quick-identify` drives) makes each filename-only: names-only list, a brief that says not to open the PDFs, and answers that leave rows `new`. |
 | `uv run python process_library.py recompute` | Rebuild the derived columns on rows you've ticked `Recompute`, whatever their `State`. The per-row way to pick up an improved deriver without unfreezing everything. |
@@ -213,23 +213,23 @@ output paths and the ArchiveId, at every stage), `--status-lines` (for the app),
 compression ones above.
 
 **Rows with incomplete metadata are skipped with a warning.** A row needs `Title`,
-`Description`, `Manufacturer`, `ProductType` and `DocType` before `process` will touch it,
-because each gets baked into the PDF, the output path, or the Archive item:
+`Description`, `Products` and `DocType` before `process` will touch it, because each gets
+baked into the PDF, the output path, or the Archive item (the first product gives the make,
+model and product type):
 
 ```
 upload: holding back 1 row(s) with incomplete metadata (not counted against --limit):
            pentax/pentax-mz-s-parts-list.pdf
-             missing: Description, ProductType
+             missing: Description, Products
 ```
 
-Fill those columns in the library, or pass `--allow-incomplete`. `Model` and `Author` aren't
-required — both are legitimately blank on some documents.
+Fill those columns in the library, or pass `--allow-incomplete`. `Author` isn't required:
+it's legitimately blank on some documents.
 
 **Rows that would share a file or an Archive item with another row are held back too.**
 The staged file (`processed-files/<OutputPath>`) and the IA identifier
-(`repaircameras-<filename>`) both come from the filename, which comes from Manufacturer,
-Model and DocType — so two F2 accessories with Model `F2`, or two `Various` parts lists,
-get the same one. Uploading the second would send the first's PDF, replace a published
+(`repaircameras-<filename>`) both come from the filename, which comes from the first
+product's make and model and the DocType — so two F2 repair manuals get the same one. Uploading the second would send the first's PDF, replace a published
 item's file, and put two documents on one site page. So a row whose OutputPath or identifier
 another `ready` or on-Archive row already has is skipped (and never adopted), and the app
 won't let you confirm it:
@@ -244,12 +244,11 @@ upload: holding back 1 row(s) whose file or IA item another row already has:
 Guessed rows may share a name for now (the edit page's preview warns); whichever is
 confirmed second is stopped. Give it a **New filename**.
 
-**A whole issue of a journal needs only `Title` and `Description`.** It has no one
-`Manufacturer` — it carries articles on a dozen bodies, which is what `Products` is
-for — and publications don't use `ProductType` either, since they're filed under
-`publications/<journal>/` rather than by camera make.
+**A whole issue of a journal needs only `Title` and `Description`.** It has no main
+product — it carries articles on a dozen bodies, all of them covered in `Products` — and
+it's filed under `publications/<journal>/` rather than by product type and make.
 
-**`process` also tidies staged files first.** If you correct a DocType or ProductType on a
+**`process` also tidies staged files first.** If you correct a DocType or Products on a
 row that's already been staged, its `OutputPath` is stale — derivation doesn't reach
 `ready` rows. Every run recomputes the paths and moves the staged PDFs to match, pruning
 emptied folders. It's a no-op once everything agrees. Rows already on IA are left alone:
@@ -349,19 +348,20 @@ A product id is its record's path under `data/products/` (`data/products/nikon/f
 product with no record yet is written as a **proposal**, `(Make, Model, product-type)`, where
 its id would go: `(Nikon, F3HP, film-cameras), nikon/f3` keeps a proposed headline first.
 
-**The headline owns the names.** A row's Manufacturer, Model and ProductType are its
-headline record's (the first entry in Products, or the proposal's own three values), so a
-row can't disagree with its product. A row has no headline when Model is `Various`, it's
-an issue or a lesson, or Products is blank: its three columns are then typed, and every
-product in Products is covered. To reclassify a product, change its record's type (below):
-every row it heads follows when next derived.
+**The first product names the document.** A row has no make, model or product type
+columns: they're its first product's (its record's, or the proposal's own three values),
+worked out whenever they're needed for the title, folder, author, keywords and Internet
+Archive fields, and shown as "About" in the edit page's preview. A document covering several
+products equally lists the most representative first, or gets a Title override. Issues and
+lessons have no main product: their titles come from the series, issue or lesson, and every
+product in Products is covered. A row with no products isn't identified yet. To reclassify
+a product, change its record's type (below): every unpublished row it heads follows when
+next derived.
 
 **Working it out.** The edit page's preview shows both lists, each known product with its
-type. When you **Confirm** a row (or save a correction) with Products blank, the app fills
-it with the headline that Manufacturer + Model name, matched against the records the way
-the product migration matched them: case, spaces, hyphens and accents don't matter (`AE1` =
-`AE-1`, `Voigtlander` = `Voigtländer`), and a make's aliases and a product's aliases count.
-A match gives its id; no match gives a proposal with the row's ProductType.
+type. A proposal is matched against the records the way the product migration matched
+them: case, spaces, hyphens and accents don't matter (`AE1` = `AE-1`, `Voigtlander` =
+`Voigtländer`), and a make's aliases and a product's aliases count.
 
 **Confirming makes the proposals.** Clicking Confirm (or saving a correction) writes a
 record for each proposal, `data/products/<make>/<model>.md` with its model and type, plus
@@ -474,7 +474,7 @@ whose PDF isn't named after its item, whose staged copy under `processed-files/`
 missing or isn't the uploaded file (a different size from the item's), whose
 OutputPath another published row shares, whose thumbnail `site/_data/ia/<stem>.jpg` is
 missing (the site shows a placeholder), that list a product with no record or still carry
-a proposal, or whose ProductType isn't its headline product's. It changes nothing.
+a proposal. It changes nothing.
 
 #### Withdrawing a published document
 
@@ -553,9 +553,10 @@ rows for one document, and the copy on the Archive is the older one.
 
 Derivation is reactive — there's no separate enrich step. Every `scan` recomputes
 Category, Author, Description, Keywords and OutputPath from the key columns, so
-correcting a Manufacturer by hand propagates everywhere on the next run.
+correcting a row's Products, or the first product's record, propagates everywhere on the
+next run.
 
-Author comes from the Manufacturer for manuals, the journal for publications, and
+Author comes from the first product's make for manuals, the journal for publications, and
 `National Camera` for National Camera's guides, articles and course lessons. Guides and
 articles by a named person are blank unless **`AuthorOverride`** says who wrote them
 (Claude fills it when the document names an author; the edit page has a field for it).
@@ -577,15 +578,15 @@ you keep a hand-written Description. Key columns you type are never overwritten 
 
 #### The dropdown vocabularies
 
-`ProductType` is the kind of equipment: `film-cameras`, `digital-cameras`, `cine-cameras`,
+A product's type (in its record, or a proposal's third value) is the kind of equipment: `film-cameras`, `digital-cameras`, `cine-cameras`,
 `lenses`, `shutters`, `flashes`, `meters`, `camera-accessories` (motor drives, winders,
 finders, backs, bellows, grips), `projectors`, `darkroom` (enlargers, processors),
 `scanners-printers` or `tools` (collimators, testers). It's the top level of the output
 path. The filename rules (`taxonomy/product-type-identification.json`, first match wins) knows everything but
 `digital-cameras` — there's no reliable filename signal for digital vs film, so set that
-by hand. `cameras` (before the split) reads as `film-cameras`; `accessories` is shown as
-an unknown value until the row is reclassified. An accessory's **Model is its own name**
-(`MD-3`, `SB-600`) and the bodies it fits go in `RelatedProducts`.
+by hand; the app uses them for the default type of a product you add. An accessory is
+**its own product** (`(Nikon, MD-3, camera-accessories)`, `(Nikon, SB-600, flashes)`) and the
+bodies it fits go in `RelatedProducts`.
 
 `DocType` says what a document **is** — `service-manual`, `service-bulletin`, `repair-manual`,
 `repair-guide`, `service-notes`, `parts-list`, `adjustment-guide`, `installation-guide`,
@@ -621,7 +622,7 @@ fill the title. They give each file its own title and path:
     National Camera Lesson 13: 35mm Disassembly Technique (Study Procedures)
     courses/national-camera/national-camera-lesson-13-study-procedures.pdf
 
-A lesson doesn't need a Manufacturer to be processed. An unnumbered course booklet (e.g.
+A lesson doesn't need a product to be processed. An unnumbered course booklet (e.g.
 *Testing Shutter Speeds*) uses the same DocType with `Lesson` left blank, and is named from
 its `LessonTitle` — so fill that in, or its path clashes with the others.
 
@@ -682,8 +683,7 @@ The May-June 1976 issue of the SPT Journal, with articles on the
 Nikon Nikkormat EL, Canon AE-1 and Minolta SRT-101
 ```
 
-A row that names a single camera in `Manufacturer`/`Model` without filling the list in
-still gets `with an article on the …`. On an issue the camera never takes over the title —
+On an issue the camera never takes over the title —
 it's an issue of the journal, and the camera is a note about what's in it.
 
 **SPT published two periodicals** and they share `publications/spt-journal/`, because the
@@ -699,9 +699,8 @@ usually a model or a decade. Separators are optional, so all of these parse:
 counts only on a whole issue, where it means an annual index. `SPT-Canon-F1-1970s` is
 deliberately *not* a 1970 issue.
 
-`Model` = `Various` on an *article* means "several bodies, listed in `Products`", and
-the list is used in place of the word: `Yashica FR I and FR II SPT Article`. Put one body
-first and set its Model instead when it's the headline and the rest are just the full list.
+An *article* is named after its first product. One about several bodies equally lists the
+most representative first, or gets a Title override (`Yashica FR I and FR II SPT Article`).
 
 #### Re-deriving a frozen row
 
@@ -823,8 +822,8 @@ Three checks, from cheapest to most thorough:
   and a page count within 10% (at least 2 pages). It's the only check that catches
   *separate scans* of one manual. It's a suggestion: settle each one on the app's compare
   page (see "Identify with Claude, then review"). On its own it can't see a combined file
-  (a repair manual plus a parts list in one PDF), and accessories filed under their host
-  body's Model can match each other.
+  (a repair manual plus a parts list in one PDF), and two documents about one accessory can
+  match each other.
 
   It also reads **`find_duplicates.py`'s saved results**, when they exist, and lists
   those matches first. That catches compilations and twins whose make or model was
@@ -922,10 +921,6 @@ you'd rather not copy in what you already have.
 - `thumbnail-cache/` — the app's page-1 thumbnails (`library_app/thumbs.py`), rendered on
   first view (gitignored; safe to delete).
 - `pyproject.toml` / `uv.lock` — dependency definition and lockfile.
-- `tools/set_products.py DOCUMENT-PRODUCTS.json [--dry-run]` — sets the `Products` column
-  (the products a document is about, the headline first: `nikon/md-3, nikon/f2`) from the
-  product migration's `document-products.json` (`npx tsx bin/migrate-products.ts --out DIR`
-  at the repo root). Run again at cutover on fresh data. Backs up the library first.
 - One-off scripts are deleted once they've run; git history has them.
 
 ## Quick first pass from filenames
@@ -957,12 +952,13 @@ the PDF. Since scan only identifies into *blank* key columns, the next scan keep
    terminal session active during a long run — it only refreshes while that's in use.
 3. **`uv run python -m library_app`** opens the app:
    - The **table** searches everything, filters per column (dropdowns for State,
-     ProductType, DocType, Source) and sorts on a header click. The filter lives in the URL.
+     ProductType, DocType, Source; Make, Model and ProductType are worked out from each
+     row's first product) and sorts on a header click. The filter lives in the URL.
    - Each row opens its **edit page**: the PDF on the left, the fields on the right, and a
      live preview of the Title / Description / OutputPath they'll produce.
    - Between them, **Published for this camera** shows a page-1 thumbnail of every record
      already on the Archive with the same make and model (matched loosely, `OM-10` = `OM10`;
-     `Various` matches nothing). Each opens the compare page against this record — the quick
+     a row with no products matches nothing). Each opens the compare page against this record — the quick
      way to spot a new scan of something already published.
    - **Save** keeps the State; **Confirm → ready** saves and opens the next record in the
      list, so with State = guessed filtered, the list empties as you go. **Out of scope**,
