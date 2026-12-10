@@ -1,11 +1,12 @@
 // Build-time only (Node): reads and checks the shared vocabularies in taxonomy/,
-// and the series, whose records are in data/series
+// and the series, whose records are in data/series. The makes are records too
+// (data/makes), read with the others by lib/build/records.ts
 import fs from "fs";
 import Path from "path";
 import { fileURLToPath } from "url";
 import { z } from "zod";
 import { parseEntry } from "../schemas/parseEntry.ts";
-import { SeriesRecordSchema } from "../schemas/records.ts";
+import { MakeRecordSchema, SeriesRecordSchema } from "../schemas/records.ts";
 import { TAXONOMY_FILES, taxonomyProblems, type Taxonomy } from "../schemas/taxonomy.ts";
 import { readSeriesRecords, seriesVocabulary } from "./records.ts";
 
@@ -37,9 +38,9 @@ export async function readTaxonomy(dir: string = TAXONOMY_DIR, seriesDir: string
 
 // The schemas the importer (Python) checks the same files against, as JSON
 // Schema, as written to taxonomy/schemas/: one per taxonomy file, and
-// series.schema.json for a series record's frontmatter
+// make.schema.json and series.schema.json for a make or series record's frontmatter
 export function taxonomyJsonSchemas(): Record<string, string> {
-  const schemas: Record<string, z.ZodType> = { ...TAXONOMY_FILES, series: SeriesRecordSchema };
+  const schemas: Record<string, z.ZodType> = { ...TAXONOMY_FILES, make: MakeRecordSchema, series: SeriesRecordSchema };
   return Object.fromEntries(
     Object.entries(schemas).map(([name, schema]) => [
       `${name}.schema.json`,

@@ -68,6 +68,13 @@ describe("readRecords", () => {
       .rejects.toThrow("productType spaceships isn't in taxonomy/product-types.json");
   });
 
+  it("refuses a make name or alias another make has, whatever its case", async () => {
+    const dir = data({ "makes/fuji.md": "---\nname: Fuji\naliases:\n  - Fujica\n---\n",
+      "makes/fujica.md": "---\nname: FUJICA\n---\n" });
+    await expect(async () => readRecords(dir, await readTaxonomy(TAXONOMY)))
+      .rejects.toThrow("makes/fujica.md: FUJICA is also make fuji's name or alias");
+  });
+
   it("names the file when a record is invalid", async () => {
     const dir = data({ "makes/nikon.md": "---\naliases: []\n---\n" });
     await expect(async () => readRecords(dir, await readTaxonomy(TAXONOMY)))

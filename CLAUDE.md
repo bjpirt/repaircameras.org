@@ -34,7 +34,7 @@ npx tsc --noEmit        # TypeScript check only
 The site's pages are generated from records and the importer's library (phase 3 of the plan in `~/.claude/plans/immutable-percolating-newell.md`):
 
 - **Records** in `data/`, markdown with frontmatter whose body is the page's description, read and checked by `lib/build/records.ts` (schemas in `lib/schemas/records.ts`):
-  - `data/makes/{make}.md`: `name`, `aliases`
+  - `data/makes/{make}.md`: `name`, `aliases` (other names the importer recognises it by; no two makes may share one)
   - `data/products/{make}/{model}.md`: `model`, `productType` (a slug from `taxonomy/product-types.json`), `aliases`, `relatedLinks`, `troubleshooting`. Its id is `{make}/{model}`
   - `data/series/{slug}.md`: periodicals and courses: `title`, `hint`, `docTypes`, `kind`, the importer's fields and an optional `cover`. A periodical gets a page at `/publications/{slug}/`; a course has none yet
 - **Documents**: the published rows of `importer/library.json`. A row's `Products` column lists the product ids it's listed under, the headline first. The importer writes every value; the site only reads them (`lib/documents.ts`). Thumbnails are `site/_data/ia/{id}.jpg`, where `{id}` is the archive.org identifier without `repaircameras-`
@@ -72,7 +72,7 @@ The site uses Eleventy's global data system (`site/_data/`) to load files and ex
 
 These data files are available globally in all templates as `ia`, `links` and `publications` objects, each keyed by its JSON file name.
 
-**Shared vocabularies**: `taxonomy/*.json` holds the vocabularies the site and the importer share: product types (with their site section), doc types, makes with their aliases, topics, and the importer's rules for guessing a product type and doc type from a filename. The series are records in `data/series/`, which `lib/build/taxonomy.ts` adds to the taxonomy as `series`. `lib/schemas/taxonomy.ts` defines their format with Zod and checks the files against each other. `site/_data/taxonomy.js` validates them at build time, so a bad file fails the build. After changing a schema, run `npx tsx bin/export-taxonomy-schemas.ts` to rewrite `taxonomy/schemas/*.schema.json`, which the importer (Python) validates against (`series.schema.json` is a series record's frontmatter). A test fails while those files are out of date.
+**Shared vocabularies**: `taxonomy/*.json` holds the vocabularies the site and the importer share: product types (with their site section), doc types, topics, and the importer's rules for guessing a product type and doc type from a filename. The makes (with the aliases the importer guesses them by) and the series are records in `data/makes/` and `data/series/`; `lib/build/taxonomy.ts` adds the series to the taxonomy as `series`. `lib/schemas/taxonomy.ts` defines their format with Zod and checks the files against each other. `site/_data/taxonomy.js` validates them at build time, so a bad file fails the build. After changing a schema, run `npx tsx bin/export-taxonomy-schemas.ts` to rewrite `taxonomy/schemas/*.schema.json`, which the importer (Python) validates against (`make.schema.json` and `series.schema.json` are a make or series record's frontmatter). A test fails while those files are out of date.
 
 `npx tsx bin/check-links.ts` (run in CI) checks that every product's links exist and every redirect goes to a page the site builds, and warns about published documents and links that no product lists. A document listing a product with no record fails the build.
 

@@ -557,8 +557,7 @@ def test_linking_a_new_headline_writes_its_product_and_make(ia, configured, caps
     assert row_n1()["State"] == "processed"
     assert (configured / "data/products/nikon/f3.md").read_text() == \
         "---\nmodel: F3\nproductType: film-cameras\n---\n\n\n"
-    make = (configured / "data/makes/nikon.md").read_text()
-    assert make.startswith("---\nname: Nikon\naliases:\n  - Nikkormat\n")   # from makes.json
+    assert (configured / "data/makes/nikon.md").read_text() == "---\nname: Nikon\n---\n\n\n"
     assert "data/products/nikon/f3.md   (new record)" in capsys.readouterr().out
 
 

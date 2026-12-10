@@ -1,6 +1,7 @@
-"""The shared vocabularies in the repo's taxonomy/ folder: product types, doc types,
-makes and topics, plus the rules for guessing a product type and a doc type from a
-filename. And the series, whose records are in data/series/.
+"""The shared vocabularies in the repo's taxonomy/ folder: product types, doc types
+and topics, plus the rules for guessing a product type and a doc type from a
+filename. And the makes and the series, whose records are in data/makes/ and
+data/series/.
 
 The site reads the same files. Their format is defined by the Zod schemas in
 lib/schemas/taxonomy.ts, exported as JSON Schema to taxonomy/schemas/ (by
@@ -9,8 +10,8 @@ a bad edit fails loudly rather than changing guesses or titles quietly. Checks
 between files (a guess rule naming a doc type that doesn't exist) are the site's:
 its build and tests run them.
 
-To add a doc type, make alias or product type, edit taxonomy/*.json; to add a
-series, add its record to data/series/. The identify brief, the app and the
+To add a doc type or product type, edit taxonomy/*.json; to add a make alias or a
+series, edit or add its record in data/. The identify brief, the app and the
 derivations follow.
 """
 import json
@@ -22,6 +23,7 @@ import yaml
 
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TAXONOMY_DIR = os.path.join(REPO_ROOT, "taxonomy")
+MAKES_DIR = os.path.join(REPO_ROOT, "data", "makes")
 SERIES_DIR = os.path.join(REPO_ROOT, "data", "series")
 
 
@@ -53,11 +55,10 @@ def load(name: str, directory: str = TAXONOMY_DIR):
 _FRONTMATTER = re.compile(r"\A---\n(.*?)\n---\n", re.S)
 
 
-def load_series(directory: str = SERIES_DIR, taxonomy_dir: str = TAXONOMY_DIR) -> list:
-    """The series, from their records data/series/<slug>.md, by slug: each record's
-    frontmatter, validated against taxonomy/schemas/series.schema.json, with its slug
-    and without the cover, which only its page uses."""
-    series = []
+def load_records(directory: str, schema: str, taxonomy_dir: str = TAXONOMY_DIR) -> list:
+    """(slug, frontmatter) for each record <directory>/<slug>.md, by slug, the
+    frontmatter validated against taxonomy/schemas/<schema>.schema.json."""
+    records = []
     for name in sorted(os.listdir(directory)):
         if not name.endswith(".md"):
             continue
@@ -65,10 +66,23 @@ def load_series(directory: str = SERIES_DIR, taxonomy_dir: str = TAXONOMY_DIR) -
         with open(path, encoding="utf-8") as f:
             match = _FRONTMATTER.match(f.read())
         fields = (yaml.safe_load(match.group(1)) if match else None) or {}
-        _check(path, fields, os.path.join(taxonomy_dir, "schemas", "series.schema.json"))
-        fields.pop("cover", None)
-        series.append({"slug": name[:-len(".md")], **fields})
-    return series
+        _check(path, fields, os.path.join(taxonomy_dir, "schemas", f"{schema}.schema.json"))
+        records.append((name[:-len(".md")], fields))
+    return records
+
+
+def load_series(directory: str = SERIES_DIR, taxonomy_dir: str = TAXONOMY_DIR) -> list:
+    """The series, from their records data/series/<slug>.md: each one's frontmatter
+    with its slug, and without the cover, which only its page uses."""
+    return [{"slug": slug, **{k: v for k, v in fields.items() if k != "cover"}}
+            for slug, fields in load_records(directory, "series", taxonomy_dir)]
+
+
+def load_makes(directory: str = MAKES_DIR, taxonomy_dir: str = TAXONOMY_DIR) -> list:
+    """The makes, from their records data/makes/<make>.md: each one's name and
+    aliases ({"name": "Fuji", "aliases": ["Fujica"]}; no aliases key when it has none)."""
+    return [{"name": fields["name"], **({"aliases": fields["aliases"]} if fields.get("aliases") else {})}
+            for _slug, fields in load_records(directory, "make", taxonomy_dir)]
 
 
 PRODUCT_TYPES = load("product-types")
@@ -76,5 +90,5 @@ PRODUCT_TYPE_GUESSES = load("product-type-guesses")
 DOC_TYPES = load("doc-types")
 SERIES = load_series()
 DOC_TYPE_GUESSES = load("doc-type-guesses")
-MAKES = load("makes")
+MAKES = load_makes()
 TOPICS = load("topics")

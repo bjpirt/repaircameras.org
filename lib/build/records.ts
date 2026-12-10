@@ -40,12 +40,23 @@ function readFolder<T>(dir: string, schema: Parameters<typeof parseEntry>[0]) {
   });
 }
 
-// Reads every record, failing with the file and the problem if one is invalid or
-// names a make or product type that doesn't exist
+// Reads every record, failing with the file and the problem if one is invalid,
+// names a make or product type that doesn't exist, or gives a make a name or alias
+// another make has (whatever its case), since the importer guesses makes by them
 export function readRecords(dir: string, taxonomy: Taxonomy): Records {
   const makes = Object.fromEntries(
     readFolder<MakeRecord>(Path.join(dir, "makes"), MakeRecordSchema).map((m) => [m.id, m]),
   );
+  const names = new Map<string, string>();
+  for (const make of Object.values(makes)) {
+    for (const name of [make.name, ...make.aliases]) {
+      const other = names.get(name.toLowerCase());
+      if (other !== undefined && other !== make.id) {
+        throw new Error(`${Path.join(dir, "makes", `${make.id}.md`)}: ${name} is also make ${other}'s name or alias`);
+      }
+      names.set(name.toLowerCase(), make.id);
+    }
+  }
   const productTypes = new Set(taxonomy["product-types"].map((t) => t.slug));
   const products: Record<string, Product> = {};
   for (const p of readFolder<ProductRecord>(Path.join(dir, "products"), ProductRecordSchema)) {

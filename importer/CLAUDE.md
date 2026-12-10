@@ -71,21 +71,21 @@ the app back up for themselves (`backup_library()`). Backups are gitignored.
   were deleted once run; they're in git history. Delete new one-offs once they've done
   their job too.
 
-## The shared vocabularies (`taxonomy/`, `data/series/`)
+## The shared vocabularies (`taxonomy/`, `data/makes/`, `data/series/`)
 
-Product types (with their site section), doc types, makes with their aliases, topics,
-and the rules for guessing a product type and a doc type from a filename live in
-`taxonomy/*.json` at the repo root, shared with the site. The series are records,
-`data/series/<slug>.md`, whose body and `cover` are their publication page's. **To add
-or change one, edit the JSON or the record** — the brief, the app, guessing and
-derivation follow.
+Product types (with their site section), doc types, topics, and the rules for guessing
+a product type and a doc type from a filename live in `taxonomy/*.json` at the repo
+root, shared with the site. The makes with their aliases and the series are records,
+`data/makes/<make>.md` and `data/series/<slug>.md` (a series' body and `cover` are its
+publication page's). **To add or change one, edit the JSON or the record** — the
+brief, the app, guessing and derivation follow.
 `process_library.py` builds its tables (`PRODUCT_TYPES`, `DOC_TYPES`, `SERIES_DOCS`,
 `CATEGORY_MAP`, `PUBLICATION_*`, `DOCTYPE_AUTHORS`, `PRODUCT_TYPE_HINTS`…) from them.
 
 - The format is the Zod schemas in `lib/schemas/taxonomy.ts`. After changing one, run
   `npx tsx bin/export-taxonomy-schemas.ts`: `vocabularies.py` validates each file
-  against the exported `taxonomy/schemas/*.schema.json` (a series record's frontmatter
-  against `series.schema.json`, read with PyYAML), and fails on a bad edit.
+  against the exported `taxonomy/schemas/*.schema.json` (a make or series record's
+  frontmatter against `make.schema.json` or `series.schema.json`, read with PyYAML), and fails on a bad edit.
   Checks between files (a rule naming an unknown doc type) run in the site's tests and
   build. The JSON Schema step only bridges the languages until the importer is ported.
 - A series is a `periodical` (its documents are publications, filed by journal) or a
@@ -95,8 +95,8 @@ derivation follow.
   National Camera guide's or article's key (`national-camera-guide`) is in its
   filename and IA identifier.
 - The rules carry a `note` saying why they're in their order; keep it when moving one.
-- Makes come from `makes.json` (every make the site has, cameras and lenses); the models
-  still come from `taxonomy.json`'s pairs until product records replace them.
+- Makes come from the make records (every make the site has, cameras and lenses); the
+  models come from `taxonomy.json`'s pairs, rebuilt from the product records.
 
 ## States and derivation
 
@@ -339,7 +339,7 @@ State says where a row is; the date columns (`ArchiveUploaded`,
   as the migration matched (it reproduces the migrated Products). Typed values win.
 - **New products** are the headline only (covered names are prose and don't slug
   reliably): a new id is `<make>/<slugify(Model)>` (`slugify` ports `lib/slug.ts`), and
-  `create_headline` writes the record (and a new make's, named as `makes.json` has it)
+  `create_headline` writes the record (and a new make's, named as the row's Manufacturer)
   **when the row goes live** (link, or correct for a corrected row), never at confirm, so
   set-aside rows leave no empty pages. It only writes when Products leads with that id.
 - **The product record owns the type** (which `/<type>/` listings show it). The correct

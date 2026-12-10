@@ -17,7 +17,6 @@ const minimal = (): Taxonomy => ({
     importer: { folder: "spt-journal", issueProse: "the SPT Journal" },
   }],
   "doc-type-guesses": { rules: [{ docType: "article", keywords: ["article"] }] },
-  makes: [{ name: "Fuji", aliases: ["Fujica"] }],
   topics: [],
 });
 
@@ -72,15 +71,13 @@ describe("taxonomyProblems", () => {
     ]);
   });
 
-  it("reports slugs and make names used twice, whatever their case", () => {
+  it("reports slugs used twice", () => {
     const taxonomy = minimal();
-    taxonomy.makes.push({ name: "FUJICA" });
     // A doc type whose slug is the key the importer gives a series document
     taxonomy["doc-types"].push({ slug: "spt-journal-issue", display: "SPT Issue", hint: "x" });
 
     expect(taxonomyProblems(taxonomy)).toEqual([
       "document key spt-journal-issue is listed twice",
-      "make or alias fujica is listed twice",
     ]);
   });
 

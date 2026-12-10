@@ -20,7 +20,7 @@ def taxonomy_copy(tmp_path):
 
 def test_every_file_loads():
     for name in ["product-types", "product-type-guesses", "doc-types",
-                 "doc-type-guesses", "makes", "topics"]:
+                 "doc-type-guesses", "topics"]:
         vocabularies.load(name)
 
 
@@ -31,6 +31,21 @@ def test_series_come_from_their_records_with_their_slugs_and_no_cover():
     assert series["spt-journal"]["importer"]["folder"] == "spt-journal"
     assert series["national-camera"]["categories"] == {"guide": "manuals"}
     assert not any("cover" in s for s in vocabularies.SERIES)
+
+
+def test_makes_come_from_their_records():
+    makes = {m["name"]: m for m in vocabularies.MAKES}
+    assert makes["Fuji"] == {"name": "Fuji", "aliases": ["Fujica", "Fujifilm"]}
+    assert makes["Nikon"]["aliases"] and makes["Sigma"] == {"name": "Sigma"}
+
+
+def test_an_invalid_make_record_names_itself(tmp_path):
+    (tmp_path / "fuji.md").write_text("---\nname: Fuji\naliases:\n  - Fujica\n---\n")
+    assert vocabularies.load_makes(str(tmp_path)) == [{"name": "Fuji", "aliases": ["Fujica"]}]
+    (tmp_path / "bad.md").write_text("---\nnmae: Bad\n---\n")
+    with pytest.raises(vocabularies.TaxonomyError) as error:
+        vocabularies.load_makes(str(tmp_path))
+    assert str(error.value).startswith(f"{tmp_path / 'bad.md'} is invalid: ")
 
 
 def test_an_invalid_series_record_names_itself_and_the_problem(tmp_path):
@@ -94,7 +109,7 @@ def test_makes_are_guessed_with_their_aliases():
 
 
 def test_makes_without_camera_pages_are_guessed():
-    # Lens makers come from makes.json, though taxonomy.json has no models for them.
+    # Lens makers have make records, though taxonomy.json has no models for them.
     assert pl.guess_make_model("Sigma-SA7n-Parts.pdf", "")[0] == "Sigma"
 
 
