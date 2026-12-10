@@ -1,4 +1,4 @@
-import type { NewLinkFormState } from "../pages/itemEditorReducer";
+import type { NewLinkFormState } from "../pages/productEditorReducer";
 import ThumbnailInput from "./ThumbnailInput";
 import "./LinkCreator.css";
 

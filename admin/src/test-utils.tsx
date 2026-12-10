@@ -2,7 +2,7 @@ import { render } from "@testing-library/react";
 import type { ReactElement } from "react";
 import { vi } from "vitest";
 import { createMemoryRouter, RouterProvider, type RouteObject } from "react-router";
-import type { ContentIndex, IndexedItem } from "@shared/contentIndex";
+import type { ContentIndex, IndexedFile, IndexedProduct } from "@shared/contentIndex";
 import { StaticContentIndex } from "./content/ContentIndexContext";
 import type { DraftContextValue } from "./drafts/DraftContext";
 import { SessionProvider } from "./session";
@@ -29,35 +29,47 @@ export function fakeDraft(overrides: Partial<DraftContextValue> = {}): DraftCont
   };
 }
 
-export const indexedItem = (overrides: Partial<IndexedItem> & Pick<IndexedItem, "manufacturerSlug" | "slug">): IndexedItem => ({
-  section: "cameras",
-  manufacturer: overrides.manufacturerSlug,
-  model: overrides.slug,
-  aliases: [],
-  relatedArchives: [],
-  relatedLinks: [],
+export const indexedProduct = (
+  overrides: Partial<IndexedProduct> & Pick<IndexedProduct, "id" | "model">,
+): IndexedProduct => {
+  const make = overrides.id.split("/")[0];
+  return {
+    make,
+    makeName: make[0].toUpperCase() + make.slice(1),
+    productType: "film-cameras",
+    aliases: [],
+    relatedLinks: [],
+    documents: [],
+    ...overrides,
+  };
+};
+
+export const indexedFile = (overrides: Partial<IndexedFile> & Pick<IndexedFile, "id" | "title">): IndexedFile => ({
+  identifier: `repaircameras-${overrides.id}`,
+  file: `${overrides.id}.pdf`,
+  hasThumbnail: true,
+  products: [],
   ...overrides,
 });
 
 export const testIndex = (overrides: Partial<ContentIndex> = {}): ContentIndex => ({
-  manufacturers: [
-    { section: "cameras", slug: "nikon", name: "Nikon" },
-    { section: "cameras", slug: "pentax", name: "Pentax" },
-    { section: "lenses", slug: "canon", name: "Canon" },
+  productTypes: [
+    { slug: "film-cameras", label: "Film cameras" },
+    { slug: "lenses", label: "Lenses" },
+    { slug: "camera-accessories", label: "Camera accessories" },
   ],
-  items: [
-    indexedItem({ manufacturerSlug: "nikon", slug: "fe", manufacturer: "Nikon", model: "FE" }),
-    indexedItem({ manufacturerSlug: "nikon", slug: "f55", manufacturer: "Nikon", model: "F55", aliases: ["N55"] }),
-    indexedItem({ manufacturerSlug: "pentax", slug: "mx", manufacturer: "Pentax", model: "MX" }),
-    indexedItem({
-      section: "lenses",
-      manufacturerSlug: "canon",
-      slug: "ef-24mm-f2-8",
-      manufacturer: "Canon",
-      model: "EF 24mm f/2.8",
-    }),
+  makes: [
+    { id: "canon", name: "Canon", aliases: [] },
+    { id: "nikon", name: "Nikon", aliases: ["Nikkormat"] },
+    { id: "pentax", name: "Pentax", aliases: [] },
   ],
-  files: [],
+  products: [
+    indexedProduct({ id: "canon/ef-24mm-f2-8", model: "EF 24mm f/2.8", productType: "lenses" }),
+    indexedProduct({ id: "nikon/f55", model: "F55", aliases: ["N55"] }),
+    indexedProduct({ id: "nikon/fe", model: "FE", documents: ["nikon-fe-manual"] }),
+    indexedProduct({ id: "pentax/mx", model: "MX" }),
+  ],
+  files: [indexedFile({ id: "nikon-fe-manual", title: "Nikon FE Service Manual", products: ["nikon/fe"] })],
   links: [{ id: "nikon-fe-video", title: "Nikon FE teardown", url: "https://example.com/fe" }],
   publications: [],
   ...overrides,

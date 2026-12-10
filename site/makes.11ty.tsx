@@ -1,3 +1,4 @@
+import { EditPageLink } from "@components/EditPageLink";
 import { MainTemplate } from "@components/MainTemplate";
 import { renderMarkdown } from "../lib/markdown.ts";
 import type { MakePage } from "../lib/catalog.ts";
@@ -17,6 +18,7 @@ export function render({ makePage, page, collections }: any) {
     <MainTemplate title={make.name} page={page} allPages={collections.all}>
       <div class="page-title-row">
         <h2>{make.name}</h2>
+        <EditPageLink page={page} />
       </div>
       {renderMarkdown(make.body)}
       {types.map((t) => (

@@ -6,10 +6,10 @@ export const data = {
   permalink: "/admin/content-index.json",
 };
 
-export function render({ collections, ia, links, publications }) {
+export function render({ catalog, taxonomy, ia, links, publications }) {
   const index = buildContentIndex({
-    manufacturers: collections.manufacturers ?? [],
-    items: [...(collections.cameras ?? []), ...(collections.lenses ?? [])],
+    catalog,
+    productTypes: taxonomy["product-types"],
     ia,
     links,
     publications,

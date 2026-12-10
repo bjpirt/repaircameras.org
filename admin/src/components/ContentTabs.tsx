@@ -1,8 +1,7 @@
 import { NavLink } from "react-router";
 
 const TABS = [
-  { to: "/cameras", label: "Cameras" },
-  { to: "/lenses", label: "Lenses" },
+  { to: "/products", label: "Products" },
   { to: "/files", label: "Files" },
   { to: "/links", label: "Links" },
   { to: "/publications", label: "Publications" },

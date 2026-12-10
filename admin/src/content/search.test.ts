@@ -1,79 +1,46 @@
 import { describe, it, expect } from "vitest";
-import type { IndexedItem, IndexedManufacturer } from "@shared/contentIndex";
-import { searchSection } from "./search";
+import type { IndexedProduct } from "@shared/contentIndex";
+import { searchProducts } from "./search";
 
-const manufacturer = (section: IndexedManufacturer["section"], slug: string, name: string) => ({
-  section,
-  slug,
-  name,
-});
+const product = (id: string, model: string, aliases: string[] = []): IndexedProduct => {
+  const make = id.split("/")[0];
+  return {
+    id, make, makeName: make === "nikon" ? "Nikon" : "Voigtländer", model, aliases,
+    productType: "film-cameras", relatedLinks: [], documents: [],
+  };
+};
 
-const item = (
-  section: IndexedItem["section"],
-  manufacturerSlug: string,
-  manufacturerName: string,
-  model: string,
-  aliases: string[] = [],
-): IndexedItem => ({
-  section,
-  manufacturerSlug,
-  slug: model.toLowerCase(),
-  manufacturer: manufacturerName,
-  model,
-  aliases,
-  relatedArchives: [],
-  relatedLinks: [],
-});
-
-const manufacturers = [
-  manufacturer("cameras", "nikon", "Nikon"),
-  manufacturer("cameras", "voigtlander", "Voigtländer"),
-  manufacturer("cameras", "pentax", "Pentax"),
-  manufacturer("lenses", "nikon", "Nikon"),
+const makes = [
+  { id: "nikon", name: "Nikon", aliases: ["Nikkormat"] },
+  { id: "voigtlander", name: "Voigtländer", aliases: [] },
+];
+const products = [
+  product("nikon/f55", "F55", ["N55"]),
+  product("nikon/fe", "FE"),
+  product("voigtlander/bessa-r", "Bessa R"),
 ];
 
-const items = [
-  item("cameras", "nikon", "Nikon", "F55", ["N55"]),
-  item("cameras", "nikon", "Nikon", "FE"),
-  item("cameras", "voigtlander", "Voigtländer", "Bessa R"),
-  item("lenses", "nikon", "Nikon", "Noct-Nikkor 58mm"),
-];
-
-const modelsIn = (groups: ReturnType<typeof searchSection>) =>
-  groups.map((g) => [g.manufacturer.slug, g.items.map((i) => i.model)]);
-
-describe("searchSection", () => {
-  it("lists every manufacturer in the section with its items when there's no query", () => {
-    expect(modelsIn(searchSection(manufacturers, items, "cameras", ""))).toEqual([
-      ["nikon", ["F55", "FE"]],
-      ["voigtlander", ["Bessa R"]],
-      ["pentax", []],
+describe("searchProducts", () => {
+  it("lists every make with its products for an empty query", () => {
+    expect(searchProducts(makes, products, "").map((g) => [g.make.id, g.products.length])).toEqual([
+      ["nikon", 2],
+      ["voigtlander", 1],
     ]);
   });
 
-  it("keeps to the chosen section", () => {
-    expect(modelsIn(searchSection(manufacturers, items, "lenses", ""))).toEqual([
-      ["nikon", ["Noct-Nikkor 58mm"]],
+  it("finds a product by model or alias, keeping only matching products", () => {
+    expect(searchProducts(makes, products, "n55").map((g) => g.products.map((p) => p.id))).toEqual([
+      ["nikon/f55"],
     ]);
+    expect(searchProducts(makes, products, "nikon fe")[0].products.map((p) => p.id)).toEqual(["nikon/fe"]);
   });
 
-  it("matches models and aliases", () => {
-    expect(modelsIn(searchSection(manufacturers, items, "cameras", "n55"))).toEqual([["nikon", ["F55"]]]);
-    expect(modelsIn(searchSection(manufacturers, items, "cameras", "nikon fe"))).toEqual([["nikon", ["FE"]]]);
+  it("keeps all of a make's products when its name or an alias matches, ignoring accents", () => {
+    expect(searchProducts(makes, products, "voigtlander")[0].products).toHaveLength(1);
+    expect(searchProducts(makes, products, "nikkormat")[0].products).toHaveLength(2);
   });
 
-  it("keeps all of a manufacturer's items when its name matches", () => {
-    expect(modelsIn(searchSection(manufacturers, items, "cameras", "pentax"))).toEqual([["pentax", []]]);
-    expect(modelsIn(searchSection(manufacturers, items, "cameras", "nikon"))).toEqual([["nikon", ["F55", "FE"]]]);
-  });
-
-  it("ignores accents and case", () => {
-    expect(modelsIn(searchSection(manufacturers, items, "cameras", "VOIGTLANDER"))).toEqual([
-      ["voigtlander", ["Bessa R"]],
-    ]);
-  });
-
-  it("finds nothing when nothing matches", () => {
-    expect(searchSection(manufacturers, items, "cameras", "leica")).toEqual([]);
+  it("finds nothing for an unknown word", () => {
+    expect(searchProducts(makes, products, "zeiss")).toEqual([]);
   });
 });
