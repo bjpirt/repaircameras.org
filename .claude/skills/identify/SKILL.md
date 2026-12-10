@@ -25,7 +25,7 @@ Everything happens through `process_library.py identify`, which keeps the rules
 - **Only one product type** — add `type=film-cameras` (or any other ProductType:
   `lenses`, `shutters`, `flashes`, …) to either mode: pass `--product-type <type>` to every
   `--list`. It matches the row's current ProductType, which on a `new` row is the
-  filename guess, so agents still correct it as usual — a "lens" that turns out to
+  filename identification, so agents still correct it as usual — a "lens" that turns out to
   be a camera gets `ProductType=film-cameras` written like any other fix. When the
   filtered list comes back `[]`, that type has no `new` rows left: stop.
 
@@ -76,7 +76,7 @@ slice inlined:
 > You are identifying camera-repair PDFs for a library. Read the brief at
 > `<scratchpad>/identify-brief.md` first and follow it exactly. Work from the
 > `importer/` folder. Render page images into `<scratchpad>/identify-img/`.
-> Your rows (FileID, path, current filename guesses):
+> Your rows (FileID, path, values identified from the filename):
 > `<the slice as JSON>`
 > For each row, in order: read the document, then **immediately** run the
 > `identify <FileID> --set …` command from the brief before moving on, so your

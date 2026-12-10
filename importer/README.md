@@ -81,7 +81,7 @@ file itself.
 
 | Command | What it does |
 | --- | --- |
-| `uv run python process_library.py scan` | **Run 1.** Add a row for every new PDF anywhere under `raw-files/`, guess the key columns, and derive Category / Author / Description / Keywords / OutputPath from them. State = `new`. Also prunes rows for deleted files and flags content-duplicates. Safe to re-run. (`process` runs it too.) `--settle-duplicates` also sets aside *certain* duplicates (see "How sure a duplicate is"); `--dry-run` writes nothing, so `scan --settle-duplicates --dry-run` lists what it would set aside; `--prefer FOLDER` keeps that folder's copies. |
+| `uv run python process_library.py scan` | **Run 1.** Add a row for every new PDF anywhere under `raw-files/`, identify the key columns from the filename, and derive Category / Author / Description / Keywords / OutputPath from them. State = `new`. Also prunes rows for deleted files and flags content-duplicates. Safe to re-run. (`process` runs it too.) `--settle-duplicates` also sets aside *certain* duplicates (see "How sure a duplicate is"); `--dry-run` writes nothing, so `scan --settle-duplicates --dry-run` lists what it would set aside; `--prefer FOLDER` keeps that folder's copies. |
 | `/identify [N]` (Claude Code) | Claude reads the next N `new` PDFs and writes make, model, DocType etc. into each row, setting `State = guessed`. `/identify 5h=80 7d=70` instead runs batches of 10 until plan usage reaches either limit; add `type=cameras` (any ProductType) to either form to work on one product type, `exclude=S` to skip files whose name contains `S`, and `nodups` to skip rows with a suspected duplicate. See "Identify with Claude, then review" below. |
 | `/quick-identify [only=S]` (Claude Code) | Claude fills every `new` row's make, model, ProductType, DocType etc. from its **filename and folder only** (no PDF reading), leaving it `new` and noting `claude: from filename` in Notes. Cheap first pass over a big import; scans first unless `scan=no`. See "Quick first pass from filenames" below. |
 | `uv run python -m library_app` | The library app: a searchable table of every record, an edit page with the PDF beside its fields (Confirm moves a row to `ready`), and a **Process files** button that runs `process`. |
@@ -507,7 +507,7 @@ to `archived` — the next `process` links it again.
 
 Useful `scan` flags:
 
-- `--force-refresh` — re-guess key columns on still-`new` rows (e.g. after improving the taxonomy).
+- `--force-refresh` — re-identify key columns on still-`new` rows (e.g. after improving the taxonomy).
 - `--no-prune` — preview which rows *would* be removed, without removing them.
 - `--no-fingerprint` — skip the hashing pass (much faster on a big first ingest).
 
@@ -574,7 +574,7 @@ you keep a hand-written Description. Key columns you type are never overwritten 
 `lenses`, `shutters`, `flashes`, `meters`, `camera-accessories` (motor drives, winders,
 finders, backs, bellows, grips), `projectors`, `darkroom` (enlargers, processors),
 `scanners-printers` or `tools` (collimators, testers). It's the top level of the output
-path. The filename guesser (`taxonomy/product-type-guesses.json`, first match wins) knows everything but
+path. The filename rules (`taxonomy/product-type-identification.json`, first match wins) knows everything but
 `digital-cameras` — there's no reliable filename signal for digital vs film, so set that
 by hand. `cameras` (before the split) reads as `film-cameras`; `accessories` is shown as
 an unknown value until the row is reclassified. An accessory's **Model is its own name**
@@ -590,7 +590,7 @@ Craftsman issue is `issue` + `camera-craftsman`; a course lesson is `lesson` +
 `national-camera`. A series lists the doc types it has (its record, `data/series/<slug>.md`); any other
 pairing is treated as a document with no series.
 
-Guessing is **priority-ordered** (`taxonomy/doc-type-guesses.json`): the first rule whose keyword appears
+Identifying is **priority-ordered** (`taxonomy/doc-type-identification.json`): the first rule whose keyword appears
 in the filename wins. The course lesson entry sits near the top because those files are
 named `repair-course-Lesson-8-…` — left lower down, `repair` would claim all 43 of them.
 
@@ -618,7 +618,7 @@ A lesson doesn't need a Manufacturer to be processed. An unnumbered course bookl
 *Testing Shutter Speeds*) uses the same DocType with `Lesson` left blank, and is named from
 its `LessonTitle` — so fill that in, or its path clashes with the others.
 
-Adding a value to either list doesn't reclassify existing rows: guesses only fill blank cells.
+Adding a value to either list doesn't reclassify existing rows: identifying only fills blank cells.
 To push a new DocType onto rows that already have one, tick `Recompute` on them and run:
 
 ```sh
@@ -733,16 +733,16 @@ The generator knows which bodies the article covers, because they're in
 `--cols` limits which derived columns are rebuilt; the default is all of them, so `Keywords`
 and `OutputPath` move too.
 
-**It re-guesses the key columns as well**, because a derived column is only as good as its
-inputs — an improved guesser is no use if `IssueDate` stays blank on the row that needed it.
+**It re-identifies the key columns as well**, because a derived column is only as good as its
+inputs — improved filename rules are no use if `IssueDate` stays blank on the row that needed it.
 Blank cells only, exactly as `scan` does, so anything you typed survives. Pass `--cols` and
 it sticks to those columns and leaves the key ones alone.
 
-`--force-refresh` re-guesses key columns **even where they're already filled in**. That's
+`--force-refresh` re-identifies key columns **even where they're already filled in**. That's
 how a corrected taxonomy reaches a row you've already reviewed — it's what moved the 21
 Service Notes files off the SPT Journal series — and unlike `scan --force-refresh`, which
-re-guesses every `new` row in the library, it only touches rows you ticked. It still
-overwrites hand-set values with a filename guess, which is weaker than you are:
+re-identifies every `new` row in the library, it only touches rows you ticked. It still
+overwrites hand-set values with a value identified from the filename, which is weaker than you are:
 `SPT-Canon-FTb-service.pdf` goes from a hand-set SPT article back to `service-manual`. So
 scope it with `--only` and read the diff. The command prints a warning to that effect.
 
@@ -904,8 +904,8 @@ you'd rather not copy in what you already have.
   `recompute`, `process` and the app take their own.)
 - `raw-files/` — input tree (gitignored).
 - `vocabularies.py` — loads and validates the repo's shared `taxonomy/*.json` (product
-  types, doc types, topics, and the guessing rules) and the make and series records in
-  `data/makes/` and `data/series/`. Guessing a make and model from a filename reads the
+  types, doc types, topics, and the identifying rules) and the make and series records in
+  `data/makes/` and `data/series/`. Identifying a make and model from a filename reads the
   make and product records (lenses left out), once per run.
 - `find_duplicates.py` — page-level duplicate / containment / overlap detection over any
   tree of PDFs. Read-only; caches to `page-fingerprint-cache.json`.
@@ -930,11 +930,11 @@ repair-manual, `AF-S VR 70-300mm f/4.5-5.6G` — and write what the name support
 `identify --quick --answers FILE`. Rows stay `new`, so `/identify` still reads them; Notes
 gets `claude: from filename[: …]`, which is also how a re-run skips rows already done.
 `--quick` never touches a `guessed` row, and `/identify` replaces the note when it reads
-the PDF. Since scan only guesses into *blank* key columns, the next scan keeps these values.
+the PDF. Since scan only identifies into *blank* key columns, the next scan keeps these values.
 
 ## Identify with Claude, then review
 
-`new` rows only carry filename guesses. Claude reads the PDFs and does better:
+`new` rows only carry values identified from their filenames. Claude reads the PDFs and does better:
 
 1. In Claude Code, run **`/identify 60`** (`/identify N agents`, up to 4 agents). It lists the
    next N `new` rows, has agents read each PDF's text and page images, and writes every

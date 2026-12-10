@@ -31,8 +31,8 @@ export const ProductTypeSchema = z.strictObject({
 export const ProductTypesSchema = z.array(ProductTypeSchema);
 export type ProductType = z.infer<typeof ProductTypeSchema>;
 
-// taxonomy/product-type-guesses.json: guessing a product type from a filename
-export const ProductTypeGuessesSchema = z.strictObject({
+// taxonomy/product-type-identification.json: identifying a product type from a filename
+export const ProductTypeIdentificationSchema = z.strictObject({
   rules: z
     .array(
       z.strictObject({
@@ -107,8 +107,8 @@ export const SeriesSchema = z.discriminatedUnion("kind", [
   }),
 ]);
 
-// taxonomy/doc-type-guesses.json: guessing a doc type (and series) from a filename
-export const DocTypeGuessesSchema = z.strictObject({
+// taxonomy/doc-type-identification.json: identifying a doc type (and series) from a filename
+export const DocTypeIdentificationSchema = z.strictObject({
   rules: z
     .array(
       z.strictObject({
@@ -134,9 +134,9 @@ export const TopicsSchema = z.array(TopicSchema);
 // Each taxonomy file and the schema it is checked against
 export const TAXONOMY_FILES = {
   "product-types": ProductTypesSchema,
-  "product-type-guesses": ProductTypeGuessesSchema,
+  "product-type-identification": ProductTypeIdentificationSchema,
   "doc-types": DocTypesSchema,
-  "doc-type-guesses": DocTypeGuessesSchema,
+  "doc-type-identification": DocTypeIdentificationSchema,
   topics: TopicsSchema,
 } as const;
 
@@ -173,10 +173,10 @@ export function taxonomyProblems(taxonomy: Taxonomy): string[] {
     [...docTypes, ...taxonomy.series.flatMap((s) => s.docTypes.map((d) => `${s.slug}-${d}`))],
   );
 
-  const guesses = taxonomy["product-type-guesses"];
-  for (const productType of [...guesses.rules.map((r) => r.productType), guesses.fallback]) {
+  const identification = taxonomy["product-type-identification"];
+  for (const productType of [...identification.rules.map((r) => r.productType), identification.fallback]) {
     if (!productTypes.has(productType)) {
-      problems.push(`product-type-guesses names unknown product type ${productType}`);
+      problems.push(`product-type-identification names unknown product type ${productType}`);
     }
   }
 
@@ -190,15 +190,15 @@ export function taxonomyProblems(taxonomy: Taxonomy): string[] {
     }
   }
 
-  for (const rule of taxonomy["doc-type-guesses"].rules) {
+  for (const rule of taxonomy["doc-type-identification"].rules) {
     if (!docTypes.has(rule.docType)) {
-      problems.push(`doc-type-guesses names unknown doc type ${rule.docType}`);
+      problems.push(`doc-type-identification names unknown doc type ${rule.docType}`);
     }
     if (rule.series) {
       const s = series.get(rule.series);
-      if (!s) problems.push(`doc-type-guesses names unknown series ${rule.series}`);
+      if (!s) problems.push(`doc-type-identification names unknown series ${rule.series}`);
       else if (!s.docTypes.includes(rule.docType)) {
-        problems.push(`doc-type-guesses: series ${rule.series} has no doc type ${rule.docType}`);
+        problems.push(`doc-type-identification: series ${rule.series} has no doc type ${rule.docType}`);
       }
     }
   }

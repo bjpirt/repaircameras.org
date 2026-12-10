@@ -56,7 +56,7 @@ def test_make_model_pairs_name_the_make_and_leave_out_lenses(tmp_path):
                                          ["Voigtländer", "Bessamatic"]]
 
 
-def test_models_are_guessed_from_the_product_records(tmp_path):
+def test_models_are_identified_from_the_product_records(tmp_path):
     tax = pl.Taxonomy(sr.make_model_pairs(records(tmp_path)))
     assert tax.best_model_in_make("nikon md 3 instructions", "Nikon") == "MD-3"
     assert tax.global_model("bessamatic repair") == ("Voigtländer", "Bessamatic")

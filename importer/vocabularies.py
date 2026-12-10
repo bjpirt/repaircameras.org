@@ -1,13 +1,13 @@
 """The shared vocabularies in the repo's taxonomy/ folder: product types, doc types
-and topics, plus the rules for guessing a product type and a doc type from a
+and topics, plus the rules for identifying a product type and a doc type from a
 filename. And the makes and the series, whose records are in data/makes/ and
 data/series/.
 
 The site reads the same files. Their format is defined by the Zod schemas in
 lib/schemas/taxonomy.ts, exported as JSON Schema to taxonomy/schemas/ (by
 bin/export-taxonomy-schemas.ts); each file is validated against its schema here, so
-a bad edit fails loudly rather than changing guesses or titles quietly. Checks
-between files (a guess rule naming a doc type that doesn't exist) are the site's:
+a bad edit fails loudly rather than changing what's identified or titles quietly. Checks
+between files (an identifying rule naming a doc type that doesn't exist) are the site's:
 its build and tests run them.
 
 To add a doc type or product type, edit taxonomy/*.json; to add a make alias or a
@@ -86,9 +86,9 @@ def load_makes(directory: str = MAKES_DIR, taxonomy_dir: str = TAXONOMY_DIR) -> 
 
 
 PRODUCT_TYPES = load("product-types")
-PRODUCT_TYPE_GUESSES = load("product-type-guesses")
+PRODUCT_TYPE_IDENTIFICATION = load("product-type-identification")
 DOC_TYPES = load("doc-types")
 SERIES = load_series()
-DOC_TYPE_GUESSES = load("doc-type-guesses")
+DOC_TYPE_IDENTIFICATION = load("doc-type-identification")
 MAKES = load_makes()
 TOPICS = load("topics")

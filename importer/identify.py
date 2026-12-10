@@ -17,13 +17,13 @@ Three operations, all driven by the `/identify` Claude Code skill
 gives just names (no pdfinfo) and skips rows already answered that way, `--brief`
 says to judge from the name alone, and an answer touches only `new` rows and
 leaves them `new` — marked `claude: from filename …` in Notes so the full
-`/identify` and the reviewer know the values are unread guesses.
+`/identify` and the reviewer know the values were identified without reading the PDF.
 
 Each agent saves row by row through `--set`, so partial work survives and several
 agents can write at once (library_store merges concurrent saves).
 
 The rules for writing an answer (apply_answer):
-  * only the key columns (GUESSED_KEY_COLUMNS) and the overrides (TitleOverride,
+  * only the key columns (IDENTIFIED_KEY_COLUMNS) and the overrides (TitleOverride,
     AuthorOverride, DescriptionOverride) can be set;
   * a non-blank value overwrites; a blank one never clears a cell;
   * only rows still `new` or `guessed` are touched — never one you've reviewed;
@@ -50,7 +50,7 @@ QUICK_NOTE = "from filename"
 # What an answer may write: the key columns, plus the overrides — the author when
 # the document names one (derivation can't know it; see build_author), and a
 # title/description when the generated wording would misdescribe the document.
-SETTABLE = pl.GUESSED_KEY_COLUMNS + list(pl.OVERRIDES.values())
+SETTABLE = pl.IDENTIFIED_KEY_COLUMNS + list(pl.OVERRIDES.values())
 NOTE_PREFIX = "claude: "
 NOTE_SEPARATOR = " | "
 
@@ -139,7 +139,7 @@ def apply_answer(row: dict, values: dict, note: str = None, quick: bool = False)
     if quick:
         note = quick_note(note)
     elif note is None and is_quick_answered(row):
-        note = ""                    # read now: the filename-guess marker no longer applies
+        note = ""                    # read now: the filename-only marker no longer applies
     before = dict(row)
     for col, value in values.items():
         if not value:
@@ -238,7 +238,7 @@ def rows_to_identify(rows, limit: int, only: str = None, product_type: str = Non
     """The next `limit` new rows, in RawPath order so batches are predictable.
 
     `product_type` matches the row's *current* ProductType, which on a new row is
-    only the filename guess — so it narrows the batch, it doesn't vouch for it.
+    only what the filename identified — so it narrows the batch, it doesn't vouch for it.
     `quick` leaves out rows already answered from their filename, so a
     /quick-identify run resumes where it stopped. `exclude` leaves out rows whose
     filename contains it (case ignored), e.g. a repairer's notes to do separately.
@@ -268,7 +268,7 @@ def work_item(row: dict) -> dict:
 
 
 def quick_work_item(row: dict) -> dict:
-    """Just the name and the current guesses: all a filename-only answer uses,
+    """Just the name and the current values: all a filename-only answer uses,
     kept small because a run lists thousands."""
     return {
         "FileID": row["FileID"],
@@ -303,9 +303,9 @@ QUICK_INTRO = """# Identifying camera-repair PDFs from their filenames
 
 For each row you're given, work out what the document is **from its path alone**
 — the filename and the folders above it — and write your answers into the
-library. Don't open the PDFs: these are first guesses that leave the row `new`,
+library. Don't open the PDFs: this is a first pass that leaves the row `new`,
 so `/identify` still reads every document later and a human reviews it after
-that. The current values are the pipeline's own filename guesses: keep what's
+that. The current values are what the pipeline identified from the filename: keep what's
 right, fix what's wrong, fill what's blank.
 """
 
@@ -369,7 +369,7 @@ def build_brief(rows, quick: bool = False) -> str:
     intro = QUICK_INTRO if quick else """# Identifying camera-repair PDFs
 
 For each row you're given, work out what the document is and write your answer
-into the library with one command. The current values are filename guesses: often
+into the library with one command. The current values were identified from the filename: often
 wrong or blank, so trust the document, not them.
 """
     reading = QUICK_READING if quick else """## Reading a document

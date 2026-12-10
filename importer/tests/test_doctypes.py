@@ -1,4 +1,4 @@
-"""DocType guessing and the text derived from it, for types without a module of their own."""
+"""DocType identifying and the text derived from it, for types without a module of their own."""
 
 import pytest
 
@@ -15,8 +15,8 @@ from conftest import make_row
     ("SPT-ServiceNotes-NovDec1971.pdf", "spt-service-notes-issue"),
     ("nikon-f3-service-manual.pdf", "service-manual"),
 ])
-def test_guess_doctype_service_notes(name, expected):
-    assert pl.guess_doc_key(name)[0] == expected
+def test_identify_doctype_service_notes(name, expected):
+    assert pl.identify_doc_key(name)[0] == expected
 
 
 def test_service_notes_text():
@@ -57,8 +57,8 @@ def test_service_notes_have_no_default_author():
     ("Canon EF 50mm f1.8 - parts list.pdf", "lenses"),
     ("Nikon F3 - repair manual.pdf", "film-cameras"),
 ])
-def test_guess_product_type(name, expected):
-    assert pl.guess_product_type(name) == expected
+def test_identify_product_type(name, expected):
+    assert pl.identify_product_type(name) == expected
     assert expected in pl.PRODUCT_TYPES
 
 
@@ -96,10 +96,10 @@ def test_series_keywords_name_the_doctype_and_series_apart():
     assert pl.build_keywords(row) == "Nikon, Nikon FG, article, spt-journal, film-cameras, repaircameras.org"
 
 
-def test_guess_splits_series_from_doctype():
-    assert pl.guess_doctype("SPT-ServiceNotes-NovDec1971.pdf") == ("issue", "spt-service-notes", True)
-    assert pl.guess_doctype("repair-course-Lesson-4-text.pdf")[:2] == ("lesson", "national-camera")
-    assert pl.guess_doctype("nikon-f3-service-manual.pdf") == ("service-manual", "", False)
+def test_identify_splits_series_from_doctype():
+    assert pl.identify_doctype("SPT-ServiceNotes-NovDec1971.pdf") == ("issue", "spt-service-notes", True)
+    assert pl.identify_doctype("repair-course-Lesson-4-text.pdf")[:2] == ("lesson", "national-camera")
+    assert pl.identify_doctype("nikon-f3-service-manual.pdf") == ("service-manual", "", False)
 
 
 @pytest.mark.parametrize("name, expected", [
@@ -108,7 +108,7 @@ def test_guess_splits_series_from_doctype():
     ("Yashica Mat 124 Installation Guide 2020.pdf", "installation-guide"),
 ])
 def test_new_document_kinds(name, expected):
-    assert pl.guess_doctype(name)[0] == expected
+    assert pl.identify_doctype(name)[0] == expected
     assert expected in [slug for slug, *_ in pl.DOC_TYPES]
 
 

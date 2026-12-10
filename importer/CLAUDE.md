@@ -50,7 +50,7 @@ the app back up for themselves (`backup_library()`). Backups are gitignored.
   command (the repo-root `.claude/skills/identify/` drives it). `duplicates.py` — `DuplicateOf`.
   `clashes.py` — two rows
   sharing an OutputPath or IA identifier (see process). `course_lessons.py` — the
-  National Camera repair course's guessing and naming. `find_duplicates.py` —
+  National Camera repair course's identifying and naming. `find_duplicates.py` —
   standalone page-level duplicate finder. `archive_queue.py` — where our items sit in
   IA's derive queue (scrapes a page with login cookies; layout changes break it).
 - `library_app/` — stdlib-only browser app (`uv run python -m library_app`):
@@ -60,7 +60,7 @@ the app back up for themselves (`backup_library()`). Backups are gitignored.
 - `vocabularies.py` — loads the repo's shared `taxonomy/*.json` (see below).
 - fingerprint caches, `page-duplicates.json` (gitignored; absolute paths).
 - `tools/derive_snapshot.py OUT.json [LIBRARY.json]` dumps every row's derived columns,
-  IA metadata and filename guesses. Snapshot a saved copy of library.json before and
+  IA metadata and values identified from filenames. Snapshot a saved copy of library.json before and
   after a change that mustn't alter them, and diff the two.
 - `tools/set_products.py DOCUMENT-PRODUCTS.json` fills the `Products` column (product
   ids, headline first, `", "`-separated; records in the repo's `data/products/`) from
@@ -71,12 +71,12 @@ the app back up for themselves (`backup_library()`). Backups are gitignored.
 
 ## The shared vocabularies (`taxonomy/`, `data/makes/`, `data/series/`)
 
-Product types, doc types, topics, and the rules for guessing
+Product types, doc types, topics, and the rules for identifying
 a product type and a doc type from a filename live in `taxonomy/*.json` at the repo
 root, shared with the site. The makes with their aliases and the series are records,
 `data/makes/<make>.md` and `data/series/<slug>.md` (a series' body and `cover` are its
 publication page's). **To add or change one, edit the JSON or the record** — the
-brief, the app, guessing and derivation follow.
+brief, the app, identifying and derivation follow.
 `process_library.py` builds its tables (`PRODUCT_TYPES`, `DOC_TYPES`, `SERIES_DOCS`,
 `CATEGORY_MAP`, `PUBLICATION_*`, `DOCTYPE_AUTHORS`, `PRODUCT_TYPE_HINTS`…) from them.
 
@@ -93,7 +93,7 @@ brief, the app, guessing and derivation follow.
   National Camera guide's or article's key (`national-camera-guide`) is in its
   filename and IA identifier.
 - The rules carry a `note` saying why they're in their order; keep it when moving one.
-- Guessing a make and model from a filename reads the records directly: makes from the
+- Identifying a make and model from a filename reads the records directly: makes from the
   make records (every make the site has, cameras and lenses) and models from the
   product records (`site_records.make_model_pairs`, lenses left out), once per run.
 
@@ -108,7 +108,7 @@ State says where a row is; the date columns (`ArchiveUploaded`,
 
 | State | What scan does |
 | --- | --- |
-| `new` | fills **blank** key columns by guessing, recomputes derived columns |
+| `new` | fills **blank** key columns by identifying, recomputes derived columns |
 | `guessed`, `later` | recomputes derived columns, **never guesses** — Claude's/your values stand. `later` = parked by you; `identify` skips it |
 | `ready` | nothing — every column frozen, derived ones included |
 | `uploaded`, `archived`, `processed` | nothing — set only by `process`; read-only in the app |
@@ -116,7 +116,7 @@ State says where a row is; the date columns (`ArchiveUploaded`,
 | `withdrawn` | nothing — on IA but kept off the site: a processed row replaced by a better copy. Never pruned, keeps its IA identifier |
 | `error` / `out-of-scope` / `duplicate` / `multifile` | nothing — sidings set by hand. `out-of-scope` = a fine file that isn't a repair document (owner's manual, brochure); `error` = something wrong with the file |
 
-- Key columns (`GUESSED_KEY_COLUMNS`): ProductType, DocType, Source, Manufacturer,
+- Key columns (`IDENTIFIED_KEY_COLUMNS`): ProductType, DocType, Source, Manufacturer,
   Model, IssueDate, CamerasCovered. Derived (`DERIVERS`): Category, Title, Author,
   Description, Keywords, OutputPath, IssueMonth, IssueLabel — pure functions of the keys, in
   `DERIVED_STATES`. Don't hand-edit a derived column; fix the key it comes from.
@@ -128,8 +128,8 @@ State says where a row is; the date columns (`ArchiveUploaded`,
   Titles/Descriptions that regeneration would lose ("(Russian)", "updates to…").
   Never re-derive frozen rows wholesale.
 - **`Recompute`** (`yes`) + `recompute` re-derives one frozen row, any state but
-  `processed`, and re-guesses blank keys. The tick is consumed by the run.
-  `--force-refresh` also overwrites non-blank keys with filename guesses — use with
+  `processed`, and re-identifies blank keys. The tick is consumed by the run.
+  `--force-refresh` also overwrites non-blank keys with values identified from the filename — use with
   `--only` and `--dry-run`. Neither touches IA; a correction via `process` does.
 - **`ON_ARCHIVE_STATES` are never re-derived, by any flag.** Their metadata is on IA
   (and the site). To change one: **Reopen** in the app (unlocks the form only — nothing
@@ -158,7 +158,7 @@ State says where a row is; the date columns (`ArchiveUploaded`,
   the taxonomy files' doc types, series and product types with their `hint`s, and
   `SOURCES`; change them, the brief follows), `<FileID> --set Col=Val … [--note TEXT]`.
 - `--set` writes key columns and the three overrides only, on `new`/`guessed` rows
-  only; a non-blank value overwrites (agreed — old guesses are often wrong), a blank
+  only; a non-blank value overwrites (agreed — old values identified from filenames are often wrong), a blank
   never clears. Sets `guessed`, re-derives, refreshes `DuplicateOf`. Unknown
   vocabulary is written with a warning (a new make is legitimate).
 - Claude's note is one `claude: …` segment of Notes, replaced on re-identify; other
@@ -184,8 +184,8 @@ State says where a row is; the date columns (`ArchiveUploaded`,
   (`doc_key()`): the DocType, or `<series>-<doctype>` when the series lists that
   DocType (`spt-journal-article`); a pair it doesn't list counts as no series. Keywords
   carry DocType and Series as separate words, and IA's `documenttype` is the plain
-  DocType ("Article"), since `series` is its own field. Guesses go through
-  `DOC_GUESS_TABLE` (priority-ordered, built from `taxonomy/doc-type-guesses.json`).
+  DocType ("Article"), since `series` is its own field. Identification goes through
+  `DOC_IDENTIFY_TABLE` (priority-ordered, built from `taxonomy/doc-type-identification.json`).
 - **Article vs issue is decided by DocType** (`issue`, i.e. `PUBLICATION_ISSUE_TYPES`
   by key), never by whether IssueDate is set. Issue: title/filename lead with the date
   (`1976-05-spt-journal-may-june-1976.pdf` — sorts *and* reads). Article:
@@ -205,7 +205,7 @@ State says where a row is; the date columns (`ArchiveUploaded`,
   successor and stays until each row is reclassified.
 - **A published PDF is named after its item**: `<identifier without repaircameras->.pdf`
   (`rename.wanted_file`), and the row's OutputPath names it (one PDF per item).
-  Linking refuses a row where item and row disagree rather than guessing. Correcting
+  Linking refuses a row where item and row disagree rather than assuming which is right. Correcting
   the row puts a mismatch right: the correct stage moves the file inside the item
   (`pipeline/rename.py`: IA's copy, then delete with its derived files, as `ia move`
   does), gives OutputPath that name (its folder stays), moves the staged copy (found
@@ -230,11 +230,11 @@ State says where a row is; the date columns (`ArchiveUploaded`,
   (`DOCTYPE_AUTHORS`, by key), else Manufacturer for manuals, the series for publications,
   blank for articles/guides.
 - **The National Camera repair course** (`course_lessons.py`) is DocType `lesson`,
-  Series `national-camera`. Its guess sits above `service-manual`/`repair-manual` in
-  `doc-type-guesses.json` because the list is
+  Series `national-camera`. Its rule sits above `service-manual`/`repair-manual` in
+  `doc-type-identification.json` because the list is
   priority-ordered and those filenames start `repair-course`. A lesson is about a
   lesson, not a camera, so three key columns of its own say which one: `Lesson`
-  (`13`, `16-17`), `LessonPart` (`Study Procedures`, `Text`, …, both guessed from the
+  (`13`, `16-17`), `LessonPart` (`Study Procedures`, `Text`, …, both identified from the
   filename) and `LessonTitle` (the printed subject, which only `identify` or you can
   fill). Title `National Camera Lesson 13: 35mm Disassembly Technique (Study
   Procedures)`; filename `national-camera-lesson-13-study-procedures.pdf`, the number
@@ -382,7 +382,7 @@ State says where a row is; the date columns (`ArchiveUploaded`,
 - **`scan --force-refresh` clobbers hand/backfilled key columns** on every `new` row.
   Prefer `Recompute` ticks + `recompute --force-refresh --only … --dry-run`.
 - Fingerprinting 1000+ files is slow but cached and resumable.
-- Adding a DocType reclassifies nothing by itself — guesses fill blanks only.
+- Adding a DocType reclassifies nothing by itself — identifying fills blanks only.
 
 ## What's left
 

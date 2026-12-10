@@ -5,7 +5,7 @@ process_library.py — build and maintain the camera-manual library (library.jso
 Phased workflow (see --help):
 
   run 1   scan      Find PDFs anywhere under raw-files/ that aren't in the sheet yet,
-                    add a row for each, GUESS the key columns, and DERIVE the
+                    add a row for each, IDENTIFY the key columns, and DERIVE the
                     Title / Author / Description / Keywords / OutputPath from
                     them. State = "new". (You then review/correct by hand and
                     set the row to "ready".)
@@ -25,15 +25,15 @@ Design notes:
   * The State column is what decides ownership. Only "new" rows are touched;
     move a row to "ready" and scan leaves every one of its columns alone from
     then on. That is how you keep a hand-written Description or Keyword set.
-  * `scan` is safe to re-run: it appends new files, fills BLANK guessed cells,
+  * `scan` is safe to re-run: it appends new files, fills BLANK key cells from the filename,
     and never overwrites anything you've typed in a key column. Use
-    `scan --force-refresh` to re-guess the key columns on still-"new" rows
+    `scan --force-refresh` to re-identify the key columns on still-"new" rows
     (e.g. after improving the make/model taxonomy).
   * `scan` also reconciles: if you delete a file from incoming/, its row is
     dropped from the sheet (unless it's already on the Internet Archive — that
     row is the ledger of an archived file, so it's kept and flagged). Use --no-prune to
     preview what would be dropped without removing anything.
-  * guess_make_model() is the ONLY piece that depends on the repaircameras.org
+  * identify_make_model() is the ONLY piece that depends on the repaircameras.org
     taxonomy. It's isolated so it can be swapped without touching anything else.
 """
 
@@ -90,7 +90,7 @@ COLUMNS = [
     # `recompute` clears the tick once it has acted, so a ticked cell always means
     # "still to do" rather than "done once, long ago".
     "Recompute",
-    # key columns — guessed in run 1, you correct
+    # key columns — identified in run 1, you correct
     "ProductType", "DocType",
     # which publication or course a document belongs to (SPT Journal, Camera
     # Craftsman, National Camera…) — blank for most. DocType says what it is
@@ -153,7 +153,7 @@ COLUMNS = [
     # free text, last so it doesn't push the script-owned block around
     "Notes",
 ]
-GUESSED_KEY_COLUMNS = ["ProductType", "DocType", "Series", "Source", "Manufacturer",
+IDENTIFIED_KEY_COLUMNS = ["ProductType", "DocType", "Series", "Source", "Manufacturer",
                        "Model", "IssueDate", "Lesson", "LessonPart", "LessonTitle",
                        "CamerasCovered"]
 
@@ -180,9 +180,9 @@ GUESSED_KEY_COLUMNS = ["ProductType", "DocType", "Series", "Source", "Manufactur
 # touches "new" and process only acts on "ready" onwards.
 #   guessed    — Claude has identified it (`identify`); you review it in the app
 #                and confirm it to "ready". Derived columns still follow edits,
-#                but scan never re-guesses its key columns.
+#                but scan never re-identifies its key columns.
 #   later      — parked to come back to. Treated like guessed (derived, never
-#                re-guessed) so it's still live when you return, but identify
+#                re-identified) so it's still live when you return, but identify
 #                won't pick it up and it drops out of a "guessed" review queue.
 #   error      — something is wrong with the file or the row
 #   out-of-scope — a fine file that isn't a repair document: an owner's /
@@ -204,7 +204,7 @@ HAS_ARCHIVE_ITEM_STATES = ON_ARCHIVE_STATES + (WITHDRAWN,)
 # (see recompute_ticked) rather than silently ignored.
 # The states whose derived columns scan recomputes on every run. "guessed" and
 # "later" are here so an edit to a key column still reaches Title/OutputPath —
-# but NOT in the guessing condition, so Claude's values are never re-guessed over.
+# but NOT in the identifying condition, so Claude's values are never re-identified over.
 DERIVED_STATES = ("new", "guessed", "later")
 RECOMPUTE_VALUES = ["yes", "no"]
 RECOMPUTE_TRUE = {"yes", "y", "true", "1", "x", "✓", "✔", "tick", "ticked"}
@@ -212,8 +212,8 @@ RECOMPUTE_TRUE = {"yes", "y", "true", "1", "x", "✓", "✔", "tick", "ticked"}
 # would look for, and the top level of the output path (build_output_path). The
 # three camera types are separate values rather than a flag because of that path:
 # it's what keeps a digital body's documents out of the film tree.
-# guess_product_type() never returns digital-cameras: no filename signal separates
-# it reliably, and that guesser is tuned for precision, so it's hand-set.
+# identify_product_type() never returns digital-cameras: no filename signal separates
+# it reliably, and those rules are tuned for precision, so it's hand-set.
 # Accessories carry their OWN name as Model (MD-3, SB-600) and the bodies they fit
 # in CamerasCovered — Model = the body made titles and filenames collide with the
 # body's own manual.
@@ -272,10 +272,10 @@ def split_doc_key(key: str):
 
 # What DocType says: what the document *is*, whoever published it — the vocabulary
 # the app and identify offer. (slug, display, keywords, requires_issue_date): the
-# keywords are the guess rules' that name the DocType alone.
+# keywords are the identifying rules' that name the DocType alone.
 ISSUE_DOC_TYPES = [slug for slug, d in _DOC_TYPE.items() if d.get("issue")]
 DOC_TYPES = [(slug, d["display"],
-              [kw for r in vocabularies.DOC_TYPE_GUESSES["rules"]
+              [kw for r in vocabularies.DOC_TYPE_IDENTIFICATION["rules"]
                if r["docType"] == slug and not r.get("series") for kw in r["keywords"]],
               slug in ISSUE_DOC_TYPES)
              for slug, d in _DOC_TYPE.items()]
@@ -285,14 +285,14 @@ DOC_DISPLAY = {**{slug: d["display"] for slug, d in _DOC_TYPE.items()},
                **{key: f"{SERIES_DISPLAY[series]} {_DOC_TYPE[dt]['display']}"
                   for key, (dt, series) in SERIES_DOCS.items()}}
 
-# How documents are guessed from filenames: (document key, display, [filename
-# keywords], requires_issue_date), first match wins — taxonomy/doc-type-guesses.json,
+# How documents are identified from filenames: (document key, display, [filename
+# keywords], requires_issue_date), first match wins — taxonomy/doc-type-identification.json,
 # whose notes say why the rules are in their order. SPT Journal issues and SPT
-# Service Notes aren't in it: guess_doc_key() recognises them ahead of it.
-DOC_GUESS_TABLE = [(series_key(r["docType"], r.get("series", "")),
+# Service Notes aren't in it: identify_doc_key() recognises them ahead of it.
+DOC_IDENTIFY_TABLE = [(series_key(r["docType"], r.get("series", "")),
                     DOC_DISPLAY[series_key(r["docType"], r.get("series", ""))],
                     r["keywords"], r["docType"] in ISSUE_DOC_TYPES)
-                   for r in vocabularies.DOC_TYPE_GUESSES["rules"]]
+                   for r in vocabularies.DOC_TYPE_IDENTIFICATION["rules"]]
 
 _PERIODICAL_DOCS = {key: (dt, _SERIES[series]) for key, (dt, series) in SERIES_DOCS.items()
                     if _SERIES[series]["kind"] == "periodical"}
@@ -348,7 +348,7 @@ PUBLICATION_PROSE = {key: imp["articleProse"] for key, imp in _ARTICLES.items()
                      if imp.get("articleProse")}
 
 # --------------------------------------------------------------------------- #
-# Guessing helpers
+# Identifying helpers
 # --------------------------------------------------------------------------- #
 
 # Letters that don't decompose into base + combining mark under NFKD, so
@@ -372,15 +372,15 @@ def norm(s: str) -> str:
     return re.sub(r"[^a-z0-9]+", "-", deaccent(s).lower()).strip("-")
 
 
-def guess_doctype(name: str):
-    """(DocType, Series, requires_issue_date) guessed from a filename."""
-    key, needs_date = guess_doc_key(name)
+def identify_doctype(name: str):
+    """(DocType, Series, requires_issue_date) identified from a filename."""
+    key, needs_date = identify_doc_key(name)
     return (*split_doc_key(key), needs_date)
 
 
-def guess_doc_key(name: str):
+def identify_doc_key(name: str):
     """Return (document key, requires_issue_date) by first keyword match in
-    priority order (see DOC_GUESS_TABLE)."""
+    priority order (see DOC_IDENTIFY_TABLE)."""
     n = norm(name)
     # SPT files come in three kinds, settled here rather than by the keyword
     # table: "spt" alone would be claimed by spt-article, "servicenotes" alone
@@ -391,9 +391,9 @@ def guess_doc_key(name: str):
     if "spt" in n.split("-"):
         if "servicenotes" in n.replace("-", ""):
             return series_key("issue", "spt-service-notes"), True
-        if guess_issue_date(name):
+        if identify_issue_date(name):
             return series_key("issue", "spt-journal"), True
-    for slug, _disp, kws, needs_date in DOC_GUESS_TABLE:
+    for slug, _disp, kws, needs_date in DOC_IDENTIFY_TABLE:
         for kw in kws:
             if norm(kw) in n:
                 return slug, needs_date
@@ -442,7 +442,7 @@ YEAR_ONLY_RE = re.compile(r"(?:^|[^\d])((?:19|20)\d{2})(?![\ds])")
 ISSUE_STORED_RE = re.compile(r"^((?:19|20)\d{2})((?:-\d{2,4})*)$")
 
 
-def guess_issue_date(name: str, year_only_ok: bool = False) -> str:
+def identify_issue_date(name: str, year_only_ok: bool = False) -> str:
     """"SPT-ServiceNotes-SeptOct1970.pdf" -> "1970-0910".
 
     A month is normally required rather than just a year, because plenty of
@@ -556,7 +556,7 @@ def doctype_to_category(slug: str) -> str:
     return CATEGORY_MAP.get(slug, "")
 
 
-def guess_source(slug: str) -> str:
+def identify_source(slug: str) -> str:
     cat = doctype_to_category(slug)
     if cat == "manuals":
         return "official"
@@ -565,16 +565,16 @@ def guess_source(slug: str) -> str:
     return ""
 
 
-# Filename signals for guess_product_type(): (product type, compiled regex over the
+# Filename signals for identify_product_type(): (product type, compiled regex over the
 # lower-cased name with separators turned into "-"), tried in order, the first match
-# winning — taxonomy/product-type-guesses.json, whose notes say why the more
+# winning — taxonomy/product-type-identification.json, whose notes say why the more
 # specific words come first.
 PRODUCT_TYPE_HINTS = [(r["productType"], re.compile(r["pattern"]))
-                      for r in vocabularies.PRODUCT_TYPE_GUESSES["rules"]]
-PRODUCT_TYPE_FALLBACK = vocabularies.PRODUCT_TYPE_GUESSES["fallback"]
+                      for r in vocabularies.PRODUCT_TYPE_IDENTIFICATION["rules"]]
+PRODUCT_TYPE_FALLBACK = vocabularies.PRODUCT_TYPE_IDENTIFICATION["fallback"]
 
 
-def guess_product_type(name: str) -> str:
+def identify_product_type(name: str) -> str:
     n = re.sub(r"[\s_]+", "-", name.lower())
     for ptype, pattern in PRODUCT_TYPE_HINTS:
         if pattern.search(n):
@@ -583,11 +583,11 @@ def guess_product_type(name: str) -> str:
 
 
 # ---- The one taxonomy-dependent function ---------------------------------- #
-# Make/model guessing driven by the repaircameras.org taxonomy, baked into
+# Identifying a make and model from a filename, driven by
 # the repo's records: the make/model pairs of its product records (data/products/,
 # lenses left out) and the makes with their aliases (data/makes/).
 #
-# Matching strategy, tuned for PRECISION over recall (a wrong guess costs Ben a
+# Matching strategy, tuned for PRECISION over recall (a wrong identification costs Ben a
 # correction; a blank he just fills in):
 #   * Detect the manufacturer by a start-boundary match (a trailing digit is
 #     allowed so glued model numbers like "Zorki4"/"Kiev88" still resolve).
@@ -615,7 +615,7 @@ def _model_regex(model: str):
 
 
 class Taxonomy:
-    """Loaded once, reused for every guess."""
+    """Loaded once, reused for every filename."""
 
     def __init__(self, pairs: list, makes=None):
         """Models from `pairs`, [[make name, model]…] (site_records.make_model_pairs);
@@ -674,8 +674,8 @@ _TAXONOMY = None
 
 
 def _taxonomy() -> "Taxonomy":
-    """The guessing tables, read from the records once per run (a product created
-    during the run is guessed from the next run on)."""
+    """The identifying tables, read from the records once per run (a product created
+    during the run is identified from the next run on)."""
     global _TAXONOMY
     if _TAXONOMY is None:
         from pipeline import site_records
@@ -683,8 +683,8 @@ def _taxonomy() -> "Taxonomy":
     return _TAXONOMY
 
 
-def guess_make_model(name: str, path: str):
-    """Return (manufacturer, model) guessed from the filename by the records."""
+def identify_make_model(name: str, path: str):
+    """Return (manufacturer, model) identified from the filename by the records."""
     tax = _taxonomy()
     if not tax.ok:
         return "", ""
@@ -725,7 +725,7 @@ def _make_model_pair(make: str, model: str):
 
 def build_keywords(row: dict) -> str:
     parts = _make_model_pair(row.get("Manufacturer"), row.get("Model"))
-    # A lesson's ProductType is a leftover filename guess, not something it's
+    # A lesson's ProductType is left over from identifying the filename, not something it's
     # filed under — the course has a branch of its own.
     lesson = course_lessons.is_lesson(row)
     if lesson:
@@ -1438,18 +1438,18 @@ def cmd_scan(args):
                 if rel not in note:
                     row["Notes"] = (note + " | " if note else "") + "dup: " + rel
                     dup += 1
-            # Only still-"new" rows are ours to touch. Guesses fill BLANK key
+            # Only still-"new" rows are ours to touch. Identifying fills BLANK key
             # cells only (unless --force-refresh): anything you typed stands, and
             # becomes the input the derived columns are computed from.
             if row.get("State") == "new":
-                refreshed += apply_guesses(row, name, path,
+                refreshed += apply_identification(row, name, path,
                                            force=args.force_refresh)
             _maybe_fingerprint(row, path)  # refreshes new + version-stale entries
             continue
 
         row = {c: "" for c in COLUMNS}
         row.update(FileID=fid, RawPath=rel, State="new")
-        apply_guesses(row, name, path, force=True)
+        apply_identification(row, name, path, force=True)
         _maybe_fingerprint(row, path)
         rows.append(row)
         by_id[fid] = row
@@ -1614,12 +1614,12 @@ def cmd_recompute(args):
     ticked cell mean "still to do" — you can leave ticks in the sheet as a
     worklist and run this whenever.
 
-    It re-guesses the key columns too, because a derived column is only as good
-    as its inputs: an improved guesser is no use if IssueDate stays blank on the
+    It re-identifies the key columns too, because a derived column is only as good
+    as its inputs: improved filename rules are no use if IssueDate stays blank on the
     row that needed it. Blank cells only by default, exactly as scan does, so
-    anything you typed survives. --force-refresh re-guesses even non-blank ones,
+    anything you typed survives. --force-refresh re-identifies even non-blank ones,
     which is how a corrected taxonomy reaches a frozen row — scoped to the rows
-    you ticked, unlike `scan --force-refresh` which re-guesses every `new` row
+    you ticked, unlike `scan --force-refresh` which re-identifies every `new` row
     in the sheet."""
     rows = load_library()
 
@@ -1668,12 +1668,12 @@ def cmd_recompute(args):
 
     what = ", ".join(cols) if cols else "every derived column"
     # --cols names derived columns, so it's also a request not to touch anything
-    # else; re-guessing key columns under it would change columns not asked for.
-    reguess = cols is None
-    how = " (re-guessing key columns too)" if reguess and args.force_refresh else ""
+    # else; re-identifying key columns under it would change columns not asked for.
+    reidentify = cols is None
+    how = " (re-identifying key columns too)" if reidentify and args.force_refresh else ""
     print(f"recompute: {len(todo)} row(s) ticked; rebuilding {what}{how}.")
-    if reguess and args.force_refresh:
-        # The guesser is weaker than a person: it reads DocType out of the
+    if reidentify and args.force_refresh:
+        # The filename rules are weaker than a person: it reads DocType out of the
         # filename, so a hand-set spt-article on SPT-Canon-FTb-service.pdf goes
         # back to service-manual. Scope with --only and read the diff.
         print("           WARNING — this overwrites key columns you set by hand, "
@@ -1681,16 +1681,16 @@ def cmd_recompute(args):
               "           Check the diff below, or re-run with --dry-run first.")
     print()
 
-    tracked = [c for c, _ in DERIVERS] + (GUESSED_KEY_COLUMNS if reguess else [])
+    tracked = [c for c, _ in DERIVERS] + (IDENTIFIED_KEY_COLUMNS if reidentify else [])
     changed_rows = 0
     changed_cols = {}
     for row in todo:
         before = {c: (row.get(c) or "").strip() for c in tracked}
         changed = []
-        if reguess:
+        if reidentify:
             name = os.path.basename(row.get("RawPath") or "")
-            apply_guesses(row, name, row.get("RawPath") or "", args.force_refresh)
-            changed += [c for c in GUESSED_KEY_COLUMNS
+            apply_identification(row, name, row.get("RawPath") or "", args.force_refresh)
+            changed += [c for c in IDENTIFIED_KEY_COLUMNS
                         if (row.get(c) or "").strip() != before[c]]
         changed += derive_row(row, cols=cols)
         label = row.get("RawPath") or row.get("FileID") or "(no path)"
@@ -1733,34 +1733,34 @@ def cmd_recompute(args):
     return 0
 
 
-def apply_guesses(row: dict, name: str, path: str, force: bool) -> int:
-    """Fill guessed key columns. If not force, only fill blanks. Returns 1 if changed."""
-    slug, needs_date = guess_doc_key(name)
+def apply_identification(row: dict, name: str, path: str, force: bool) -> int:
+    """Fill the key columns identified from the filename. If not force, only fill blanks. Returns 1 if changed."""
+    slug, needs_date = identify_doc_key(name)
     doctype, series = split_doc_key(slug)
-    make, model = guess_make_model(name, path)
+    make, model = identify_make_model(name, path)
     # Neither a publication nor a course lesson is filed by product type.
     lesson_key = doctype == course_lessons.DOCTYPE
     filed_by_type = slug not in PUBLICATION_TITLE and not lesson_key
-    lesson, part = course_lessons.guess_lesson(name) if lesson_key else ("", "")
-    guesses = {
+    lesson, part = course_lessons.identify_lesson(name) if lesson_key else ("", "")
+    identified = {
         "DocType": doctype,
         "Series": series,
-        "ProductType": guess_product_type(name) if filed_by_type else "",
-        "Source": guess_source(slug),
+        "ProductType": identify_product_type(name) if filed_by_type else "",
+        "Source": identify_source(slug),
         "Manufacturer": make,
         "Model": model,
         # Publications only: a month+year in any other filename is unlikely to
         # be an issue number. It's what separates one journal issue from the
         # next in the title and the output path, so a blank one collides.
         # A bare year counts only on a whole issue, where it's an annual index.
-        "IssueDate": (guess_issue_date(name, year_only_ok=slug in PUBLICATION_ISSUE_TYPES)
+        "IssueDate": (identify_issue_date(name, year_only_ok=slug in PUBLICATION_ISSUE_TYPES)
                       if slug in PUBLICATION_TITLE else ""),
         # LessonTitle isn't in the filename; identify reads it off the page.
         "Lesson": lesson,
         "LessonPart": part,
     }
     changed = False
-    for k, v in guesses.items():
+    for k, v in identified.items():
         if not v:
             continue
         if force or not (row.get(k) or "").strip():
@@ -1790,7 +1790,7 @@ REQUIRED_FOR_PROCESS = ["Title", "Description", "Manufacturer", "ProductType", "
 # none of the other three has a value to be missing. An issue carries articles on
 # a dozen bodies from as many makes, so there is no one Manufacturer — that's what
 # CamerasCovered is for, and issue_covered() reads it for the description.
-# ProductType is blank on every publication by design (guess_key_columns() sets it
+# ProductType is blank on every publication by design (identify_key_columns() sets it
 # to "" for anything in PUBLICATION_TITLE), and neither column is a path level
 # here: build_output_path() sends publications to publications/<journal>/ instead.
 # DocType isn't listed because it can't be blank — it's what identified the row as
@@ -2365,9 +2365,9 @@ def main(argv=None):
     sub = p.add_subparsers(dest="cmd", required=True)
 
     ps = sub.add_parser("scan",
-                        help="run 1: register new files, guess key columns, derive the rest")
+                        help="run 1: register new files, identify key columns, derive the rest")
     ps.add_argument("--force-refresh", action="store_true",
-                    help="re-guess key columns on still-'new' rows (overwrites guesses)")
+                    help="re-identify key columns on still-'new' rows (overwrites values identified before)")
     ps.add_argument("--no-prune", action="store_true",
                     help="don't drop rows whose file has left incoming/ (just report them)")
     ps.add_argument("--no-fingerprint", action="store_true",
@@ -2393,7 +2393,7 @@ def main(argv=None):
                           f"(default: all — {', '.join(c for c, _ in DERIVERS)})")
     prc.add_argument("--only", help="substring filter on RawPath / Title")
     prc.add_argument("--force-refresh", action="store_true",
-                     help="re-guess the key columns even where they're already "
+                     help="re-identify the key columns even where they're already "
                           "filled in, not just blanks (ticked rows only)")
     prc.add_argument("--dry-run", action="store_true",
                      help="show what would change; leaves the ticks in place")

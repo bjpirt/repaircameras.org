@@ -3,7 +3,7 @@ import { DocTypeSchema, SeriesSchema, taxonomyProblems, type Taxonomy } from "./
 
 const minimal = (): Taxonomy => ({
   "product-types": [{ slug: "film-cameras", label: "Film cameras" }],
-  "product-type-guesses": { rules: [{ productType: "film-cameras", pattern: "camera" }], fallback: "film-cameras" },
+  "product-type-identification": { rules: [{ productType: "film-cameras", pattern: "camera" }], fallback: "film-cameras" },
   "doc-types": [
     { slug: "article", display: "Article", category: "articles", hint: "an article" },
     { slug: "issue", display: "Issue", issue: true, hint: "an issue" },
@@ -16,7 +16,7 @@ const minimal = (): Taxonomy => ({
     docTypes: ["issue"],
     importer: { folder: "spt-journal", issueProse: "the SPT Journal" },
   }],
-  "doc-type-guesses": { rules: [{ docType: "article", keywords: ["article"] }] },
+  "doc-type-identification": { rules: [{ docType: "article", keywords: ["article"] }] },
   topics: [],
 });
 
@@ -52,22 +52,22 @@ describe("taxonomyProblems", () => {
 
   it("reports references to doc types, series and product types that don't exist", () => {
     const taxonomy = minimal();
-    taxonomy["doc-type-guesses"].rules.push(
+    taxonomy["doc-type-identification"].rules.push(
       { docType: "manual", keywords: ["manual"] },
       { docType: "article", series: "spt-journal", keywords: ["spt"] },
       { docType: "issue", series: "ccm", keywords: ["ccm"] },
     );
-    taxonomy["product-type-guesses"].fallback = "cameras";
+    taxonomy["product-type-identification"].fallback = "cameras";
     taxonomy.series[0].docTypes.push("lesson");
     taxonomy.series[0].categories = { guide: "manuals" };
 
     expect(taxonomyProblems(taxonomy)).toEqual([
-      "product-type-guesses names unknown product type cameras",
+      "product-type-identification names unknown product type cameras",
       "series spt-journal names unknown doc type lesson",
       "series spt-journal has a category for guide, which it doesn't list",
-      "doc-type-guesses names unknown doc type manual",
-      "doc-type-guesses: series spt-journal has no doc type article",
-      "doc-type-guesses names unknown series ccm",
+      "doc-type-identification names unknown doc type manual",
+      "doc-type-identification: series spt-journal has no doc type article",
+      "doc-type-identification names unknown series ccm",
     ]);
   });
 
