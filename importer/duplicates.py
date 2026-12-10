@@ -46,6 +46,7 @@ Rules:
 import json
 import os
 import re
+import threading
 
 import process_library as pl
 
@@ -147,21 +148,12 @@ def load_page_matches(rows, path=None) -> dict:
     Each relation is from the key row's side: verdict, matched (pages),
     pages / other_pages, and runs [{from, to, other_from, other_to}] (1-based).
     Results are by path, so a file that has moved since simply doesn't match."""
-    path = path or PAGE_RESULTS_PATH
-    if not os.path.exists(path):
-        return {}
-    with open(path, encoding="utf-8") as f:
-        relationships = json.load(f).get("relationships", [])
-
-    root = os.path.realpath(pl.INCOMING)
+    relationships = _page_results(path or PAGE_RESULTS_PATH)
     by_path = {r.get("RawPath"): r["FileID"] for r in rows if r.get("RawPath")}
 
-    def file_id(p):
-        return by_path.get(os.path.relpath(os.path.realpath(p), root))
-
     matches = {}
-    for rel in relationships:
-        a, b = file_id(rel["a"]), file_id(rel["b"])
+    for rel_a, rel_b, rel in relationships:
+        a, b = by_path.get(rel_a), by_path.get(rel_b)
         if not a or not b or a == b or not _counts(rel):
             continue
         runs = rel.get("runs", [])
@@ -172,6 +164,41 @@ def load_page_matches(rows, path=None) -> dict:
             {"from": r["b_from"], "to": r["b_to"],
              "other_from": r["a_from"], "other_to": r["a_to"]} for r in runs])
     return matches
+
+
+# {(results path, raw-files root): (file stamp, relationships)}: the last read.
+_PAGE_RESULTS = {}
+_PAGE_RESULTS_LOCK = threading.Lock()
+
+
+def _page_results(path) -> list:
+    """The saved relationships as [(a, b, relationship)], a and b relative to
+    raw-files/ the way RawPath is. Read again only when the file changes (the
+    library app asks on every request)."""
+    try:
+        st = os.stat(path)
+    except FileNotFoundError:
+        return []
+    root = os.path.realpath(pl.INCOMING)
+    key, stamp = (os.path.abspath(path), root), (st.st_ino, st.st_size, st.st_mtime_ns)
+    with _PAGE_RESULTS_LOCK:
+        cached = _PAGE_RESULTS.get(key)
+    if cached and cached[0] == stamp:
+        return cached[1]
+    with open(path, encoding="utf-8") as f:
+        relationships = json.load(f).get("relationships", [])
+    folders = {}                    # each folder resolved once, not each file
+
+    def relative(p):
+        folder, name = os.path.split(p)
+        if folder not in folders:
+            folders[folder] = os.path.realpath(folder)
+        return os.path.relpath(os.path.join(folders[folder], name), root)
+
+    out = [(relative(rel["a"]), relative(rel["b"]), rel) for rel in relationships]
+    with _PAGE_RESULTS_LOCK:
+        _PAGE_RESULTS[key] = (stamp, out)
+    return out
 
 
 def _counts(rel: dict) -> bool:

@@ -377,6 +377,8 @@ State says where a row is; the date columns (`ArchiveUploaded`,
   `ready`/`processed`. Sources: `page-duplicates.json` from `find_duplicates.py`
   (listed first — proof of the same scan; overlaps count only if ≥ half the smaller
   file), then make + model + page count within 10% (min 2 pages).
+  The results are read once per change of the file (cached in the process, each
+  folder resolved once), since the app asks on every request.
 - Settled on the compare page: keep one (the other → `duplicate`) or "not
   duplicates" (a `not-dup:` Notes segment). A row on IA (incl. `corrected`) is never set aside.
 - **Levels** (`duplicates.confidence`, computed on read, never stored): `certain` = page

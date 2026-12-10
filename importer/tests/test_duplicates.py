@@ -1,5 +1,7 @@
 """duplicates.py: suspected duplicates by make + model + page count."""
 
+import json
+
 import pytest
 
 import duplicates
@@ -129,6 +131,30 @@ def test_small_overlaps_and_unknown_files_ignored():
                        ("identical", "s3/gone.pdf", "s3/lens.pdf", 50, 50, 50, []))
     matches = duplicates.load_page_matches(lib())
     assert set(matches) == {"lens", "pub"}                 # 12 of 24 pages is half: counts
+
+
+def test_page_results_are_read_again_when_the_file_changes():
+    write_page_results(("contains", "s3/retina-parts.pdf", "found/compilation.pdf",
+                        24, 200, 24, [(1, 24, 51, 74)]))
+    assert set(duplicates.load_page_matches(lib())) == {"pub", "big"}
+    write_page_results(("identical", "s3/lens.pdf", "found/compilation.pdf", 50, 50, 50, []))
+    assert set(duplicates.load_page_matches(lib())) == {"lens", "big"}
+
+
+def test_page_results_through_a_linked_folder(tmp_path):
+    """Paths are matched once their folders are resolved: raw-files/ reached
+    through a symlink still matches RawPath."""
+    link = tmp_path / "linked-raw"
+    link.symlink_to(pl.INCOMING)
+    write_page_results(("contains", "s3/retina-parts.pdf", "found/compilation.pdf",
+                        24, 200, 24, [(1, 24, 51, 74)]))
+    with open(duplicates.PAGE_RESULTS_PATH) as f:
+        data = json.load(f)
+    for rel in data["relationships"]:
+        rel["a"] = rel["a"].replace(str(pl.INCOMING), str(link))
+    with open(duplicates.PAGE_RESULTS_PATH, "w") as f:
+        json.dump(data, f)
+    assert set(duplicates.load_page_matches(lib())) == {"pub", "big"}
 
 
 def test_page_matches_come_first_then_metadata():

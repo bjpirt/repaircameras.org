@@ -15,6 +15,8 @@ those on IA. Guessed/later rows may share a name for now — whichever is
 confirmed second is stopped, and NewFilename fixes it.
 """
 
+from functools import lru_cache
+
 import process_library as pl
 
 CLAIMING_STATES = ("ready",) + pl.HAS_ARCHIVE_ITEM_STATES
@@ -23,7 +25,16 @@ SET_ASIDE_STATES = ("error", "out-of-scope", "duplicate", "multifile")
 
 def identifier(row: dict) -> str:
     """The IA item the row has, or would get on upload."""
-    return (row.get("ArchiveId") or "").strip() or pl.build_archive_id(row)
+    return _identifier(row.get("ArchiveId") or "", row.get("PublishedPath") or "",
+                       row.get("OutputPath") or "")
+
+
+# Remembered: the app checks every row's on each preview, and building one
+# (folding accents) is most of the check's time.
+@lru_cache(maxsize=32768)
+def _identifier(archive_id: str, published_path: str, output_path: str) -> str:
+    return archive_id.strip() or pl.build_archive_id(
+        {"PublishedPath": published_path, "OutputPath": output_path})
 
 
 def output_key(row: dict) -> str:
