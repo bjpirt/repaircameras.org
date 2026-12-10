@@ -2,9 +2,7 @@
   {
     "slug": "film-cameras",
     "label": "Film cameras",
-    "legacySlugs": [
-      "cameras"
-    ]
+    "legacySlugs": ["cameras"]
   },
   {
     "slug": "digital-cameras",
@@ -40,7 +38,7 @@
   },
   {
     "slug": "darkroom",
-    "label": "Darkroom"
+    "label": "Darkroom Equipment"
   },
   {
     "slug": "scanners-printers",
