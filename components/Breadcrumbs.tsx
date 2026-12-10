@@ -51,6 +51,14 @@ const getBreadcrumbPages = (
 };
 
 const getBreadcrumbs = (page: Page, allPages: PageMetadata[]): Breadcrumb[] => {
+  // A page can give its trail outright, when its URL doesn't follow it
+  const self = findFullPage(page.url, allPages);
+  const trail = self?.data.trail as Breadcrumb[] | undefined;
+  if (self && trail) {
+    const home = findFullPage("/", allPages);
+    return [...(home ? [breadcrumbForPage(home)] : []), ...trail, breadcrumbForPage(self)];
+  }
+
   const breadcrumbs: Breadcrumb[] = getBreadcrumbPages(
     page.url,
     allPages,

@@ -359,11 +359,13 @@ describe("migrate", () => {
     );
     expect(result.redirects).toEqual([
       { from: "/cameras/", to: "/film-cameras/" },
-      { from: "/cameras/copal/", to: "/makes/copal/" },
-      { from: "/cameras/copal/no-0/", to: "/shutters/copal/no-0/" },
-      { from: "/cameras/copal/zero/", to: "/shutters/copal/no-0/" },
-      { from: "/cameras/nikon/", to: "/makes/nikon/" },
-      { from: "/cameras/nikon/f2/", to: "/film-cameras/nikon/f2/" },
+      { from: "/cameras/copal/", to: "/products/copal/" },
+      { from: "/cameras/copal/no-0/", to: "/products/copal/no-0/" },
+      { from: "/cameras/copal/zero/", to: "/products/copal/no-0/" },
+      { from: "/cameras/nikon/", to: "/products/nikon/" },
+      { from: "/cameras/nikon/f2/", to: "/products/nikon/f2/" },
+      // A lens make's page stays as the type listing; its products move
+      { from: "/lenses/nikon/50mm/", to: "/products/nikon/50mm/" },
     ]);
     expect(result.report.redirectClashes).toEqual([]);
   });
@@ -380,7 +382,7 @@ describe("migrate", () => {
     );
     expect(Object.keys(result.products)).toEqual(["yashica/fr-ii"]);
     expect(result.documentProducts).toEqual({ a: ["yashica/fr-ii"] });
-    expect(result.redirects).toContainEqual({ from: "/cameras/yashica/fr-iI/", to: "/film-cameras/yashica/fr-ii/" });
+    expect(result.redirects).toContainEqual({ from: "/cameras/yashica/fr-iI/", to: "/products/yashica/fr-ii/" });
   });
 
   it("renders every report section", () => {

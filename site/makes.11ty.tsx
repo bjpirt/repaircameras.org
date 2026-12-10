@@ -2,7 +2,7 @@ import { MainTemplate } from "@components/MainTemplate";
 import { renderMarkdown } from "../lib/markdown.ts";
 import type { MakePage } from "../lib/catalog.ts";
 
-// A make and all its products, grouped by type, e.g. /makes/nikon/
+// A make and all its products, grouped by type, e.g. /products/nikon/
 export const data = {
   pagination: { data: "catalog.makes", size: 1, alias: "makePage", addAllPagesToCollections: true },
   eleventyComputed: {

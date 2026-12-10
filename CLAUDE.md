@@ -38,13 +38,14 @@ The site's pages are generated from records and the importer's library (phase 3 
   - `data/products/{make}/{model}.md`: `model`, `productType` (a slug from `taxonomy/product-types.json`), `aliases`, `relatedLinks`, `troubleshooting`. Its id is `{make}/{model}`
   - `data/series/{slug}.md`: periodicals and courses (not used by the site yet)
 - **Documents**: the published rows of `importer/library.json`. A row's `Products` column lists the product ids it's listed under, the headline first. The importer writes every value; the site only reads them (`lib/documents.ts`). Thumbnails are `site/_data/ia/{id}.jpg`, where `{id}` is the archive.org identifier without `repaircameras-`
-- **Pages** (`lib/catalog.ts` works out which, `site/_data/catalog.js` builds it):
-  - `/{product-type}/` lists makes, `/{product-type}/{make}/` that make's products of the type, `/{product-type}/{make}/{model}/` a product and the documents that list it, alphabetically by title (`site/productTypes.11ty.tsx`, `makeTypes.11ty.tsx`, `products.11ty.tsx`)
-  - `/makes/` and `/makes/{make}/`, a make with all its products by type (`makesIndex.11ty.tsx`, `makes.11ty.tsx`)
+- **Pages** (`lib/catalog.ts` works out which and holds the URL rules, `site/_data/catalog.js` builds it):
+  - `/products/{make}/{model}/`: a product and the documents that list it, alphabetically by title. The URL is the product's id, so reclassifying it never moves the page; its breadcrumbs still show the type (Home › Film cameras › Nikon › F2) from the page's `trail` data (`site/products.11ty.tsx`)
+  - `/products/{make}/`: a make with all its products by type; `/products/` lists the makes (`makes.11ty.tsx`, `makesIndex.11ty.tsx`)
+  - `/{product-type}/` lists makes, and `/{product-type}/{make}/` that make's products of the type (`productTypes.11ty.tsx`, `makeTypes.11ty.tsx`)
   - `/files/{id}/` for each document (`iaFiles.11ty.tsx`)
 - Static assets: `site/static/`
 
-Old URLs (`/cameras/…`, and `/lenses/{make}/` make pages) redirect through `site/_data/redirects.json`, which the product migration writes.
+Old URLs (`/cameras/…` and the old lens pages) redirect through `site/_data/redirects.json`, which the product migration writes.
 
 ### Templates and Components
 

@@ -1,6 +1,6 @@
 import { MainTemplate } from "@components/MainTemplate";
 import { renderMarkdown } from "../lib/markdown.ts";
-import type { MakeTypePage } from "../lib/catalog.ts";
+import { makeUrl, type MakeTypePage } from "../lib/catalog.ts";
 
 // A make's products of one type, e.g. /film-cameras/nikon/
 export const data = {
@@ -29,7 +29,7 @@ export function render({ makeType, page, collections }: any) {
         ))}
       </ul>
       <p>
-        <a href={`/makes/${make.id}/`}>Everything from {make.name}</a>
+        <a href={makeUrl(make.id)}>Everything from {make.name}</a>
       </p>
     </MainTemplate>
   );

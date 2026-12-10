@@ -1,8 +1,8 @@
 import { MainTemplate } from "@components/MainTemplate";
-import type { Catalog } from "../lib/catalog.ts";
+import { MAKES_URL, type Catalog } from "../lib/catalog.ts";
 
-// Every make, at /makes/
-export const data = { permalink: "/makes/", title: "Makes" };
+// Every make, at /products/
+export const data = { permalink: MAKES_URL, title: "Makes" };
 
 export function render({ catalog, page, collections }: { catalog: Catalog } & any) {
   return (

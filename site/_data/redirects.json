@@ -5,2186 +5,3150 @@
   },
   {
     "from": "/cameras/agfa/",
-    "to": "/makes/agfa/"
+    "to": "/products/agfa/"
   },
   {
     "from": "/cameras/agfa/ambiflex/",
-    "to": "/film-cameras/agfa/ambiflex/"
+    "to": "/products/agfa/ambiflex/"
   },
   {
     "from": "/cameras/agfa/colorflex/",
-    "to": "/film-cameras/agfa/colorflex/"
+    "to": "/products/agfa/colorflex/"
   },
   {
     "from": "/cameras/agfa/karat/",
-    "to": "/film-cameras/agfa/karat/"
+    "to": "/products/agfa/karat/"
   },
   {
     "from": "/cameras/agfa/optima-1/",
-    "to": "/film-cameras/agfa/optima-1/"
+    "to": "/products/agfa/optima-1/"
   },
   {
     "from": "/cameras/agfa/silette-pronto/",
-    "to": "/film-cameras/agfa/silette-pronto/"
+    "to": "/products/agfa/silette-pronto/"
   },
   {
     "from": "/cameras/argus/",
-    "to": "/makes/argus/"
+    "to": "/products/argus/"
   },
   {
     "from": "/cameras/argus/c3/",
-    "to": "/film-cameras/argus/c3/"
+    "to": "/products/argus/c3/"
   },
   {
     "from": "/cameras/argus/c4/",
-    "to": "/film-cameras/argus/c4/"
+    "to": "/products/argus/c4/"
   },
   {
     "from": "/cameras/bolsey/",
-    "to": "/makes/bolsey/"
+    "to": "/products/bolsey/"
   },
   {
     "from": "/cameras/bolsey/b/",
-    "to": "/film-cameras/bolsey/b/"
+    "to": "/products/bolsey/b/"
   },
   {
     "from": "/cameras/bronica/",
-    "to": "/makes/bronica/"
+    "to": "/products/bronica/"
   },
   {
     "from": "/cameras/bronica/c/",
-    "to": "/film-cameras/bronica/c/"
+    "to": "/products/bronica/c/"
   },
   {
     "from": "/cameras/bronica/etr-c/",
-    "to": "/film-cameras/bronica/etr-c/"
+    "to": "/products/bronica/etr-c/"
   },
   {
     "from": "/cameras/bronica/etr/",
-    "to": "/film-cameras/bronica/etr/"
+    "to": "/products/bronica/etr/"
   },
   {
     "from": "/cameras/bronica/etrs/",
-    "to": "/film-cameras/bronica/etrs/"
+    "to": "/products/bronica/etrs/"
   },
   {
     "from": "/cameras/bronica/etrsi/",
-    "to": "/film-cameras/bronica/etrsi/"
+    "to": "/products/bronica/etrsi/"
   },
   {
     "from": "/cameras/bronica/s2/",
-    "to": "/film-cameras/bronica/s2/"
+    "to": "/products/bronica/s2/"
   },
   {
     "from": "/cameras/calumet/",
-    "to": "/makes/calumet/"
+    "to": "/products/calumet/"
   },
   {
     "from": "/cameras/calumet/8x10-view-camera/",
-    "to": "/film-cameras/calumet/8x10-view-camera/"
+    "to": "/products/calumet/8x10-view-camera/"
   },
   {
     "from": "/cameras/canon/",
-    "to": "/makes/canon/"
+    "to": "/products/canon/"
   },
   {
     "from": "/cameras/canon/7/",
-    "to": "/film-cameras/canon/7/"
+    "to": "/products/canon/7/"
   },
   {
     "from": "/cameras/canon/7s/",
-    "to": "/film-cameras/canon/7s/"
+    "to": "/products/canon/7s/"
   },
   {
     "from": "/cameras/canon/a-1/",
-    "to": "/film-cameras/canon/a-1/"
+    "to": "/products/canon/a-1/"
   },
   {
     "from": "/cameras/canon/ae-1-program/",
-    "to": "/film-cameras/canon/ae-1-program/"
+    "to": "/products/canon/ae-1-program/"
   },
   {
     "from": "/cameras/canon/ae-1/",
-    "to": "/film-cameras/canon/ae-1/"
+    "to": "/products/canon/ae-1/"
   },
   {
     "from": "/cameras/canon/al-1/",
-    "to": "/film-cameras/canon/al-1/"
+    "to": "/products/canon/al-1/"
   },
   {
     "from": "/cameras/canon/at-1/",
-    "to": "/film-cameras/canon/at-1/"
+    "to": "/products/canon/at-1/"
   },
   {
     "from": "/cameras/canon/canonet-28/",
-    "to": "/film-cameras/canon/canonet-28/"
+    "to": "/products/canon/canonet-28/"
   },
   {
     "from": "/cameras/canon/canonet-giii/",
-    "to": "/film-cameras/canon/canonet-giii/"
+    "to": "/products/canon/canonet-giii/"
   },
   {
     "from": "/cameras/canon/canonet-ql/",
-    "to": "/film-cameras/canon/canonet-ql/"
+    "to": "/products/canon/canonet-ql/"
   },
   {
     "from": "/cameras/canon/canonet/",
-    "to": "/film-cameras/canon/canonet/"
+    "to": "/products/canon/canonet/"
   },
   {
     "from": "/cameras/canon/demi-ee-28/",
-    "to": "/film-cameras/canon/demi-ee-28/"
+    "to": "/products/canon/demi-ee-28/"
   },
   {
     "from": "/cameras/canon/demi/",
-    "to": "/film-cameras/canon/demi/"
+    "to": "/products/canon/demi/"
   },
   {
     "from": "/cameras/canon/dial-35/",
-    "to": "/film-cameras/canon/dial-35/"
+    "to": "/products/canon/dial-35/"
   },
   {
     "from": "/cameras/canon/e-f/",
-    "to": "/film-cameras/canon/e-f/"
+    "to": "/products/canon/e-f/"
   },
   {
     "from": "/cameras/canon/eos-1d/",
-    "to": "/digital-cameras/canon/eos-1d/"
+    "to": "/products/canon/eos-1d/"
   },
   {
     "from": "/cameras/canon/eos-1ds-mark-ii/",
-    "to": "/digital-cameras/canon/eos-1ds-mark-ii/"
+    "to": "/products/canon/eos-1ds-mark-ii/"
   },
   {
     "from": "/cameras/canon/eos-1ds/",
-    "to": "/digital-cameras/canon/eos-1ds/"
+    "to": "/products/canon/eos-1ds/"
   },
   {
     "from": "/cameras/canon/eos-1n-rs/",
-    "to": "/film-cameras/canon/eos-1n-rs/"
+    "to": "/products/canon/eos-1n-rs/"
   },
   {
     "from": "/cameras/canon/eos-1v/",
-    "to": "/film-cameras/canon/eos-1v/"
+    "to": "/products/canon/eos-1v/"
   },
   {
     "from": "/cameras/canon/eos-20d/",
-    "to": "/digital-cameras/canon/eos-20d/"
+    "to": "/products/canon/eos-20d/"
   },
   {
     "from": "/cameras/canon/eos-3/",
-    "to": "/film-cameras/canon/eos-3/"
+    "to": "/products/canon/eos-3/"
   },
   {
     "from": "/cameras/canon/eos-300/",
-    "to": "/film-cameras/canon/eos-300/"
+    "to": "/products/canon/eos-300/"
   },
   {
     "from": "/cameras/canon/eos-350d-digital/",
-    "to": "/digital-cameras/canon/eos-350d-digital/"
+    "to": "/products/canon/eos-350d-digital/"
   },
   {
     "from": "/cameras/canon/eos-400d-digital/",
-    "to": "/digital-cameras/canon/eos-400d-digital/"
+    "to": "/products/canon/eos-400d-digital/"
   },
   {
     "from": "/cameras/canon/eos-40d/",
-    "to": "/digital-cameras/canon/eos-40d/"
+    "to": "/products/canon/eos-40d/"
   },
   {
     "from": "/cameras/canon/eos-50/",
-    "to": "/film-cameras/canon/eos-50/"
+    "to": "/products/canon/eos-50/"
   },
   {
     "from": "/cameras/canon/eos-500/",
-    "to": "/film-cameras/canon/eos-500/"
+    "to": "/products/canon/eos-500/"
   },
   {
     "from": "/cameras/canon/eos-500n/",
-    "to": "/film-cameras/canon/eos-500n/"
+    "to": "/products/canon/eos-500n/"
   },
   {
     "from": "/cameras/canon/eos-5d/",
-    "to": "/digital-cameras/canon/eos-5d/"
+    "to": "/products/canon/eos-5d/"
   },
   {
     "from": "/cameras/canon/eos-620/",
-    "to": "/film-cameras/canon/eos-620/"
+    "to": "/products/canon/eos-620/"
   },
   {
     "from": "/cameras/canon/eos-650/",
-    "to": "/film-cameras/canon/eos-650/"
+    "to": "/products/canon/eos-650/"
   },
   {
     "from": "/cameras/canon/eos-650d/",
-    "to": "/digital-cameras/canon/eos-650d/"
+    "to": "/products/canon/eos-650d/"
   },
   {
     "from": "/cameras/canon/eos-7/",
-    "to": "/film-cameras/canon/eos-7/"
+    "to": "/products/canon/eos-7/"
   },
   {
     "from": "/cameras/canon/eos-850/",
-    "to": "/film-cameras/canon/eos-850/"
+    "to": "/products/canon/eos-850/"
   },
   {
     "from": "/cameras/canon/eos-a2/",
-    "to": "/film-cameras/canon/eos-a2/"
+    "to": "/products/canon/eos-a2/"
   },
   {
     "from": "/cameras/canon/eos-d2000-c/",
-    "to": "/digital-cameras/canon/eos-d2000-c/"
+    "to": "/products/canon/eos-d2000-c/"
   },
   {
     "from": "/cameras/canon/eos-d60/",
-    "to": "/digital-cameras/canon/eos-d60/"
+    "to": "/products/canon/eos-d60/"
   },
   {
     "from": "/cameras/canon/f-1/",
-    "to": "/film-cameras/canon/f-1/"
+    "to": "/products/canon/f-1/"
   },
   {
     "from": "/cameras/canon/ftb/",
-    "to": "/film-cameras/canon/ftb/"
+    "to": "/products/canon/ftb/"
   },
   {
     "from": "/cameras/canon/fx/",
-    "to": "/film-cameras/canon/fx/"
+    "to": "/products/canon/fx/"
   },
   {
     "from": "/cameras/canon/ivs2/",
-    "to": "/film-cameras/canon/ivs2/"
+    "to": "/products/canon/ivs2/"
   },
   {
     "from": "/cameras/canon/new-f1/",
-    "to": "/film-cameras/canon/new-f1/"
+    "to": "/products/canon/new-f1/"
   },
   {
     "from": "/cameras/canon/p/",
-    "to": "/film-cameras/canon/p/"
+    "to": "/products/canon/p/"
   },
   {
     "from": "/cameras/canon/powershot-g11/",
-    "to": "/digital-cameras/canon/powershot-g11/"
+    "to": "/products/canon/powershot-g11/"
   },
   {
     "from": "/cameras/canon/sureshot-supreme/",
-    "to": "/film-cameras/canon/sureshot-supreme/"
+    "to": "/products/canon/sureshot-supreme/"
   },
   {
     "from": "/cameras/canon/t50/",
-    "to": "/film-cameras/canon/t50/"
+    "to": "/products/canon/t50/"
   },
   {
     "from": "/cameras/canon/t70/",
-    "to": "/film-cameras/canon/t70/"
+    "to": "/products/canon/t70/"
   },
   {
     "from": "/cameras/canon/t90/",
-    "to": "/film-cameras/canon/t90/"
+    "to": "/products/canon/t90/"
   },
   {
     "from": "/cameras/canon/vi/",
-    "to": "/film-cameras/canon/vi/"
+    "to": "/products/canon/vi/"
   },
   {
     "from": "/cameras/casio/",
-    "to": "/makes/casio/"
+    "to": "/products/casio/"
   },
   {
     "from": "/cameras/casio/qv-700/",
-    "to": "/digital-cameras/casio/qv-700/"
+    "to": "/products/casio/qv-700/"
   },
   {
     "from": "/cameras/chinon/",
-    "to": "/makes/chinon/"
+    "to": "/products/chinon/"
   },
   {
     "from": "/cameras/chinon/ce-3-memotron/",
-    "to": "/film-cameras/chinon/ce-3-memotron/"
+    "to": "/products/chinon/ce-3-memotron/"
   },
   {
     "from": "/cameras/chinon/cm-3/",
-    "to": "/film-cameras/chinon/cm-3/"
+    "to": "/products/chinon/cm-3/"
   },
   {
     "from": "/cameras/chinon/cp-5/",
-    "to": "/film-cameras/chinon/cp-5/"
+    "to": "/products/chinon/cp-5/"
   },
   {
     "from": "/cameras/chinon/cp-7m/",
-    "to": "/film-cameras/chinon/cp-7m/"
+    "to": "/products/chinon/cp-7m/"
   },
   {
     "from": "/cameras/contax/",
-    "to": "/makes/contax/"
+    "to": "/products/contax/"
   },
   {
     "from": "/cameras/contax/139/",
-    "to": "/film-cameras/contax/139/"
+    "to": "/products/contax/139/"
   },
   {
     "from": "/cameras/contax/159-mm/",
-    "to": "/film-cameras/contax/159-mm/"
+    "to": "/products/contax/159-mm/"
   },
   {
     "from": "/cameras/contax/167mt/",
-    "to": "/film-cameras/contax/167mt/"
+    "to": "/products/contax/167mt/"
   },
   {
     "from": "/cameras/contax/645/",
-    "to": "/film-cameras/contax/645/"
+    "to": "/products/contax/645/"
   },
   {
     "from": "/cameras/contax/aria/",
-    "to": "/film-cameras/contax/aria/"
+    "to": "/products/contax/aria/"
   },
   {
     "from": "/cameras/contax/ax/",
-    "to": "/film-cameras/contax/ax/"
+    "to": "/products/contax/ax/"
   },
   {
     "from": "/cameras/contax/g1/",
-    "to": "/film-cameras/contax/g1/"
+    "to": "/products/contax/g1/"
   },
   {
     "from": "/cameras/contax/g2/",
-    "to": "/film-cameras/contax/g2/"
+    "to": "/products/contax/g2/"
   },
   {
     "from": "/cameras/contax/rangefinder/",
-    "to": "/film-cameras/contax/rangefinder/"
+    "to": "/products/contax/rangefinder/"
   },
   {
     "from": "/cameras/contax/rts-ii/",
-    "to": "/film-cameras/contax/rts-ii/"
+    "to": "/products/contax/rts-ii/"
   },
   {
     "from": "/cameras/contax/rts-iii/",
-    "to": "/film-cameras/contax/rts-iii/"
+    "to": "/products/contax/rts-iii/"
   },
   {
     "from": "/cameras/contax/rts/",
-    "to": "/film-cameras/contax/rts/"
+    "to": "/products/contax/rts/"
   },
   {
     "from": "/cameras/contax/rx/",
-    "to": "/film-cameras/contax/rx/"
+    "to": "/products/contax/rx/"
   },
   {
     "from": "/cameras/contax/s2/",
-    "to": "/film-cameras/contax/s2/"
+    "to": "/products/contax/s2/"
   },
   {
     "from": "/cameras/contax/t2/",
-    "to": "/film-cameras/contax/t2/"
+    "to": "/products/contax/t2/"
   },
   {
     "from": "/cameras/contax/tvs-iii/",
-    "to": "/film-cameras/contax/tvs-iii/"
+    "to": "/products/contax/tvs-iii/"
   },
   {
     "from": "/cameras/contax/tvs/",
-    "to": "/film-cameras/contax/tvs/"
+    "to": "/products/contax/tvs/"
   },
   {
     "from": "/cameras/copal/",
-    "to": "/makes/copal/"
+    "to": "/products/copal/"
   },
   {
     "from": "/cameras/copal/no-0-shutter/",
-    "to": "/shutters/copal/no-0-shutter/"
+    "to": "/products/copal/no-0-shutter/"
   },
   {
     "from": "/cameras/copal/no-1-shutter/",
-    "to": "/shutters/copal/no-1-shutter/"
+    "to": "/products/copal/no-1-shutter/"
   },
   {
     "from": "/cameras/copal/no-3-shutter/",
-    "to": "/shutters/copal/no-3-shutter/"
+    "to": "/products/copal/no-3-shutter/"
   },
   {
     "from": "/cameras/copal/square-s-shutter/",
-    "to": "/shutters/copal/square-s-shutter/"
+    "to": "/products/copal/square-s-shutter/"
   },
   {
     "from": "/cameras/copal/sve-shutter/",
-    "to": "/shutters/copal/sve-shutter/"
+    "to": "/products/copal/sve-shutter/"
   },
   {
     "from": "/cameras/edixa/",
-    "to": "/makes/edixa/"
+    "to": "/products/edixa/"
   },
   {
     "from": "/cameras/edixa/reflex/",
-    "to": "/film-cameras/edixa/reflex/"
+    "to": "/products/edixa/reflex/"
   },
   {
     "from": "/cameras/fed/",
-    "to": "/makes/fed/"
+    "to": "/products/fed/"
   },
   {
     "from": "/cameras/fed/2/",
-    "to": "/film-cameras/fed/2/"
+    "to": "/products/fed/2/"
   },
   {
     "from": "/cameras/fed/micron-2/",
-    "to": "/film-cameras/fed/micron-2/"
+    "to": "/products/fed/micron-2/"
   },
   {
     "from": "/cameras/fuji/",
-    "to": "/makes/fuji/"
+    "to": "/products/fuji/"
   },
   {
     "from": "/cameras/fuji/fujica-ax-1/",
-    "to": "/film-cameras/fuji/fujica-ax-1/"
+    "to": "/products/fuji/fujica-ax-1/"
   },
   {
     "from": "/cameras/fuji/fujica-ax-3/",
-    "to": "/film-cameras/fuji/fujica-ax-3/"
+    "to": "/products/fuji/fujica-ax-3/"
   },
   {
     "from": "/cameras/fuji/fujica-ax-5/",
-    "to": "/film-cameras/fuji/fujica-ax-5/"
+    "to": "/products/fuji/fujica-ax-5/"
   },
   {
     "from": "/cameras/fuji/fujica-az-1/",
-    "to": "/film-cameras/fuji/fujica-az-1/"
+    "to": "/products/fuji/fujica-az-1/"
   },
   {
     "from": "/cameras/fuji/fujica-dl-100/",
-    "to": "/film-cameras/fuji/fujica-dl-100/"
+    "to": "/products/fuji/fujica-dl-100/"
   },
   {
     "from": "/cameras/fuji/fujica-g690/",
-    "to": "/film-cameras/fuji/fujica-g690/"
+    "to": "/products/fuji/fujica-g690/"
   },
   {
     "from": "/cameras/fuji/fujica-gs645/",
-    "to": "/film-cameras/fuji/fujica-gs645/"
+    "to": "/products/fuji/fujica-gs645/"
   },
   {
     "from": "/cameras/fuji/fujica-hd-s/",
-    "to": "/film-cameras/fuji/fujica-hd-s/"
+    "to": "/products/fuji/fujica-hd-s/"
   },
   {
     "from": "/cameras/fuji/fujica-p100-sound/",
-    "to": "/film-cameras/fuji/fujica-p100-sound/"
+    "to": "/products/fuji/fujica-p100-sound/"
   },
   {
     "from": "/cameras/fuji/fujica-p2/",
-    "to": "/film-cameras/fuji/fujica-p2/"
+    "to": "/products/fuji/fujica-p2/"
   },
   {
     "from": "/cameras/fuji/fujica-st-705/",
-    "to": "/film-cameras/fuji/fujica-st-705/"
+    "to": "/products/fuji/fujica-st-705/"
   },
   {
     "from": "/cameras/fuji/fujica-st605/",
-    "to": "/film-cameras/fuji/fujica-st605/"
+    "to": "/products/fuji/fujica-st605/"
   },
   {
     "from": "/cameras/fuji/fujica-st701/",
-    "to": "/film-cameras/fuji/fujica-st701/"
+    "to": "/products/fuji/fujica-st701/"
   },
   {
     "from": "/cameras/fuji/fujica-st801/",
-    "to": "/film-cameras/fuji/fujica-st801/"
+    "to": "/products/fuji/fujica-st801/"
   },
   {
     "from": "/cameras/fuji/fujica-stx-1/",
-    "to": "/film-cameras/fuji/fujica-stx-1/"
+    "to": "/products/fuji/fujica-stx-1/"
   },
   {
     "from": "/cameras/fuji/fujica-zxm300/",
-    "to": "/film-cameras/fuji/fujica-zxm300/"
+    "to": "/products/fuji/fujica-zxm300/"
   },
   {
     "from": "/cameras/fuji/fujica-zxm500/",
-    "to": "/film-cameras/fuji/fujica-zxm500/"
+    "to": "/products/fuji/fujica-zxm500/"
   },
   {
     "from": "/cameras/fuji/ga645/",
-    "to": "/film-cameras/fuji/ga645/"
+    "to": "/products/fuji/ga645/"
   },
   {
     "from": "/cameras/fuji/ga645i/",
-    "to": "/film-cameras/fuji/ga645i/"
+    "to": "/products/fuji/ga645i/"
   },
   {
     "from": "/cameras/fuji/gw690-iii/",
-    "to": "/film-cameras/fuji/gw690-iii/"
+    "to": "/products/fuji/gw690-iii/"
   },
   {
     "from": "/cameras/fuji/gw690/",
-    "to": "/film-cameras/fuji/gw690/"
+    "to": "/products/fuji/gw690/"
   },
   {
     "from": "/cameras/fuji/gw690ii/",
-    "to": "/film-cameras/fuji/gw690ii/"
+    "to": "/products/fuji/gw690ii/"
   },
   {
     "from": "/cameras/fuji/gx680/",
-    "to": "/film-cameras/fuji/gx680/"
+    "to": "/products/fuji/gx680/"
   },
   {
     "from": "/cameras/fuji/hd-m/",
-    "to": "/film-cameras/fuji/hd-m/"
+    "to": "/products/fuji/hd-m/"
   },
   {
     "from": "/cameras/graflex/",
-    "to": "/makes/graflex/"
+    "to": "/products/graflex/"
   },
   {
     "from": "/cameras/graflex/1-2-3-shutters/",
-    "to": "/shutters/graflex/1-2-and-3-shutters/"
+    "to": "/products/graflex/1-2-and-3-shutters/"
   },
   {
     "from": "/cameras/graflex/1-2-and-3-shutters/",
-    "to": "/shutters/graflex/1-2-and-3-shutters/"
+    "to": "/products/graflex/1-2-and-3-shutters/"
   },
   {
     "from": "/cameras/graflex/1000-shutter/",
-    "to": "/shutters/graflex/1000-shutter/"
+    "to": "/products/graflex/1000-shutter/"
   },
   {
     "from": "/cameras/graflex/22/",
-    "to": "/film-cameras/graflex/22/"
+    "to": "/products/graflex/22/"
   },
   {
     "from": "/cameras/graflex/3a/",
-    "to": "/film-cameras/graflex/3a/"
+    "to": "/products/graflex/3a/"
   },
   {
     "from": "/cameras/graflex/3x4-anniversary-speed-graphic/",
-    "to": "/film-cameras/graflex/3x4-anniversary-speed-graphic/"
+    "to": "/products/graflex/3x4-anniversary-speed-graphic/"
   },
   {
     "from": "/cameras/graflex/anniversary-speed graphic/",
-    "to": "/film-cameras/graflex/anniversary-speed-graphic/"
+    "to": "/products/graflex/anniversary-speed-graphic/"
   },
   {
     "from": "/cameras/graflex/anniversary-speed-graphic/",
-    "to": "/film-cameras/graflex/anniversary-speed-graphic/"
+    "to": "/products/graflex/anniversary-speed-graphic/"
   },
   {
     "from": "/cameras/graflex/c-6/",
-    "to": "/film-cameras/graflex/c-6/"
+    "to": "/products/graflex/c-6/"
   },
   {
     "from": "/cameras/graflex/century-graphic/",
-    "to": "/film-cameras/graflex/century-graphic/"
+    "to": "/products/graflex/century-graphic/"
   },
   {
     "from": "/cameras/graflex/grafmatic-23-sheet-film-holder/",
-    "to": "/film-cameras/graflex/grafmatic-23-sheet-film-holder/"
+    "to": "/products/graflex/grafmatic-23-sheet-film-holder/"
   },
   {
     "from": "/cameras/graflex/grafmatic-45-sheet-film-holder/",
-    "to": "/film-cameras/graflex/grafmatic-45-sheet-film-holder/"
+    "to": "/products/graflex/grafmatic-45-sheet-film-holder/"
   },
   {
     "from": "/cameras/graflex/graphic-35/",
-    "to": "/film-cameras/graflex/graphic-35/"
+    "to": "/products/graflex/graphic-35/"
   },
   {
     "from": "/cameras/graflex/graphic-view/",
-    "to": "/film-cameras/graflex/graphic-view/"
+    "to": "/products/graflex/graphic-view/"
   },
   {
     "from": "/cameras/graflex/ke-4/",
-    "to": "/film-cameras/graflex/ke-4/"
+    "to": "/products/graflex/ke-4/"
   },
   {
     "from": "/cameras/graflex/leaf-shutter/",
-    "to": "/shutters/graflex/leaf-shutter/"
+    "to": "/products/graflex/leaf-shutter/"
   },
   {
     "from": "/cameras/graflex/miniature-speed-graphic/",
-    "to": "/film-cameras/graflex/miniature-speed-graphic/"
+    "to": "/products/graflex/miniature-speed-graphic/"
   },
   {
     "from": "/cameras/graflex/rangefinder/",
-    "to": "/film-cameras/graflex/rangefinder/"
+    "to": "/products/graflex/rangefinder/"
   },
   {
     "from": "/cameras/graflex/rb-series-b/",
-    "to": "/film-cameras/graflex/rb-series-b/"
+    "to": "/products/graflex/rb-series-b/"
   },
   {
     "from": "/cameras/graflex/roll-film-holder/",
-    "to": "/film-cameras/graflex/roll-film-holder/"
+    "to": "/products/graflex/roll-film-holder/"
   },
   {
     "from": "/cameras/graflex/roll-holder/",
-    "to": "/camera-accessories/graflex/roll-holder/"
+    "to": "/products/graflex/roll-holder/"
   },
   {
     "from": "/cameras/graflex/speed-graphic/",
-    "to": "/film-cameras/graflex/speed-graphic/"
+    "to": "/products/graflex/speed-graphic/"
   },
   {
     "from": "/cameras/graflex/super-graphic-version-1/",
-    "to": "/film-cameras/graflex/super-graphic-version-1/"
+    "to": "/products/graflex/super-graphic-version-1/"
   },
   {
     "from": "/cameras/graflex/super-graphic/",
-    "to": "/film-cameras/graflex/super-graphic/"
+    "to": "/products/graflex/super-graphic/"
   },
   {
     "from": "/cameras/graflex/xl/",
-    "to": "/film-cameras/graflex/xl/"
+    "to": "/products/graflex/xl/"
   },
   {
     "from": "/cameras/hasselblad/",
-    "to": "/makes/hasselblad/"
+    "to": "/products/hasselblad/"
   },
   {
     "from": "/cameras/hasselblad/1600f/",
-    "to": "/film-cameras/hasselblad/1600f/"
+    "to": "/products/hasselblad/1600f/"
   },
   {
     "from": "/cameras/hasselblad/201/",
-    "to": "/film-cameras/hasselblad/201/"
+    "to": "/products/hasselblad/201/"
   },
   {
     "from": "/cameras/hasselblad/202/",
-    "to": "/film-cameras/hasselblad/202/"
+    "to": "/products/hasselblad/202/"
   },
   {
     "from": "/cameras/hasselblad/203/",
-    "to": "/film-cameras/hasselblad/203/"
+    "to": "/products/hasselblad/203/"
   },
   {
     "from": "/cameras/hasselblad/205/",
-    "to": "/film-cameras/hasselblad/205/"
+    "to": "/products/hasselblad/205/"
   },
   {
     "from": "/cameras/hasselblad/500c/",
-    "to": "/film-cameras/hasselblad/500c/"
+    "to": "/products/hasselblad/500c/"
   },
   {
     "from": "/cameras/hasselblad/500cm/",
-    "to": "/film-cameras/hasselblad/500cm/"
+    "to": "/products/hasselblad/500cm/"
   },
   {
     "from": "/cameras/hasselblad/503cw/",
-    "to": "/film-cameras/hasselblad/503cw/"
+    "to": "/products/hasselblad/503cw/"
   },
   {
     "from": "/cameras/hasselblad/555eld/",
-    "to": "/film-cameras/hasselblad/555eld/"
+    "to": "/products/hasselblad/555eld/"
   },
   {
     "from": "/cameras/hasselblad/903swc/",
-    "to": "/film-cameras/hasselblad/903swc/"
+    "to": "/products/hasselblad/903swc/"
   },
   {
     "from": "/cameras/ihagee/",
-    "to": "/makes/ihagee/"
+    "to": "/products/ihagee/"
   },
   {
     "from": "/cameras/ihagee/exa-1/",
-    "to": "/film-cameras/ihagee/exa-1/"
+    "to": "/products/ihagee/exa-1/"
   },
   {
     "from": "/cameras/ihagee/exakta/",
-    "to": "/film-cameras/ihagee/exakta/"
+    "to": "/products/ihagee/exakta/"
   },
   {
     "from": "/cameras/ilex/",
-    "to": "/makes/ilex/"
+    "to": "/products/ilex/"
   },
   {
     "from": "/cameras/ilex/universal-leaf shutter/",
-    "to": "/shutters/ilex/universal-leaf-shutter/"
+    "to": "/products/ilex/universal-leaf-shutter/"
   },
   {
     "from": "/cameras/ilex/universal-leaf-shutter/",
-    "to": "/shutters/ilex/universal-leaf-shutter/"
+    "to": "/products/ilex/universal-leaf-shutter/"
   },
   {
     "from": "/cameras/kiev/",
-    "to": "/makes/kiev/"
+    "to": "/products/kiev/"
   },
   {
     "from": "/cameras/kiev/15/",
-    "to": "/film-cameras/kiev/15/"
+    "to": "/products/kiev/15/"
   },
   {
     "from": "/cameras/kiev/17/",
-    "to": "/film-cameras/kiev/17/"
+    "to": "/products/kiev/17/"
   },
   {
     "from": "/cameras/kiev/19/",
-    "to": "/film-cameras/kiev/19/"
+    "to": "/products/kiev/19/"
   },
   {
     "from": "/cameras/kiev/20/",
-    "to": "/film-cameras/kiev/20/"
+    "to": "/products/kiev/20/"
   },
   {
     "from": "/cameras/kiev/30/",
-    "to": "/film-cameras/kiev/30/"
+    "to": "/products/kiev/30/"
   },
   {
     "from": "/cameras/kiev/4/",
-    "to": "/film-cameras/kiev/4/"
+    "to": "/products/kiev/4/"
   },
   {
     "from": "/cameras/kiev/4a/",
-    "to": "/film-cameras/kiev/4a/"
+    "to": "/products/kiev/4a/"
   },
   {
     "from": "/cameras/kiev/60-ttl/",
-    "to": "/film-cameras/kiev/60-ttl/"
+    "to": "/products/kiev/60-ttl/"
   },
   {
     "from": "/cameras/kiev/6c-ttl/",
-    "to": "/film-cameras/kiev/6c-ttl/"
+    "to": "/products/kiev/6c-ttl/"
   },
   {
     "from": "/cameras/kiev/6c/",
-    "to": "/film-cameras/kiev/6c/"
+    "to": "/products/kiev/6c/"
   },
   {
     "from": "/cameras/kiev/88/",
-    "to": "/film-cameras/kiev/88/"
+    "to": "/products/kiev/88/"
   },
   {
     "from": "/cameras/kmz/",
-    "to": "/makes/kmz/"
+    "to": "/products/kmz/"
   },
   {
     "from": "/cameras/kmz/horizon/",
-    "to": "/film-cameras/kmz/horizon/"
+    "to": "/products/kmz/horizon/"
   },
   {
     "from": "/cameras/kodak/",
-    "to": "/makes/kodak/"
+    "to": "/products/kodak/"
   },
   {
     "from": "/cameras/kodak/35/",
-    "to": "/film-cameras/kodak/35/"
+    "to": "/products/kodak/35/"
   },
   {
     "from": "/cameras/kodak/chevron/",
-    "to": "/film-cameras/kodak/chevron/"
+    "to": "/products/kodak/chevron/"
   },
   {
     "from": "/cameras/kodak/ektra/",
-    "to": "/film-cameras/kodak/ektra/"
+    "to": "/products/kodak/ektra/"
   },
   {
     "from": "/cameras/kodak/flash-supermatic-shutter/",
-    "to": "/shutters/kodak/flash-supermatic-shutter/"
+    "to": "/products/kodak/flash-supermatic-shutter/"
   },
   {
     "from": "/cameras/kodak/instamatic-100/",
-    "to": "/film-cameras/kodak/instamatic-100/"
+    "to": "/products/kodak/instamatic-100/"
   },
   {
     "from": "/cameras/kodak/kodamatic-shutters/",
-    "to": "/shutters/kodak/kodamatic-shutters/"
+    "to": "/products/kodak/kodamatic-shutters/"
   },
   {
     "from": "/cameras/kodak/medalist-ii/",
-    "to": "/film-cameras/kodak/medalist-ii/"
+    "to": "/products/kodak/medalist-ii/"
   },
   {
     "from": "/cameras/kodak/medalist/",
-    "to": "/film-cameras/kodak/medalist/"
+    "to": "/products/kodak/medalist/"
   },
   {
     "from": "/cameras/kodak/motormatic-35/",
-    "to": "/film-cameras/kodak/motormatic-35/"
+    "to": "/products/kodak/motormatic-35/"
   },
   {
     "from": "/cameras/kodak/retina-iia/",
-    "to": "/film-cameras/kodak/retina-iia/"
+    "to": "/products/kodak/retina-iia/"
   },
   {
     "from": "/cameras/kodak/retina-iic/",
-    "to": "/film-cameras/kodak/retina-iic/"
+    "to": "/products/kodak/retina-iic/"
   },
   {
     "from": "/cameras/kodak/retina-iiic/",
-    "to": "/film-cameras/kodak/retina-iiic/"
+    "to": "/products/kodak/retina-iiic/"
   },
   {
     "from": "/cameras/kodak/retina-iiis/",
-    "to": "/film-cameras/kodak/retina-iiis/"
+    "to": "/products/kodak/retina-iiis/"
   },
   {
     "from": "/cameras/kodak/retina-reflex-iii/",
-    "to": "/film-cameras/kodak/retina-reflex-iii/"
+    "to": "/products/kodak/retina-reflex-iii/"
   },
   {
     "from": "/cameras/kodak/retina-reflex-iv/",
-    "to": "/film-cameras/kodak/retina-reflex-iv/"
+    "to": "/products/kodak/retina-reflex-iv/"
   },
   {
     "from": "/cameras/kodak/retina-reflex-s/",
-    "to": "/film-cameras/kodak/retina-reflex-s/"
+    "to": "/products/kodak/retina-reflex-s/"
   },
   {
     "from": "/cameras/kodak/retina-reflex/",
-    "to": "/film-cameras/kodak/retina-reflex/"
+    "to": "/products/kodak/retina-reflex/"
   },
   {
     "from": "/cameras/kodak/retinette-1b/",
-    "to": "/film-cameras/kodak/retinette-1b/"
+    "to": "/products/kodak/retinette-1b/"
   },
   {
     "from": "/cameras/kodak/signet-80/",
-    "to": "/film-cameras/kodak/signet-80/"
+    "to": "/products/kodak/signet-80/"
   },
   {
     "from": "/cameras/kodak/stereo-camera/",
-    "to": "/film-cameras/kodak/stereo-camera/"
+    "to": "/products/kodak/stereo-camera/"
   },
   {
     "from": "/cameras/kodak/supermatic-shutters/",
-    "to": "/shutters/kodak/supermatic-shutters/"
+    "to": "/products/kodak/supermatic-shutters/"
   },
   {
     "from": "/cameras/kodak/synchro-300-shutter/",
-    "to": "/shutters/kodak/synchro-300-shutter/"
+    "to": "/products/kodak/synchro-300-shutter/"
   },
   {
     "from": "/cameras/kodak/synchro-rapid-800-shutter/",
-    "to": "/shutters/kodak/synchro-rapid-800-shutter/"
+    "to": "/products/kodak/synchro-rapid-800-shutter/"
   },
   {
     "from": "/cameras/konica/",
-    "to": "/makes/konica/"
+    "to": "/products/konica/"
   },
   {
     "from": "/cameras/konica/auto-s3/",
-    "to": "/film-cameras/konica/auto-s3/"
+    "to": "/products/konica/auto-s3/"
   },
   {
     "from": "/cameras/konica/autoreflex-t/",
-    "to": "/film-cameras/konica/autoreflex-t/"
+    "to": "/products/konica/autoreflex-t/"
   },
   {
     "from": "/cameras/konica/autoreflex-t3/",
-    "to": "/film-cameras/konica/autoreflex-t3/"
+    "to": "/products/konica/autoreflex-t3/"
   },
   {
     "from": "/cameras/konica/c35/",
-    "to": "/film-cameras/konica/c35/"
+    "to": "/products/konica/c35/"
   },
   {
     "from": "/cameras/konica/fs-1/",
-    "to": "/film-cameras/konica/fs-1/"
+    "to": "/products/konica/fs-1/"
   },
   {
     "from": "/cameras/konica/ft-1/",
-    "to": "/film-cameras/konica/ft-1/"
+    "to": "/products/konica/ft-1/"
   },
   {
     "from": "/cameras/konica/koni-omega/",
-    "to": "/film-cameras/konica/koni-omega/"
+    "to": "/products/konica/koni-omega/"
   },
   {
     "from": "/cameras/konica/t3/",
-    "to": "/film-cameras/konica/t3/"
+    "to": "/products/konica/t3/"
   },
   {
     "from": "/cameras/leica/",
-    "to": "/makes/leica/"
+    "to": "/products/leica/"
   },
   {
     "from": "/cameras/leica/cl/",
-    "to": "/film-cameras/leica/cl/"
+    "to": "/products/leica/cl/"
   },
   {
     "from": "/cameras/leica/iii/",
-    "to": "/film-cameras/leica/iii/"
+    "to": "/products/leica/iii/"
   },
   {
     "from": "/cameras/leica/iiif/",
-    "to": "/film-cameras/leica/iiif/"
+    "to": "/products/leica/iiif/"
   },
   {
     "from": "/cameras/leica/iiig/",
-    "to": "/film-cameras/leica/iiig/"
+    "to": "/products/leica/iiig/"
   },
   {
     "from": "/cameras/leica/leicaflex/",
-    "to": "/film-cameras/leica/leicaflex/"
+    "to": "/products/leica/leicaflex/"
   },
   {
     "from": "/cameras/leica/m2/",
-    "to": "/film-cameras/leica/m2/"
+    "to": "/products/leica/m2/"
   },
   {
     "from": "/cameras/leica/m3/",
-    "to": "/film-cameras/leica/m3/"
+    "to": "/products/leica/m3/"
   },
   {
     "from": "/cameras/leica/m5/",
-    "to": "/film-cameras/leica/m5/"
+    "to": "/products/leica/m5/"
   },
   {
     "from": "/cameras/leica/m7/",
-    "to": "/film-cameras/leica/m7/"
+    "to": "/products/leica/m7/"
   },
   {
     "from": "/cameras/linhof/",
-    "to": "/makes/linhof/"
+    "to": "/products/linhof/"
   },
   {
     "from": "/cameras/linhof/super-technika/",
-    "to": "/film-cameras/linhof/super-technika/"
+    "to": "/products/linhof/super-technika/"
   },
   {
     "from": "/cameras/linhof/technica-v/",
-    "to": "/film-cameras/linhof/technica-v/"
+    "to": "/products/linhof/technica-v/"
   },
   {
     "from": "/cameras/mamiya/",
-    "to": "/makes/mamiya/"
+    "to": "/products/mamiya/"
   },
   {
     "from": "/cameras/mamiya/1000dtl/",
-    "to": "/film-cameras/mamiya/1000dtl/"
+    "to": "/products/mamiya/1000dtl/"
   },
   {
     "from": "/cameras/mamiya/1000tl/",
-    "to": "/film-cameras/mamiya/1000tl/"
+    "to": "/products/mamiya/1000tl/"
   },
   {
     "from": "/cameras/mamiya/500dtl/",
-    "to": "/film-cameras/mamiya/500dtl/"
+    "to": "/products/mamiya/500dtl/"
   },
   {
     "from": "/cameras/mamiya/500tl/",
-    "to": "/film-cameras/mamiya/500tl/"
+    "to": "/products/mamiya/500tl/"
   },
   {
     "from": "/cameras/mamiya/645-pro/",
-    "to": "/film-cameras/mamiya/645-pro/"
+    "to": "/products/mamiya/645-pro/"
   },
   {
     "from": "/cameras/mamiya/7/",
-    "to": "/film-cameras/mamiya/7/"
+    "to": "/products/mamiya/7/"
   },
   {
     "from": "/cameras/mamiya/c220/",
-    "to": "/film-cameras/mamiya/c220/"
+    "to": "/products/mamiya/c220/"
   },
   {
     "from": "/cameras/mamiya/c330/",
-    "to": "/film-cameras/mamiya/c330/"
+    "to": "/products/mamiya/c330/"
   },
   {
     "from": "/cameras/mamiya/dsx/",
-    "to": "/film-cameras/mamiya/dsx/"
+    "to": "/products/mamiya/dsx/"
   },
   {
     "from": "/cameras/mamiya/m645-super/",
-    "to": "/film-cameras/mamiya/m645-super/"
+    "to": "/products/mamiya/m645-super/"
   },
   {
     "from": "/cameras/mamiya/m645/",
-    "to": "/film-cameras/mamiya/m645/"
+    "to": "/products/mamiya/m645/"
   },
   {
     "from": "/cameras/mamiya/msx/",
-    "to": "/film-cameras/mamiya/msx/"
+    "to": "/products/mamiya/msx/"
   },
   {
     "from": "/cameras/mamiya/press-super-23/",
-    "to": "/film-cameras/mamiya/press-super-23/"
+    "to": "/products/mamiya/press-super-23/"
   },
   {
     "from": "/cameras/mamiya/rb67/",
-    "to": "/film-cameras/mamiya/rb67/"
+    "to": "/products/mamiya/rb67/"
   },
   {
     "from": "/cameras/mamiya/rz67/",
-    "to": "/film-cameras/mamiya/rz67/"
+    "to": "/products/mamiya/rz67/"
   },
   {
     "from": "/cameras/mamiya/seiko-791-870-871-shutters/",
-    "to": "/shutters/mamiya/seiko-791-870-871-shutters/"
+    "to": "/products/mamiya/seiko-791-870-871-shutters/"
   },
   {
     "from": "/cameras/mamiya/seiko-shutter/",
-    "to": "/shutters/mamiya/seiko-shutter/"
+    "to": "/products/mamiya/seiko-shutter/"
   },
   {
     "from": "/cameras/mamiya/seikosha-shutter/",
-    "to": "/shutters/mamiya/seikosha-shutter/"
+    "to": "/products/mamiya/seikosha-shutter/"
   },
   {
     "from": "/cameras/mamiya/ze/",
-    "to": "/film-cameras/mamiya/ze/"
+    "to": "/products/mamiya/ze/"
   },
   {
     "from": "/cameras/mamiya/zm-quartz/",
-    "to": "/film-cameras/mamiya/zm-quartz/"
+    "to": "/products/mamiya/zm-quartz/"
   },
   {
     "from": "/cameras/minolta/",
-    "to": "/makes/minolta/"
+    "to": "/products/minolta/"
   },
   {
     "from": "/cameras/minolta/110-zoom/",
-    "to": "/film-cameras/minolta/110-zoom/"
+    "to": "/products/minolta/110-zoom/"
   },
   {
     "from": "/cameras/minolta/16/",
-    "to": "/film-cameras/minolta/16/"
+    "to": "/products/minolta/16/"
   },
   {
     "from": "/cameras/minolta/5000/",
-    "to": "/film-cameras/minolta/5000/"
+    "to": "/products/minolta/5000/"
   },
   {
     "from": "/cameras/minolta/7000/",
-    "to": "/film-cameras/minolta/7000/"
+    "to": "/products/minolta/7000/"
   },
   {
     "from": "/cameras/minolta/9000/",
-    "to": "/film-cameras/minolta/9000/"
+    "to": "/products/minolta/9000/"
   },
   {
     "from": "/cameras/minolta/a/",
-    "to": "/film-cameras/minolta/a/"
+    "to": "/products/minolta/a/"
   },
   {
     "from": "/cameras/minolta/a2/",
-    "to": "/film-cameras/minolta/a2/"
+    "to": "/products/minolta/a2/"
   },
   {
     "from": "/cameras/minolta/autocord-l/",
-    "to": "/film-cameras/minolta/autocord-l/"
+    "to": "/products/minolta/autocord-l/"
   },
   {
     "from": "/cameras/minolta/autocord/",
-    "to": "/film-cameras/minolta/autocord/"
+    "to": "/products/minolta/autocord/"
   },
   {
     "from": "/cameras/minolta/dynax-303si/",
-    "to": "/film-cameras/minolta/dynax-303si/"
+    "to": "/products/minolta/dynax-303si/"
   },
   {
     "from": "/cameras/minolta/dynax-5/",
-    "to": "/film-cameras/minolta/dynax-5/"
+    "to": "/products/minolta/dynax-5/"
   },
   {
     "from": "/cameras/minolta/dynax-500si/",
-    "to": "/film-cameras/minolta/dynax-500si/"
+    "to": "/products/minolta/dynax-500si/"
   },
   {
     "from": "/cameras/minolta/hi-matic-af2-m/",
-    "to": "/film-cameras/minolta/hi-matic-af2-m/"
+    "to": "/products/minolta/hi-matic-af2-m/"
   },
   {
     "from": "/cameras/minolta/hi-matic-af2/",
-    "to": "/film-cameras/minolta/hi-matic-af2/"
+    "to": "/products/minolta/hi-matic-af2/"
   },
   {
     "from": "/cameras/minolta/hi-matic-e/",
-    "to": "/film-cameras/minolta/hi-matic-e/"
+    "to": "/products/minolta/hi-matic-e/"
   },
   {
     "from": "/cameras/minolta/hi-matic-f/",
-    "to": "/film-cameras/minolta/hi-matic-f/"
+    "to": "/products/minolta/hi-matic-f/"
   },
   {
     "from": "/cameras/minolta/himatic-9/",
-    "to": "/film-cameras/minolta/himatic-9/"
+    "to": "/products/minolta/himatic-9/"
   },
   {
     "from": "/cameras/minolta/himatic-g/",
-    "to": "/film-cameras/minolta/himatic-g/"
+    "to": "/products/minolta/himatic-g/"
   },
   {
     "from": "/cameras/minolta/maxxum-7/",
-    "to": "/film-cameras/minolta/maxxum-7/"
+    "to": "/products/minolta/maxxum-7/"
   },
   {
     "from": "/cameras/minolta/maxxum-9/",
-    "to": "/film-cameras/minolta/maxxum-9/"
+    "to": "/products/minolta/maxxum-9/"
   },
   {
     "from": "/cameras/minolta/sr-1/",
-    "to": "/film-cameras/minolta/sr-1/"
+    "to": "/products/minolta/sr-1/"
   },
   {
     "from": "/cameras/minolta/sr-7/",
-    "to": "/film-cameras/minolta/sr-7/"
+    "to": "/products/minolta/sr-7/"
   },
   {
     "from": "/cameras/minolta/sr-t-100/",
-    "to": "/film-cameras/minolta/sr-t-100/"
+    "to": "/products/minolta/sr-t-100/"
   },
   {
     "from": "/cameras/minolta/sr-t-101/",
-    "to": "/film-cameras/minolta/sr-t-101/"
+    "to": "/products/minolta/sr-t-101/"
   },
   {
     "from": "/cameras/minolta/sr-t-102/",
-    "to": "/film-cameras/minolta/sr-t-102/"
+    "to": "/products/minolta/sr-t-102/"
   },
   {
     "from": "/cameras/minolta/sr-t-mc/",
-    "to": "/film-cameras/minolta/sr-t-mc/"
+    "to": "/products/minolta/sr-t-mc/"
   },
   {
     "from": "/cameras/minolta/x-1/",
-    "to": "/film-cameras/minolta/x-1/"
+    "to": "/products/minolta/x-1/"
   },
   {
     "from": "/cameras/minolta/x-300/",
-    "to": "/film-cameras/minolta/x-300/"
+    "to": "/products/minolta/x-300/"
   },
   {
     "from": "/cameras/minolta/x-500/",
-    "to": "/film-cameras/minolta/x-500/"
+    "to": "/products/minolta/x-500/"
   },
   {
     "from": "/cameras/minolta/x-700/",
-    "to": "/film-cameras/minolta/x-700/"
+    "to": "/products/minolta/x-700/"
   },
   {
     "from": "/cameras/minolta/xd11/",
-    "to": "/film-cameras/minolta/xd11/"
+    "to": "/products/minolta/xd11/"
   },
   {
     "from": "/cameras/minolta/xd7/",
-    "to": "/film-cameras/minolta/xd7/"
+    "to": "/products/minolta/xd7/"
   },
   {
     "from": "/cameras/minolta/xe/",
-    "to": "/film-cameras/minolta/xe/"
+    "to": "/products/minolta/xe/"
   },
   {
     "from": "/cameras/minolta/xg-a/",
-    "to": "/film-cameras/minolta/xg-a/"
+    "to": "/products/minolta/xg-a/"
   },
   {
     "from": "/cameras/minolta/xg-e/",
-    "to": "/film-cameras/minolta/xg-e/"
+    "to": "/products/minolta/xg-e/"
   },
   {
     "from": "/cameras/minolta/xg-m/",
-    "to": "/film-cameras/minolta/xg-m/"
+    "to": "/products/minolta/xg-m/"
   },
   {
     "from": "/cameras/minox/",
-    "to": "/makes/minox/"
+    "to": "/products/minox/"
   },
   {
     "from": "/cameras/minox/110-s/",
-    "to": "/film-cameras/minox/110-s/"
+    "to": "/products/minox/110-s/"
   },
   {
     "from": "/cameras/minox/35-el/",
-    "to": "/film-cameras/minox/35-el/"
+    "to": "/products/minox/35-el/"
   },
   {
     "from": "/cameras/minox/35-gl/",
-    "to": "/film-cameras/minox/35-gl/"
+    "to": "/products/minox/35-gl/"
   },
   {
     "from": "/cameras/minox/35-gt/",
-    "to": "/film-cameras/minox/35-gt/"
+    "to": "/products/minox/35-gt/"
   },
   {
     "from": "/cameras/minox/35-ml/",
-    "to": "/film-cameras/minox/35-ml/"
+    "to": "/products/minox/35-ml/"
   },
   {
     "from": "/cameras/minox/35-pe/",
-    "to": "/film-cameras/minox/35-pe/"
+    "to": "/products/minox/35-pe/"
   },
   {
     "from": "/cameras/minox/35-pl/",
-    "to": "/film-cameras/minox/35-pl/"
+    "to": "/products/minox/35-pl/"
   },
   {
     "from": "/cameras/minox/b/",
-    "to": "/film-cameras/minox/b/"
+    "to": "/products/minox/b/"
   },
   {
     "from": "/cameras/minox/ec/",
-    "to": "/film-cameras/minox/ec/"
+    "to": "/products/minox/ec/"
   },
   {
     "from": "/cameras/minox/fc-35/",
-    "to": "/film-cameras/minox/fc-35/"
+    "to": "/products/minox/fc-35/"
   },
   {
     "from": "/cameras/minox/lx/",
-    "to": "/film-cameras/minox/lx/"
+    "to": "/products/minox/lx/"
   },
   {
     "from": "/cameras/minox/tc35/",
-    "to": "/film-cameras/minox/tc35/"
+    "to": "/products/minox/tc35/"
   },
   {
     "from": "/cameras/miranda/",
-    "to": "/makes/miranda/"
+    "to": "/products/miranda/"
   },
   {
     "from": "/cameras/miranda/auto-sensorex-ee/",
-    "to": "/film-cameras/miranda/auto-sensorex-ee/"
+    "to": "/products/miranda/auto-sensorex-ee/"
   },
   {
     "from": "/cameras/miranda/sensorex/",
-    "to": "/film-cameras/miranda/sensorex/"
+    "to": "/products/miranda/sensorex/"
   },
   {
     "from": "/cameras/nikon/",
-    "to": "/makes/nikon/"
+    "to": "/products/nikon/"
   },
   {
     "from": "/cameras/nikon/28ti/",
-    "to": "/film-cameras/nikon/28ti/"
+    "to": "/products/nikon/28ti/"
   },
   {
     "from": "/cameras/nikon/35ti/",
-    "to": "/film-cameras/nikon/35ti/"
+    "to": "/products/nikon/35ti/"
   },
   {
     "from": "/cameras/nikon/em/",
-    "to": "/film-cameras/nikon/em/"
+    "to": "/products/nikon/em/"
   },
   {
     "from": "/cameras/nikon/f/",
-    "to": "/film-cameras/nikon/f/"
+    "to": "/products/nikon/f/"
   },
   {
     "from": "/cameras/nikon/f100/",
-    "to": "/film-cameras/nikon/f100/"
+    "to": "/products/nikon/f100/"
   },
   {
     "from": "/cameras/nikon/f2/",
-    "to": "/film-cameras/nikon/f2/"
+    "to": "/products/nikon/f2/"
   },
   {
     "from": "/cameras/nikon/f3/",
-    "to": "/film-cameras/nikon/f3/"
+    "to": "/products/nikon/f3/"
   },
   {
     "from": "/cameras/nikon/f301/",
-    "to": "/film-cameras/nikon/f301/"
+    "to": "/products/nikon/f301/"
   },
   {
     "from": "/cameras/nikon/f4/",
-    "to": "/film-cameras/nikon/f4/"
+    "to": "/products/nikon/f4/"
   },
   {
     "from": "/cameras/nikon/f401/",
-    "to": "/film-cameras/nikon/f401/"
+    "to": "/products/nikon/f401/"
   },
   {
     "from": "/cameras/nikon/f401s/",
-    "to": "/film-cameras/nikon/f401s/"
+    "to": "/products/nikon/f401s/"
   },
   {
     "from": "/cameras/nikon/f5/",
-    "to": "/film-cameras/nikon/f5/"
+    "to": "/products/nikon/f5/"
   },
   {
     "from": "/cameras/nikon/f50/",
-    "to": "/film-cameras/nikon/f50/"
+    "to": "/products/nikon/f50/"
   },
   {
     "from": "/cameras/nikon/f501/",
-    "to": "/film-cameras/nikon/f501/"
+    "to": "/products/nikon/f501/"
   },
   {
     "from": "/cameras/nikon/f55/",
-    "to": "/film-cameras/nikon/f55/"
+    "to": "/products/nikon/f55/"
   },
   {
     "from": "/cameras/nikon/f6/",
-    "to": "/film-cameras/nikon/f6/"
+    "to": "/products/nikon/f6/"
   },
   {
     "from": "/cameras/nikon/f60/",
-    "to": "/film-cameras/nikon/f60/"
+    "to": "/products/nikon/f60/"
   },
   {
     "from": "/cameras/nikon/f601/",
-    "to": "/film-cameras/nikon/f601/"
+    "to": "/products/nikon/f601/"
   },
   {
     "from": "/cameras/nikon/f65/",
-    "to": "/film-cameras/nikon/f65/"
+    "to": "/products/nikon/f65/"
   },
   {
     "from": "/cameras/nikon/f70/",
-    "to": "/film-cameras/nikon/f70/"
+    "to": "/products/nikon/f70/"
   },
   {
     "from": "/cameras/nikon/f80/",
-    "to": "/film-cameras/nikon/f80/"
+    "to": "/products/nikon/f80/"
   },
   {
     "from": "/cameras/nikon/f801/",
-    "to": "/film-cameras/nikon/f801/"
+    "to": "/products/nikon/f801/"
   },
   {
     "from": "/cameras/nikon/f90/",
-    "to": "/film-cameras/nikon/f90/"
+    "to": "/products/nikon/f90/"
   },
   {
     "from": "/cameras/nikon/f90x/",
-    "to": "/film-cameras/nikon/f90x/"
+    "to": "/products/nikon/f90x/"
   },
   {
     "from": "/cameras/nikon/fa/",
-    "to": "/film-cameras/nikon/fa/"
+    "to": "/products/nikon/fa/"
   },
   {
     "from": "/cameras/nikon/fe/",
-    "to": "/film-cameras/nikon/fe/"
+    "to": "/products/nikon/fe/"
   },
   {
     "from": "/cameras/nikon/fe10/",
-    "to": "/film-cameras/nikon/fe10/"
+    "to": "/products/nikon/fe10/"
   },
   {
     "from": "/cameras/nikon/fe2/",
-    "to": "/film-cameras/nikon/fe2/"
+    "to": "/products/nikon/fe2/"
   },
   {
     "from": "/cameras/nikon/fg-20/",
-    "to": "/film-cameras/nikon/fg-20/"
+    "to": "/products/nikon/fg-20/"
   },
   {
     "from": "/cameras/nikon/fg/",
-    "to": "/film-cameras/nikon/fg/"
+    "to": "/products/nikon/fg/"
   },
   {
     "from": "/cameras/nikon/fm/",
-    "to": "/film-cameras/nikon/fm/"
+    "to": "/products/nikon/fm/"
   },
   {
     "from": "/cameras/nikon/fm10/",
-    "to": "/film-cameras/nikon/fm10/"
+    "to": "/products/nikon/fm10/"
   },
   {
     "from": "/cameras/nikon/fm2/",
-    "to": "/film-cameras/nikon/fm2/"
+    "to": "/products/nikon/fm2/"
   },
   {
     "from": "/cameras/nikon/fm3a/",
-    "to": "/film-cameras/nikon/fm3a/"
+    "to": "/products/nikon/fm3a/"
   },
   {
     "from": "/cameras/nikon/n4004/",
-    "to": "/film-cameras/nikon/n4004/"
+    "to": "/products/nikon/n4004/"
   },
   {
     "from": "/cameras/nikon/n6006/",
-    "to": "/film-cameras/nikon/n6006/"
+    "to": "/products/nikon/n6006/"
   },
   {
     "from": "/cameras/nikon/nice-touch-l135-af/",
-    "to": "/film-cameras/nikon/nice-touch-l135-af/"
+    "to": "/products/nikon/nice-touch-l135-af/"
   },
   {
     "from": "/cameras/nikon/nikkorex-f/",
-    "to": "/film-cameras/nikon/nikkorex-f/"
+    "to": "/products/nikon/nikkorex-f/"
   },
   {
     "from": "/cameras/nikon/nikkormat-el/",
-    "to": "/film-cameras/nikon/nikkormat-el/"
+    "to": "/products/nikon/nikkormat-el/"
   },
   {
     "from": "/cameras/nikon/nikkormat-el2/",
-    "to": "/camera-accessories/nikon/nikkormat-el2/"
+    "to": "/products/nikon/nikkormat-el2/"
   },
   {
     "from": "/cameras/nikon/nikkormat-fs/",
-    "to": "/film-cameras/nikon/nikkormat-fs/"
+    "to": "/products/nikon/nikkormat-fs/"
   },
   {
     "from": "/cameras/nikon/nikkormat-ft/",
-    "to": "/film-cameras/nikon/nikkormat-ft/"
+    "to": "/products/nikon/nikkormat-ft/"
   },
   {
     "from": "/cameras/nikon/nikkormat-ft2/",
-    "to": "/film-cameras/nikon/nikkormat-ft2/"
+    "to": "/products/nikon/nikkormat-ft2/"
   },
   {
     "from": "/cameras/nikon/nikkormat-ftn/",
-    "to": "/film-cameras/nikon/nikkormat-ftn/"
+    "to": "/products/nikon/nikkormat-ftn/"
   },
   {
     "from": "/cameras/nikon/nikonos-ii/",
-    "to": "/film-cameras/nikon/nikonos-ii/"
+    "to": "/products/nikon/nikonos-ii/"
   },
   {
     "from": "/cameras/nikon/nikonos-iii/",
-    "to": "/film-cameras/nikon/nikonos-iii/"
+    "to": "/products/nikon/nikonos-iii/"
   },
   {
     "from": "/cameras/nikon/nikonos-iv-a/",
-    "to": "/film-cameras/nikon/nikonos-iv-a/"
+    "to": "/products/nikon/nikonos-iv-a/"
   },
   {
     "from": "/cameras/nikon/nikonos-v/",
-    "to": "/film-cameras/nikon/nikonos-v/"
+    "to": "/products/nikon/nikonos-v/"
   },
   {
     "from": "/cameras/nikon/pronea-600i/",
-    "to": "/film-cameras/nikon/pronea-600i/"
+    "to": "/products/nikon/pronea-600i/"
   },
   {
     "from": "/cameras/nikon/pronea-s/",
-    "to": "/film-cameras/nikon/pronea-s/"
+    "to": "/products/nikon/pronea-s/"
   },
   {
     "from": "/cameras/nikon/r10-super-zoom/",
-    "to": "/film-cameras/nikon/r10-super-zoom/"
+    "to": "/products/nikon/r10-super-zoom/"
   },
   {
     "from": "/cameras/nikon/r8-super-zoom/",
-    "to": "/film-cameras/nikon/r8-super-zoom/"
+    "to": "/products/nikon/r8-super-zoom/"
   },
   {
     "from": "/cameras/nikon/sp/",
-    "to": "/film-cameras/nikon/sp/"
+    "to": "/products/nikon/sp/"
   },
   {
     "from": "/cameras/nord/",
-    "to": "/makes/nord/"
+    "to": "/products/nord/"
   },
   {
     "from": "/cameras/nord/automatic-slr/",
-    "to": "/film-cameras/nord/automatic-slr/"
+    "to": "/products/nord/automatic-slr/"
   },
   {
     "from": "/cameras/norita/",
-    "to": "/makes/norita/"
+    "to": "/products/norita/"
   },
   {
     "from": "/cameras/norita/66/",
-    "to": "/film-cameras/norita/66/"
+    "to": "/products/norita/66/"
   },
   {
     "from": "/cameras/olympus/",
-    "to": "/makes/olympus/"
+    "to": "/products/olympus/"
   },
   {
     "from": "/cameras/olympus/35-dc/",
-    "to": "/film-cameras/olympus/35-dc/"
+    "to": "/products/olympus/35-dc/"
   },
   {
     "from": "/cameras/olympus/35ed/",
-    "to": "/film-cameras/olympus/35ed/"
+    "to": "/products/olympus/35ed/"
   },
   {
     "from": "/cameras/olympus/is-3/",
-    "to": "/film-cameras/olympus/is-3/"
+    "to": "/products/olympus/is-3/"
   },
   {
     "from": "/cameras/olympus/mju-ii/",
-    "to": "/film-cameras/olympus/mju-ii/"
+    "to": "/products/olympus/mju-ii/"
   },
   {
     "from": "/cameras/olympus/mju-zoom-115/",
-    "to": "/film-cameras/olympus/mju-zoom-115/"
+    "to": "/products/olympus/mju-zoom-115/"
   },
   {
     "from": "/cameras/olympus/om-1/",
-    "to": "/film-cameras/olympus/om-1/"
+    "to": "/products/olympus/om-1/"
   },
   {
     "from": "/cameras/olympus/om-10/",
-    "to": "/film-cameras/olympus/om-10/"
+    "to": "/products/olympus/om-10/"
   },
   {
     "from": "/cameras/olympus/om-2-spot-program/",
-    "to": "/film-cameras/olympus/om-2-spot-program/"
+    "to": "/products/olympus/om-2-spot-program/"
   },
   {
     "from": "/cameras/olympus/om-2/",
-    "to": "/film-cameras/olympus/om-2/"
+    "to": "/products/olympus/om-2/"
   },
   {
     "from": "/cameras/olympus/om-20/",
-    "to": "/film-cameras/olympus/om-20/"
+    "to": "/products/olympus/om-20/"
   },
   {
     "from": "/cameras/olympus/om-2n/",
-    "to": "/film-cameras/olympus/om-2n/"
+    "to": "/products/olympus/om-2n/"
   },
   {
     "from": "/cameras/olympus/om-4/",
-    "to": "/film-cameras/olympus/om-4/"
+    "to": "/products/olympus/om-4/"
   },
   {
     "from": "/cameras/olympus/om-4ti/",
-    "to": "/film-cameras/olympus/om-4ti/"
+    "to": "/products/olympus/om-4ti/"
   },
   {
     "from": "/cameras/olympus/om-pc/",
-    "to": "/film-cameras/olympus/om-pc/"
+    "to": "/products/olympus/om-pc/"
   },
   {
     "from": "/cameras/olympus/om2000/",
-    "to": "/film-cameras/olympus/om2000/"
+    "to": "/products/olympus/om2000/"
   },
   {
     "from": "/cameras/olympus/om707/",
-    "to": "/film-cameras/olympus/om707/"
+    "to": "/products/olympus/om707/"
   },
   {
     "from": "/cameras/olympus/pen-ee/",
-    "to": "/film-cameras/olympus/pen-ee/"
+    "to": "/products/olympus/pen-ee/"
   },
   {
     "from": "/cameras/olympus/pen-ft/",
-    "to": "/film-cameras/olympus/pen-ft/"
+    "to": "/products/olympus/pen-ft/"
   },
   {
     "from": "/cameras/olympus/xa/",
-    "to": "/film-cameras/olympus/xa/"
+    "to": "/products/olympus/xa/"
   },
   {
     "from": "/cameras/pentacon/",
-    "to": "/makes/pentacon/"
+    "to": "/products/pentacon/"
   },
   {
     "from": "/cameras/pentacon/exakta-rtl-1000/",
-    "to": "/film-cameras/pentacon/exakta-rtl-1000/"
+    "to": "/products/pentacon/exakta-rtl-1000/"
   },
   {
     "from": "/cameras/pentacon/six/",
-    "to": "/film-cameras/pentacon/six/"
+    "to": "/products/pentacon/six/"
   },
   {
     "from": "/cameras/pentax/",
-    "to": "/makes/pentax/"
+    "to": "/products/pentax/"
   },
   {
     "from": "/cameras/pentax/645/",
-    "to": "/film-cameras/pentax/645/"
+    "to": "/products/pentax/645/"
   },
   {
     "from": "/cameras/pentax/645n/",
-    "to": "/film-cameras/pentax/645n/"
+    "to": "/products/pentax/645n/"
   },
   {
     "from": "/cameras/pentax/67/",
-    "to": "/film-cameras/pentax/67/"
+    "to": "/products/pentax/67/"
   },
   {
     "from": "/cameras/pentax/67ii/",
-    "to": "/film-cameras/pentax/67ii/"
+    "to": "/products/pentax/67ii/"
   },
   {
     "from": "/cameras/pentax/6x7/",
-    "to": "/film-cameras/pentax/6x7/"
+    "to": "/products/pentax/6x7/"
   },
   {
     "from": "/cameras/pentax/auto-110/",
-    "to": "/film-cameras/pentax/auto-110/"
+    "to": "/products/pentax/auto-110/"
   },
   {
     "from": "/cameras/pentax/es/",
-    "to": "/film-cameras/pentax/es/"
+    "to": "/products/pentax/es/"
   },
   {
     "from": "/cameras/pentax/esii/",
-    "to": "/film-cameras/pentax/esii/"
+    "to": "/products/pentax/esii/"
   },
   {
     "from": "/cameras/pentax/h3v/",
-    "to": "/film-cameras/pentax/h3v/"
+    "to": "/products/pentax/h3v/"
   },
   {
     "from": "/cameras/pentax/ist/",
-    "to": "/film-cameras/pentax/ist/"
+    "to": "/products/pentax/ist/"
   },
   {
     "from": "/cameras/pentax/k1000/",
-    "to": "/film-cameras/pentax/k1000/"
+    "to": "/products/pentax/k1000/"
   },
   {
     "from": "/cameras/pentax/k2/",
-    "to": "/film-cameras/pentax/k2/"
+    "to": "/products/pentax/k2/"
   },
   {
     "from": "/cameras/pentax/km/",
-    "to": "/film-cameras/pentax/km/"
+    "to": "/products/pentax/km/"
   },
   {
     "from": "/cameras/pentax/kx/",
-    "to": "/film-cameras/pentax/kx/"
+    "to": "/products/pentax/kx/"
   },
   {
     "from": "/cameras/pentax/lx/",
-    "to": "/film-cameras/pentax/lx/"
+    "to": "/products/pentax/lx/"
   },
   {
     "from": "/cameras/pentax/me-super/",
-    "to": "/film-cameras/pentax/me-super/"
+    "to": "/products/pentax/me-super/"
   },
   {
     "from": "/cameras/pentax/me/",
-    "to": "/film-cameras/pentax/me/"
+    "to": "/products/pentax/me/"
   },
   {
     "from": "/cameras/pentax/mx/",
-    "to": "/film-cameras/pentax/mx/"
+    "to": "/products/pentax/mx/"
   },
   {
     "from": "/cameras/pentax/mz-10/",
-    "to": "/film-cameras/pentax/mz-10/"
+    "to": "/products/pentax/mz-10/"
   },
   {
     "from": "/cameras/pentax/mz-5/",
-    "to": "/film-cameras/pentax/mz-5/"
+    "to": "/products/pentax/mz-5/"
   },
   {
     "from": "/cameras/pentax/mz-50/",
-    "to": "/film-cameras/pentax/mz-50/"
+    "to": "/products/pentax/mz-50/"
   },
   {
     "from": "/cameras/pentax/mz-7/",
-    "to": "/film-cameras/pentax/mz-7/"
+    "to": "/products/pentax/mz-7/"
   },
   {
     "from": "/cameras/pentax/mz-m/",
-    "to": "/film-cameras/pentax/mz-m/"
+    "to": "/products/pentax/mz-m/"
   },
   {
     "from": "/cameras/pentax/mz-s/",
-    "to": "/film-cameras/pentax/mz-s/"
+    "to": "/products/pentax/mz-s/"
   },
   {
     "from": "/cameras/pentax/p3/",
-    "to": "/film-cameras/pentax/p3/"
+    "to": "/products/pentax/p3/"
   },
   {
     "from": "/cameras/pentax/p30/",
-    "to": "/film-cameras/pentax/p30/"
+    "to": "/products/pentax/p30/"
   },
   {
     "from": "/cameras/pentax/program-plus/",
-    "to": "/film-cameras/pentax/program-plus/"
+    "to": "/products/pentax/program-plus/"
   },
   {
     "from": "/cameras/pentax/s3/",
-    "to": "/film-cameras/pentax/s3/"
+    "to": "/products/pentax/s3/"
   },
   {
     "from": "/cameras/pentax/sport-35/",
-    "to": "/film-cameras/pentax/sport-35/"
+    "to": "/products/pentax/sport-35/"
   },
   {
     "from": "/cameras/pentax/spotmatic-sp-f/",
-    "to": "/film-cameras/pentax/spotmatic-sp-f/"
+    "to": "/products/pentax/spotmatic-sp-f/"
   },
   {
     "from": "/cameras/pentax/spotmatic-sp-ii/",
-    "to": "/film-cameras/pentax/spotmatic-sp-ii/"
+    "to": "/products/pentax/spotmatic-sp-ii/"
   },
   {
     "from": "/cameras/pentax/spotmatic-sp/",
-    "to": "/film-cameras/pentax/spotmatic-sp/"
+    "to": "/products/pentax/spotmatic-sp/"
   },
   {
     "from": "/cameras/pentax/spotmatic-sp1000/",
-    "to": "/film-cameras/pentax/spotmatic-sp1000/"
+    "to": "/products/pentax/spotmatic-sp1000/"
   },
   {
     "from": "/cameras/pentax/spotmatic-sp500/",
-    "to": "/film-cameras/pentax/spotmatic-sp500/"
+    "to": "/products/pentax/spotmatic-sp500/"
   },
   {
     "from": "/cameras/pentax/spotmatic/",
-    "to": "/film-cameras/pentax/spotmatic/"
+    "to": "/products/pentax/spotmatic/"
   },
   {
     "from": "/cameras/pentax/super-program/",
-    "to": "/film-cameras/pentax/super-program/"
+    "to": "/products/pentax/super-program/"
   },
   {
     "from": "/cameras/pentax/sv/",
-    "to": "/film-cameras/pentax/sv/"
+    "to": "/products/pentax/sv/"
   },
   {
     "from": "/cameras/pentax/z-70p/",
-    "to": "/film-cameras/pentax/z-70p/"
+    "to": "/products/pentax/z-70p/"
   },
   {
     "from": "/cameras/petri/",
-    "to": "/makes/petri/"
+    "to": "/products/petri/"
   },
   {
     "from": "/cameras/petri/7s/",
-    "to": "/film-cameras/petri/7s/"
+    "to": "/products/petri/7s/"
   },
   {
     "from": "/cameras/petri/color-35/",
-    "to": "/film-cameras/petri/color-35/"
+    "to": "/products/petri/color-35/"
   },
   {
     "from": "/cameras/petri/racer/",
-    "to": "/film-cameras/petri/racer/"
+    "to": "/products/petri/racer/"
   },
   {
     "from": "/cameras/polaroid/",
-    "to": "/makes/polaroid/"
+    "to": "/products/polaroid/"
   },
   {
     "from": "/cameras/polaroid/100/",
-    "to": "/film-cameras/polaroid/100/"
+    "to": "/products/polaroid/100/"
   },
   {
     "from": "/cameras/polaroid/200/",
-    "to": "/film-cameras/polaroid/200/"
+    "to": "/products/polaroid/200/"
   },
   {
     "from": "/cameras/polaroid/300/",
-    "to": "/film-cameras/polaroid/300/"
+    "to": "/products/polaroid/300/"
   },
   {
     "from": "/cameras/polaroid/636/",
-    "to": "/film-cameras/polaroid/636/"
+    "to": "/products/polaroid/636/"
   },
   {
     "from": "/cameras/polaroid/mp4-shutter/",
-    "to": "/shutters/polaroid/mp4-shutter/"
+    "to": "/products/polaroid/mp4-shutter/"
   },
   {
     "from": "/cameras/polaroid/sx70/",
-    "to": "/film-cameras/polaroid/sx70/"
+    "to": "/products/polaroid/sx70/"
   },
   {
     "from": "/cameras/praktica/",
-    "to": "/makes/praktica/"
+    "to": "/products/praktica/"
   },
   {
     "from": "/cameras/praktica/b100/",
-    "to": "/film-cameras/praktica/b100/"
+    "to": "/products/praktica/b100/"
   },
   {
     "from": "/cameras/praktica/ee2/",
-    "to": "/film-cameras/praktica/ee2/"
+    "to": "/products/praktica/ee2/"
   },
   {
     "from": "/cameras/praktica/iv/",
-    "to": "/film-cameras/praktica/iv/"
+    "to": "/products/praktica/iv/"
   },
   {
     "from": "/cameras/praktica/l/",
-    "to": "/film-cameras/praktica/l/"
+    "to": "/products/praktica/l/"
   },
   {
     "from": "/cameras/prontor/",
-    "to": "/makes/prontor/"
+    "to": "/products/prontor/"
   },
   {
     "from": "/cameras/prontor/500lk/",
-    "to": "/shutters/prontor/500lk/"
+    "to": "/products/prontor/500lk/"
   },
   {
     "from": "/cameras/prontor/argus-compur-00-x-shutter/",
-    "to": "/shutters/prontor/argus-compur-00-x-shutter/"
+    "to": "/products/prontor/argus-compur-00-x-shutter/"
   },
   {
     "from": "/cameras/prontor/compur-electronic-shutter/",
-    "to": "/shutters/prontor/compur-electronic-shutter/"
+    "to": "/products/prontor/compur-electronic-shutter/"
   },
   {
     "from": "/cameras/prontor/compur-no-0-shutter/",
-    "to": "/shutters/prontor/compur-no-0-shutter/"
+    "to": "/products/prontor/compur-no-0-shutter/"
   },
   {
     "from": "/cameras/prontor/compur-no-1-shutter/",
-    "to": "/shutters/prontor/compur-no-1-shutter/"
+    "to": "/products/prontor/compur-no-1-shutter/"
   },
   {
     "from": "/cameras/prontor/compur-no-3-shutter/",
-    "to": "/shutters/prontor/compur-no-3-shutter/"
+    "to": "/products/prontor/compur-no-3-shutter/"
   },
   {
     "from": "/cameras/prontor/compur-rapid-shutter/",
-    "to": "/shutters/prontor/compur-rapid-shutter/"
+    "to": "/products/prontor/compur-rapid-shutter/"
   },
   {
     "from": "/cameras/prontor/press-shutter/",
-    "to": "/shutters/prontor/press-shutter/"
+    "to": "/products/prontor/press-shutter/"
   },
   {
     "from": "/cameras/prontor/s/",
-    "to": "/shutters/prontor/s/"
+    "to": "/products/prontor/s/"
   },
   {
     "from": "/cameras/prontor/synchro-compur-00-mxv-wide-reflex-shutter/",
-    "to": "/shutters/prontor/synchro-compur-00-mxv-wide-reflex-shutter/"
+    "to": "/products/prontor/synchro-compur-00-mxv-wide-reflex-shutter/"
   },
   {
     "from": "/cameras/prontor/synchro-compur-shutter/",
-    "to": "/shutters/prontor/synchro-compur-shutter/"
+    "to": "/products/prontor/synchro-compur-shutter/"
   },
   {
     "from": "/cameras/ricoh/",
-    "to": "/makes/ricoh/"
+    "to": "/products/ricoh/"
   },
   {
     "from": "/cameras/ricoh/kr-10/",
-    "to": "/film-cameras/ricoh/kr-10/"
+    "to": "/products/ricoh/kr-10/"
   },
   {
     "from": "/cameras/ricoh/kr-10m/",
-    "to": "/film-cameras/ricoh/kr-10m/"
+    "to": "/products/ricoh/kr-10m/"
   },
   {
     "from": "/cameras/ricoh/xf-30/",
-    "to": "/film-cameras/ricoh/xf-30/"
+    "to": "/products/ricoh/xf-30/"
   },
   {
     "from": "/cameras/ricoh/xr-1/",
-    "to": "/film-cameras/ricoh/xr-1/"
+    "to": "/products/ricoh/xr-1/"
   },
   {
     "from": "/cameras/ricoh/xr-6/",
-    "to": "/film-cameras/ricoh/xr-6/"
+    "to": "/products/ricoh/xr-6/"
   },
   {
     "from": "/cameras/ricoh/xr-7/",
-    "to": "/film-cameras/ricoh/xr-7/"
+    "to": "/products/ricoh/xr-7/"
   },
   {
     "from": "/cameras/rollei/",
-    "to": "/makes/rollei/"
+    "to": "/products/rollei/"
   },
   {
     "from": "/cameras/rollei/35-led/",
-    "to": "/film-cameras/rollei/35-led/"
+    "to": "/products/rollei/35-led/"
   },
   {
     "from": "/cameras/rollei/35/",
-    "to": "/film-cameras/rollei/35/"
+    "to": "/products/rollei/35/"
   },
   {
     "from": "/cameras/rollei/35s/",
-    "to": "/film-cameras/rollei/35s/"
+    "to": "/products/rollei/35s/"
   },
   {
     "from": "/cameras/rollei/b35/",
-    "to": "/film-cameras/rollei/b35/"
+    "to": "/products/rollei/b35/"
   },
   {
     "from": "/cameras/rollei/camera-35/",
-    "to": "/film-cameras/rollei/camera-35/"
+    "to": "/products/rollei/camera-35/"
   },
   {
     "from": "/cameras/rollei/rolleicord-ii/",
-    "to": "/film-cameras/rollei/rolleicord-ii/"
+    "to": "/products/rollei/rolleicord-ii/"
   },
   {
     "from": "/cameras/rollei/rolleicord-iii/",
-    "to": "/film-cameras/rollei/rolleicord-iii/"
+    "to": "/products/rollei/rolleicord-iii/"
   },
   {
     "from": "/cameras/rollei/rolleicord-v/",
-    "to": "/film-cameras/rollei/rolleicord-v/"
+    "to": "/products/rollei/rolleicord-v/"
   },
   {
     "from": "/cameras/rollei/rolleiflex-3-5/",
-    "to": "/film-cameras/rollei/rolleiflex-3-5/"
+    "to": "/products/rollei/rolleiflex-3-5/"
   },
   {
     "from": "/cameras/rollei/rolleiflex-sl-66/",
-    "to": "/film-cameras/rollei/rolleiflex-sl-66/"
+    "to": "/products/rollei/rolleiflex-sl-66/"
   },
   {
     "from": "/cameras/rollei/rolleiflex-tlr/",
-    "to": "/film-cameras/rollei/rolleiflex-tlr/"
+    "to": "/products/rollei/rolleiflex-tlr/"
   },
   {
     "from": "/cameras/rollei/sl35-e/",
-    "to": "/film-cameras/rollei/sl35-e/"
+    "to": "/products/rollei/sl35-e/"
   },
   {
     "from": "/cameras/rollei/sl35/",
-    "to": "/film-cameras/rollei/sl35/"
+    "to": "/products/rollei/sl35/"
   },
   {
     "from": "/cameras/rollei/xf35/",
-    "to": "/film-cameras/rollei/xf35/"
+    "to": "/products/rollei/xf35/"
   },
   {
     "from": "/cameras/seagull/",
-    "to": "/makes/seagull/"
+    "to": "/products/seagull/"
   },
   {
     "from": "/cameras/seagull/4a/",
-    "to": "/film-cameras/seagull/4a/"
+    "to": "/products/seagull/4a/"
   },
   {
     "from": "/cameras/seiko/",
-    "to": "/makes/seiko/"
+    "to": "/products/seiko/"
   },
   {
     "from": "/cameras/seiko/0-shutter/",
-    "to": "/shutters/seiko/0-shutter/"
+    "to": "/products/seiko/0-shutter/"
   },
   {
     "from": "/cameras/sigma/",
-    "to": "/makes/sigma/"
+    "to": "/products/sigma/"
   },
   {
     "from": "/cameras/sigma/sa-7/",
-    "to": "/film-cameras/sigma/sa-7/"
+    "to": "/products/sigma/sa-7/"
   },
   {
     "from": "/cameras/sigma/sa-7n/",
-    "to": "/film-cameras/sigma/sa-7n/"
+    "to": "/products/sigma/sa-7n/"
   },
   {
     "from": "/cameras/sigma/sa-9/",
-    "to": "/film-cameras/sigma/sa-9/"
+    "to": "/products/sigma/sa-9/"
   },
   {
     "from": "/cameras/sigma/sa-9n/",
-    "to": "/film-cameras/sigma/sa-9n/"
+    "to": "/products/sigma/sa-9n/"
   },
   {
     "from": "/cameras/topcon/",
-    "to": "/makes/topcon/"
+    "to": "/products/topcon/"
   },
   {
     "from": "/cameras/topcon/ic-1-auto/",
-    "to": "/film-cameras/topcon/ic-1-auto/"
+    "to": "/products/topcon/ic-1-auto/"
   },
   {
     "from": "/cameras/topcon/super-d/",
-    "to": "/film-cameras/topcon/super-d/"
+    "to": "/products/topcon/super-d/"
   },
   {
     "from": "/cameras/topcon/super-dm/",
-    "to": "/film-cameras/topcon/super-dm/"
+    "to": "/products/topcon/super-dm/"
   },
   {
     "from": "/cameras/tosei-koki/",
-    "to": "/makes/tosei-koki/"
+    "to": "/products/tosei-koki/"
   },
   {
     "from": "/cameras/tosei-koki/tks-shutter/",
-    "to": "/shutters/tosei-koki/tks-shutter/"
+    "to": "/products/tosei-koki/tks-shutter/"
   },
   {
     "from": "/cameras/viewmaster/",
-    "to": "/makes/viewmaster/"
+    "to": "/products/viewmaster/"
   },
   {
     "from": "/cameras/viewmaster/personal-stereo-camera/",
-    "to": "/film-cameras/viewmaster/personal-stereo-camera/"
+    "to": "/products/viewmaster/personal-stereo-camera/"
   },
   {
     "from": "/cameras/voigtlander/",
-    "to": "/makes/voigtlander/"
+    "to": "/products/voigtlander/"
   },
   {
     "from": "/cameras/voigtlander/bessamatic/",
-    "to": "/film-cameras/voigtlander/bessamatic/"
+    "to": "/products/voigtlander/bessamatic/"
   },
   {
     "from": "/cameras/voigtlander/vito-c/",
-    "to": "/film-cameras/voigtlander/vito-c/"
+    "to": "/products/voigtlander/vito-c/"
   },
   {
     "from": "/cameras/wollensak/",
-    "to": "/makes/wollensak/"
+    "to": "/products/wollensak/"
   },
   {
     "from": "/cameras/wollensak/alphax-shutter/",
-    "to": "/shutters/wollensak/alphax-shutter/"
+    "to": "/products/wollensak/alphax-shutter/"
   },
   {
     "from": "/cameras/wollensak/optimo-shutter/",
-    "to": "/shutters/wollensak/optimo-shutter/"
+    "to": "/products/wollensak/optimo-shutter/"
   },
   {
     "from": "/cameras/wollensak/rapax-shutters/",
-    "to": "/shutters/wollensak/rapax-shutters/"
+    "to": "/products/wollensak/rapax-shutters/"
   },
   {
     "from": "/cameras/yashica/",
-    "to": "/makes/yashica/"
+    "to": "/products/yashica/"
   },
   {
     "from": "/cameras/yashica/107/",
-    "to": "/film-cameras/yashica/107/"
+    "to": "/products/yashica/107/"
   },
   {
     "from": "/cameras/yashica/270-auto-focus/",
-    "to": "/film-cameras/yashica/270-auto-focus/"
+    "to": "/products/yashica/270-auto-focus/"
   },
   {
     "from": "/cameras/yashica/300-auto-focus/",
-    "to": "/film-cameras/yashica/300-auto-focus/"
+    "to": "/products/yashica/300-auto-focus/"
   },
   {
     "from": "/cameras/yashica/35/",
-    "to": "/film-cameras/yashica/35/"
+    "to": "/products/yashica/35/"
   },
   {
     "from": "/cameras/yashica/d-tlr/",
-    "to": "/film-cameras/yashica/d-tlr/"
+    "to": "/products/yashica/d-tlr/"
   },
   {
     "from": "/cameras/yashica/dental-eye-3/",
-    "to": "/film-cameras/yashica/dental-eye-3/"
+    "to": "/products/yashica/dental-eye-3/"
   },
   {
     "from": "/cameras/yashica/dental-eye-ii/",
-    "to": "/film-cameras/yashica/dental-eye-ii/"
+    "to": "/products/yashica/dental-eye-ii/"
   },
   {
     "from": "/cameras/yashica/electro-35/",
-    "to": "/film-cameras/yashica/electro-35/"
+    "to": "/products/yashica/electro-35/"
   },
   {
     "from": "/cameras/yashica/fr-i/",
-    "to": "/film-cameras/yashica/fr-i/"
+    "to": "/products/yashica/fr-i/"
   },
   {
     "from": "/cameras/yashica/fr-iI/",
-    "to": "/film-cameras/yashica/fr-ii/"
+    "to": "/products/yashica/fr-ii/"
   },
   {
     "from": "/cameras/yashica/fx-1/",
-    "to": "/film-cameras/yashica/fx-1/"
+    "to": "/products/yashica/fx-1/"
   },
   {
     "from": "/cameras/yashica/fx-103/",
-    "to": "/film-cameras/yashica/fx-103/"
+    "to": "/products/yashica/fx-103/"
   },
   {
     "from": "/cameras/yashica/fx-2/",
-    "to": "/film-cameras/yashica/fx-2/"
+    "to": "/products/yashica/fx-2/"
   },
   {
     "from": "/cameras/yashica/fx-3-super/",
-    "to": "/film-cameras/yashica/fx-3-super/"
+    "to": "/products/yashica/fx-3-super/"
   },
   {
     "from": "/cameras/yashica/fx-3/",
-    "to": "/film-cameras/yashica/fx-3/"
+    "to": "/products/yashica/fx-3/"
   },
   {
     "from": "/cameras/yashica/fx-7/",
-    "to": "/film-cameras/yashica/fx-7/"
+    "to": "/products/yashica/fx-7/"
   },
   {
     "from": "/cameras/yashica/fx-d-quartz/",
-    "to": "/film-cameras/yashica/fx-d-quartz/"
+    "to": "/products/yashica/fx-d-quartz/"
   },
   {
     "from": "/cameras/yashica/mat-124g-tlr/",
-    "to": "/film-cameras/yashica/mat-124g-tlr/"
+    "to": "/products/yashica/mat-124g-tlr/"
   },
   {
     "from": "/cameras/yashica/mat-em-tlr/",
-    "to": "/film-cameras/yashica/mat-em-tlr/"
+    "to": "/products/yashica/mat-em-tlr/"
   },
   {
     "from": "/cameras/yashica/t2/",
-    "to": "/film-cameras/yashica/t2/"
+    "to": "/products/yashica/t2/"
   },
   {
     "from": "/cameras/yashica/t4-super/",
-    "to": "/film-cameras/yashica/t4-super/"
+    "to": "/products/yashica/t4-super/"
   },
   {
     "from": "/cameras/yashica/t4/",
-    "to": "/film-cameras/yashica/t4/"
+    "to": "/products/yashica/t4/"
   },
   {
     "from": "/cameras/yashica/tl-electro-x/",
-    "to": "/film-cameras/yashica/tl-electro-x/"
+    "to": "/products/yashica/tl-electro-x/"
   },
   {
     "from": "/cameras/yashica/tl-super/",
-    "to": "/film-cameras/yashica/tl-super/"
+    "to": "/products/yashica/tl-super/"
   },
   {
     "from": "/cameras/zeiss-ikon/",
-    "to": "/makes/zeiss-ikon/"
+    "to": "/products/zeiss-ikon/"
   },
   {
     "from": "/cameras/zeiss-ikon/contaflex-prima/",
-    "to": "/film-cameras/zeiss-ikon/contaflex-prima/"
+    "to": "/products/zeiss-ikon/contaflex-prima/"
   },
   {
     "from": "/cameras/zeiss-ikon/contaflex-rapid/",
-    "to": "/film-cameras/zeiss-ikon/contaflex-rapid/"
+    "to": "/products/zeiss-ikon/contaflex-rapid/"
   },
   {
     "from": "/cameras/zeiss-ikon/contaflex-super-b/",
-    "to": "/film-cameras/zeiss-ikon/contaflex-super-b/"
+    "to": "/products/zeiss-ikon/contaflex-super-b/"
   },
   {
     "from": "/cameras/zeiss-ikon/contaflex-super/",
-    "to": "/film-cameras/zeiss-ikon/contaflex-super/"
+    "to": "/products/zeiss-ikon/contaflex-super/"
   },
   {
     "from": "/cameras/zeiss-ikon/contaflex/",
-    "to": "/film-cameras/zeiss-ikon/contaflex/"
+    "to": "/products/zeiss-ikon/contaflex/"
   },
   {
     "from": "/cameras/zeiss-ikon/contax-iia/",
-    "to": "/film-cameras/zeiss-ikon/contax-iia/"
+    "to": "/products/zeiss-ikon/contax-iia/"
   },
   {
     "from": "/cameras/zeiss-ikon/contax-iiia/",
-    "to": "/film-cameras/zeiss-ikon/contax-iiia/"
+    "to": "/products/zeiss-ikon/contax-iiia/"
   },
   {
     "from": "/cameras/zeiss-ikon/contessa-matic-e/",
-    "to": "/film-cameras/zeiss-ikon/contessa-matic-e/"
+    "to": "/products/zeiss-ikon/contessa-matic-e/"
   },
   {
     "from": "/cameras/zeiss-ikon/contessa-matic/",
-    "to": "/film-cameras/zeiss-ikon/contessa-matic/"
+    "to": "/products/zeiss-ikon/contessa-matic/"
   },
   {
     "from": "/cameras/zeiss-ikon/contessa/",
-    "to": "/film-cameras/zeiss-ikon/contessa/"
+    "to": "/products/zeiss-ikon/contessa/"
   },
   {
     "from": "/cameras/zeiss-ikon/ikoflex-favorit/",
-    "to": "/film-cameras/zeiss-ikon/ikoflex-favorit/"
+    "to": "/products/zeiss-ikon/ikoflex-favorit/"
   },
   {
     "from": "/cameras/zeiss-ikon/ikoflex-ib/",
-    "to": "/film-cameras/zeiss-ikon/ikoflex-ib/"
+    "to": "/products/zeiss-ikon/ikoflex-ib/"
   },
   {
     "from": "/cameras/zeiss-ikon/ikoflex-ic/",
-    "to": "/film-cameras/zeiss-ikon/ikoflex-ic/"
+    "to": "/products/zeiss-ikon/ikoflex-ic/"
   },
   {
     "from": "/cameras/zenit/",
-    "to": "/makes/zenit/"
+    "to": "/products/zenit/"
   },
   {
     "from": "/cameras/zenit/e/",
-    "to": "/film-cameras/zenit/e/"
+    "to": "/products/zenit/e/"
   },
   {
     "from": "/cameras/zorki/",
-    "to": "/makes/zorki/"
+    "to": "/products/zorki/"
   },
   {
     "from": "/cameras/zorki/4/",
-    "to": "/film-cameras/zorki/4/"
+    "to": "/products/zorki/4/"
+  },
+  {
+    "from": "/lenses/bronica/zenzanon-75mm-f2-8/",
+    "to": "/products/bronica/zenzanon-75mm-f2-8/"
+  },
+  {
+    "from": "/lenses/bronica/zenzanon-e/",
+    "to": "/products/bronica/zenzanon-e/"
+  },
+  {
+    "from": "/lenses/bronica/zenzanon-ps-150mm-f4/",
+    "to": "/products/bronica/zenzanon-ps-150mm-f4/"
+  },
+  {
+    "from": "/lenses/bronica/zenzanon-s-150mm-f3-5/",
+    "to": "/products/bronica/zenzanon-s-150mm-f3-5/"
+  },
+  {
+    "from": "/lenses/canon/ef-100-300mm-f5-6l/",
+    "to": "/products/canon/ef-100-300mm-f5-6l/"
+  },
+  {
+    "from": "/lenses/canon/ef-100-400mm-f4-5-5-6l-is-usm/",
+    "to": "/products/canon/ef-100-400mm-f4-5-5-6l-is-usm/"
+  },
+  {
+    "from": "/lenses/canon/ef-100mm-f2-8-macro/",
+    "to": "/products/canon/ef-100mm-f2-8-macro/"
+  },
+  {
+    "from": "/lenses/canon/ef-100mm-f2/",
+    "to": "/products/canon/ef-100mm-f2/"
+  },
+  {
+    "from": "/lenses/canon/ef-135mm-f2-8-sf/",
+    "to": "/products/canon/ef-135mm-f2-8-sf/"
+  },
+  {
+    "from": "/lenses/canon/ef-15mm-f2-8-fisheye/",
+    "to": "/products/canon/ef-15mm-f2-8-fisheye/"
+  },
+  {
+    "from": "/lenses/canon/ef-17-40mm-f4l-usm/",
+    "to": "/products/canon/ef-17-40mm-f4l-usm/"
+  },
+  {
+    "from": "/lenses/canon/ef-180mm-f3-5l-macro-usm/",
+    "to": "/products/canon/ef-180mm-f3-5l-macro-usm/"
+  },
+  {
+    "from": "/lenses/canon/ef-200mm-f1-8l-usm/",
+    "to": "/products/canon/ef-200mm-f1-8l-usm/"
+  },
+  {
+    "from": "/lenses/canon/ef-200mm-f1-8l/",
+    "to": "/products/canon/ef-200mm-f1-8l/"
+  },
+  {
+    "from": "/lenses/canon/ef-200mm-f2-8l-ii-usm/",
+    "to": "/products/canon/ef-200mm-f2-8l-ii-usm/"
+  },
+  {
+    "from": "/lenses/canon/ef-20mm-f2-8-usm/",
+    "to": "/products/canon/ef-20mm-f2-8-usm/"
+  },
+  {
+    "from": "/lenses/canon/ef-24-70mm-f2-8l-usm/",
+    "to": "/products/canon/ef-24-70mm-f2-8l-usm/"
+  },
+  {
+    "from": "/lenses/canon/ef-24mm-f1-4l-usm/",
+    "to": "/products/canon/ef-24mm-f1-4l-usm/"
+  },
+  {
+    "from": "/lenses/canon/ef-24mm-f2-8/",
+    "to": "/products/canon/ef-24mm-f2-8/"
+  },
+  {
+    "from": "/lenses/canon/ef-28-105mm-f3-5-4-5-usm/",
+    "to": "/products/canon/ef-28-105mm-f3-5-4-5-usm/"
+  },
+  {
+    "from": "/lenses/canon/ef-28-135mm-f3-5-5-6-is-usm/",
+    "to": "/products/canon/ef-28-135mm-f3-5-5-6-is-usm/"
+  },
+  {
+    "from": "/lenses/canon/ef-28-70mm-f2-8l-usm/",
+    "to": "/products/canon/ef-28-70mm-f2-8l-usm/"
+  },
+  {
+    "from": "/lenses/canon/ef-28-80mm-f2-8-4l-usm/",
+    "to": "/products/canon/ef-28-80mm-f2-8-4l-usm/"
+  },
+  {
+    "from": "/lenses/canon/ef-28-80mm-f2-8-4l/",
+    "to": "/products/canon/ef-28-80mm-f2-8-4l/"
+  },
+  {
+    "from": "/lenses/canon/ef-28-80mm-f3-5-5-6-ii/",
+    "to": "/products/canon/ef-28-80mm-f3-5-5-6-ii/"
+  },
+  {
+    "from": "/lenses/canon/ef-28-90mm-f4-5-6-ii-usm/",
+    "to": "/products/canon/ef-28-90mm-f4-5-6-ii-usm/"
+  },
+  {
+    "from": "/lenses/canon/ef-28mm-f1-8-usm/",
+    "to": "/products/canon/ef-28mm-f1-8-usm/"
+  },
+  {
+    "from": "/lenses/canon/ef-28mm-f2-8/",
+    "to": "/products/canon/ef-28mm-f2-8/"
+  },
+  {
+    "from": "/lenses/canon/ef-300mm-f2-8l-is-usm/",
+    "to": "/products/canon/ef-300mm-f2-8l-is-usm/"
+  },
+  {
+    "from": "/lenses/canon/ef-300mm-f2-8l-usm/",
+    "to": "/products/canon/ef-300mm-f2-8l-usm/"
+  },
+  {
+    "from": "/lenses/canon/ef-300mm-f4l-is-usm/",
+    "to": "/products/canon/ef-300mm-f4l-is-usm/"
+  },
+  {
+    "from": "/lenses/canon/ef-35-105mm-f3-5-4-5/",
+    "to": "/products/canon/ef-35-105mm-f3-5-4-5/"
+  },
+  {
+    "from": "/lenses/canon/ef-35-105mm-f4-5-5-6-usm/",
+    "to": "/products/canon/ef-35-105mm-f4-5-5-6-usm/"
+  },
+  {
+    "from": "/lenses/canon/ef-35-350mm-f3-5-5-6l-usm/",
+    "to": "/products/canon/ef-35-350mm-f3-5-5-6l-usm/"
+  },
+  {
+    "from": "/lenses/canon/ef-35-80mm-f4-5-6-ii/",
+    "to": "/products/canon/ef-35-80mm-f4-5-6-ii/"
+  },
+  {
+    "from": "/lenses/canon/ef-35-80mm-f4-5-6-iii/",
+    "to": "/products/canon/ef-35-80mm-f4-5-6-iii/"
+  },
+  {
+    "from": "/lenses/canon/ef-35mm-f1-4l-usm/",
+    "to": "/products/canon/ef-35mm-f1-4l-usm/"
+  },
+  {
+    "from": "/lenses/canon/ef-35mm-f2/",
+    "to": "/products/canon/ef-35mm-f2/"
+  },
+  {
+    "from": "/lenses/canon/ef-38-76mm-f4-5-5-6/",
+    "to": "/products/canon/ef-38-76mm-f4-5-5-6/"
+  },
+  {
+    "from": "/lenses/canon/ef-400mm-f2-8l-is-usm/",
+    "to": "/products/canon/ef-400mm-f2-8l-is-usm/"
+  },
+  {
+    "from": "/lenses/canon/ef-400mm-f2-8l-usm/",
+    "to": "/products/canon/ef-400mm-f2-8l-usm/"
+  },
+  {
+    "from": "/lenses/canon/ef-400mm-f5-6l-usm/",
+    "to": "/products/canon/ef-400mm-f5-6l-usm/"
+  },
+  {
+    "from": "/lenses/canon/ef-500mm-f4-5l-usm/",
+    "to": "/products/canon/ef-500mm-f4-5l-usm/"
+  },
+  {
+    "from": "/lenses/canon/ef-500mm-f4l-is-usm/",
+    "to": "/products/canon/ef-500mm-f4l-is-usm/"
+  },
+  {
+    "from": "/lenses/canon/ef-50mm-f1-0l/",
+    "to": "/products/canon/ef-50mm-f1-0l/"
+  },
+  {
+    "from": "/lenses/canon/ef-50mm-f1-2l-usm/",
+    "to": "/products/canon/ef-50mm-f1-2l-usm/"
+  },
+  {
+    "from": "/lenses/canon/ef-50mm-f1-4-usm/",
+    "to": "/products/canon/ef-50mm-f1-4-usm/"
+  },
+  {
+    "from": "/lenses/canon/ef-50mm-f1-8-ii/",
+    "to": "/products/canon/ef-50mm-f1-8-ii/"
+  },
+  {
+    "from": "/lenses/canon/ef-50mm-f1-8/",
+    "to": "/products/canon/ef-50mm-f1-8/"
+  },
+  {
+    "from": "/lenses/canon/ef-50mm-f2-5-compact-macro/",
+    "to": "/products/canon/ef-50mm-f2-5-compact-macro/"
+  },
+  {
+    "from": "/lenses/canon/ef-70-200mm-f2-8l-usm/",
+    "to": "/products/canon/ef-70-200mm-f2-8l-usm/"
+  },
+  {
+    "from": "/lenses/canon/ef-70-210mm-f3-5-4-5-usm/",
+    "to": "/products/canon/ef-70-210mm-f3-5-4-5-usm/"
+  },
+  {
+    "from": "/lenses/canon/ef-75-300mm-f4-5-6-iii-usm/",
+    "to": "/products/canon/ef-75-300mm-f4-5-6-iii-usm/"
+  },
+  {
+    "from": "/lenses/canon/ef-85mm-f1-2l/",
+    "to": "/products/canon/ef-85mm-f1-2l/"
+  },
+  {
+    "from": "/lenses/canon/ef-85mm-f1-8-usm/",
+    "to": "/products/canon/ef-85mm-f1-8-usm/"
+  },
+  {
+    "from": "/lenses/canon/fd-lenses/",
+    "to": "/products/canon/fd-lenses/"
+  },
+  {
+    "from": "/lenses/canon/mp-e-65mm-f2-8-1-5x/",
+    "to": "/products/canon/mp-e-65mm-f2-8-1-5x/"
+  },
+  {
+    "from": "/lenses/canon/rangefinder-lenses/",
+    "to": "/products/canon/rangefinder-lenses/"
+  },
+  {
+    "from": "/lenses/canon/ts-e-24mm-f3-5l/",
+    "to": "/products/canon/ts-e-24mm-f3-5l/"
+  },
+  {
+    "from": "/lenses/canon/ts-e-45mm-f2-8/",
+    "to": "/products/canon/ts-e-45mm-f2-8/"
+  },
+  {
+    "from": "/lenses/canon/ts-e-90mm-f2-8/",
+    "to": "/products/canon/ts-e-90mm-f2-8/"
+  },
+  {
+    "from": "/lenses/carl-zeiss-jena/biotar-58mm-f2/",
+    "to": "/products/carl-zeiss-jena/biotar-58mm-f2/"
+  },
+  {
+    "from": "/lenses/carl-zeiss-jena/sonnar-180mm-f2-8/",
+    "to": "/products/carl-zeiss-jena/sonnar-180mm-f2-8/"
+  },
+  {
+    "from": "/lenses/chinon/auto-chinon-55mm-f1-4/",
+    "to": "/products/chinon/auto-chinon-55mm-f1-4/"
+  },
+  {
+    "from": "/lenses/chinon/auto-chinon-55mm-f1-7/",
+    "to": "/products/chinon/auto-chinon-55mm-f1-7/"
+  },
+  {
+    "from": "/lenses/fed/industar-61-52mm-f2-8/",
+    "to": "/products/fed/industar-61-52mm-f2-8/"
+  },
+  {
+    "from": "/lenses/fuji/ebc-fujinon-28mm-f3-5/",
+    "to": "/products/fuji/ebc-fujinon-28mm-f3-5/"
+  },
+  {
+    "from": "/lenses/fuji/ebc-fujinon-50mm-f1-4/",
+    "to": "/products/fuji/ebc-fujinon-50mm-f1-4/"
+  },
+  {
+    "from": "/lenses/fuji/ebc-fujinon-f-16mm-f2-8/",
+    "to": "/products/fuji/ebc-fujinon-f-16mm-f2-8/"
+  },
+  {
+    "from": "/lenses/fuji/ebc-fujinon-w-19mm-f3-5/",
+    "to": "/products/fuji/ebc-fujinon-w-19mm-f3-5/"
+  },
+  {
+    "from": "/lenses/fuji/ebc-fujinon-w-35mm-f1-9/",
+    "to": "/products/fuji/ebc-fujinon-w-35mm-f1-9/"
+  },
+  {
+    "from": "/lenses/fuji/fujinon-55mm-f1-8/",
+    "to": "/products/fuji/fujinon-55mm-f1-8/"
+  },
+  {
+    "from": "/lenses/fuji/fujinon-ebc-50mm-f1-4/",
+    "to": "/products/fuji/fujinon-ebc-50mm-f1-4/"
+  },
+  {
+    "from": "/lenses/kmz/jupiter-3-5cm-f1-5/",
+    "to": "/products/kmz/jupiter-3-5cm-f1-5/"
+  },
+  {
+    "from": "/lenses/lzos/mto-1000a/",
+    "to": "/products/lzos/mto-1000a/"
+  },
+  {
+    "from": "/lenses/mamiya/n-150mm-f4-5-l/",
+    "to": "/products/mamiya/n-150mm-f4-5-l/"
+  },
+  {
+    "from": "/lenses/mamiya/n-43mm-f4-5-l/",
+    "to": "/products/mamiya/n-43mm-f4-5-l/"
+  },
+  {
+    "from": "/lenses/mamiya/n-65mm-f4-l/",
+    "to": "/products/mamiya/n-65mm-f4-l/"
+  },
+  {
+    "from": "/lenses/mamiya/n-80mm-f4-l/",
+    "to": "/products/mamiya/n-80mm-f4-l/"
+  },
+  {
+    "from": "/lenses/mamiya/sekor-c/",
+    "to": "/products/mamiya/sekor-c/"
+  },
+  {
+    "from": "/lenses/mamiya/sekor-z-250mm-f4-5-apo/",
+    "to": "/products/mamiya/sekor-z-250mm-f4-5-apo/"
+  },
+  {
+    "from": "/lenses/mamiya/sekor-z-37mm-f4-5-w-fisheye/",
+    "to": "/products/mamiya/sekor-z-37mm-f4-5-w-fisheye/"
+  },
+  {
+    "from": "/lenses/minolta/af-100-200mm-f4-5/",
+    "to": "/products/minolta/af-100-200mm-f4-5/"
+  },
+  {
+    "from": "/lenses/minolta/af-100-300mm-f4-5-5-6/",
+    "to": "/products/minolta/af-100-300mm-f4-5-5-6/"
+  },
+  {
+    "from": "/lenses/minolta/af-100mm-f2-8-macro/",
+    "to": "/products/minolta/af-100mm-f2-8-macro/"
+  },
+  {
+    "from": "/lenses/minolta/af-100mm-f2/",
+    "to": "/products/minolta/af-100mm-f2/"
+  },
+  {
+    "from": "/lenses/minolta/af-135mm-f2-8/",
+    "to": "/products/minolta/af-135mm-f2-8/"
+  },
+  {
+    "from": "/lenses/minolta/af-16mm-f2-8-fisheye/",
+    "to": "/products/minolta/af-16mm-f2-8-fisheye/"
+  },
+  {
+    "from": "/lenses/minolta/af-200mm-f2-8-apo/",
+    "to": "/products/minolta/af-200mm-f2-8-apo/"
+  },
+  {
+    "from": "/lenses/minolta/af-20mm-f2-8/",
+    "to": "/products/minolta/af-20mm-f2-8/"
+  },
+  {
+    "from": "/lenses/minolta/af-24-50mm-f4/",
+    "to": "/products/minolta/af-24-50mm-f4/"
+  },
+  {
+    "from": "/lenses/minolta/af-24mm-f2-8/",
+    "to": "/products/minolta/af-24mm-f2-8/"
+  },
+  {
+    "from": "/lenses/minolta/af-28-135mm-f4-4-5/",
+    "to": "/products/minolta/af-28-135mm-f4-4-5/"
+  },
+  {
+    "from": "/lenses/minolta/af-28-85mm-f3-5-4-5/",
+    "to": "/products/minolta/af-28-85mm-f3-5-4-5/"
+  },
+  {
+    "from": "/lenses/minolta/af-28mm-f2-8/",
+    "to": "/products/minolta/af-28mm-f2-8/"
+  },
+  {
+    "from": "/lenses/minolta/af-28mm-f2/",
+    "to": "/products/minolta/af-28mm-f2/"
+  },
+  {
+    "from": "/lenses/minolta/af-35-105mm-f3-5-4-5/",
+    "to": "/products/minolta/af-35-105mm-f3-5-4-5/"
+  },
+  {
+    "from": "/lenses/minolta/af-35-70mm-f4/",
+    "to": "/products/minolta/af-35-70mm-f4/"
+  },
+  {
+    "from": "/lenses/minolta/af-35-80mm-f4-5-6/",
+    "to": "/products/minolta/af-35-80mm-f4-5-6/"
+  },
+  {
+    "from": "/lenses/minolta/af-35mm-f1-4/",
+    "to": "/products/minolta/af-35mm-f1-4/"
+  },
+  {
+    "from": "/lenses/minolta/af-35mm-f2/",
+    "to": "/products/minolta/af-35mm-f2/"
+  },
+  {
+    "from": "/lenses/minolta/af-50mm-f1-4/",
+    "to": "/products/minolta/af-50mm-f1-4/"
+  },
+  {
+    "from": "/lenses/minolta/af-50mm-f1-7/",
+    "to": "/products/minolta/af-50mm-f1-7/"
+  },
+  {
+    "from": "/lenses/minolta/af-50mm-f2-8-macro/",
+    "to": "/products/minolta/af-50mm-f2-8-macro/"
+  },
+  {
+    "from": "/lenses/minolta/af-70-210mm-f3-5-4-5/",
+    "to": "/products/minolta/af-70-210mm-f3-5-4-5/"
+  },
+  {
+    "from": "/lenses/minolta/af-70-210mm-f4/",
+    "to": "/products/minolta/af-70-210mm-f4/"
+  },
+  {
+    "from": "/lenses/minolta/af-75-300mm-f4-5-5-6/",
+    "to": "/products/minolta/af-75-300mm-f4-5-5-6/"
+  },
+  {
+    "from": "/lenses/minolta/af-80-200mm-f2-8/",
+    "to": "/products/minolta/af-80-200mm-f2-8/"
+  },
+  {
+    "from": "/lenses/minolta/af-85mm-f1-4/",
+    "to": "/products/minolta/af-85mm-f1-4/"
+  },
+  {
+    "from": "/lenses/minolta/mc-58mm-f1-2/",
+    "to": "/products/minolta/mc-58mm-f1-2/"
+  },
+  {
+    "from": "/lenses/minolta/mc-85mm-f1-7/",
+    "to": "/products/minolta/mc-85mm-f1-7/"
+  },
+  {
+    "from": "/lenses/minolta/mc-rokkor-58mm-f1-2/",
+    "to": "/products/minolta/mc-rokkor-58mm-f1-2/"
+  },
+  {
+    "from": "/lenses/minolta/mc-rokkor-58mm-f1-4/",
+    "to": "/products/minolta/mc-rokkor-58mm-f1-4/"
+  },
+  {
+    "from": "/lenses/minolta/mc-rokkor-pf-58mm-f1-4/",
+    "to": "/products/minolta/mc-rokkor-pf-58mm-f1-4/"
+  },
+  {
+    "from": "/lenses/minolta/md-16mm-f2-8-fisheye/",
+    "to": "/products/minolta/md-16mm-f2-8-fisheye/"
+  },
+  {
+    "from": "/lenses/minolta/md-35mm-f1-8/",
+    "to": "/products/minolta/md-35mm-f1-8/"
+  },
+  {
+    "from": "/lenses/minolta/md-50mm-f1-7/",
+    "to": "/products/minolta/md-50mm-f1-7/"
+  },
+  {
+    "from": "/lenses/minolta/md-lenses/",
+    "to": "/products/minolta/md-lenses/"
+  },
+  {
+    "from": "/lenses/nikon/af-i-nikkor-ed-300mm-f2-8d-if/",
+    "to": "/products/nikon/af-i-nikkor-ed-300mm-f2-8d-if/"
+  },
+  {
+    "from": "/lenses/nikon/af-i-nikkor-ed-400mm-f2-8d-if/",
+    "to": "/products/nikon/af-i-nikkor-ed-400mm-f2-8d-if/"
+  },
+  {
+    "from": "/lenses/nikon/af-i-nikkor-ed-600mm-f4d-if/",
+    "to": "/products/nikon/af-i-nikkor-ed-600mm-f4d-if/"
+  },
+  {
+    "from": "/lenses/nikon/af-micro-nikkor-60mm-f2-8d/",
+    "to": "/products/nikon/af-micro-nikkor-60mm-f2-8d/"
+  },
+  {
+    "from": "/lenses/nikon/af-nikkor-24mm-f2-8d/",
+    "to": "/products/nikon/af-nikkor-24mm-f2-8d/"
+  },
+  {
+    "from": "/lenses/nikon/af-nikkor-28mm-f2-8d/",
+    "to": "/products/nikon/af-nikkor-28mm-f2-8d/"
+  },
+  {
+    "from": "/lenses/nikon/af-nikkor-35mm-f2d/",
+    "to": "/products/nikon/af-nikkor-35mm-f2d/"
+  },
+  {
+    "from": "/lenses/nikon/af-nikkor-50mm-f1-4d/",
+    "to": "/products/nikon/af-nikkor-50mm-f1-4d/"
+  },
+  {
+    "from": "/lenses/nikon/af-nikkor-50mm-f1-8/",
+    "to": "/products/nikon/af-nikkor-50mm-f1-8/"
+  },
+  {
+    "from": "/lenses/nikon/af-s-28-300mm-f3-5-5-6g-ed-vr/",
+    "to": "/products/nikon/af-s-28-300mm-f3-5-5-6g-ed-vr/"
+  },
+  {
+    "from": "/lenses/nikon/af-s-dx-nikkor-16-85mm-f3-5-5-6g-ed-vr/",
+    "to": "/products/nikon/af-s-dx-nikkor-16-85mm-f3-5-5-6g-ed-vr/"
+  },
+  {
+    "from": "/lenses/nikon/af-s-dx-nikkor-18-55mm-f3-5-5-6g-vr/",
+    "to": "/products/nikon/af-s-dx-nikkor-18-55mm-f3-5-5-6g-vr/"
+  },
+  {
+    "from": "/lenses/nikon/af-s-dx-nikkor-ed-18-55mm-f3-5-5-6g/",
+    "to": "/products/nikon/af-s-dx-nikkor-ed-18-55mm-f3-5-5-6g/"
+  },
+  {
+    "from": "/lenses/nikon/af-s-dx-nikkor-ed-55-200mm-f4-5-6g/",
+    "to": "/products/nikon/af-s-dx-nikkor-ed-55-200mm-f4-5-6g/"
+  },
+  {
+    "from": "/lenses/nikon/af-s-dx-zoom-nikkor-18-105mm-f3-5-5-6g-ed-vr/",
+    "to": "/products/nikon/af-s-dx-zoom-nikkor-18-105mm-f3-5-5-6g-ed-vr/"
+  },
+  {
+    "from": "/lenses/nikon/af-s-dx-zoom-nikkor-18-135mm-f3-5-5-6g-ed/",
+    "to": "/products/nikon/af-s-dx-zoom-nikkor-18-135mm-f3-5-5-6g-ed/"
+  },
+  {
+    "from": "/lenses/nikon/af-s-dx-zoom-nikkor-ed-12-24mm-f4g-if/",
+    "to": "/products/nikon/af-s-dx-zoom-nikkor-ed-12-24mm-f4g-if/"
+  },
+  {
+    "from": "/lenses/nikon/af-s-dx-zoom-nikkor-ed-17-55mm-f2-8g-if/",
+    "to": "/products/nikon/af-s-dx-zoom-nikkor-ed-17-55mm-f2-8g-if/"
+  },
+  {
+    "from": "/lenses/nikon/af-s-dx-zoom-nikkor-ed-18-70mm-f3-5-4-5g-if/",
+    "to": "/products/nikon/af-s-dx-zoom-nikkor-ed-18-70mm-f3-5-4-5g-if/"
+  },
+  {
+    "from": "/lenses/nikon/af-s-nikkor-28-300mm-f3-5-5-6g-ed-vr/",
+    "to": "/products/nikon/af-s-nikkor-28-300mm-f3-5-5-6g-ed-vr/"
+  },
+  {
+    "from": "/lenses/nikon/af-s-vr-dx-zoom-nikkor-18-200mm-f3-5-5-6g-ed/",
+    "to": "/products/nikon/af-s-vr-dx-zoom-nikkor-18-200mm-f3-5-5-6g-ed/"
+  },
+  {
+    "from": "/lenses/nikon/af-s-vr-micro-nikkor-105mm-f2-8g/",
+    "to": "/products/nikon/af-s-vr-micro-nikkor-105mm-f2-8g/"
+  },
+  {
+    "from": "/lenses/nikon/af-s-vr-zoom-nikkor-24-120mm-f3-5-5-6g-ed-if/",
+    "to": "/products/nikon/af-s-vr-zoom-nikkor-24-120mm-f3-5-5-6g-ed-if/"
+  },
+  {
+    "from": "/lenses/nikon/af-s-vr-zoom-nikkor-ed-70-200mm-f2-8g-if/",
+    "to": "/products/nikon/af-s-vr-zoom-nikkor-ed-70-200mm-f2-8g-if/"
+  },
+  {
+    "from": "/lenses/nikon/af-s-vr-zoom-nikkor-ed-70-300mm-f4-5-5-6g/",
+    "to": "/products/nikon/af-s-vr-zoom-nikkor-ed-70-300mm-f4-5-5-6g/"
+  },
+  {
+    "from": "/lenses/nikon/af-s-zoom-nikkor-17-35mm-f2-8d-if/",
+    "to": "/products/nikon/af-s-zoom-nikkor-17-35mm-f2-8d-if/"
+  },
+  {
+    "from": "/lenses/nikon/af-s-zoom-nikkor-28-70mm-f2-8d-if/",
+    "to": "/products/nikon/af-s-zoom-nikkor-28-70mm-f2-8d-if/"
+  },
+  {
+    "from": "/lenses/nikon/af-s-zoom-nikkor-80-200mm-f2-8d-if/",
+    "to": "/products/nikon/af-s-zoom-nikkor-80-200mm-f2-8d-if/"
+  },
+  {
+    "from": "/lenses/nikon/af-s-zoom-nikkor-ed-14-24mm-f2-8g-if/",
+    "to": "/products/nikon/af-s-zoom-nikkor-ed-14-24mm-f2-8g-if/"
+  },
+  {
+    "from": "/lenses/nikon/af-s-zoom-nikkor-ed-24-70mm-f2-8g-if/",
+    "to": "/products/nikon/af-s-zoom-nikkor-ed-24-70mm-f2-8g-if/"
+  },
+  {
+    "from": "/lenses/nikon/af-zoom-micro-nikkor-ed-70-180mm-f4-5-5-6d/",
+    "to": "/products/nikon/af-zoom-micro-nikkor-ed-70-180mm-f4-5-5-6d/"
+  },
+  {
+    "from": "/lenses/nikon/af-zoom-nikkor-20-35mm-f2-8d/",
+    "to": "/products/nikon/af-zoom-nikkor-20-35mm-f2-8d/"
+  },
+  {
+    "from": "/lenses/nikon/af-zoom-nikkor-24-120mm-f3-5-5-6d/",
+    "to": "/products/nikon/af-zoom-nikkor-24-120mm-f3-5-5-6d/"
+  },
+  {
+    "from": "/lenses/nikon/af-zoom-nikkor-24-50mm-f3-5-4-5/",
+    "to": "/products/nikon/af-zoom-nikkor-24-50mm-f3-5-4-5/"
+  },
+  {
+    "from": "/lenses/nikon/af-zoom-nikkor-28-70mm-f3-5-4-5d/",
+    "to": "/products/nikon/af-zoom-nikkor-28-70mm-f3-5-4-5d/"
+  },
+  {
+    "from": "/lenses/nikon/af-zoom-nikkor-28-85mm-f3-5-4-5/",
+    "to": "/products/nikon/af-zoom-nikkor-28-85mm-f3-5-4-5/"
+  },
+  {
+    "from": "/lenses/nikon/af-zoom-nikkor-35-105mm-f3-5-4-5/",
+    "to": "/products/nikon/af-zoom-nikkor-35-105mm-f3-5-4-5/"
+  },
+  {
+    "from": "/lenses/nikon/af-zoom-nikkor-35-105mm-f3-5-4-5d/",
+    "to": "/products/nikon/af-zoom-nikkor-35-105mm-f3-5-4-5d/"
+  },
+  {
+    "from": "/lenses/nikon/af-zoom-nikkor-35-135mm-f3-5-4-5/",
+    "to": "/products/nikon/af-zoom-nikkor-35-135mm-f3-5-4-5/"
+  },
+  {
+    "from": "/lenses/nikon/af-zoom-nikkor-35-70mm-f2-8d/",
+    "to": "/products/nikon/af-zoom-nikkor-35-70mm-f2-8d/"
+  },
+  {
+    "from": "/lenses/nikon/af-zoom-nikkor-35-70mm-f3-3-4-5/",
+    "to": "/products/nikon/af-zoom-nikkor-35-70mm-f3-3-4-5/"
+  },
+  {
+    "from": "/lenses/nikon/af-zoom-nikkor-35-80mm-f4-5-6d/",
+    "to": "/products/nikon/af-zoom-nikkor-35-80mm-f4-5-6d/"
+  },
+  {
+    "from": "/lenses/nikon/af-zoom-nikkor-70-210mm-f4-5-6d/",
+    "to": "/products/nikon/af-zoom-nikkor-70-210mm-f4-5-6d/"
+  },
+  {
+    "from": "/lenses/nikon/af-zoom-nikkor-70-300mm-f4-5-6g/",
+    "to": "/products/nikon/af-zoom-nikkor-70-300mm-f4-5-6g/"
+  },
+  {
+    "from": "/lenses/nikon/af-zoom-nikkor-75-300mm-f4-5-5-6/",
+    "to": "/products/nikon/af-zoom-nikkor-75-300mm-f4-5-5-6/"
+  },
+  {
+    "from": "/lenses/nikon/af-zoom-nikkor-ed-80-200mm-f2-8d/",
+    "to": "/products/nikon/af-zoom-nikkor-ed-80-200mm-f2-8d/"
+  },
+  {
+    "from": "/lenses/nikon/nikkor-35mm-f2-8-ai-s/",
+    "to": "/products/nikon/nikkor-35mm-f2-8-ai-s/"
+  },
+  {
+    "from": "/lenses/nikon/nikkor-50mm-f1-8-ai-s/",
+    "to": "/products/nikon/nikkor-50mm-f1-8-ai-s/"
+  },
+  {
+    "from": "/lenses/nikon/nikkor-ed-300mm-f2-8-if-ai-s/",
+    "to": "/products/nikon/nikkor-ed-300mm-f2-8-if-ai-s/"
+  },
+  {
+    "from": "/lenses/nikon/noct-nikkor-58mm-f1-2-ai-s/",
+    "to": "/products/nikon/noct-nikkor-58mm-f1-2-ai-s/"
+  },
+  {
+    "from": "/lenses/nikon/series-e-50mm-f1-8/",
+    "to": "/products/nikon/series-e-50mm-f1-8/"
+  },
+  {
+    "from": "/lenses/pentax/smc-pentax-a-50mm-f1-7/",
+    "to": "/products/pentax/smc-pentax-a-50mm-f1-7/"
+  },
+  {
+    "from": "/lenses/pentax/smc-takumar-50mm-f1-4/",
+    "to": "/products/pentax/smc-takumar-50mm-f1-4/"
+  },
+  {
+    "from": "/lenses/pentax/super-multi-coated-takumar-135mm-f2-5/",
+    "to": "/products/pentax/super-multi-coated-takumar-135mm-f2-5/"
+  },
+  {
+    "from": "/lenses/sigma/105mm-f2-8-ex-macro-canon/",
+    "to": "/products/sigma/105mm-f2-8-ex-macro-canon/"
+  },
+  {
+    "from": "/lenses/sigma/105mm-f2-8-macro-ex-nikon/",
+    "to": "/products/sigma/105mm-f2-8-macro-ex-nikon/"
+  },
+  {
+    "from": "/lenses/sigma/12-24mm-f4-5-5-6-d-ex-dg-aspherical-hsm-nikon/",
+    "to": "/products/sigma/12-24mm-f4-5-5-6-d-ex-dg-aspherical-hsm-nikon/"
+  },
+  {
+    "from": "/lenses/sigma/12-24mm-f4-5-5-6-ex-dg-aspherical-hsm-canon/",
+    "to": "/products/sigma/12-24mm-f4-5-5-6-ex-dg-aspherical-hsm-canon/"
+  },
+  {
+    "from": "/lenses/sigma/14mm-f2-8-d-ex-hsm-aspherical-nikon/",
+    "to": "/products/sigma/14mm-f2-8-d-ex-hsm-aspherical-nikon/"
+  },
+  {
+    "from": "/lenses/sigma/15mm-f2-8-d-ex-diagonal-fisheye/",
+    "to": "/products/sigma/15mm-f2-8-d-ex-diagonal-fisheye/"
+  },
+  {
+    "from": "/lenses/sigma/180mm-f3-5-d-ex-apo-macro-nikon/",
+    "to": "/products/sigma/180mm-f3-5-d-ex-apo-macro-nikon/"
+  },
+  {
+    "from": "/lenses/sigma/180mm-f3-5-ex-apo-macro-hsm-canon/",
+    "to": "/products/sigma/180mm-f3-5-ex-apo-macro-hsm-canon/"
+  },
+  {
+    "from": "/lenses/sigma/20mm-f1-8-d-ex-dg-aspherical-rf-nikon/",
+    "to": "/products/sigma/20mm-f1-8-d-ex-dg-aspherical-rf-nikon/"
+  },
+  {
+    "from": "/lenses/sigma/24mm-f1-8-d-ex-dg-aspherical-macro-nikon/",
+    "to": "/products/sigma/24mm-f1-8-d-ex-dg-aspherical-macro-nikon/"
+  },
+  {
+    "from": "/lenses/sigma/28-80mm-f3-5-5-6-ii-aspherical-mini-zoom-macro-pentax/",
+    "to": "/products/sigma/28-80mm-f3-5-5-6-ii-aspherical-mini-zoom-macro-pentax/"
+  },
+  {
+    "from": "/lenses/sigma/28mm-f1-8-aspherical-nikon/",
+    "to": "/products/sigma/28mm-f1-8-aspherical-nikon/"
+  },
+  {
+    "from": "/lenses/sigma/28mm-f1-8-d-ex-dg-aspherical-macro-nikon/",
+    "to": "/products/sigma/28mm-f1-8-d-ex-dg-aspherical-macro-nikon/"
+  },
+  {
+    "from": "/lenses/sigma/50mm-f2-8-ex-macro-canon/",
+    "to": "/products/sigma/50mm-f2-8-ex-macro-canon/"
+  },
+  {
+    "from": "/lenses/sigma/50mm-f2-8-macro-ex-nikon/",
+    "to": "/products/sigma/50mm-f2-8-macro-ex-nikon/"
+  },
+  {
+    "from": "/lenses/sigma/600mm-f8-mirror-telephoto-canon/",
+    "to": "/products/sigma/600mm-f8-mirror-telephoto-canon/"
+  },
+  {
+    "from": "/lenses/sigma/70-300mm-f4-5-6-apo-macro-super-canon/",
+    "to": "/products/sigma/70-300mm-f4-5-6-apo-macro-super-canon/"
+  },
+  {
+    "from": "/lenses/sigma/70-300mm-f4-5-6-apo-macro-super-minolta/",
+    "to": "/products/sigma/70-300mm-f4-5-6-apo-macro-super-minolta/"
+  },
+  {
+    "from": "/lenses/sigma/70-300mm-f4-5-6-d-apo-macro-super-nikon/",
+    "to": "/products/sigma/70-300mm-f4-5-6-d-apo-macro-super-nikon/"
+  },
+  {
+    "from": "/lenses/sigma/8mm-f4-ex-circular-fish-eye-nikon/",
+    "to": "/products/sigma/8mm-f4-ex-circular-fish-eye-nikon/"
+  },
+  {
+    "from": "/lenses/sigma/apo-300mm-f2-8-d-ex-hsm-nikon/",
+    "to": "/products/sigma/apo-300mm-f2-8-d-ex-hsm-nikon/"
+  },
+  {
+    "from": "/lenses/sigma/apo-300mm-f2-8-ex-hsm-canon/",
+    "to": "/products/sigma/apo-300mm-f2-8-ex-hsm-canon/"
+  },
+  {
+    "from": "/lenses/sigma/apo-500mm-f4-5-ex-hsm-canon/",
+    "to": "/products/sigma/apo-500mm-f4-5-ex-hsm-canon/"
+  },
+  {
+    "from": "/lenses/sigma/apo-800mm-f5-6-d-ex-hsm-nikon/",
+    "to": "/products/sigma/apo-800mm-f5-6-d-ex-hsm-nikon/"
+  },
+  {
+    "from": "/lenses/sigma/apo-800mm-f5-6-ex-hsm-canon/",
+    "to": "/products/sigma/apo-800mm-f5-6-ex-hsm-canon/"
+  },
+  {
+    "from": "/lenses/sony/100mm-f2-8-macro/",
+    "to": "/products/sony/100mm-f2-8-macro/"
+  },
+  {
+    "from": "/lenses/sony/135mm-f2-8-t4-5-stf/",
+    "to": "/products/sony/135mm-f2-8-t4-5-stf/"
+  },
+  {
+    "from": "/lenses/sony/20mm-f2-8/",
+    "to": "/products/sony/20mm-f2-8/"
+  },
+  {
+    "from": "/lenses/sony/24-105mm-f3-5-4-5/",
+    "to": "/products/sony/24-105mm-f3-5-4-5/"
+  },
+  {
+    "from": "/lenses/sony/28mm-f2-8/",
+    "to": "/products/sony/28mm-f2-8/"
+  },
+  {
+    "from": "/lenses/sony/35mm-f1-4g/",
+    "to": "/products/sony/35mm-f1-4g/"
+  },
+  {
+    "from": "/lenses/sony/500mm-f8-reflex/",
+    "to": "/products/sony/500mm-f8-reflex/"
+  },
+  {
+    "from": "/lenses/sony/50mm-f1-4/",
+    "to": "/products/sony/50mm-f1-4/"
+  },
+  {
+    "from": "/lenses/sony/50mm-f2-8-macro/",
+    "to": "/products/sony/50mm-f2-8-macro/"
+  },
+  {
+    "from": "/lenses/sony/75-300mm-f4-5-5-6/",
+    "to": "/products/sony/75-300mm-f4-5-5-6/"
+  },
+  {
+    "from": "/lenses/sony/dt-11-18mm-f4-5-5-6/",
+    "to": "/products/sony/dt-11-18mm-f4-5-5-6/"
+  },
+  {
+    "from": "/lenses/sony/dt-16-105mm-f3-5-5-6/",
+    "to": "/products/sony/dt-16-105mm-f3-5-5-6/"
+  },
+  {
+    "from": "/lenses/sony/dt-18-200mm-f3-5-6-3/",
+    "to": "/products/sony/dt-18-200mm-f3-5-6-3/"
+  },
+  {
+    "from": "/lenses/sony/dt-18-70mm-f3-5-5-6/",
+    "to": "/products/sony/dt-18-70mm-f3-5-5-6/"
+  },
+  {
+    "from": "/lenses/sony/dt-55-200mm-f4-5-6/",
+    "to": "/products/sony/dt-55-200mm-f4-5-6/"
+  },
+  {
+    "from": "/lenses/sony/e-pz-16-50mm-f3-5-5-6-oss/",
+    "to": "/products/sony/e-pz-16-50mm-f3-5-5-6-oss/"
+  },
+  {
+    "from": "/lenses/sony/fe-90mm-f2-8-macro-g-oss/",
+    "to": "/products/sony/fe-90mm-f2-8-macro-g-oss/"
+  },
+  {
+    "from": "/lenses/spiratone/telephoto-400mm-f6-3/",
+    "to": "/products/spiratone/telephoto-400mm-f6-3/"
+  },
+  {
+    "from": "/lenses/tamron/adapt-a-matic-m42-mount/",
+    "to": "/products/tamron/adapt-a-matic-m42-mount/"
+  },
+  {
+    "from": "/lenses/tamron/sp-60-300mm-f3-8-5-4/",
+    "to": "/products/tamron/sp-60-300mm-f3-8-5-4/"
+  },
+  {
+    "from": "/lenses/vivitar/135mm-f2-8/",
+    "to": "/products/vivitar/135mm-f2-8/"
+  },
+  {
+    "from": "/lenses/vivitar/17mm-f3-5/",
+    "to": "/products/vivitar/17mm-f3-5/"
+  },
+  {
+    "from": "/lenses/vivitar/20mm-f3-8/",
+    "to": "/products/vivitar/20mm-f3-8/"
+  },
+  {
+    "from": "/lenses/vivitar/28-85mm-f2-8-3-8/",
+    "to": "/products/vivitar/28-85mm-f2-8-3-8/"
+  },
+  {
+    "from": "/lenses/vivitar/300mm-f5-6/",
+    "to": "/products/vivitar/300mm-f5-6/"
+  },
+  {
+    "from": "/lenses/vivitar/35-70mm-f2-8-3-8/",
+    "to": "/products/vivitar/35-70mm-f2-8-3-8/"
+  },
+  {
+    "from": "/lenses/vivitar/35mm-f1-9/",
+    "to": "/products/vivitar/35mm-f1-9/"
+  },
+  {
+    "from": "/lenses/vivitar/55mm-f2-8-macro/",
+    "to": "/products/vivitar/55mm-f2-8-macro/"
+  },
+  {
+    "from": "/lenses/vivitar/70-150mm-f3-8/",
+    "to": "/products/vivitar/70-150mm-f3-8/"
+  },
+  {
+    "from": "/lenses/vivitar/70-300mm-f4-2-5-8/",
+    "to": "/products/vivitar/70-300mm-f4-2-5-8/"
+  },
+  {
+    "from": "/lenses/vivitar/75-205mm-f3-8/",
+    "to": "/products/vivitar/75-205mm-f3-8/"
+  },
+  {
+    "from": "/lenses/vivitar/80-200mm-f4-5/",
+    "to": "/products/vivitar/80-200mm-f4-5/"
+  },
+  {
+    "from": "/lenses/vivitar/90mm-f2-8-macro/",
+    "to": "/products/vivitar/90mm-f2-8-macro/"
+  },
+  {
+    "from": "/lenses/vivitar/series-1-135mm-f2-3/",
+    "to": "/products/vivitar/series-1-135mm-f2-3/"
+  },
+  {
+    "from": "/lenses/vivitar/series-1-200mm-f3-0/",
+    "to": "/products/vivitar/series-1-200mm-f3-0/"
+  },
+  {
+    "from": "/lenses/vivitar/series-1-24-48mm-f3-8/",
+    "to": "/products/vivitar/series-1-24-48mm-f3-8/"
+  },
+  {
+    "from": "/lenses/vivitar/series-1-28-90mm-f2-8-3-5/",
+    "to": "/products/vivitar/series-1-28-90mm-f2-8-3-5/"
+  },
+  {
+    "from": "/lenses/vivitar/series-1-35-85mm-f2-8/",
+    "to": "/products/vivitar/series-1-35-85mm-f2-8/"
+  },
+  {
+    "from": "/lenses/vivitar/series-1-35-85mm-varifocal/",
+    "to": "/products/vivitar/series-1-35-85mm-varifocal/"
+  },
+  {
+    "from": "/lenses/vivitar/series-1-70-210mm-f3-5-1-4x-zoom/",
+    "to": "/products/vivitar/series-1-70-210mm-f3-5-1-4x-zoom/"
+  },
+  {
+    "from": "/lenses/vivitar/series-1-70-210mm-f3-5/",
+    "to": "/products/vivitar/series-1-70-210mm-f3-5/"
+  },
+  {
+    "from": "/lenses/vivitar/series-1-90-180mm-f4-5-zoom/",
+    "to": "/products/vivitar/series-1-90-180mm-f4-5-zoom/"
+  },
+  {
+    "from": "/lenses/vivitar/series-1-90mm-f2-5-macro/",
+    "to": "/products/vivitar/series-1-90mm-f2-5-macro/"
+  },
+  {
+    "from": "/lenses/vivitar/series-1-macro-zoom-70-210mm/",
+    "to": "/products/vivitar/series-1-macro-zoom-70-210mm/"
   }
 ]

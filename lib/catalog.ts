@@ -3,10 +3,12 @@ import type { Document } from "./documents";
 import type { ProductType } from "./schemas/taxonomy";
 
 // The pages generated from the make and product records:
+//   /products/{make}/{model}/  a product, with the documents that list it. Its
+//                               URL is its id, so reclassifying it never moves it
+//   /products/{make}/           a make, with all its products grouped by type
+//   /products/                  every make
 //   /{type}/                    a product type's makes
 //   /{type}/{make}/             a make's products of that type
-//   /{type}/{make}/{model}/     a product, with the documents that list it
-//   /makes/{make}/              a make, with all its products grouped by type
 // Pure: site/_data/catalog.js reads the records, taxonomy and library.
 
 export type ProductPage = {
@@ -45,9 +47,11 @@ const byModel = (a: ProductPage, b: ProductPage) =>
   a.product.model.localeCompare(b.product.model, undefined, { numeric: true });
 const byName = (a: { make: Make }, b: { make: Make }) => a.make.name.localeCompare(b.make.name);
 
-export const productUrl = (type: string, id: string) => `/${type}/${id}/`;
+export const MAKES_URL = "/products/";
+export const productUrl = (id: string) => `${MAKES_URL}${id}/`;
+export const makeUrl = (make: string) => `${MAKES_URL}${make}/`;
+export const typeUrl = (type: string) => `/${type}/`;
 export const makeTypeUrl = (type: string, make: string) => `/${type}/${make}/`;
-export const makeUrl = (make: string) => `/makes/${make}/`;
 
 export function buildCatalog(
   records: Pick<Records, "makes" | "products">,
@@ -75,7 +79,7 @@ export function buildCatalog(
       product,
       make,
       type,
-      url: productUrl(type.slug, product.id),
+      url: productUrl(product.id),
       title: `${make.name} ${product.model}`,
       documents: listedOn.get(product.id) ?? [],
     };
@@ -95,7 +99,7 @@ export function buildCatalog(
   const typePages: TypePage[] = productTypes
     .map((type) => ({
       type,
-      url: `/${type.slug}/`,
+      url: typeUrl(type.slug),
       title: type.label,
       makes: makeTypes.filter((m) => m.type.slug === type.slug).sort(byName),
     }))
