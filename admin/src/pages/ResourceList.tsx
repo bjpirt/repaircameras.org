@@ -32,7 +32,7 @@ export default function ResourceList({ kind }: { kind: keyof typeof KINDS }) {
       <div className="content-list-header">
         <ContentTabs />
         {kind === "files" && (
-          <p className="content-list-note">Add new files from the camera or lens page they belong to.</p>
+          <p className="content-list-note">Files come from the library: new ones arrive as they're published.</p>
         )}
         {kind === "publications" && (
           <div className="content-list-actions">

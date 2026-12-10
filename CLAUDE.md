@@ -31,7 +31,7 @@ npx tsc --noEmit        # TypeScript check only
 
 ### Content Structure
 
-The site's pages are generated from records and the importer's library (phase 3 of the plan in `~/.claude/plans/immutable-percolating-newell.md`; the admin still edits the old pages until it's moved over):
+The site's pages are generated from records and the importer's library (phase 3 of the plan in `~/.claude/plans/immutable-percolating-newell.md`):
 
 - **Records** in `data/`, markdown with frontmatter whose body is the page's description, read and checked by `lib/build/records.ts` (schemas in `lib/schemas/records.ts`):
   - `data/makes/{make}.md`: `name`, `aliases`
@@ -80,7 +80,7 @@ A missing thumbnail doesn't fail the build: it logs a warning and the page shows
 
 **Redirects**: when a page moves, add its old and new URL to `site/_data/redirects.json`. `site/redirects.11ty.js` writes a page at the old URL that refreshes to the new one (`lib/redirects.ts`). The sitemap leaves these pages out.
 
-**Content index**: `site/contentIndex.11ty.js` publishes `/admin/content-index.json`, a summary of every manufacturer, camera, lens, IA file, link and publication built by `lib/contentIndex.ts`. The admin uses it to search content without reading hundreds of files from GitHub.
+**Content index**: `site/contentIndex.11ty.js` publishes `/admin/content-index.json`, a summary of every product type, make, product, document (with its products), link and publication built by `lib/contentIndex.ts` from the catalog. The admin uses it to search content without reading hundreds of files from GitHub.
 
 ### Build Configuration
 
@@ -92,10 +92,9 @@ A missing thumbnail doesn't fail the build: it logs a warning and the page shows
 
 - Type definitions: `lib/types/` — `File.ts`, `Link.ts`, `PageMetadata.ts`, `ImageMetadata.ts`, `itemPage.ts`
 - Data file schemas: `lib/schemas/` — `iaEntry.ts`, `link.ts`, `publication.ts`, plus `parseEntry.ts` for validating a file with a helpful error
-- `lib/frontmatter.ts` — generic YAML frontmatter parse/stringify
-- `lib/itemPage.ts` — reads and writes camera and lens pages, keeping any frontmatter the editor doesn't manage (layout, tags, custom fields)
-- `lib/manufacturerPage.ts` — reads and writes manufacturer index pages
-- `lib/sections.ts` — the `cameras` and `lenses` sections, their labels and repo paths; `lib/slug.ts` — slugs for new pages
+- `lib/frontmatter.ts` — generic YAML frontmatter parse/stringify; `lib/recordFiles.ts` — reads and writes one make or product record as text (the admin's saves; every record round-trips unchanged)
+- `lib/contentIndex.ts` — the admin's content index (product types, makes, products, files with their products, links, publications), built from the catalog
+- `lib/itemPage.ts`, `lib/manufacturerPage.ts`, `lib/sections.ts` — the old camera and lens pages, kept only for the product migration (`lib/migration/`, `bin/migrate-products.ts`) until this branch merges; `lib/slug.ts` — slugs (the importer's `site_records.slugify` ports it)
 - `lib/build/` — Node-only helpers for the Eleventy data files (reading JSON entries, generating thumbnails); never imported by the admin
 - Shared between site (via tsx at runtime) and admin (via `@shared/*` path alias). Site data files import from `lib/` with the `.ts` extension
 
@@ -118,8 +117,9 @@ A React single-page app for managing site content via GitHub's API. Built with V
 #### Key Patterns
 
 - **Providers** (set up by the auth gate in `App.tsx`): `SessionProvider` (`useSession()` for the token and username), `ContentIndexProvider` (`useContentIndex()`), `DraftProvider` (`useDraft()` to read pages from the draft with `source`, and `saveChanges()` to commit to it)
-- **Editors**: `useReducer` with a reducer file per editor (`itemEditorReducer.ts`, `manufacturerEditorReducer.ts`), each with a `buildAndValidate()` using the shared Zod schemas. Editors work out the `FileChange`s a save writes and hand them to `saveChanges()`; `useUnsavedEdits()` guards unsaved changes
-- **GitHub service layer**: `github.ts` (Git tree API, reading files from a `ContentSource`, and `commitToBranch()`), `github-content.ts` (reading manufacturer pages, item pages, file entries and links, and the changes a save writes, including renaming a manufacturer's items and listing a file on several pages), `archive.ts` (looking up an archive.org item's details)
+- **Editors**: `useReducer` with a reducer file per editor (`productEditorReducer.ts`, `makeEditorReducer.ts`), each with a `buildAndValidate()` using the record schemas; `useRecordLoader()` loads the record from the draft. Editors work out the `FileChange`s a save writes and hand them to `saveChanges()`; `useUnsavedEdits()` guards unsaved changes
+- **GitHub service layer**: `github.ts` (Git tree API, reading files from a `ContentSource`, and `commitToBranch()`), `github-content.ts` (reading make and product records, links and publications, and the changes a save writes)
+- **Who owns what**: the admin edits make and product records (`data/`), links and publications. Makes and products are created by the importer, and documents (their details and which products list them) belong to the library, so the admin only shows them. A record's id is its path and its page's URL, so renaming a make or model never moves anything
 - **Path alias**: `@shared/*` maps to `../lib/*` (configured in both `tsconfig.json` and `vite.config.ts`)
 - **Page tests** use `renderRoutes()` and `fakeDraft()` from `src/test-utils.tsx`, mocking `useDraft()` to check what was saved
 
@@ -127,11 +127,11 @@ A React single-page app for managing site content via GitHub's API. Built with V
 
 ```
 admin/src/
-├── components/       # Reusable UI (AliasesEditor, ResourcePicker, LinkCreator, NewFileForm, ThumbnailInput, ManufacturerChooser, TroubleshootingEditor, ContentTabs, EditorMessages, LeaveConfirmation)
-├── content/          # Content index provider, search, slug checks
+├── components/       # Reusable UI (AliasesEditor, ResourcePicker, LinkCreator, ThumbnailInput, TroubleshootingEditor, ContentTabs, EditorMessages, LeaveConfirmation)
+├── content/          # Content index provider, product search, slug checks
 ├── drafts/           # Draft provider, storage, pull request summary, DraftBar
 ├── hooks/            # useAuth, useUnsavedEdits
-├── pages/            # ContentList, ResourceList, ItemEditor, ManufacturerEditor, FileEditor, LinkEditor, PublicationEditor + reducers + loader
+├── pages/            # ProductList, MakeEditor, ProductEditor, FileEditor (read-only), ResourceList, LinkEditor, PublicationEditor + reducers + loader
 ├── services/         # GitHub API clients
 ├── styles/           # Styles shared by every editor
 ├── App.tsx           # Routing, providers & auth gate
@@ -145,12 +145,11 @@ admin/src/
 
 Routes mirror the site's URLs, so a page's "Edit this page" link is `/admin` + its URL:
 
-- `/cameras`, `/lenses` — Searchable list of a section's manufacturers and models
-- `/{section}/new` — New camera or lens page (`?manufacturer={slug}` preselects the manufacturer)
-- `/{section}/{manufacturer}` — Edit a manufacturer (renaming it updates its models)
-- `/{section}/{manufacturer}/{model}` — Edit a camera or lens page
-- `/manufacturers/new` — New manufacturer (`?section=lenses` for a lens maker)
-- `/files`, `/files/{id}` — Search and edit Internet Archive files: details, thumbnail, publication issue, where it lives on the archive, and which pages list it
+- `/products` — Searchable list of makes and their products (the home page)
+- `/products/{make}` — Edit a make: name, other names, description; lists its products by type
+- `/products/{make}/{model}` — Edit a product: model, product type, other names, description, links, troubleshooting; lists the documents that list it
+- `/files`, `/files/{id}` — Search and view documents: details, where they are on the archive, and the products listing them (corrected in the library app)
+- `/cameras/*`, `/lenses/*` — the old addresses, sent to `/products`
 - `/links`, `/links/{id}` — Search and edit links
 - `/publications`, `/publications/new`, `/publications/{id}` — Create and edit publications (title, description, cover); issues are set in the file editor
 
@@ -209,7 +208,7 @@ The build fails while `identifier` or `file` is blank, so the pull request can't
    }
    ```
 2. Add matching thumbnail as `site/_data/links/{id}.jpg`
-3. Reference in camera frontmatter `relatedLinks` array using the ID
+3. List its id in a product record's `relatedLinks` (or add the link from the product's page in the admin, which does all three)
 
 ## Importer (`importer/`)
 

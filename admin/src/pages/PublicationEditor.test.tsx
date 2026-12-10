@@ -2,7 +2,7 @@ import { describe, it, expect, vi, beforeEach } from "vitest";
 import { screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import PublicationEditor, { publicationErrors } from "./PublicationEditor";
-import { fakeDraft, renderRoutes, testIndex } from "../test-utils";
+import { fakeDraft, indexedFile, renderRoutes, testIndex } from "../test-utils";
 import type { DraftContextValue } from "../drafts/DraftContext";
 import type { FileChange } from "../services/github";
 import { fetchPublicationEntry, pathExists } from "../services/github-content";
@@ -23,9 +23,9 @@ vi.mock("../config", () => ({
 const index = testIndex({
   publications: [{ id: "spt-journal", title: "SPT Journal" }],
   files: [
-    { id: "spt-1980-07", title: "SPT Journal 1980, July-August", publication: "spt-journal", date: "1980-07", hasThumbnail: true },
-    { id: "spt-1972-05", title: "SPT Journal 1972, May-June", publication: "spt-journal", date: "1972-05", hasThumbnail: true },
-    { id: "unrelated", title: "Nikon FE Manual", hasThumbnail: false },
+    indexedFile({ id: "spt-1980-07", title: "SPT Journal 1980, July-August", publication: "spt-journal", date: "1980-07", hasThumbnail: true }),
+    indexedFile({ id: "spt-1972-05", title: "SPT Journal 1972, May-June", publication: "spt-journal", date: "1972-05", hasThumbnail: true }),
+    indexedFile({ id: "unrelated", title: "Nikon FE Manual", hasThumbnail: false }),
   ],
 });
 

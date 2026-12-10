@@ -11,12 +11,12 @@ const THUMBNAIL_DIR = "site/_data/ia";
 const ia = async () => {
   const output = {};
 
-  for (const { id, entry } of publishedDocuments(readLibrary())) {
+  for (const { id, entry, products } of publishedDocuments(readLibrary())) {
     const thumbnail = await generateThumbnail(`${THUMBNAIL_DIR}/${id}.jpg`, {
       outputDir: "_site/img/ia",
       urlPath: "/img/ia/",
     });
-    output[id] = toIaFile(id, entry, thumbnail);
+    output[id] = { ...toIaFile(id, entry, thumbnail), products };
   }
 
   return output;

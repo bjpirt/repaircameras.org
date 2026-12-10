@@ -15,6 +15,8 @@ type IaFile = {
   date?: string;
   // Label for the issue within its year, e.g. "May-June"
   issue?: string;
+  // The product ids it's listed under, headline first (the library's Products)
+  products?: string[];
   url: string;
   detailsUrl: string;
   downloadUrl: string;

@@ -8,19 +8,18 @@ import {
   useParams,
   type RouteObject,
 } from "react-router";
-import { isSection } from "@shared/sections";
 import { useAuth } from "./hooks/useAuth";
 import { takeReturnRoute } from "./returnRoute";
 import { SessionProvider } from "./session";
 import { ContentIndexProvider } from "./content/ContentIndexContext";
 import { DraftProvider } from "./drafts/DraftContext";
 import DraftBar from "./drafts/DraftBar";
-import ContentList from "./pages/ContentList";
 import FileEditor from "./pages/FileEditor";
 import LinkEditor from "./pages/LinkEditor";
+import MakeEditor from "./pages/MakeEditor";
+import ProductEditor from "./pages/ProductEditor";
+import ProductList from "./pages/ProductList";
 import ResourceList from "./pages/ResourceList";
-import ItemEditor from "./pages/ItemEditor";
-import ManufacturerEditor from "./pages/ManufacturerEditor";
 import PublicationEditor from "./pages/PublicationEditor";
 import "./styles/editor.css";
 import "./App.css";
@@ -44,7 +43,8 @@ function AuthGate() {
           <h1>Contribute to Repair Cameras</h1>
           <p className="login-intro">
             Help build a free resource for anyone repairing film cameras. You
-            can add cameras, lenses and manufacturers, or edit existing pages.
+            can describe cameras, lenses and other products, add their
+            troubleshooting tips and useful links, and edit their makes.
           </p>
           <div className="login-steps">
             <h2>How it works</h2>
@@ -137,24 +137,16 @@ function PublicationRoute() {
   return <PublicationEditor key={useParams().id} />;
 }
 
-// Routes mirror the site's URLs, so /cameras/nikon/fe/ on the site is edited
-// at /admin/cameras/nikon/fe. Each page is keyed by its address so moving
-// between pages starts a fresh editor.
-function SectionRoute({ page }: { page: "list" | "newItem" | "manufacturer" | "item" }) {
-  const params = useParams();
-  const { section } = params;
-  if (!isSection(section)) return <NotFound />;
+// Routes mirror the site's URLs, so /products/nikon/f2/ on the site is edited
+// at /admin/products/nikon/f2. Each editor is keyed by its address so moving
+// between records starts a fresh one.
+function MakeRoute() {
+  return <MakeEditor key={useParams().make} />;
+}
 
-  const key = `${section}/${params.manufacturer ?? ""}/${params.model ?? ""}`;
-  switch (page) {
-    case "list":
-      return <ContentList section={section} />;
-    case "newItem":
-    case "item":
-      return <ItemEditor key={key} section={section} />;
-    case "manufacturer":
-      return <ManufacturerEditor key={key} section={section} />;
-  }
+function ProductRoute() {
+  const { make, model } = useParams();
+  return <ProductEditor key={`${make}/${model}`} />;
 }
 
 export const appRoutes: RouteObject[] = [
@@ -162,8 +154,10 @@ export const appRoutes: RouteObject[] = [
     path: "/",
     element: <AuthGate />,
     children: [
-      { index: true, element: <Navigate to="/cameras" replace /> },
-      { path: "manufacturers/new", element: <ManufacturerEditor /> },
+      { index: true, element: <Navigate to="/products" replace /> },
+      { path: "products", element: <ProductList /> },
+      { path: "products/:make", element: <MakeRoute /> },
+      { path: "products/:make/:model", element: <ProductRoute /> },
       { path: "files", element: <ResourceList kind="files" /> },
       { path: "files/:id", element: <FileRoute /> },
       { path: "links", element: <ResourceList kind="links" /> },
@@ -171,10 +165,9 @@ export const appRoutes: RouteObject[] = [
       { path: "publications", element: <ResourceList kind="publications" /> },
       { path: "publications/new", element: <PublicationEditor /> },
       { path: "publications/:id", element: <PublicationRoute /> },
-      { path: ":section", element: <SectionRoute page="list" /> },
-      { path: ":section/new", element: <SectionRoute page="newItem" /> },
-      { path: ":section/:manufacturer", element: <SectionRoute page="manufacturer" /> },
-      { path: ":section/:manufacturer/:model", element: <SectionRoute page="item" /> },
+      // The old camera and lens pages are products now
+      { path: "cameras/*", element: <Navigate to="/products" replace /> },
+      { path: "lenses/*", element: <Navigate to="/products" replace /> },
       { path: "*", element: <NotFound /> },
     ],
   },

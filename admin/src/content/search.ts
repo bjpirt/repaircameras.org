@@ -1,12 +1,11 @@
-import type { IndexedItem, IndexedManufacturer } from "@shared/contentIndex";
-import type { Section } from "@shared/sections";
+import type { IndexedMake, IndexedProduct } from "@shared/contentIndex";
 
 // Lowercase without accents, so "voigtlander" finds "Voigtländer"
 const normalise = (text: string) =>
   text.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
 
 // Every word of the query must appear somewhere in the text
-const matches = (text: string, query: string) => {
+export const matches = (text: string, query: string) => {
   const haystack = normalise(text);
   return normalise(query)
     .split(/\s+/)
@@ -14,34 +13,23 @@ const matches = (text: string, query: string) => {
     .every((word) => haystack.includes(word));
 };
 
-const itemText = (item: IndexedItem) => [item.manufacturer, item.model, ...item.aliases].join(" ");
+const productText = (product: IndexedProduct) =>
+  [product.makeName, product.model, ...product.aliases, product.id].join(" ");
 
-export interface ManufacturerGroup {
-  manufacturer: IndexedManufacturer;
-  items: IndexedItem[];
+export interface MakeGroup {
+  make: IndexedMake;
+  products: IndexedProduct[];
 }
 
-// A section's manufacturers with their items, narrowed to those matching the
-// query. A manufacturer whose name matches keeps all its items.
-export function searchSection(
-  manufacturers: IndexedManufacturer[],
-  items: IndexedItem[],
-  section: Section,
-  query: string,
-): ManufacturerGroup[] {
-  return manufacturers
-    .filter((manufacturer) => manufacturer.section === section)
-    .map((manufacturer) => {
-      const own = items.filter(
-        (item) => item.section === section && item.manufacturerSlug === manufacturer.slug,
-      );
-      const nameMatches = matches(manufacturer.name, query);
-      return {
-        manufacturer,
-        items: nameMatches ? own : own.filter((item) => matches(itemText(item), query)),
-        nameMatches,
-      };
+// Makes with their products, narrowed to those matching the query. A make
+// whose name or alias matches keeps all its products.
+export function searchProducts(makes: IndexedMake[], products: IndexedProduct[], query: string): MakeGroup[] {
+  return makes
+    .map((make) => {
+      const own = products.filter((product) => product.make === make.id);
+      const nameMatches = matches([make.name, ...make.aliases].join(" "), query);
+      return { make, products: nameMatches ? own : own.filter((p) => matches(productText(p), query)), nameMatches };
     })
-    .filter((group) => group.nameMatches || group.items.length > 0)
-    .map(({ manufacturer, items }) => ({ manufacturer, items }));
+    .filter((group) => group.nameMatches || group.products.length > 0)
+    .map(({ make, products }) => ({ make, products }));
 }

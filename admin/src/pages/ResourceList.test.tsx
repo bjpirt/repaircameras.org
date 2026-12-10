@@ -2,12 +2,12 @@ import { describe, it, expect } from "vitest";
 import { screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import ResourceList from "./ResourceList";
-import { renderRoutes, testIndex } from "../test-utils";
+import { indexedFile, renderRoutes, testIndex } from "../test-utils";
 
 const index = testIndex({
   files: [
-    { id: "nikon-fe-manual", title: "Nikon FE Service Manual", hasThumbnail: true },
-    { id: "pentax-mx-parts", title: "Pentax MX Parts List", hasThumbnail: false },
+    indexedFile({ id: "nikon-fe-manual", title: "Nikon FE Service Manual", hasThumbnail: true }),
+    indexedFile({ id: "pentax-mx-parts", title: "Pentax MX Parts List", hasThumbnail: false }),
   ],
 });
 

@@ -1,39 +1,45 @@
-import { isSection, SECTIONS, type Section } from "./sections";
+import type { Catalog } from "./catalog";
+import type { ProductType } from "./schemas/taxonomy";
 import type IaFile from "./types/IaFile";
 import type Link from "./types/Link";
-import type PageMetadata from "./types/PageMetadata";
 import type Publication from "./types/Publication";
 
 // A summary of everything on the site, published with each build at
 // /admin/content-index.json so the admin can search and pick content without
-// reading hundreds of files from GitHub. It reflects the last deploy; pages
+// reading hundreds of files from GitHub. It reflects the last deploy; records
 // being edited are still fetched from GitHub so edits start from the latest.
 
-export type IndexedManufacturer = {
-  section: Section;
-  slug: string;
+export type IndexedMake = {
+  id: string;
   name: string;
+  aliases: string[];
 };
 
-export type IndexedItem = {
-  section: Section;
-  manufacturerSlug: string;
-  slug: string;
-  manufacturer: string;
+export type IndexedProduct = {
+  // "nikon/f2": its record's path under data/products/, and its page's URL
+  id: string;
+  make: string;
+  makeName: string;
   model: string;
+  productType: string;
   aliases: string[];
-  relatedArchives: string[];
   relatedLinks: string[];
+  // Ids of the published documents whose Products list it
+  documents: string[];
 };
 
 export type IndexedFile = {
   id: string;
+  identifier: string;
+  file: string;
   title: string;
   description?: string;
   publication?: string;
   date?: string;
   issue?: string;
   hasThumbnail: boolean;
+  // The products it's listed under, headline first (the library's Products)
+  products: string[];
 };
 
 export type IndexedLink = {
@@ -48,78 +54,65 @@ export type IndexedPublication = {
 };
 
 export type ContentIndex = {
-  manufacturers: IndexedManufacturer[];
-  items: IndexedItem[];
+  productTypes: Pick<ProductType, "slug" | "label">[];
+  makes: IndexedMake[];
+  products: IndexedProduct[];
   files: IndexedFile[];
   links: IndexedLink[];
   publications: IndexedPublication[];
 };
 
 export type ContentSources = {
-  manufacturers: PageMetadata[];
-  items: PageMetadata[];
+  catalog: Catalog;
+  productTypes: ProductType[];
   ia: Record<string, IaFile>;
   links: Record<string, Link>;
   publications: Record<string, Publication>;
 };
 
-// "/cameras/nikon/fe/" → { section: "cameras", segments: ["nikon", "fe"] }
-function locate(url: string): { section: Section; segments: string[] } {
-  const [section, ...segments] = url.split("/").filter(Boolean);
-  if (!isSection(section)) {
-    throw new Error(`${url} isn't in a known section (${SECTIONS.join(", ")})`);
-  }
-  return { section, segments };
-}
-
 const byName = (a: string, b: string) =>
   a.localeCompare(b, undefined, { numeric: true, sensitivity: "base" });
 
-const indexManufacturer = (page: PageMetadata): IndexedManufacturer => {
-  const { section, segments } = locate(page.url);
-  return { section, slug: segments[0], name: page.data.manufacturer ?? segments[0] };
-};
-
-const indexItem = (page: PageMetadata): IndexedItem => {
-  const { section, segments } = locate(page.url);
-  const [manufacturerSlug, slug] = segments;
-  return {
-    section,
-    manufacturerSlug,
-    slug,
-    manufacturer: page.data.manufacturer ?? manufacturerSlug,
-    model: String(page.data.model ?? slug),
-    aliases: page.data.aliases ?? [],
-    relatedArchives: page.data.relatedArchives ?? [],
-    relatedLinks: page.data.relatedLinks ?? [],
-  };
-};
-
-const indexFile = (file: IaFile): IndexedFile => ({
+const indexFile = (file: IaFile, products: string[]): IndexedFile => ({
   id: file.id,
+  identifier: file.identifier,
+  file: file.file,
   title: file.title,
   ...(file.description ? { description: file.description } : {}),
   ...(file.publication ? { publication: file.publication } : {}),
   ...(file.date ? { date: file.date } : {}),
   ...(file.issue ? { issue: file.issue } : {}),
   hasThumbnail: file.thumbnail.webp.length > 0,
+  products,
 });
 
-export function buildContentIndex(sources: ContentSources): ContentIndex {
+export function buildContentIndex({ catalog, productTypes, ia, links, publications }: ContentSources): ContentIndex {
+  const products = Object.values(catalog.products);
+
   return {
-    manufacturers: sources.manufacturers
-      .map(indexManufacturer)
-      .sort((a, b) => a.section.localeCompare(b.section) || byName(a.name, b.name)),
-    items: sources.items
-      .map(indexItem)
-      .sort((a, b) => byName(a.manufacturer, b.manufacturer) || byName(a.model, b.model)),
-    files: Object.values(sources.ia)
-      .map(indexFile)
+    productTypes: productTypes.map(({ slug, label }) => ({ slug, label })),
+    makes: catalog.makes
+      .map(({ make }) => ({ id: make.id, name: make.name, aliases: make.aliases }))
+      .sort((a, b) => byName(a.name, b.name)),
+    products: products
+      .map((p) => ({
+        id: p.id,
+        make: p.make.id,
+        makeName: p.make.name,
+        model: p.product.model,
+        productType: p.type.slug,
+        aliases: p.product.aliases,
+        relatedLinks: p.product.relatedLinks,
+        documents: p.documents,
+      }))
+      .sort((a, b) => byName(a.makeName, b.makeName) || byName(a.model, b.model)),
+    files: Object.values(ia)
+      .map((file) => indexFile(file, file.products ?? []))
       .sort((a, b) => byName(a.title, b.title)),
-    links: Object.entries(sources.links)
+    links: Object.entries(links)
       .map(([id, link]) => ({ id, title: link.title, url: link.url }))
       .sort((a, b) => byName(a.title, b.title)),
-    publications: Object.values(sources.publications)
+    publications: Object.values(publications)
       .map(({ id, title }) => ({ id, title }))
       .sort((a, b) => byName(a.title, b.title)),
   };
