@@ -209,9 +209,16 @@ State says where a row is; the date columns (`ArchiveUploaded`,
 - **The first product names the document.** No `Various`: a document covering several
   products equally lists the most representative first, or gets a TitleOverride. Issues
   and lessons have no headline; their titles come from the series, issue or lesson.
+- **A Library document is about no product** (`site_records.is_library`: could have a
+  headline, lists none). No column marks it: confirming a row with empty Products says
+  so; before that it may just be unidentified. It needs TitleOverride and
+  DescriptionOverride (`REQUIRED_FOR_LIBRARY`; the app refuses Confirm without them), is
+  filed under `library/`, and the site lists it on `/library/`. DocType stays the kind
+  (`book`, `reference`, `report` were added for these, but any applies).
 - **OutputPath** is relative to `processed-files/`:
-  `<producttype>/<manufacturer>/<file>`, `publications/<publication>/<file>`, or
-  `courses/national-camera/<file>` for the repair course.
+  `<producttype>/<manufacturer>/<file>`, `publications/<publication>/<file>`,
+  `courses/national-camera/<file>` for the repair course, or `library/<file>` for a
+  Library document.
   Category is deliberately not a path level. The product type (`PRODUCT_TYPES`, from the
   first product's record or proposal) is the kind
   of equipment — film/digital/cine cameras, lenses, shutters, flashes, meters,
@@ -279,7 +286,7 @@ State says where a row is; the date columns (`ArchiveUploaded`,
   new article on a camera with a published one). Without it, upload reuses the other row's
   staged PDF and replaces a published item's file.
 - `REQUIRED_FOR_PROCESS` holds back incomplete rows (an issue needs only Title and
-  Description). Held-back and already-uploaded rows are excluded **before** `--limit`.
+  Description; a Library document its two overrides instead of Products). Held-back and already-uploaded rows are excluded **before** `--limit`.
 - `reconcile_output_paths()` runs first over every frozen row **without an ArchiveId**,
   moving staged files whose OutputPath changed (found by basename). Rows on IA are
   skipped: their OutputPath is the uploaded name. `_prune_empty_dirs` walks

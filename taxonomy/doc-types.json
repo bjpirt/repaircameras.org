@@ -60,6 +60,24 @@
     "hint": "an article — in a journal or magazine (set Series) or standalone"
   },
   {
+    "slug": "book",
+    "display": "Book",
+    "category": "articles",
+    "hint": "a whole published book or long booklet (a title page, chapters, often a publisher and date), e.g. Dan Mitchell's 'Replacement Bellows for Folding Cameras'. About one product, list it; about none, it goes in the Library"
+  },
+  {
+    "slug": "reference",
+    "display": "Reference",
+    "category": "articles",
+    "hint": "a table or lookup list rather than a procedure: serial numbers, lens register distances, lubricant tables, cross-reference indexes"
+  },
+  {
+    "slug": "report",
+    "display": "Report",
+    "category": "articles",
+    "hint": "a technical or institutional paper: a laboratory, military or engineering report (e.g. a USAF report on removing optical coatings)"
+  },
+  {
     "slug": "wiring-diagram",
     "display": "Wiring Diagram",
     "category": "manuals",

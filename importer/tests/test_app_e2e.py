@@ -133,6 +133,17 @@ def test_saving_drops_a_record_that_no_longer_matches(page, base):
     expect(page.locator("#remaining")).to_have_text("2")
 
 
+def test_a_record_about_no_product_is_shown_as_the_library(page, base):
+    open_edit(page, base, "aaa000000003")
+    page.fill("#f-Products", "")
+    expect(page.locator("#preview dd[data-col='product']")).to_have_text(
+        re.compile("No product: the Library"))
+    expect(page.locator("#messages")).to_contain_text("put it in the Library")
+    page.click("#confirm")
+    expect(page.locator("#messages")).to_contain_text("Not saved")
+    assert read_library()["aaa000000003"]["State"] == "guessed"
+
+
 def test_later_parks_a_record_and_moves_on(page, base):
     open_edit(page, base, "aaa000000003")
     page.click("button[data-action='later']")

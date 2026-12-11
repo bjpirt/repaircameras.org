@@ -297,7 +297,7 @@ function showNav() {
 function showPreview(result) {
   if (result.generated) generated = result.generated;
   showCurrent(result.derived);
-  document.getElementById("preview").innerHTML = productHtml(result.product) +
+  document.getElementById("preview").innerHTML = productHtml(result.product, result.library) +
     meta.derived.map((col) =>
       `<dt>${escapeHtml(col)}</dt><dd data-col="${col}">${escapeHtml(result.derived[col]) || "—"}</dd>`
     ).join("") + (result.products ? productsHtml(result.products) : "");
@@ -308,11 +308,13 @@ function showPreview(result) {
 }
 
 // What the document is about: its main product's make, model and type, which
-// the title, folder and Internet Archive fields are built from.
-function productHtml(product) {
+// the title, folder and Internet Archive fields are built from. With no product
+// (and not an issue or lesson), confirming makes it a Library document.
+function productHtml(product, library) {
   if (!product) return "";
   const text = [product.Manufacturer, product.Model].filter(Boolean).join(" ");
-  const shown = text ? `${text}${product.ProductType ? ` (${product.ProductType})` : ""}` : "—";
+  const shown = text ? `${text}${product.ProductType ? ` (${product.ProductType})` : ""}`
+    : library ? "No product: the Library (give it a title and description)" : "—";
   return `<dt>About</dt><dd data-col="product">${escapeHtml(shown)}</dd>`;
 }
 
@@ -348,7 +350,7 @@ function schedulePreview() {
 
 async function refreshPreview() {
   if (view.read_only && !correcting) {
-    showPreview({ derived: view.row, product: view.product, warnings: [] });
+    showPreview({ derived: view.row, product: view.product, library: view.library, warnings: [] });
     return;
   }
   try {

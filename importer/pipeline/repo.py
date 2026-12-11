@@ -124,6 +124,9 @@ def link(ctx):
             elif products:
                 print(f"        · listed on {', '.join(products)}"
                       + (f"; related to {', '.join(related)}" if related else ""))
+            elif site_records.is_library(row):
+                print("        · in the Library (about no product)"
+                      + (f"; related to {', '.join(related)}" if related else ""))
             else:
                 unlisted.append(stem)
                 print("        ! no Products: no product page lists it")

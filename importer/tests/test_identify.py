@@ -257,6 +257,14 @@ def test_brief_explains_title_override(library):
     assert "TitleOverride" in brief and "DescriptionOverride" in brief
 
 
+def test_brief_explains_library_documents(library):
+    brief = identify.build_brief(pl.load_library())
+    assert "goes in the site's\n    Library" in brief and "`library: <why>`" in brief
+    assert "`book` (Book)" in brief and "`reference` (Reference)" in brief
+    quick = identify.build_brief(pl.load_library(), quick=True)
+    assert "`library?`" in quick and "Library: leave Products empty" not in quick
+
+
 def test_brief_sends_owners_manuals_to_out_of_scope(library):
     brief = identify.build_brief(pl.load_library())
     assert "suggests out-of-scope: owner's manual" in brief
