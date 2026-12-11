@@ -1,0 +1,6 @@
+---
+model: Graflite
+productType: flashes
+---
+
+
