@@ -1,0 +1,6 @@
+---
+model: Coolpix 3200
+productType: digital-cameras
+---
+
+
