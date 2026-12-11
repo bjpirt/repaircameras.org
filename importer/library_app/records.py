@@ -139,6 +139,8 @@ def record_view(row: dict, rows=None) -> dict:
         "returns_to": settled_state(row) if row.get("State") == pl.CORRECTED else "",
         "derives": row.get("State") in pl.DERIVED_STATES,
         "product": product(row, records),
+        # About no product: once confirmed, a Library document
+        "library": site_records.is_library(row),
         # What the filename suggests a new product's type is, for "Add a product"
         "identified_type": pl.identify_product_type(os.path.basename(row.get("RawPath") or "")),
         "claude_note": claude_note(row.get("Notes", "")),
@@ -445,6 +447,10 @@ def preview(row: dict, fields: dict, rows) -> dict:
     warnings = apply_edit(draft, fields, action, records=records, create=False)
     products, notes = products_view(row, draft, records)
     warnings += notes
+    missing = library_needs(draft)
+    if missing and draft.get("State") not in clashes.SET_ASIDE_STATES:
+        warnings.append(f"no product: list what it's about, or, if it's about no product, "
+                        f"give it {' and '.join(missing)} to put it in the Library")
     # Any other live row, not just those with a claim: worth knowing early.
     for why in clashes.clashes(draft, rows, among=None):
         warnings.append(f"{why} — give it a different Filename")
@@ -453,6 +459,7 @@ def preview(row: dict, fields: dict, rows) -> dict:
             "derives": row.get("State") in pl.DERIVED_STATES,
             "products": products,
             "product": product(draft, records),
+            "library": site_records.is_library(draft),
             "warnings": warnings}
 
 
@@ -481,12 +488,28 @@ def generated(row: dict, draft: dict, records=None) -> dict:
             "Filename": filename_stem(unnamed["OutputPath"])}
 
 
+# A Library document has no product to name or describe it by (REQUIRED_FOR_LIBRARY).
+LIBRARY_OVERRIDES = ["TitleOverride", "DescriptionOverride"]
+
+
+def library_needs(row: dict) -> list:
+    """The overrides a row about no product still needs before it can be
+    confirmed into the Library; empty for any other row."""
+    if not site_records.is_library(row):
+        return []
+    return [col for col in LIBRARY_OVERRIDES if not (row.get(col) or "").strip()]
+
+
 def save_edit(file_id: str, fields: dict, action: str) -> dict:
     """Load, edit one record, save (merging with concurrent writers)."""
     store, rows = open_library()
     row = find(rows, file_id)
     draft = dict(row)                     # refused edits leave the row as it was
     warnings = apply_edit(draft, fields, action, records=registry())
+    missing = library_needs(draft)
+    if missing and draft.get("State") in ("ready", pl.CORRECTED):
+        raise EditError(f"can't be {draft['State']}: it lists no product, so it goes in the "
+                        f"Library, which needs {' and '.join(missing)} — or list its product")
     if draft.get("State") == "ready":
         taken = clashes.clashes(draft, rows)
         if taken:

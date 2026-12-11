@@ -598,14 +598,15 @@ def test_correcting_anything_else_leaves_the_product_type(ia, configured):
     assert "productType: film-cameras" in (configured / "data/products/nikon/f3.md").read_text()
 
 
-def test_linking_a_row_with_no_products_says_nothing_lists_it(ia, configured, capsys):
+def test_linking_a_row_with_no_products_puts_it_in_the_library(ia, configured, capsys):
     row = nikon("archived", ArchiveId=ID, ArchiveThumbnail="2026-11-20")
     row["Products"] = ""                # its file was named before Products was cleared
     save(row)
     ia.add(ID, f"{STEM}.pdf", 10, thumb=True)
     process()
+    out = capsys.readouterr().out
     assert row_n1()["State"] == "processed"
-    assert "1 file(s) list no product" in capsys.readouterr().out
+    assert "in the Library" in out and "list no product" not in out
 
 
 def test_linking_an_issue_checks_its_series_has_a_record(ia, configured, capsys):

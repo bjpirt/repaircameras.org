@@ -174,6 +174,37 @@ def test_cannot_confirm_onto_another_rows_file(monkeypatch):
     assert view["row"]["State"] == "ready"
 
 
+def test_confirming_a_row_about_no_product_needs_its_title_and_description(monkeypatch):
+    row = make_row("g1", "s3/Bellows.pdf", "guessed", DocType="book")
+    pl.derive_row(row)
+    monkeypatch.setattr(records, "open_library", lambda: (FakeStore(), [row]))
+    with pytest.raises(records.EditError) as e:
+        records.save_edit("g1", {"TitleOverride": "Replacement Bellows"}, "confirm")
+    assert e.value.status == 400
+    assert "Library, which needs DescriptionOverride" in str(e.value)
+    assert row["State"] == "guessed"                      # refused: nothing changed
+    view = records.save_edit("g1", {"TitleOverride": "Replacement Bellows",
+                                    "DescriptionOverride": "Making new bellows."}, "confirm")
+    assert view["row"]["State"] == "ready" and view["library"] is True
+    assert view["row"]["OutputPath"] == "library/replacement-bellows.pdf"
+
+
+def test_preview_says_a_row_about_no_product_goes_in_the_library():
+    row = make_row("g1", "s3/Bellows.pdf", "guessed", DocType="book")
+    result = records.preview(row, {}, [row])
+    assert result["library"] is True
+    assert any("put it in the Library" in w for w in result["warnings"])
+    done = records.preview(row, {"TitleOverride": "T", "DescriptionOverride": "D"}, [row])
+    assert not any("Library" in w for w in done["warnings"])
+    product = records.preview(row, {"Products": about("Nikon", "F3")}, [row])
+    assert product["library"] is False
+
+
+def test_a_set_aside_row_with_no_product_is_not_nagged():
+    row = make_row("g1", "s3/Brochure.pdf", "out-of-scope", DocType="guide")
+    assert not any("Library" in w for w in records.preview(row, {}, [row])["warnings"])
+
+
 class FakeStore:
     def save(self, rows):
         pass

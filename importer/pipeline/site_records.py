@@ -18,8 +18,10 @@ holds ids only, and one naming a product with no record fails the site's build.
 
 A row's make, model and product type are its headline's: the first entry in
 Products, its record's names and type or the proposal's own (`product_of`). The
-library stores none of the three. Issues and lessons have no headline, and a row
-with no products isn't identified yet.
+library stores none of the three. Issues and lessons have no headline. Any other
+row with no products is either not identified yet or, once confirmed, a Library
+document: one not about any product (a book on bellows, a table of register
+distances), listed on the site's /library/ page (`is_library`).
 
 Names are matched as the product migration matched them (`name_key`: "AE-1" =
 "AE1", "Voigtländer" = "voigtlander"), over each make's name and aliases and each
@@ -352,6 +354,14 @@ def has_headline(row: dict) -> bool:
     """Whether the row's first product is its headline: every row but an issue
     or a lesson, which are about their series or course."""
     return not (pl.is_publication_issue(row) or course_lessons.is_lesson(row))
+
+
+def is_library(row: dict) -> bool:
+    """Whether the row is about no product: it could have a headline but lists
+    none. Confirmed, that makes it a Library document (filed under library/, and
+    listed on the site's /library/ page); before then it may just not be
+    identified yet."""
+    return has_headline(row) and not parse_entries(row.get("Products"))
 
 
 def headline_entry(row: dict):

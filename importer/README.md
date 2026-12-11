@@ -358,7 +358,8 @@ worked out whenever they're needed for the title, folder, author, keywords and I
 Archive fields, and shown as "About" in the edit page's preview. A document covering several
 products equally lists the most representative first, or gets a Title override. Issues and
 lessons have no main product: their titles come from the series, issue or lesson, and every
-product in Products is covered. A row with no products isn't identified yet. To reclassify
+product in Products is covered. Any other row with no products is either not identified yet
+or, once confirmed, a Library document (below). To reclassify
 a product, change its record's type (below): every unpublished row it heads follows when
 next derived.
 
@@ -383,8 +384,26 @@ product on the site and, when next derived, every row it heads.
 **Missing records.** An id with no record would fail the site's build, so the link stage
 leaves the row `archived` and the correct stage leaves it `corrected`, saying which id is
 missing: add the record, or correct the row. A proposal still on a row is made into a
-record by either stage. A row with no Products still links, but only its own
-`/files/<stem>/` page shows it, so the summary lists those rows.
+record by either stage. A row with no Products links into the Library (below); a lesson
+with none still links, but only its own `/files/<stem>/` page shows it, so the summary
+lists those.
+
+#### Library documents (about no product)
+
+A book, article, guide or table that isn't about any one product (Dan Mitchell's bellows
+book, how shutters work, lens serial numbers) goes in the site's **Library** (`/library/`).
+There's no column for it: a confirmed row with an empty Products, that isn't an issue or a
+lesson, is a Library document. Its DocType still says what kind it is; `book`, `reference`
+(tables and lookup lists) and `report` (technical or institutional papers) exist for these,
+though any doc type can be used, and a book about one camera lists that camera instead.
+
+With no product to name or describe it, it needs a **Title override** (the title as printed,
+which also names the file) and a **Description override** before it can be confirmed: the
+app refuses Confirm without them and the preview says so. Its file goes to
+`library/<title>.pdf`, its author is blank unless you set an Author override, and `process`
+holds it back without the two overrides instead of without Products. Until it's confirmed,
+an empty Products can also just mean not identified yet: `/identify` notes `library: …` for
+the ones it thinks are general.
 
 #### Issues of a journal
 

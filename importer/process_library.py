@@ -973,6 +973,10 @@ def normalise_filename(name: str) -> str:
     return (norm(stem) or "document") + (ext.lower() or ".pdf")
 
 
+# Where a Library document (about no product) is filed in processed-files/.
+LIBRARY_DIR = "library"
+
+
 def build_output_path(row: dict) -> str:
     """Destination relative to PROCESSED: <type>/<manufacturer>/<file>.
 
@@ -981,7 +985,9 @@ def build_output_path(row: dict) -> str:
     a value that's often unset, stranding documents under `_unclassified/`.
 
     Publications keep their own branch: they're grouped by journal rather than
-    by camera make, which is the same <type>/<publisher>/<file> shape.
+    by camera make, which is the same <type>/<publisher>/<file> shape. Course
+    lessons go under courses/, and Library documents (about no product) under
+    library/.
     """
     fname = normalise_filename((row.get("NewFilename") or "").strip()
                                or auto_filename(row))
@@ -991,6 +997,9 @@ def build_output_path(row: dict) -> str:
         return os.path.join("publications", pub, fname)
     if course_lessons.is_lesson(row):
         return os.path.join(*course_lessons.OUTPUT_DIR, fname)
+    from pipeline import site_records
+    if site_records.is_library(row):
+        return os.path.join(LIBRARY_DIR, fname)
     make, _model, ptype = row_product(row)
     return os.path.join(sanitize_component(ptype or "film-cameras"),
                         sanitize_component(make or "_unknown"), fname)
@@ -1780,12 +1789,22 @@ REQUIRED_FOR_PUBLICATION_ISSUE = ["Title", "Description"]
 REQUIRED_FOR_COURSE_LESSON = ["Title", "Description"]
 
 
+# A Library document is about no product (site_records.is_library), so it has
+# nothing to be named or described by: its printed title and a description are
+# written by hand, and the title names its file (library/<title>.pdf).
+REQUIRED_FOR_LIBRARY = ["TitleOverride", "DescriptionOverride", "Title", "Description",
+                        "DocType"]
+
+
 def required_for_process(row: dict) -> list:
     """The columns this particular row has to have filled before `process` runs."""
     if is_publication_issue(row):
         return REQUIRED_FOR_PUBLICATION_ISSUE
     if course_lessons.is_lesson(row):
         return REQUIRED_FOR_COURSE_LESSON
+    from pipeline import site_records
+    if site_records.is_library(row):
+        return REQUIRED_FOR_LIBRARY
     return REQUIRED_FOR_PROCESS
 
 PDF_METADATA = [

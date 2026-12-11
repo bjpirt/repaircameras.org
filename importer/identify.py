@@ -386,6 +386,15 @@ uv run python process_library.py identify --quick --answers <file.json>
 """
 
 
+# A name can't show that a document is about no product, nor give its printed
+# title and a description, so a filename-only pass only flags the likely ones.
+QUICK_LIBRARY = """\
+  - A name that plainly says the document is general, about no product (`How It
+    Works - Shutter Designs`, `Lens Serial Numbers`): leave Products out and note
+    `library?`. /identify confirms it from the document and writes its title and
+    description."""
+
+
 def build_brief(rows, quick: bool = False) -> str:
     doc_types = "\n".join(
         f"  - `{slug}` ({display}): {DOC_TYPE_HINTS.get(slug, '')}"
@@ -428,6 +437,13 @@ uv run python process_library.py identify <FileID> \\
   unsure of. Omit it when there's nothing to say.
 - A warning about vocabulary is fine to accept if you're sure; fix typos.
 """)
+    library = QUICK_LIBRARY if quick else """\
+  - A document about no product at all — a general book, article, guide or table
+    (bellows-making, how shutters work, lens serial numbers) — goes in the site's
+    Library: leave Products empty, and set TitleOverride and DescriptionOverride
+    (below), which it can't be confirmed without. Note `library: <why>`. Don't
+    use this for one about a single make's products: find the product. The
+    DocType still says what it is (`book`, `article`, `guide`, `reference`…)."""
     return f"""{intro}
 {reading}
 ## Fields
@@ -476,6 +492,7 @@ uv run python process_library.py identify <FileID> \\
   - A lens is its own product, `lenses`, its model the designation as printed
     (`EF 135mm f/2.8 SF`, `AF-S 28-70mm f/2.8D IF`). Note `lens-headline`.
   - A document about several products equally: put the most representative first.
+{library}
 - **RelatedProducts**: products the document is useful for but doesn't document —
   the bodies a motor drive, flash, finder or meter fits. Ids or proposals, as above.
 - **AuthorOverride**: only when the document names who wrote it and that isn't the
@@ -490,7 +507,9 @@ uv run python process_library.py identify <FileID> \\
   even with every field right: it's in another language (`Nikon F3 Repair Manual
   (Russian)`), it's an update or supplement to another manual, or it covers
   something the fields can't express. Write the full title/description, in the
-  same style as the generated one, and say why in the note.
+  same style as the generated one, and say why in the note. A Library document
+  (no product) always needs both: the title as printed on it (`Replacement Bellows
+  for Folding Cameras`), and a one-sentence description of what it covers.
 
 {out_of_scope}
 {writing}
