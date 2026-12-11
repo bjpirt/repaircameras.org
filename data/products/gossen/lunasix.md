@@ -1,0 +1,6 @@
+---
+model: Lunasix
+productType: meters
+---
+
+
