@@ -89,7 +89,13 @@ export default function FileEditor() {
         </dl>
       </section>
 
-      {listSection("Covers", file.products, "This file covers no product.")}
+      {listSection(
+        "Covers",
+        file.products,
+        file.library
+          ? "This file covers no product, so the site lists it in the Library."
+          : "This file covers no product.",
+      )}
       {listSection("Related to", file.related ?? [], "No related products.")}
     </div>
   );

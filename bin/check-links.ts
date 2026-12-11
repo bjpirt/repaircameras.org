@@ -1,7 +1,8 @@
 #!/usr/bin/env -S npx tsx
 // Checks the generated site's references before it's built: every product's
 // links exist and every redirect goes to a page the site builds. Warns about
-// published documents and links that no product lists.
+// published documents that no product, publication or the Library lists, and
+// links that no product lists.
 // Run with: npx tsx bin/check-links.ts
 import fs from "fs";
 import { readLibrary } from "../lib/build/library.ts";
@@ -10,6 +11,7 @@ import { readTaxonomy } from "../lib/build/taxonomy.ts";
 import { buildCatalog } from "../lib/catalog.ts";
 import { checkCatalog } from "../lib/catalogChecks.ts";
 import { publishedDocuments } from "../lib/documents.ts";
+import { buildLibrary } from "../lib/library.ts";
 import { redirectList } from "../lib/redirects.ts";
 
 const LINKS_DIR = "site/_data/links";
@@ -26,7 +28,8 @@ const linkIds = fs
   .map((name) => name.replace(/\.json$/, ""));
 const redirects = redirectList(JSON.parse(fs.readFileSync("site/_data/redirects.json", "utf8")));
 
-const { broken, unused } = checkCatalog(catalog, documents, linkIds, redirects, OTHER_PAGES);
+const library = buildLibrary(documents, taxonomy["doc-types"]);
+const { broken, unused } = checkCatalog(catalog, documents, linkIds, redirects, OTHER_PAGES, library);
 
 for (const message of unused) console.warn(`Unused: ${message}`);
 for (const message of broken) console.error(`Broken: ${message}`);

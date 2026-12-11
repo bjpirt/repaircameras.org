@@ -28,6 +28,15 @@ describe("FileEditor", () => {
     expect(screen.getByRole("link", { name: "Nikon FE" })).toHaveAttribute("href", "/products/nikon/fe");
   });
 
+  it("says a file about no product is in the Library", async () => {
+    renderRoutes(routes, "/files/bellows", {
+      index: testIndex({ files: [indexedFile({ id: "bellows", title: "Replacement Bellows", library: true })] }),
+    });
+    expect(
+      await screen.findByText("This file covers no product, so the site lists it in the Library."),
+    ).toBeInTheDocument();
+  });
+
   it("explains a file the site doesn't have", async () => {
     renderRoutes(routes, "/files/nope");
     expect(await screen.findByText(`There's no file called "nope" on the site.`)).toBeInTheDocument();

@@ -1,18 +1,21 @@
 import { MAKES_URL, type Catalog } from "./catalog";
 import type { Document } from "./documents";
+import { LIBRARY_URL, type Library } from "./library";
 import type { Redirect } from "./redirects";
 
 export type CatalogCheck = { broken: string[]; unused: string[] };
 
 // What check-links reports about the generated site: references that would
 // break a page (fail CI) and content nothing links to (warnings). A document
-// listing a product with no record already fails buildCatalog.
+// listing a product with no record already fails buildCatalog. `library` is the
+// Library (lib/library.ts), which lists the documents about no product.
 export function checkCatalog(
   catalog: Catalog,
   documents: Document[],
   linkIds: string[],
   redirects: Redirect[],
   otherPages: string[] = [],
+  library: Pick<Library, "url" | "documents"> = { url: LIBRARY_URL, documents: [] },
 ): CatalogCheck {
   const broken: string[] = [];
   const unused: string[] = [];
@@ -32,6 +35,7 @@ export function checkCatalog(
     ...catalog.types.map((t) => t.url),
     ...catalog.makes.map((m) => m.url),
     MAKES_URL,
+    library.url,
     ...documents.map((d) => `/files/${d.id}/`),
     ...otherPages,
   ]);
@@ -39,8 +43,9 @@ export function checkCatalog(
     if (!pages.has(to)) broken.push(`redirect ${from} goes to ${to}, which the site doesn't build`);
   }
 
+  const inLibrary = new Set(library.documents);
   for (const d of documents) {
-    if (d.products.length === 0 && d.related.length === 0 && !d.entry.publication) {
+    if (d.products.length === 0 && d.related.length === 0 && !d.entry.publication && !inLibrary.has(d.id)) {
       unused.push(`${d.entry.identifier} is published but lists no product`);
     }
   }

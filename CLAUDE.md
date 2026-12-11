@@ -43,6 +43,7 @@ The site's pages are generated from records and the importer's library (phase 3 
   - `/products/{make}/`: a make with all its products by type; `/products/` lists the makes (`makes.11ty.tsx`, `makesIndex.11ty.tsx`)
   - `/{product-type}/` lists makes, and `/{product-type}/{make}/` that make's products of the type (`productTypes.11ty.tsx`, `makeTypes.11ty.tsx`)
   - `/files/{id}/` for each document (`iaFiles.11ty.tsx`)
+  - `/library/`: the Library, documents about no product (general books, articles, guides and tables), grouped by doc type (`site/library.11ty.tsx`, from `lib/library.ts` via `site/_data/library.js`). A document is in it when its Products is empty and it isn't an issue or a course lesson, the importer's rule too (`site_records.is_library`); its file page's breadcrumbs go Home › Library
 - Static assets: `site/static/`
 
 Old URLs (`/cameras/…` and the old lens pages) redirect through `site/_data/redirects.json`, which the product migration wrote.
@@ -74,13 +75,13 @@ These data files are available globally in all templates as `ia`, `links` and `p
 
 **Shared vocabularies**: `taxonomy/*.json` holds the vocabularies the site and the importer share: product types, doc types, topics, and the importer's rules for identifying a product type and doc type from a filename. The makes (with the aliases the importer identifies them by) and the series are records in `data/makes/` and `data/series/`; `lib/build/taxonomy.ts` adds the series to the taxonomy as `series`. `lib/schemas/taxonomy.ts` defines their format with Zod and checks the files against each other. `site/_data/taxonomy.js` validates them at build time, so a bad file fails the build. After changing a schema, run `npx tsx bin/export-taxonomy-schemas.ts` to rewrite `taxonomy/schemas/*.schema.json`, which the importer (Python) validates against (`make.schema.json` and `series.schema.json` are a make or series record's frontmatter). A test fails while those files are out of date.
 
-`npx tsx bin/check-links.ts` (run in CI) checks that every product's links exist and every redirect goes to a page the site builds, and warns about published documents and links that no product lists. A document listing a product with no record fails the build.
+`npx tsx bin/check-links.ts` (run in CI) checks that every product's links exist and every redirect goes to a page the site builds, and warns about published documents that no product, publication or the Library lists, and links that no product lists. A document listing a product with no record fails the build.
 
 A missing thumbnail doesn't fail the build: it logs a warning and the page shows `site/static/img/file-placeholder.svg` (see `lib/thumbnails.ts`).
 
 **Redirects**: when a page moves, add its old and new URL to `site/_data/redirects.json`. `site/redirects.11ty.js` writes a page at the old URL that refreshes to the new one (`lib/redirects.ts`). The sitemap leaves these pages out.
 
-**Content index**: `site/contentIndex.11ty.js` publishes `/admin/content-index.json`, a summary of every product type, make, product, document (with its products), link and publication built by `lib/contentIndex.ts` from the catalog. The admin uses it to search content without reading hundreds of files from GitHub.
+**Content index**: `site/contentIndex.11ty.js` publishes `/admin/content-index.json`, a summary of every product type, make, product, document (with its products, and `library: true` when the Library lists it), link and publication built by `lib/contentIndex.ts` from the catalog. The admin uses it to search content without reading hundreds of files from GitHub.
 
 ### Build Configuration
 
@@ -161,7 +162,7 @@ The importer creates products. In the library app, a row's `Products` and `Relat
 
 ### Adding files
 
-Documents come from the importer (`importer/`): it uploads them to the Internet Archive and records them in `importer/library.json`, which the site reads. Their thumbnails are `site/_data/ia/{id}.jpg`; without one the site shows a placeholder.
+Documents come from the importer (`importer/`): it uploads them to the Internet Archive and records them in `importer/library.json`, which the site reads. One about no product (a book on bellows, a table of lens serial numbers) is confirmed with an empty Products and its own title and description, and goes in the Library (`/library/`); its DocType still says what it is (`book`, `reference`, `report` and the rest). Their thumbnails are `site/_data/ia/{id}.jpg`; without one the site shows a placeholder.
 
 ### Adding a publication issue
 

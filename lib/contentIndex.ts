@@ -1,4 +1,5 @@
 import type { Catalog } from "./catalog";
+import type { Library } from "./library";
 import type { ProductType } from "./schemas/taxonomy";
 import type IaFile from "./types/IaFile";
 import type Link from "./types/Link";
@@ -44,6 +45,8 @@ export type IndexedFile = {
   products: string[];
   // The products it's useful for without covering them (RelatedProducts)
   related: string[];
+  // About no product, so listed in the site's Library (lib/library.ts)
+  library?: true;
 };
 
 export type IndexedLink = {
@@ -72,12 +75,14 @@ export type ContentSources = {
   ia: Record<string, IaFile>;
   links: Record<string, Link>;
   publications: Record<string, Publication>;
+  // The Library's documents (lib/library.ts)
+  library?: Pick<Library, "documents">;
 };
 
 const byName = (a: string, b: string) =>
   a.localeCompare(b, undefined, { numeric: true, sensitivity: "base" });
 
-const indexFile = (file: IaFile): IndexedFile => ({
+const indexFile = (file: IaFile, inLibrary: Set<string>): IndexedFile => ({
   id: file.id,
   identifier: file.identifier,
   file: file.file,
@@ -89,10 +94,19 @@ const indexFile = (file: IaFile): IndexedFile => ({
   hasThumbnail: file.thumbnail.webp.length > 0,
   products: file.products ?? [],
   related: file.related ?? [],
+  ...(inLibrary.has(file.id) ? { library: true as const } : {}),
 });
 
-export function buildContentIndex({ catalog, productTypes, ia, links, publications }: ContentSources): ContentIndex {
+export function buildContentIndex({
+  catalog,
+  productTypes,
+  ia,
+  links,
+  publications,
+  library,
+}: ContentSources): ContentIndex {
   const products = Object.values(catalog.products);
+  const inLibrary = new Set(library?.documents ?? []);
 
   return {
     productTypes: productTypes.map(({ slug, label }) => ({ slug, label })),
@@ -113,7 +127,7 @@ export function buildContentIndex({ catalog, productTypes, ia, links, publicatio
       }))
       .sort((a, b) => byName(a.makeName, b.makeName) || byName(a.model, b.model)),
     files: Object.values(ia)
-      .map(indexFile)
+      .map((file) => indexFile(file, inLibrary))
       .sort((a, b) => byName(a.title, b.title)),
     links: Object.entries(links)
       .map(([id, link]) => ({ id, title: link.title, url: link.url }))

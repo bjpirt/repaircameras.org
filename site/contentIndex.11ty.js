@@ -6,13 +6,14 @@ export const data = {
   permalink: "/admin/content-index.json",
 };
 
-export function render({ catalog, taxonomy, ia, links, publications }) {
+export function render({ catalog, taxonomy, ia, links, publications, library }) {
   const index = buildContentIndex({
     catalog,
     productTypes: taxonomy["product-types"],
     ia,
     links,
     publications,
+    library,
   });
   return JSON.stringify(index);
 }

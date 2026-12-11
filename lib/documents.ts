@@ -4,9 +4,15 @@ import { PUBLISHED_STATES, type LibraryRow } from "./schemas/libraryRow";
 const IA_ID_PREFIX = "repaircameras-";
 
 // A published document as the site uses it: the entry its file page and links
-// are built from, the products it covers (the headline first) and those it's
-// related to (useful for, without covering them)
-export type Document = { id: string; entry: IaEntry; products: string[]; related: string[] };
+// are built from, the products it covers (the headline first), those it's
+// related to (useful for, without covering them), and its doc type
+export type Document = {
+  id: string;
+  entry: IaEntry;
+  products: string[];
+  related: string[];
+  docType: string;
+};
 
 // Its id, used in /files/{id}/: the item's identifier without our prefix (an
 // adopted item with another prefix keeps its identifier as-is)
@@ -36,6 +42,7 @@ export function publishedDocuments(rows: LibraryRow[]): Document[] {
         entry,
         products: parseProducts(row.Products),
         related: parseProducts(row.RelatedProducts),
+        docType: row.DocType,
       };
     })
     .sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));

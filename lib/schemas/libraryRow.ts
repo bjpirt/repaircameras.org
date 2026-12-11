@@ -14,6 +14,8 @@ export const LibraryRowSchema = z.looseObject({
   Description: z.string(),
   // Bytes of the PDF in the item
   ArchiveSize: z.string().regex(/^\d*$/, "ArchiveSize must be a number of bytes"),
+  // What kind of document it is: a slug from taxonomy/doc-types.json
+  DocType: z.string().default(""),
   Series: z.string(),
   // Set only for an issue of a periodical: "1972-05" (or "1975") and "May-June"
   IssueMonth: z.string(),

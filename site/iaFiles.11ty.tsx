@@ -5,6 +5,7 @@ import IaFile from "../lib/types/IaFile";
 import { formatFileSize } from "../lib/formatSize";
 import { thumbnailUrl } from "../lib/thumbnails";
 import type { Catalog, ProductPage } from "../lib/catalog";
+import type { Library } from "../lib/library";
 
 type ViewProps = {
   iaFile: IaFile;
@@ -25,6 +26,9 @@ export const data = {
   eleventyComputed: {
     permalink: ({ iaFile }: { iaFile: IaFile }) => iaFile.url,
     title: ({ iaFile }: { iaFile: IaFile }) => iaFile.title,
+    // A Library document's trail goes through the Library: Home › Library › it
+    trail: ({ iaFile, library }: { iaFile: IaFile; library: Library }) =>
+      library.documents.includes(iaFile.id) ? [{ title: "Library", url: library.url }] : undefined,
   },
 };
 

@@ -60,6 +60,7 @@ export const DocTypeSchema = z.strictObject({
   hint: z.string().min(1).describe("How to recognise one, for the identify brief"),
 });
 export const DocTypesSchema = z.array(DocTypeSchema);
+export type DocType = z.infer<typeof DocTypeSchema>;
 
 // The periodicals and courses a document can belong to: data/series/{slug}.md
 // records (lib/schemas/records.ts), listed here with their slugs.

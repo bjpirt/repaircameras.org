@@ -15,7 +15,8 @@ const product = (id: string, model: string, productType = "film-cameras"): Produ
   id, model, productType, make: id.split("/")[0], aliases: [], relatedLinks: [], troubleshooting: [], body: "",
 });
 const doc = (id: string, products: string[], related: string[] = []): Document => ({
-  id, products, related, entry: { identifier: `repaircameras-${id}`, file: `${id}.pdf`, title: id },
+  id, products, related, docType: "repair-manual",
+  entry: { identifier: `repaircameras-${id}`, file: `${id}.pdf`, title: id },
 });
 
 const records = {
