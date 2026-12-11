@@ -275,7 +275,8 @@ def split_doc_key(key: str):
 ISSUE_DOC_TYPES = [slug for slug, d in _DOC_TYPE.items() if d.get("issue")]
 DOC_TYPES = [(slug, d["display"],
               [kw for r in vocabularies.DOC_TYPE_IDENTIFICATION["rules"]
-               if r["docType"] == slug and not r.get("series") for kw in r["keywords"]],
+               if r["docType"] == slug and not r.get("series") and not r.get("author")
+               for kw in r.get("keywords", [])],
               slug in ISSUE_DOC_TYPES)
              for slug, d in _DOC_TYPE.items()]
 # Display names for document keys: the DocType's, or for a series document the
@@ -284,14 +285,19 @@ DOC_DISPLAY = {**{slug: d["display"] for slug, d in _DOC_TYPE.items()},
                **{key: f"{SERIES_DISPLAY[series]} {_DOC_TYPE[dt]['display']}"
                   for key, (dt, series) in SERIES_DOCS.items()}}
 
-# How documents are identified from filenames: (document key, display, [filename
-# keywords], requires_issue_date), first match wins — taxonomy/doc-type-identification.json,
-# whose notes say why the rules are in their order. SPT Journal issues and SPT
-# Service Notes aren't in it: identify_doc_key() recognises them ahead of it.
-DOC_IDENTIFY_TABLE = [(series_key(r["docType"], r.get("series", "")),
-                    DOC_DISPLAY[series_key(r["docType"], r.get("series", ""))],
-                    r["keywords"], r["docType"] in ISSUE_DOC_TYPES)
-                   for r in vocabularies.DOC_TYPE_IDENTIFICATION["rules"]]
+# How documents are identified from their filenames and folders:
+# taxonomy/doc-type-identification.json, first match wins, whose notes say why the
+# rules are in their order. A rule matches on a keyword in the filename or a
+# fragment of the path, and may name the document's author too (Rick Oleson's
+# notes, ProSeal's kits). SPT Journal issues and SPT Service Notes aren't in it:
+# identify_doc_key() recognises them ahead of it.
+DOC_IDENTIFY_RULES = vocabularies.DOC_TYPE_IDENTIFICATION["rules"]
+
+# Authors whose documents of a kind are titled their own way: (DocType, author)
+# -> label, so a service-notes row by Rick Oleson is "Rick Oleson Nikon F Service
+# Note". The author is the row's AuthorOverride, matched exactly.
+AUTHOR_TITLES = {(slug, author): label for slug, d in _DOC_TYPE.items()
+                 for author, label in d.get("authorTitles", {}).items()}
 
 _PERIODICAL_DOCS = {key: (dt, _SERIES[series]) for key, (dt, series) in SERIES_DOCS.items()
                     if _SERIES[series]["kind"] == "periodical"}
@@ -371,15 +377,33 @@ def norm(s: str) -> str:
     return re.sub(r"[^a-z0-9]+", "-", deaccent(s).lower()).strip("-")
 
 
-def identify_doctype(name: str):
-    """(DocType, Series, requires_issue_date) identified from a filename."""
-    key, needs_date = identify_doc_key(name)
+def identify_doctype(name: str, path: str = ""):
+    """(DocType, Series, requires_issue_date) identified from a filename and,
+    when given, the file's path."""
+    key, needs_date = identify_doc_key(name, path)
     return (*split_doc_key(key), needs_date)
 
 
-def identify_doc_key(name: str):
-    """Return (document key, requires_issue_date) by first keyword match in
-    priority order (see DOC_IDENTIFY_TABLE)."""
+def identify_rule(name: str, path: str = ""):
+    """The first doc-type-identification rule with a keyword in the filename or a
+    path fragment in `path`, or None."""
+    n, p = norm(name), norm(path)
+    for rule in DOC_IDENTIFY_RULES:
+        if any(norm(kw) in n for kw in rule.get("keywords", ())):
+            return rule
+        if p and any(norm(frag) in p for frag in rule.get("paths", ())):
+            return rule
+    return None
+
+
+def identify_author(name: str, path: str = "") -> str:
+    """The author a filename and path identify (a rule's `author`), or ""."""
+    return (identify_rule(name, path) or {}).get("author", "")
+
+
+def identify_doc_key(name: str, path: str = ""):
+    """Return (document key, requires_issue_date) by the first matching rule in
+    priority order (see DOC_IDENTIFY_RULES)."""
     n = norm(name)
     # SPT files come in three kinds, settled here rather than by the keyword
     # table: "spt" alone would be claimed by spt-article, "servicenotes" alone
@@ -392,11 +416,11 @@ def identify_doc_key(name: str):
             return series_key("issue", "spt-service-notes"), True
         if identify_issue_date(name):
             return series_key("issue", "spt-journal"), True
-    for slug, _disp, kws, needs_date in DOC_IDENTIFY_TABLE:
-        for kw in kws:
-            if norm(kw) in n:
-                return slug, needs_date
-    return "", False
+    rule = identify_rule(name, path)
+    if rule is None:
+        return "", False
+    return (series_key(rule["docType"], rule.get("series", "")),
+            rule["docType"] in ISSUE_DOC_TYPES)
 
 
 MONTH_NAMES = ["January", "February", "March", "April", "May", "June",
@@ -923,6 +947,9 @@ def build_description(row: dict) -> str:
             return out
         word = "an article" if len(covered) == 1 else "articles"
         return f"{out}, with {word} on the {join_and(covered)}"
+    label = author_title(row)
+    if label:
+        dt_disp = f"{override(row, 'Author')} {label}"
     if subject:
         return f"{dt_disp} for the {subject}".strip()
     return dt_disp.strip()
@@ -950,8 +977,18 @@ def build_title(row: dict) -> str:
         if base:
             return base
     make, model, _type = row_product(row)
+    label = author_title(row)
+    if label:
+        return " ".join(b for b in (override(row, "Author"), make, model, label) if b)
     bits = [make, model, doctype_display(doc_key(row)) if row.get("DocType") else ""]
     return " ".join(b for b in bits if b).strip()
+
+
+def author_title(row: dict) -> str:
+    """The label a row's author titles it with ("Service Note" for Rick Oleson's
+    service notes), or "" when its author has no style of their own for its
+    DocType (see AUTHOR_TITLES)."""
+    return AUTHOR_TITLES.get((doc_key(row), override(row, "Author")), "")
 
 
 def doctype_display(slug: str) -> str:
@@ -1723,7 +1760,7 @@ def cmd_recompute(args):
 
 def apply_identification(row: dict, name: str, path: str, force: bool) -> int:
     """Fill the key columns identified from the filename. If not force, only fill blanks. Returns 1 if changed."""
-    slug, needs_date = identify_doc_key(name)
+    slug, needs_date = identify_doc_key(name, path)
     doctype, series = split_doc_key(slug)
     make, model = identify_make_model(name, path)
     lesson_key = doctype == course_lessons.DOCTYPE
@@ -1739,6 +1776,7 @@ def apply_identification(row: dict, name: str, path: str, force: bool) -> int:
         "DocType": doctype,
         "Series": series,
         "Source": identify_source(slug),
+        "AuthorOverride": identify_author(name, path),
         # Publications only: a month+year in any other filename is unlikely to
         # be an issue number. It's what separates one journal issue from the
         # next in the title and the output path, so a blank one collides.

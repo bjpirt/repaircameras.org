@@ -499,7 +499,11 @@ uv run python process_library.py identify <FileID> \\
   camera's manufacturer or a journal — a guide or article by a person or a third
   party (`Mel Parker Jones`, `Daniel R. Mitchell`, `Rangefinderforum`). Write the
   name as printed. Otherwise omit it: the author is generated from the main
-  product's make or the publication.
+  product's make or the publication. Two authors are spelled one way, because
+  their documents are titled for them: `Rick Oleson` (his notes and BrightScreen
+  sheets: `Rick Oleson Nikon F Service Note`) and `ProSeal` (its light seal kits:
+  `ProSeal Canon Canonet Light Seal Installation Guide`). A Library note of Rick
+  Oleson's is titled `Rick Oleson - ` and the printed title.
 - **TitleOverride / DescriptionOverride**: rarely. The title and description are
   generated from the fields above (`Nikon F3 Repair Manual`, `Repair Manual for the
   Nikon F3`), which keeps the library consistent — so fix a field rather than

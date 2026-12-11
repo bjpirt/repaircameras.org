@@ -29,6 +29,18 @@
         "type": "string",
         "minLength": 1,
         "description": "How to recognise one, for the identify brief"
+      },
+      "authorTitles": {
+        "description": "Authors whose documents of this kind are titled '{author} {make} {model} {label}': author (the row's AuthorOverride, exactly) to label",
+        "type": "object",
+        "propertyNames": {
+          "type": "string",
+          "minLength": 1
+        },
+        "additionalProperties": {
+          "type": "string",
+          "minLength": 1
+        }
       }
     },
     "required": [

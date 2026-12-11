@@ -71,6 +71,17 @@ describe("taxonomyProblems", () => {
     ]);
   });
 
+  it("lets a rule match on paths and name an author, but not match on nothing", () => {
+    const taxonomy = minimal();
+    taxonomy["doc-type-identification"].rules.push(
+      { docType: "article", author: "Rick Oleson", paths: ["oleson-tech-notes/"] },
+      { docType: "article", author: "Someone" },
+    );
+    expect(taxonomyProblems(taxonomy)).toEqual([
+      "doc-type-identification: a article rule has neither keywords nor paths",
+    ]);
+  });
+
   it("reports slugs used twice", () => {
     const taxonomy = minimal();
     // A doc type whose slug is the key the importer gives a series document
