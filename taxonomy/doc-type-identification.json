@@ -1,6 +1,33 @@
 {
   "rules": [
     {
+      "docType": "installation-guide",
+      "author": "Rick Oleson",
+      "paths": [
+        "oleson-tech-notes/000 - Rick Oleson BrightScreen Focusing Screen Installation Instructions/"
+      ],
+      "note": "Rick Oleson's instructions for fitting his BrightScreen focusing screens. Above his other notes, which the next rules but one would claim."
+    },
+    {
+      "docType": "installation-guide",
+      "author": "ProSeal",
+      "keywords": [
+        "proseal"
+      ],
+      "paths": [
+        "ProSeal installation instructions/"
+      ],
+      "note": "Jon Goodman's ProSeal light seal kits. Above Rick Oleson's notes, since his folder holds a copy of them."
+    },
+    {
+      "docType": "service-notes",
+      "author": "Rick Oleson",
+      "paths": [
+        "oleson-tech-notes/"
+      ],
+      "note": "Everything else in Rick Oleson's Tech Notes is his notes on one camera or lens. The notes about no product (in '000 - General Notes') are guides and articles, set when they're identified."
+    },
+    {
       "docType": "lesson",
       "series": "national-camera",
       "keywords": [

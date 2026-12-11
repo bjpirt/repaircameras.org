@@ -58,6 +58,12 @@ export const DocTypeSchema = z.strictObject({
     .optional()
     .describe("A whole issue of a periodical, identified by its issue date"),
   hint: z.string().min(1).describe("How to recognise one, for the identify brief"),
+  authorTitles: z
+    .record(z.string().min(1), z.string().min(1))
+    .optional()
+    .describe(
+      "Authors whose documents of this kind are titled '{author} {make} {model} {label}': author (the row's AuthorOverride, exactly) to label",
+    ),
 });
 export const DocTypesSchema = z.array(DocTypeSchema);
 export type DocType = z.infer<typeof DocTypeSchema>;
@@ -115,14 +121,25 @@ export const DocTypeIdentificationSchema = z.strictObject({
       z.strictObject({
         docType: slug,
         series: slug.optional(),
+        author: z
+          .string()
+          .min(1)
+          .optional()
+          .describe("The AuthorOverride a matching file is identified with"),
         keywords: z
           .array(z.string().min(1))
           .min(1)
+          .optional()
           .describe("Matched within the filename, both folded to lowercase kebab-case"),
+        paths: z
+          .array(z.string().min(1))
+          .min(1)
+          .optional()
+          .describe("Matched within the file's path under raw-files/, both folded to lowercase kebab-case"),
         note,
       }),
     )
-    .describe("Tried in order; the first rule with a matching keyword wins"),
+    .describe("Tried in order; the first rule with a matching keyword or path wins"),
 });
 
 // taxonomy/topics.json: subjects a document can be about, beyond its products
@@ -194,6 +211,9 @@ export function taxonomyProblems(taxonomy: Taxonomy): string[] {
   for (const rule of taxonomy["doc-type-identification"].rules) {
     if (!docTypes.has(rule.docType)) {
       problems.push(`doc-type-identification names unknown doc type ${rule.docType}`);
+    }
+    if (!rule.keywords && !rule.paths) {
+      problems.push(`doc-type-identification: a ${rule.docType} rule has neither keywords nor paths`);
     }
     if (rule.series) {
       const s = series.get(rule.series);

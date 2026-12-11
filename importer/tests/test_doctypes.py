@@ -21,13 +21,69 @@ def test_identify_doctype_service_notes(name, expected):
 
 def test_service_notes_text():
     row = make_row("aaa111111111", "misc/contax.pdf", ProductType="film-cameras", DocType="service-notes",
-                   Manufacturer="Contax", Model="IIa", AuthorOverride="Rick Oleson")
+                   Manufacturer="Contax", Model="IIa", AuthorOverride="Jo Repairer")
     pl.derive_row(row)
     assert row["Title"] == "Contax IIa Service Notes"
     assert row["Description"] == "Service Notes for the Contax IIa"
-    assert row["Author"] == "Rick Oleson"
+    assert row["Author"] == "Jo Repairer"
     assert pl.row_category(row) == "articles"
     assert row["OutputPath"] == "film-cameras/Contax/contax-iia-service-notes.pdf"
+
+
+@pytest.mark.parametrize("doctype, author, title, description, filename", [
+    ("service-notes", "Rick Oleson", "Rick Oleson Contax IIa Service Note",
+     "Rick Oleson Service Note for the Contax IIa", "rick-oleson-contax-iia-service-note.pdf"),
+    ("installation-guide", "Rick Oleson", "Rick Oleson Contax IIa Focusing Screen Installation Guide",
+     "Rick Oleson Focusing Screen Installation Guide for the Contax IIa",
+     "rick-oleson-contax-iia-focusing-screen-installation-guide.pdf"),
+    ("installation-guide", "ProSeal", "ProSeal Contax IIa Light Seal Installation Guide",
+     "ProSeal Light Seal Installation Guide for the Contax IIa",
+     "proseal-contax-iia-light-seal-installation-guide.pdf"),
+    # Only the author's own doc types, and only the author spelled exactly so.
+    ("repair-guide", "Rick Oleson", "Contax IIa Repair Guide", "Repair Guide for the Contax IIa",
+     "contax-iia-repair-guide.pdf"),
+    ("service-notes", "R. Oleson", "Contax IIa Service Notes", "Service Notes for the Contax IIa",
+     "contax-iia-service-notes.pdf"),
+])
+def test_some_authors_title_their_documents_their_way(doctype, author, title, description, filename):
+    row = make_row("aaa111111111", "misc/contax.pdf", ProductType="film-cameras", DocType=doctype,
+                   Manufacturer="Contax", Model="IIa", AuthorOverride=author)
+    pl.derive_row(row)
+    assert (row["Title"], row["Description"], row["Author"]) == (title, description, author)
+    assert row["OutputPath"] == f"film-cameras/Contax/{filename}"
+
+
+def test_a_title_override_beats_an_authors_title():
+    row = make_row("aaa111111111", "oleson-tech-notes/000 - General Notes/Bokeh/What is Bokeh.pdf",
+                   DocType="article", AuthorOverride="Rick Oleson",
+                   TitleOverride="Rick Oleson - What's Bokeh Anyway?")
+    pl.derive_row(row)
+    assert row["Title"] == "Rick Oleson - What's Bokeh Anyway?"
+
+
+@pytest.mark.parametrize("path, doc_key, author", [
+    ("oleson-tech-notes/Mamiya/Medium Format/Mamiya C330.pdf", "service-notes", "Rick Oleson"),
+    ("raw-files/oleson-tech-notes/Nikon/SLR/Lenses/50-2,0 Nikkor Non-AI Early.pdf",
+     "service-notes", "Rick Oleson"),
+    ("oleson-tech-notes/000 - Rick Oleson BrightScreen Focusing Screen Installation Instructions/"
+     "Hasselblad 500CM Installation Guide 2024.pdf", "installation-guide", "Rick Oleson"),
+    ("swiss-files/Canon/ProSeal Canonet (Early) precut kit #2.pdf", "installation-guide", "ProSeal"),
+    ("oleson-tech-notes/000 - Jon Goodman ProSeal installation instructions/Nikon FM.pdf",
+     "installation-guide", "ProSeal"),
+    # Elsewhere, the filename alone decides, as before.
+    ("swiss-files/Nikon/nikon-f3-service-manual.pdf", "service-manual", ""),
+])
+def test_identify_from_the_folder_and_name_the_author(path, doc_key, author):
+    name = path.rsplit("/", 1)[1]
+    assert pl.identify_doc_key(name, path)[0] == doc_key
+    assert pl.identify_author(name, path) == author
+
+
+def test_identifying_a_new_row_fills_in_the_author():
+    row = {c: "" for c in pl.COLUMNS}
+    path = "oleson-tech-notes/Mamiya/Medium Format/Mamiya C330.pdf"
+    pl.apply_identification(row, "Mamiya C330.pdf", path, force=True)
+    assert (row["DocType"], row["AuthorOverride"]) == ("service-notes", "Rick Oleson")
 
 
 def test_service_notes_have_no_default_author():

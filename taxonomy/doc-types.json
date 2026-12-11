@@ -3,7 +3,10 @@
     "slug": "service-notes",
     "display": "Service Notes",
     "category": "articles",
-    "hint": "a repairer's own notes on one camera or lens: hand-drawn or typed sheets of tips, access, adjustments and fixes (e.g. Rick Oleson's, signed 'R. Oleson'), not a full manual. Set AuthorOverride to the repairer"
+    "hint": "a repairer's own notes on one camera or lens: hand-drawn or typed sheets of tips, access, adjustments and fixes, not a full manual. Set AuthorOverride to the repairer: exactly 'Rick Oleson' for his notes (signed 'R. Oleson' or 'RAO', or from his oleson-tech-notes folder), which titles them 'Rick Oleson Nikon F Service Note'",
+    "authorTitles": {
+      "Rick Oleson": "Service Note"
+    }
   },
   {
     "slug": "service-bulletin",
@@ -45,7 +48,11 @@
     "slug": "installation-guide",
     "display": "Installation Guide",
     "category": "articles",
-    "hint": "instructions for fitting something: a focusing screen, a seal kit"
+    "hint": "instructions for fitting something: a focusing screen, a seal kit. A ProSeal light seal kit's instructions get AuthorOverride exactly 'ProSeal' ('ProSeal Canon Canonet Light Seal Installation Guide'); Rick Oleson's BrightScreen sheets get 'Rick Oleson'",
+    "authorTitles": {
+      "Rick Oleson": "Focusing Screen Installation Guide",
+      "ProSeal": "Light Seal Installation Guide"
+    }
   },
   {
     "slug": "guide",

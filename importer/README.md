@@ -623,13 +623,31 @@ Craftsman issue is `issue` + `camera-craftsman`; a course lesson is `lesson` +
 pairing is treated as a document with no series.
 
 Identifying is **priority-ordered** (`taxonomy/doc-type-identification.json`): the first rule whose keyword appears
-in the filename wins. The course lesson entry sits near the top because those files are
+in the filename, or whose `paths` fragment appears in the file's path, wins. The course lesson entry sits near the top because those files are
 named `repair-course-Lesson-8-…` — left lower down, `repair` would claim all 43 of them.
+A rule can also name the `author`, which identifying writes into `AuthorOverride`: everything
+under `oleson-tech-notes/` is `service-notes` by Rick Oleson (his BrightScreen screen sheets
+`installation-guide`), and a `ProSeal` file is an `installation-guide` by ProSeal.
+
+**Authors with their own titles.** A doc type's `authorTitles` (in `taxonomy/doc-types.json`)
+titles that author's documents of the kind `{author} {make} {model} {label}`, matching
+`AuthorOverride` exactly:
+
+| DocType | AuthorOverride | Title |
+|---|---|---|
+| `service-notes` | `Rick Oleson` | Rick Oleson Mamiya C330 Service Note |
+| `installation-guide` | `Rick Oleson` | Rick Oleson Hasselblad 500CM Focusing Screen Installation Guide |
+| `installation-guide` | `ProSeal` | ProSeal Canon Canonet Light Seal Installation Guide |
+
+The description follows (`Rick Oleson Service Note for the Mamiya C330`), and so does the
+filename. A Library note of Rick Oleson's has no product, so its TitleOverride reads
+`Rick Oleson - What's Bokeh Anyway?`.
 
 `service-notes` (`Service Notes`, Category `articles`) is a repairer's own notes on one
 camera — e.g. Rick Oleson's hand-drawn sheets: access, adjustments, fixes — as opposed to
 the manufacturer's `service-manual`. Like a repair guide it has no default Author: set
-`AuthorOverride` to the repairer. It's titled `Contax IIa Service Notes`. Filenames rarely
+`AuthorOverride` to the repairer. It's titled `Contax IIa Service Notes`, or
+`Rick Oleson Contax IIa Service Note` for his. Filenames rarely
 say so (only `service-notes` / `tech-notes` are guessed), so expect to set it by hand or via
 `/identify`. Don't confuse it with Series `spt-service-notes`, whole issues of the SPT
 periodical.
