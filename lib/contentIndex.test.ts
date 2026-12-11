@@ -47,7 +47,7 @@ const records = {
 
 const sources = (overrides: Partial<ContentSources> = {}): ContentSources => ({
   catalog: buildCatalog(records, productTypes, [
-    { id: "md-3-manual", products: ["nikon/md-3"], related: ["nikon/f2"], entry: { identifier: "repaircameras-md-3-manual", file: "md-3-manual.pdf", title: "MD-3" } },
+    { id: "md-3-manual", products: ["nikon/md-3"], related: ["nikon/f2"], docType: "repair-manual", entry: { identifier: "repaircameras-md-3-manual", file: "md-3-manual.pdf", title: "MD-3" } },
   ]),
   productTypes,
   ia: {},
@@ -143,6 +143,16 @@ describe("buildContentIndex", () => {
         related: [],
       },
     ]);
+  });
+
+  it("marks the files the Library lists", () => {
+    const ia = {
+      bellows: toIaFile("bellows", { identifier: "repaircameras-bellows", file: "bellows.pdf",
+        title: "Replacement Bellows" }, NO_THUMBNAIL),
+    };
+    const listed = buildContentIndex(sources({ ia, library: { documents: ["bellows"] } }));
+    expect(listed.files[0]).toMatchObject({ id: "bellows", library: true });
+    expect(buildContentIndex(sources({ ia })).files[0]).not.toHaveProperty("library");
   });
 
   it("indexes links and publications by id and title", () => {

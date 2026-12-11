@@ -5,6 +5,7 @@ import IaFile from "../lib/types/IaFile";
 import Publication from "../lib/types/Publication";
 import { PublicationLink } from "@components/PublicationLink";
 import type { Catalog } from "../lib/catalog";
+import type { Library } from "../lib/library";
 
 type ViewProps = {
   collections: {
@@ -15,6 +16,7 @@ type ViewProps = {
   links: Record<string, Link>;
   ia: Record<string, IaFile>;
   publications: Record<string, Publication>;
+  library: Library;
 };
 
 export function index({
@@ -24,6 +26,7 @@ export function index({
   links,
   ia,
   publications,
+  library,
 }: ViewProps): JSX.Element {
   const productCount = Object.keys(catalog.products).length;
   const makeCount = catalog.makes.filter((m) => m.types.length > 0).length;
@@ -73,6 +76,18 @@ export function index({
               <PublicationLink publication={publication} ia={ia} />
             ))}
           </div>
+        </div>
+      ) : undefined}
+
+      {library.documents.length > 0 ? (
+        <div class="files library">
+          <h3>
+            <a href={library.url}>Library</a>
+          </h3>
+          <p>
+            Books, articles and notes on how cameras work and how to look after them, not tied to
+            any one camera.
+          </p>
         </div>
       ) : undefined}
     </MainTemplate>

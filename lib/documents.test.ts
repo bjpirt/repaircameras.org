@@ -10,6 +10,7 @@ const row = (fields: Partial<LibraryRow> = {}): LibraryRow => ({
   Title: "Nikon F2 Repair Manual",
   Description: "Repair manual for the Nikon F2",
   ArchiveSize: "1234",
+  DocType: "repair-manual",
   Series: "",
   IssueMonth: "",
   IssueLabel: "",
@@ -31,6 +32,7 @@ describe("publishedDocuments", () => {
       },
       products: ["nikon/md-3"],
       related: ["nikon/f2", "nikon/f3"],
+      docType: "repair-manual",
     }]);
   });
 

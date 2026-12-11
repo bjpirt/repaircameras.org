@@ -12,7 +12,7 @@ const records = {
   },
 };
 const doc = (id: string, products: string[], publication?: string, related: string[] = []): Document => ({
-  id, products, related,
+  id, products, related, docType: "guide",
   entry: { identifier: `repaircameras-${id}`, file: `${id}.pdf`, title: id, ...(publication && { publication }) },
 });
 const documents = [doc("f2-manual", ["nikon/f2"]), doc("orphan", []), doc("issue", [], "spt-journal"),
@@ -34,6 +34,13 @@ describe("checkCatalog", () => {
       "data/products/nikon/f2.md lists link gone, which isn't in site/_data/links/",
       "redirect /cameras/nikon/f3/ goes to /products/nikon/f3/, which the site doesn't build",
     ]);
+  });
+
+  it("counts the Library as a page, and its documents as listed", () => {
+    const withLibrary = checkCatalog(catalog, documents, ["f2-video", "spare"],
+      [{ from: "/general/", to: "/library/" }], [], { url: "/library/", documents: ["orphan"] });
+    expect(withLibrary.broken).toEqual(["data/products/nikon/f2.md lists link gone, which isn't in site/_data/links/"]);
+    expect(withLibrary.unused).toEqual(["link spare isn't listed by any product"]);
   });
 
   it("warns about a document no product lists (issues aside) and an unused link", () => {
