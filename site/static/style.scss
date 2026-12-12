@@ -221,7 +221,17 @@ main {
     padding: 10px;
     background: #ddd;
     width: 420px;
-    height: 130px;
+    // A minimum, not a height: a long title grows the card instead of spilling out of it
+    min-height: 130px;
+
+    .description {
+      // Long descriptions (an issue listing every camera it covers) stop after three lines
+      display: -webkit-box;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 3;
+      line-clamp: 3;
+      overflow: hidden;
+    }
   }
 }
 

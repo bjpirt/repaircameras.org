@@ -37,7 +37,12 @@ export function ResourceLink({
         <a href={url} target={target}>
           {file.title}
         </a>
-        {file.description ? <p>{file.description}</p> : undefined}
+        {/* Cut short to fit the card; hover shows it all, as does the file's page */}
+        {file.description ? (
+          <p class="description" title={file.description}>
+            {file.description}
+          </p>
+        ) : undefined}
         {meta.length > 0 ? <p class="resourceMeta">{meta.join(" · ")}</p> : undefined}
       </div>
     </div>
