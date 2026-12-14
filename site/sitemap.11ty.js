@@ -1,4 +1,4 @@
-const SITE_URL = "https://repaircameras.org";
+import { canonicalUrl } from "../lib/siteUrl.ts";
 
 export const data = {
   eleventyExcludeFromCollections: true,
@@ -15,7 +15,7 @@ export function render({ collections }) {
     .filter((item) => !item.data.eleventyExcludeFromCollections)
     .filter((item) => item.url)
     .map((item) => {
-      const url = `${SITE_URL}${item.url}`;
+      const url = canonicalUrl(item.url);
       const lastmod = item.date ? item.date.toISOString().split("T")[0] : "";
       return urlEntry(url, lastmod);
     });

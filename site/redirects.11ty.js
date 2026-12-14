@@ -1,6 +1,5 @@
 import { redirectList, redirectPage } from "../lib/redirects.ts";
-
-const SITE_URL = "https://repaircameras.org";
+import { SITE_URL } from "../lib/siteUrl.ts";
 
 // A page at each old URL in _data/redirects.json, sending visitors to the new one.
 // Left out of collections, so the sitemap lists only the new URLs.
