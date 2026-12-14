@@ -1,4 +1,5 @@
 import Breadcrumbs from "./Breadcrumbs";
+import { canonicalUrl } from "../lib/siteUrl";
 
 type Props = {
   title: string;
@@ -28,6 +29,7 @@ export function MainTemplate({
           content="A repository of useful manuals and resources to help you repair your camera"
         />
         <title>{title ? `Repair Cameras | ${title}` : "Repair Cameras"}</title>
+        <link rel="canonical" href={canonicalUrl(page.url)} />
         <link rel="stylesheet" href="/static/style.css" />
       </head>
       <body>
