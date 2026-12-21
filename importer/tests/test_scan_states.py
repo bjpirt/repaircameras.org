@@ -92,3 +92,50 @@ def test_withdrawn_row_kept_when_file_removed(raw_pdfs):
     row = read_library()[fid]
     assert row["State"] == "withdrawn"
     assert "raw removed from incoming" in row["Notes"]
+
+
+# -- status lines (the app's Scan for new files button) ---------------------------
+
+def statuses(out: str) -> list:
+    from pipeline import progress
+    return [s for s in map(progress.parse, out.splitlines()) if s]
+
+
+def test_status_lines_only_with_the_flag(raw_pdfs, capsys):
+    scan()
+    assert statuses(capsys.readouterr().out) == []
+    try:
+        pl.main(["scan", "--no-fingerprint", "--status-lines"])
+    except SystemExit as e:
+        assert e.code == 0
+    found = statuses(capsys.readouterr().out)
+    total = len(raw_pdfs)
+    assert found[0]["text"] == "Scanning raw-files/"
+    assert found[0]["of"] == total
+    files = [s for s in found if s["stage"] == "scan" and s["n"]]
+    assert [s["n"] for s in files] == list(range(1, total + 1))
+    assert files[0]["text"].startswith(f"Scanning raw-files/ 1 of {total}: ")
+    assert found[-1] == {**found[-1], "stage": "done", "text": "Finished"}
+
+
+def test_a_callers_status_lines_carry_on_after_the_scan(raw_pdfs, capsys):
+    # process passes its own: the scan is one stage of its run, so no "Finished".
+    import argparse
+    from pipeline.progress import Progress
+    pl.cmd_scan(argparse.Namespace(force_refresh=False, no_prune=False, no_fingerprint=True,
+                                   settle_duplicates=False, dry_run=False, prefer=None),
+                status=Progress(enabled=True))
+    found = statuses(capsys.readouterr().out)
+    assert found and all(s["stage"] == "scan" for s in found)
+
+
+def test_backup_only_with_the_flag(raw_pdfs, isolate_paths):
+    backups = isolate_paths["BACKUP_DIR"]
+    listed = lambda: sorted(p.name for p in backups.glob("*.json")) if backups.exists() else []
+    scan()
+    assert listed() == []
+    try:
+        pl.main(["scan", "--no-fingerprint", "--backup"])
+    except SystemExit as e:
+        assert e.code == 0
+    assert len(listed()) == 1 and listed()[0].endswith("-scan.json")

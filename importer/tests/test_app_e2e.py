@@ -8,6 +8,7 @@ The sample library's guessed rows, in the default (filename) order:
 """
 
 import re
+import sys
 
 import pytest
 from playwright.sync_api import expect
@@ -404,9 +405,9 @@ def test_retired_product_type_is_still_filterable(page, base):
 # -- Process Files and Reopen ------------------------------------------------------
 
 def test_process_files_shows_status_then_log_then_result(page, app_server):
-    from conftest import fake_process_command
+    from conftest import fake_commands
     base, server = app_server
-    server.job.command = fake_process_command(
+    server.job.commands = fake_commands(
         "import time\n"
         "print('@@status {\"text\": \"Uploading 1 of 2: a.pdf — compressing\"}', flush=True)\n"
         "print('  tag  a.pdf', flush=True)\n"
@@ -427,10 +428,33 @@ def test_process_files_shows_status_then_log_then_result(page, app_server):
     expect(page.locator("#process-start")).to_have_text("Process files")
 
 
-def test_process_run_survives_a_reload_and_can_be_stopped(page, app_server):
-    from conftest import fake_process_command
+def test_scan_runs_on_its_own_and_holds_back_process(page, app_server):
     base, server = app_server
-    server.job.command = fake_process_command(
+    server.job.commands = {
+        "scan": [sys.executable, "-c",
+                 "import time\n"
+                 "print('@@status {\"text\": \"Scanning raw-files/ 1 of 3: a.pdf\"}', flush=True)\n"
+                 "time.sleep(1.5)\n"
+                 "print('scan: 1 added', flush=True)\n"],
+        "process": [sys.executable, "-c", "print('should not run')"],
+    }
+    page.goto(base + "/")
+    expect(page.locator("#scan-start")).to_have_text("Scan for new files")
+    page.click("#scan-start")
+    expect(page.locator("#process-title")).to_have_text("Scan for new files")
+    expect(page.locator("#process-status")).to_have_text("Scanning raw-files/ 1 of 3: a.pdf")
+    expect(page.locator("#scan-start")).to_have_text("Show progress")
+    expect(page.locator("#process-start")).to_be_disabled()
+    expect(page.locator("#process-result")).to_have_text("Finished.", timeout=10000)
+    expect(page.locator("#process-log")).to_have_text(re.compile(r"scan: 1 added"))
+    expect(page.locator("#scan-start")).to_have_text("Scan for new files")
+    expect(page.locator("#process-start")).to_be_enabled()
+
+
+def test_process_run_survives_a_reload_and_can_be_stopped(page, app_server):
+    from conftest import fake_commands
+    base, server = app_server
+    server.job.commands = fake_commands(
         "import time\n"
         "print('@@status {\"text\": \"Checking IA for thumbnails\"}', flush=True)\n"
         "time.sleep(30)\n")

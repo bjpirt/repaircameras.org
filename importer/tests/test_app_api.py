@@ -1,6 +1,7 @@
 """The app over HTTP: every endpoint, against a tmp library."""
 
 import json
+import sys
 import urllib.error
 import urllib.request
 
@@ -215,14 +216,45 @@ def test_process_runs_and_reports(base):
 
 def test_process_refuses_a_second_run_and_can_stop(app_server):
     base, server = app_server
-    from conftest import fake_process_command
-    server.job.command = fake_process_command("import time; time.sleep(30)")
+    from conftest import fake_commands
+    server.job.commands = fake_commands("import time; time.sleep(30)")
     assert post_json(base, "/api/process", {})[0] == 200
     status, out = post_json(base, "/api/process", {})
     assert status == 409 and "already" in out["error"]
     status, job = post_json(base, "/api/process/stop", {})
     assert status == 200
     assert wait_finished(base)["returncode"] != 0
+
+
+def test_scan_and_process_run_their_own_commands(app_server):
+    base, server = app_server
+    server.job.commands = {
+        "scan": [sys.executable, "-c", "print('scanned')"],
+        "process": [sys.executable, "-c", "print('processed')"],
+    }
+    status, job = post_json(base, "/api/process", {"kind": "scan"})
+    assert status == 200 and job["kind"] == "scan"
+    assert wait_finished(base)["log"] == ["scanned"]
+    status, job = post_json(base, "/api/process", {})       # process is the default
+    assert status == 200 and job["kind"] == "process"
+    assert wait_finished(base)["log"] == ["processed"]
+
+
+def test_a_scan_blocks_a_process_run(app_server):
+    base, server = app_server
+    from conftest import fake_commands
+    server.job.commands = fake_commands("import time; time.sleep(30)")
+    assert post_json(base, "/api/process", {"kind": "scan"})[0] == 200
+    status, out = post_json(base, "/api/process", {"kind": "process"})
+    assert status == 409 and "scan run is already" in out["error"]
+    post_json(base, "/api/process/stop", {})
+    wait_finished(base)
+
+
+def test_unknown_run_kind_refused(base):
+    status, out = post_json(base, "/api/process", {"kind": "deploy"})
+    assert status == 400 and "deploy" in out["error"]
+    assert get_json(base, "/api/process")[1]["started"] is None
 
 
 def test_process_since_must_be_a_number(base):

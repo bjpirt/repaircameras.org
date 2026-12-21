@@ -1,11 +1,14 @@
 """
-The Process Files button: runs `process_library.py process --status-lines` as a
-subprocess and keeps its output for the page to poll.
+The Scan and Process Files buttons: each runs a `process_library.py` command with
+`--status-lines` as a subprocess and keeps its output for the page to poll. Scan
+finds new files in raw-files/; process (which here skips its own scan, the slow
+part) does everything after review.
 
 A subprocess rather than a call into pipeline/, so the CLI stays the only
 implementation, a run can be stopped without taking the app down, and a crash
-in a run can't take the server with it. One run at a time; merge-on-save makes it
-safe to keep editing records while it goes.
+in a run can't take the server with it. One run at a time, of either kind (both
+rewrite library.json); merge-on-save makes it safe to keep editing records while it
+goes.
 
 Each output line is either a status line (pipeline/progress.py), which replaces
 `status`, or a log line, which is appended to `log`. The page polls with
@@ -25,14 +28,23 @@ from pipeline import progress
 SCRIPT = os.path.join(pl.MANUALS_ROOT, "process_library.py")
 MAX_LINES = 20000           # a run over the whole library logs a few thousand
 
+# What each button runs, after `python process_library.py`.
+KINDS = {
+    "scan": ["scan", "--backup", "--status-lines"],
+    "process": ["process", "--no-scan", "--status-lines"],
+}
+
 
 class JobRunning(Exception):
     pass
 
 
 class ProcessJob:
-    def __init__(self, command=None):
-        self.command = command or [sys.executable, "-u", SCRIPT, "process", "--status-lines"]
+    def __init__(self, commands=None):
+        """`commands` maps each kind to the command it runs (tests swap in stand-ins)."""
+        self.commands = commands or {kind: [sys.executable, "-u", SCRIPT, *args]
+                                     for kind, args in KINDS.items()}
+        self.kind = None
         self._lock = threading.Lock()
         self._proc = None
         self._reset()
@@ -49,14 +61,17 @@ class ProcessJob:
     def running(self) -> bool:
         return self._proc is not None and self.returncode is None
 
-    def start(self):
+    def start(self, kind: str = "process"):
+        if kind not in self.commands:
+            raise ValueError(f"unknown run {kind!r}: expected one of {', '.join(self.commands)}")
         with self._lock:
             if self.running:
-                raise JobRunning("a run is already in progress")
+                raise JobRunning(f"a {self.kind} run is already in progress")
             self._reset()
+            self.kind = kind
             self.started = time.time()
             self._proc = subprocess.Popen(
-                self.command, cwd=pl.MANUALS_ROOT, stdout=subprocess.PIPE,
+                self.commands[kind], cwd=pl.MANUALS_ROOT, stdout=subprocess.PIPE,
                 stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL, text=True,
                 bufsize=1, errors="replace", env={**os.environ, "PYTHONUNBUFFERED": "1"})
         threading.Thread(target=self._read, args=(self._proc,), daemon=True).start()
@@ -97,6 +112,7 @@ class ProcessJob:
         with self._lock:
             start = max(since - self.dropped, 0)
             return {
+                "kind": self.kind,
                 "running": self.running,
                 "stopping": self.stopping and self.running,
                 "started": self.started,

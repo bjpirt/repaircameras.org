@@ -85,12 +85,11 @@ def run(args) -> int:
     elif args.dry_run:
         print("process: --dry-run — not scanning raw-files/")
     else:
-        progress.stage("scan", "Scanning raw-files/")
         section("scan")
         pl.cmd_scan(argparse.Namespace(force_refresh=False, no_prune=False,
                                        no_fingerprint=args.no_fingerprint,
                                        settle_duplicates=False, dry_run=False,
-                                       prefer=None))
+                                       prefer=None), status=progress)
 
     ctx = Context(args, pl.load_library(), repo_root, progress)
     progress.stage("reconcile", "Checking staged files")

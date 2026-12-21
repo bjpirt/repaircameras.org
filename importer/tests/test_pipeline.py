@@ -717,7 +717,7 @@ def test_missing_credentials_stop_before_anything(ia, configured, monkeypatch, c
 
 def test_scan_runs_first_unless_told_not_to(ia, configured, monkeypatch):
     calls = []
-    monkeypatch.setattr(pl, "cmd_scan", lambda a: calls.append(a.no_fingerprint))
+    monkeypatch.setattr(pl, "cmd_scan", lambda a, status=None: calls.append(a.no_fingerprint))
     save(nikon("guessed"))
     pl._STORE = None
     with pytest.raises(SystemExit):

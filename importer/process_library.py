@@ -1410,7 +1410,16 @@ def _short(name: str, width: int = 44) -> str:
 # Commands
 # --------------------------------------------------------------------------- #
 
-def cmd_scan(args):
+def cmd_scan(args, status=None):
+    """`status` is the caller's pipeline.progress.Progress when process runs the
+    scan; run on its own, scan makes one from --status-lines and ends with
+    "Finished", as process does."""
+    from pipeline.progress import Progress as StatusLines
+    own_status = status is None
+    if own_status:
+        status = StatusLines(enabled=getattr(args, "status_lines", False))
+    if getattr(args, "backup", False) and not args.dry_run and os.path.exists(LIBRARY_PATH):
+        print(f"scan: library backed up to {backup_library('scan')}")
     print(f"scan: reading {os.path.basename(LIBRARY_PATH)} …")
     rows = load_library()
     by_id = {r["FileID"]: r for r in rows if r.get("FileID")}
@@ -1446,9 +1455,11 @@ def cmd_scan(args):
     print(f"      {len(rows)} row(s) in the library, {len(incoming)} PDF(s) under "
           f"{os.path.basename(INCOMING)}/")
     prog = Progress(len(incoming), "scanning")
+    status.stage("scan", "Scanning raw-files/", len(incoming))
 
-    for path in incoming:
+    for n, path in enumerate(incoming, 1):
         prog.tick(_short(os.path.basename(path)))
+        status.item(n, os.path.basename(path))
         fid = sha256_short(path)
         rel = os.path.relpath(path, INCOMING)
         name = os.path.basename(path)
@@ -1516,6 +1527,7 @@ def cmd_scan(args):
     # exact page count AND a near-identical first page. Non-destructive — the
     # later copy is just flagged in Notes so you can decide what to keep.
     content_dups = 0
+    status.stage("scan", "Checking for duplicates")
     if do_fp:
         print("      comparing fingerprints …")
         _save_fp_cache()
@@ -1616,6 +1628,8 @@ def cmd_scan(args):
             print(f"          archive: {r.get('ArchiveId') or '(none)'}")
     if not args.dry_run:
         print(f"      library now has {len(kept)} rows -> {LIBRARY_PATH}")
+    if own_status:
+        status.stage("done", "Finished")
 
 
 def cmd_recompute(args):
@@ -2417,6 +2431,12 @@ def main(argv=None):
     ps.add_argument("--dry-run", action="store_true",
                     help="do everything but write library.json (pair with --settle-duplicates "
                          "to see what it would set aside)")
+    ps.add_argument("--backup", action="store_true",
+                    help="back library.json up to library-backups/ first, as process does "
+                         "(the app's Scan for new files button passes it)")
+    ps.add_argument("--status-lines", action="store_true",
+                    help="also print machine-readable @@status lines (the app's Scan for "
+                         "new files button uses them)")
     ps.set_defaults(func=cmd_scan)
 
     prc = sub.add_parser("recompute",
