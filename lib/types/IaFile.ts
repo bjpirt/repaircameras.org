@@ -8,6 +8,8 @@ type IaFile = {
   file: string;
   title: string;
   description?: string;
+  // Who wrote it (the library's Author)
+  author?: string;
   size?: number;
   // Set when the file is an issue of a publication (see lib/publications.ts)
   publication?: string;

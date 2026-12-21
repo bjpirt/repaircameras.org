@@ -33,6 +33,7 @@ export function publishedDocuments(rows: LibraryRow[]): Document[] {
         file: row.OutputPath.split("/").pop() ?? "",
         title: row.Title,
         ...(row.Description && { description: row.Description }),
+        ...(row.Author && { author: row.Author }),
         ...(row.ArchiveSize && { size: Number(row.ArchiveSize) }),
         ...(row.IssueMonth && { publication: row.Series, date: row.IssueMonth }),
         ...(row.IssueMonth && row.IssueLabel && { issue: row.IssueLabel }),
