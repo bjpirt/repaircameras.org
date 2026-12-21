@@ -1,0 +1,6 @@
+---
+model: Unicum
+productType: shutters
+---
+
+
