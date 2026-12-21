@@ -11,6 +11,7 @@ export const IaEntrySchema = z.object({
   file: z.string(),
   title: z.string().min(1, "Title is required"),
   description: z.string().optional(),
+  author: z.string().min(1).optional(),
   size: z.number().int().positive().optional(),
   // Set when the file is an issue of a publication (see lib/publications.ts)
   publication: z.string().min(1).optional(),
@@ -50,8 +51,8 @@ export function parseIaEntry(id: string, raw: unknown): IaEntry {
 // Writes an entry as site/_data/ia/{id}.json, in the field order the existing
 // files use. Unset optional fields are left out.
 export function serializeIaEntry(entry: IaEntry): string {
-  const { identifier, file, title, description, size, publication, date, issue } = entry;
+  const { identifier, file, title, description, author, size, publication, date, issue } = entry;
   return (
-    JSON.stringify({ identifier, file, title, description, size, publication, date, issue }, null, 2) + "\n"
+    JSON.stringify({ identifier, file, title, description, author, size, publication, date, issue }, null, 2) + "\n"
   );
 }
