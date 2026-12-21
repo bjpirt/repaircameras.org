@@ -81,10 +81,10 @@ file itself.
 
 | Command | What it does |
 | --- | --- |
-| `uv run python process_library.py scan` | **Run 1.** Add a row for every new PDF anywhere under `raw-files/`, identify the key columns from the filename, and derive Category / Author / Description / Keywords / OutputPath from them. State = `new`. Also prunes rows for deleted files and flags content-duplicates. Safe to re-run. (`process` runs it too.) `--settle-duplicates` also sets aside *certain* duplicates (see "How sure a duplicate is"); `--dry-run` writes nothing, so `scan --settle-duplicates --dry-run` lists what it would set aside; `--prefer FOLDER` keeps that folder's copies. |
+| `uv run python process_library.py scan` | **Run 1.** Add a row for every new PDF anywhere under `raw-files/`, identify the key columns from the filename, and derive Category / Author / Description / Keywords / OutputPath from them. State = `new`. Also prunes rows for deleted files and flags content-duplicates. Safe to re-run. (`process` runs it too, unless `--no-scan`; the app's **Scan for new files** button runs it on its own, with `--backup --status-lines`.) `--backup` backs `library.json` up first, as `process` does. `--settle-duplicates` also sets aside *certain* duplicates (see "How sure a duplicate is"); `--dry-run` writes nothing, so `scan --settle-duplicates --dry-run` lists what it would set aside; `--prefer FOLDER` keeps that folder's copies. |
 | `/identify [N]` (Claude Code) | Claude reads the next N `new` PDFs and writes Products, DocType etc. into each row, setting `State = guessed`. `/identify 5h=80 7d=70` instead runs batches of 10 until plan usage reaches either limit; add `type=film-cameras` (any product type) to either form to work on one product type, `exclude=S` to skip files whose name contains `S`, `nodups` to skip rows with a suspected duplicate, and `state=guessed` to identify `guessed` rows again. See "Identify with Claude, then review" below. |
 | `/quick-identify [only=S]` (Claude Code) | Claude fills every `new` row's Products, DocType etc. from its **filename and folder only** (no PDF reading), leaving it `new` and noting `claude: from filename` in Notes. Cheap first pass over a big import; scans first unless `scan=no`. See "Quick first pass from filenames" below. |
-| `uv run python -m library_app` | The library app: a searchable table of every record, an edit page with the PDF beside its fields (Confirm moves a row to `ready`), and a **Process files** button that runs `process`. |
+| `uv run python -m library_app` | The library app: a searchable table of every record, an edit page with the PDF beside its fields (Confirm moves a row to `ready`), a **Scan for new files** button that runs `scan`, and a **Process files** button that runs `process --no-scan`. |
 | `uv run python process_library.py identify …` | What `/identify` drives: `--list N [--only S] [--exclude S] [--no-duplicates] [--product-type T] [--state guessed]` (`--exclude` matches the filename; `--no-duplicates` skips rows with a DuplicateOf; `--state guessed` lists guessed rows to identify again), `--brief`, `<FileID> --set Col=Val …` to write one row, and `--answers FILE` to write many in one save. `--quick` (what `/quick-identify` drives) makes each filename-only: names-only list, a brief that says not to open the PDFs, and answers that leave rows `new`. |
 | `uv run python process_library.py recompute` | Rebuild the derived columns on rows you've ticked `Recompute`, whatever their `State`. The per-row way to pick up an improved deriver without unfreezing everything. |
 | `uv run python process_library.py process` | **Run 2.** Move every row as far as it can go: scan, send corrections, upload `ready` rows, check `uploaded` ones for IA's thumbnail, link `archived` ones on the site. Re-run (or click the button) until everything is `processed`. |
@@ -804,7 +804,8 @@ next `process` sends its new values.
 ### Typical loop
 
 1. Drop PDFs anywhere under `raw-files/`.
-2. `uv run python process_library.py scan` — registers them as `new`.
+2. Click **Scan for new files** in the app (or `uv run python process_library.py scan`) —
+   registers them as `new`.
 3. `/identify 60` in Claude Code — Claude fills in the key columns, rows become `guessed`.
 4. `uv run python -m library_app` — filter State = guessed, check each against its PDF,
    Confirm → `ready`.
@@ -942,7 +943,7 @@ you'd rather not copy in what you already have.
   PDF check), plus `config.py` (`config.json`) and `progress.py` (the `@@status` lines).
 - `config.json` — per-machine settings for `process` (`repo_path`). Gitignored.
 - `library_app/` — the browser app (`python -m library_app`): `records.py` holds the
-  editing rules, `compare.py` duplicate decisions, `jobs.py` the Process Files run,
+  editing rules, `compare.py` duplicate decisions, `jobs.py` the Scan and Process Files runs,
   `server.py` the HTTP routes, `static/` the pages.
 - `tests/` — pytest suite; see "Tests" below.
 - `library-backups/` — timestamped copies. **Always drop one here before running anything
@@ -1036,13 +1037,16 @@ the PDF. Since scan only identifies into *blank* key columns, the next scan keep
    - A record on the Archive is never set aside. Keeping a new scan *instead of* an
      archived one would mean replacing the file on the Archive and the site, which the app
      doesn't do, so that button is disabled.
-5. **Process files.** The button in the table's header runs `process` on the server. A
+5. **Scan for new files** and **Process files.** The buttons in the table's header run
+   `scan` and `process --no-scan` on the server: the scan, walking every PDF under
+   `raw-files/`, is the slow part of `process`, so it has its own button and Process
+   files leaves it out. Scan after dropping new PDFs in; process after confirming rows. A
    panel shows what it's doing now ("Uploading 3 of 8: nikon-f4-parts.pdf — compressing")
    above the full log, with a **Stop** button (like Ctrl+C: it finishes nothing half-way,
    and everything done so far is saved). The run belongs to the server, so you can close
-   the panel or the tab and come back; the button then reads **Show progress**. When it
-   ends, the table reloads with the new States. One run at a time; it needs `repo_path`
-   in `config.json`.
+   the panel or the tab and come back; that run's button then reads **Show progress** and
+   the other is disabled. When it ends, the table reloads with the new States. One run at
+   a time, of either kind; Process files needs `repo_path` in `config.json`.
 
 The app saves straight to `library.json` and is safe to leave running while `/identify`,
 `scan` or `process` write to it too.

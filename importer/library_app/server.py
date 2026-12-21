@@ -18,8 +18,9 @@ static pages. No logic about records lives here.
   POST /api/product-type   {id, productType}  -> reclassify a product
   GET  /api/compare/<a>/<b>                  -> both records
   POST /api/compare/<a>/<b> {decision}       -> both records, after deciding
-  GET  /api/process?since=N  the Process Files run: state, status, log lines after N
-  POST /api/process          start a run (409 if one is going)
+  GET  /api/process?since=N  the Scan or Process Files run: kind, state, status, log lines after N
+  POST /api/process          start a run: {"kind": "process"} (the default) or
+                             {"kind": "scan"} (409 if one is going)
   POST /api/process/stop     ask the run to stop
 """
 
@@ -164,8 +165,11 @@ class Handler(BaseHTTPRequestHandler):
         self._json(self.server.job.view(since))
 
     def api_process_start(self):
+        kind = self._body().get("kind") or "process"
+        if kind not in self.server.job.commands:
+            raise BadRequest(f"unknown run {kind!r}")
         try:
-            self.server.job.start()
+            self.server.job.start(kind)
         except jobs.JobRunning as e:
             self._json({"error": str(e)}, HTTPStatus.CONFLICT)
             return

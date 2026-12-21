@@ -2,7 +2,8 @@
 
 Ingests raw camera-repair PDFs from `raw-files/`, tracks them in `library.json`, and
 compresses, tags, uploads them to the Internet Archive (IA) and links them from the
-repaircameras.org site. `process` (or the app's Process files button) does everything
+repaircameras.org site. `process` (or the app's Process files button, which leaves
+the scan to its own Scan for new files button) does everything
 after review in one idempotent pass. `README.md` has every command and flag; this file is the rules
 and the decisions behind them.
 
@@ -36,8 +37,8 @@ the PDFs at the repo root — `raw-files/` (`INCOMING`) and `processed-files/`
 cp library.json "library-backups/$(date +%Y-%m-%d-%H%M%S)-<what-comes-next>.json"
 ```
 
-Name it for the change *about* to happen. `identify --list`, `recompute`, `process` and
-the app back up for themselves (`backup_library()`). Backups are gitignored.
+Name it for the change *about* to happen. `identify --list`, `recompute`, `process`, `scan --backup`
+and the app back up for themselves (`backup_library()`). Backups are gitignored.
 
 ## Files
 
@@ -58,8 +59,9 @@ the app back up for themselves (`backup_library()`). Backups are gitignored.
   standalone page-level duplicate finder. `archive_queue.py` — where our items sit in
   IA's derive queue (scrapes a page with login cookies; layout changes break it).
 - `library_app/` — stdlib-only browser app (`uv run python -m library_app`):
-  `records.py` editing rules, `compare.py` duplicate decisions, `jobs.py` the Process
-  files run (a `process --status-lines` subprocess), `server.py` routes only, `static/`
+  `records.py` editing rules, `compare.py` duplicate decisions, `jobs.py` the Scan and
+  Process files runs (a `scan --backup --status-lines` or `process --no-scan --status-lines`
+  subprocess, one at a time), `server.py` routes only, `static/`
   pages.
 - `vocabularies.py` — loads the repo's shared `taxonomy/*.json` (see below).
 - fingerprint caches, `page-duplicates.json` (gitignored; absolute paths).
@@ -272,7 +274,7 @@ State says where a row is; the date columns (`ArchiveUploaded`,
   `--limit` counts uploads only. `--dry-run` doesn't scan and writes nothing.
 - The repo comes from `--repo`, else `repo_path` in gitignored `config.json` (relative to
   this folder; `..`, the repo this lives in). Tests redirect `config.CONFIG_PATH`.
-- `--status-lines` prints `@@status {json}` lines (`progress.py`) between the report
+- `--status-lines` (on `scan` too) prints `@@status {json}` lines (`progress.py`) between the report
   lines; `library_app/jobs.py` splits them from the log. Keep the report itself readable
   — the app shows it verbatim.
 - Sources in order: the staged file at `OutputPath`, else the raw scan,

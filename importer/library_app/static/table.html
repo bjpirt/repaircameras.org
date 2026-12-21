@@ -11,8 +11,10 @@
     <h1>Library</h1>
     <input id="search" type="search" placeholder="Search everything…" autofocus>
     <span id="count" class="muted"></span>
-    <button id="process-start" class="primary process-button"
-      title="Scan for new files, upload ready ones, check uploads for thumbnails, link archived ones on the site">Process files</button>
+    <button id="scan-start" class="process-button"
+      title="Add a row for every new PDF under raw-files/, and drop rows whose file has gone">Scan for new files</button>
+    <button id="process-start" class="primary"
+      title="Upload ready files, check uploads for thumbnails, link archived ones on the site (doesn't scan for new files)">Process files</button>
   </header>
   <div class="table-wrap">
     <table>
@@ -25,7 +27,7 @@
   </div>
   <section id="process" class="process" hidden>
     <div class="process-head">
-      <strong>Process files</strong>
+      <strong id="process-title">Process files</strong>
       <span id="process-status" class="process-status"></span>
       <span id="process-result" class="muted"></span>
       <button id="process-stop" class="danger">Stop</button>

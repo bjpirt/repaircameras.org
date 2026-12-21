@@ -202,6 +202,12 @@ def fake_process_command(script=None):
     return [sys.executable, "-c", body]
 
 
+def fake_commands(script=None):
+    """The job runner's commands, every kind replaced by fake_process_command."""
+    from library_app import jobs
+    return dict.fromkeys(jobs.KINDS, fake_process_command(script))
+
+
 @pytest.fixture
 def app_server(app_library):
     """The app on a free localhost port; yields its base URL."""
@@ -210,7 +216,7 @@ def app_server(app_library):
 
     server = make_server(0)
     # Never the real `process`: it would run against the real library and IA.
-    server.job.command = fake_process_command()
+    server.job.commands = fake_commands()
     thread = threading.Thread(target=server.serve_forever, daemon=True)
     thread.start()
     host, port = server.server_address[:2]
