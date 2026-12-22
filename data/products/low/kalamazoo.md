@@ -1,0 +1,6 @@
+---
+model: Kalamazoo
+productType: shutters
+---
+
+
