@@ -3,7 +3,7 @@
     "slug": "service-notes",
     "display": "Service Notes",
     "category": "articles",
-    "hint": "a repairer's own notes on one camera or lens: hand-drawn or typed sheets of tips, access, adjustments and fixes, not a full manual. Set AuthorOverride to the repairer: exactly 'Rick Oleson' for his notes (signed 'R. Oleson' or 'RAO', or from his oleson-tech-notes folder), which titles them 'Nikon F Service Note'. When one of his notes is about one part or job, set TitleOverride to '<the derived title>: <Topic>' ('Argus C3 Service Note: Cleaning and Lubrication'); and set DescriptionOverride to say what the pages show and the job they help with ('Exploded drawing of the Agfa Karat 36's top cover and shutter, for taking the top cover off to reach the shutter. It marks the right-hand-thread parts and the screws to leave in place.'), never naming him",
+    "hint": "a repairer's own notes on one camera or lens: hand-drawn or typed sheets of tips, access, adjustments and fixes, not a full manual. Set AuthorOverride to the repairer: exactly 'Rick Oleson' for his notes (signed 'R. Oleson' or 'RAO', or from his oleson-tech-notes folder), which titles them 'Nikon F Service Note'. When one of his notes is about one part or job, set TitleOverride to '<the derived title>: <Topic>' ('Argus C3 Service Note: Cleaning and Lubrication'); and set DescriptionOverride to one sentence saying what the pages are and the problem or job they help with, without giving the fix ('Handwritten notes and sketches for fixing a Kalimar Reflex whose shutter fires during winding or won't release after it.'), never naming him",
     "authorTitles": {
       "Rick Oleson": { "label": "Service Note", "named": false }
     }
