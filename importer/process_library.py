@@ -294,10 +294,12 @@ DOC_DISPLAY = {**{slug: d["display"] for slug, d in _DOC_TYPE.items()},
 DOC_IDENTIFY_RULES = vocabularies.DOC_TYPE_IDENTIFICATION["rules"]
 
 # Authors whose documents of a kind are titled their own way: (DocType, author)
-# -> label, so a service-notes row by Rick Oleson is "Rick Oleson Nikon F Service
-# Note". The author is the row's AuthorOverride, matched exactly.
-AUTHOR_TITLES = {(slug, author): label for slug, d in _DOC_TYPE.items()
-                 for author, label in d.get("authorTitles", {}).items()}
+# -> {"label", "named"}, so a service-notes row by Rick Oleson is "Nikon F Service
+# Note" and a ProSeal kit's is "ProSeal Canon Canonet Light Seal Installation
+# Guide" (named: the author leads). The author is the row's AuthorOverride,
+# matched exactly.
+AUTHOR_TITLES = {(slug, author): how for slug, d in _DOC_TYPE.items()
+                 for author, how in d.get("authorTitles", {}).items()}
 
 _PERIODICAL_DOCS = {key: (dt, _SERIES[series]) for key, (dt, series) in SERIES_DOCS.items()
                     if _SERIES[series]["kind"] == "periodical"}
@@ -949,7 +951,7 @@ def build_description(row: dict) -> str:
         return f"{out}, with {word} on the {join_and(covered)}"
     label = author_title(row)
     if label:
-        dt_disp = f"{override(row, 'Author')} {label}"
+        dt_disp = f"{author_named(row)} {label}".strip()
     if subject:
         return f"{dt_disp} for the {subject}".strip()
     return dt_disp.strip()
@@ -979,7 +981,7 @@ def build_title(row: dict) -> str:
     make, model, _type = row_product(row)
     label = author_title(row)
     if label:
-        return " ".join(b for b in (override(row, "Author"), make, model, label) if b)
+        return " ".join(b for b in (author_named(row), make, model, label) if b)
     bits = [make, model, doctype_display(doc_key(row)) if row.get("DocType") else ""]
     return " ".join(b for b in bits if b).strip()
 
@@ -988,7 +990,15 @@ def author_title(row: dict) -> str:
     """The label a row's author titles it with ("Service Note" for Rick Oleson's
     service notes), or "" when its author has no style of their own for its
     DocType (see AUTHOR_TITLES)."""
-    return AUTHOR_TITLES.get((doc_key(row), override(row, "Author")), "")
+    how = AUTHOR_TITLES.get((doc_key(row), override(row, "Author")))
+    return how["label"] if how else ""
+
+
+def author_named(row: dict) -> str:
+    """The author, when their style of title leads with them ("ProSeal …"), else
+    "" ("Argus C3 Service Note" for Rick Oleson's)."""
+    how = AUTHOR_TITLES.get((doc_key(row), override(row, "Author")))
+    return override(row, "Author") if how and how["named"] else ""
 
 
 def doctype_display(slug: str) -> str:

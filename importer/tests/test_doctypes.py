@@ -31,11 +31,12 @@ def test_service_notes_text():
 
 
 @pytest.mark.parametrize("doctype, author, title, description, filename", [
-    ("service-notes", "Rick Oleson", "Rick Oleson Contax IIa Service Note",
-     "Rick Oleson Service Note for the Contax IIa", "rick-oleson-contax-iia-service-note.pdf"),
-    ("installation-guide", "Rick Oleson", "Rick Oleson Contax IIa Focusing Screen Installation Guide",
-     "Rick Oleson Focusing Screen Installation Guide for the Contax IIa",
-     "rick-oleson-contax-iia-focusing-screen-installation-guide.pdf"),
+    # Rick Oleson's style isn't named: the site shows him as the author.
+    ("service-notes", "Rick Oleson", "Contax IIa Service Note",
+     "Service Note for the Contax IIa", "contax-iia-service-note.pdf"),
+    ("installation-guide", "Rick Oleson", "Contax IIa Focusing Screen Installation Guide",
+     "Focusing Screen Installation Guide for the Contax IIa",
+     "contax-iia-focusing-screen-installation-guide.pdf"),
     ("installation-guide", "ProSeal", "ProSeal Contax IIa Light Seal Installation Guide",
      "ProSeal Light Seal Installation Guide for the Contax IIa",
      "proseal-contax-iia-light-seal-installation-guide.pdf"),
