@@ -4,6 +4,8 @@ import { ImageCollection } from "./ImageMetadata";
 type Resource = {
   title: string;
   description?: string;
+  // Who wrote it: set for a document, not a link or publication
+  author?: string;
   thumbnail: ImageCollection;
 };
 

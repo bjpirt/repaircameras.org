@@ -96,7 +96,7 @@ export function iaFiles({
           <h2>{iaFile.title}</h2>
           <EditPageLink page={page} />
         </div>
-        {iaFile.author ? <p class="iaAuthor">By {iaFile.author}</p> : undefined}
+        {iaFile.author ? <p class="iaAuthor">Author: {iaFile.author}</p> : undefined}
         {iaFile.description ? <p>{iaFile.description}</p> : undefined}
 
         {readerFacade(iaFile)}
