@@ -209,6 +209,12 @@ main #content {
   flex-wrap: wrap;
 }
 
+.resourceAuthor {
+  margin: 4px 0 0;
+  font-size: 85%;
+  color: #666;
+}
+
 .resourceMeta {
   margin: 6px 0 0;
   font-size: 85%;
@@ -275,6 +281,11 @@ main #content {
 }
 .iaActions .iaDownload:hover {
   background: #555;
+}
+
+.iaAuthor {
+  margin-top: -0.5em;
+  color: #666;
 }
 
 .iaAttribution {
