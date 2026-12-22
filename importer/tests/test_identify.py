@@ -424,3 +424,70 @@ def test_product_warnings_point_at_ids_and_proposals(tmp_path, monkeypatch):
         "RelatedProducts: (Nikon, F9, ) should be (Make, Model, product-type)",
         "RelatedProducts: Nikon F4 isn't a product id or (Make, Model, type)",
     ]
+
+
+# --------------------------------------------------------------------------- #
+# --answers --text: rewriting titles and descriptions, published rows included
+# --------------------------------------------------------------------------- #
+
+def text_answers(tmp_path, *answers):
+    path = tmp_path / "text.json"
+    path.write_text(json.dumps(list(answers)))
+    return str(path)
+
+
+def test_text_dry_run_shows_the_changes_and_writes_nothing(library, capsys, tmp_path):
+    before = read_library()
+    path = text_answers(tmp_path, {"FileID": "aaa000000007", "set": {
+        "TitleOverride": "Kodak Retina IIIc Parts List: Shutter",
+        "DescriptionOverride": "Exploded drawings of the shutter."}, "note": "only page 1 legible"})
+    code, out = cli(capsys, "--answers", path, "--text", "--dry-run")
+    assert code == 0 and read_library() == before
+    old = before["aaa000000007"]
+    assert f"~~{old['Title']}~~ → Kodak Retina IIIc Parts List: Shutter" in out
+    assert "→ Exploded drawings of the shutter." in out
+    assert "processed → corrected" in out
+    assert "**Note**: only page 1 legible" in out
+    assert "would write 1, 0 skipped" in out
+
+
+def test_text_corrects_a_published_row_and_leaves_its_filename(library, capsys, tmp_path, isolate_paths):
+    path = text_answers(tmp_path, {"FileID": "aaa000000007", "set": {
+        "TitleOverride": "Kodak Retina IIIc Parts List: Shutter",
+        "DescriptionOverride": "Exploded drawings of the shutter."}})
+    code, out = cli(capsys, "--answers", path, "--text")
+    assert code == 0 and "wrote 1, 0 skipped" in out
+    row = read_library()["aaa000000007"]
+    assert row["State"] == "corrected"            # process sends it to the Internet Archive
+    assert (row["Title"], row["Description"]) == ("Kodak Retina IIIc Parts List: Shutter",
+                                                  "Exploded drawings of the shutter.")
+    assert row["NewFilename"] == ""                # named after its item, which can't change
+    assert list((isolate_paths["BACKUP_DIR"]).glob("*-pre-text.json"))
+
+
+@pytest.mark.parametrize("file_id", ["aaa000000006", "aaa000000003"])     # ready, guessed
+def test_text_keeps_an_unpublished_rows_filename(library, capsys, tmp_path, file_id):
+    before = read_library()[file_id]
+    filename = os.path.basename(pl.build_output_path(before))
+    path = text_answers(tmp_path, {"FileID": file_id, "set": {"TitleOverride": "A New Title"}})
+    assert cli(capsys, "--answers", path, "--text")[0] == 0
+    row = read_library()[file_id]
+    assert row["Title"] == "A New Title" and row["State"] == before["State"]
+    assert row["NewFilename"] == os.path.splitext(filename)[0]
+    assert os.path.basename(pl.build_output_path(row)) == filename
+
+
+def test_text_skips_set_aside_rows_and_refuses_other_columns(library, capsys, tmp_path):
+    path = text_answers(tmp_path, {"FileID": "aaa000000008", "set": {"TitleOverride": "X"}})
+    code, out = cli(capsys, "--answers", path, "--text")
+    assert code == 0 and "skipped aaa000000008" in out and "set aside" in out
+    before = read_library()
+    path = text_answers(tmp_path, {"FileID": "aaa000000007", "set": {"DocType": "guide"}})
+    code, out = cli(capsys, "--answers", path, "--text")
+    assert code == 1 and "can't set DocType" in out
+    assert read_library() == before
+
+
+def test_text_and_dry_run_need_answers(library, capsys):
+    code, out = cli(capsys, "--text")
+    assert code == 1 and "go with --answers" in out

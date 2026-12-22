@@ -59,10 +59,20 @@ export const DocTypeSchema = z.strictObject({
     .describe("A whole issue of a periodical, identified by its issue date"),
   hint: z.string().min(1).describe("How to recognise one, for the identify brief"),
   authorTitles: z
-    .record(z.string().min(1), z.string().min(1))
+    .record(
+      z.string().min(1),
+      z.strictObject({
+        label: z.string().min(1).describe("What the document is called in its title and description"),
+        named: z
+          .boolean()
+          .describe(
+            "Whether the title and description lead with the author ('ProSeal Canon Canonet Light Seal Installation Guide') or not ('Argus C3 Service Note'); the site shows the author either way",
+          ),
+      }),
+    )
     .optional()
     .describe(
-      "Authors whose documents of this kind are titled '{author} {make} {model} {label}': author (the row's AuthorOverride, exactly) to label",
+      "Authors whose documents of this kind are titled their own way, '[{author}] {make} {model} {label}': author (the row's AuthorOverride, exactly) to how",
     ),
 });
 export const DocTypesSchema = z.array(DocTypeSchema);

@@ -31,15 +31,30 @@
         "description": "How to recognise one, for the identify brief"
       },
       "authorTitles": {
-        "description": "Authors whose documents of this kind are titled '{author} {make} {model} {label}': author (the row's AuthorOverride, exactly) to label",
+        "description": "Authors whose documents of this kind are titled their own way, '[{author}] {make} {model} {label}': author (the row's AuthorOverride, exactly) to how",
         "type": "object",
         "propertyNames": {
           "type": "string",
           "minLength": 1
         },
         "additionalProperties": {
-          "type": "string",
-          "minLength": 1
+          "type": "object",
+          "properties": {
+            "label": {
+              "type": "string",
+              "minLength": 1,
+              "description": "What the document is called in its title and description"
+            },
+            "named": {
+              "type": "boolean",
+              "description": "Whether the title and description lead with the author ('ProSeal Canon Canonet Light Seal Installation Guide') or not ('Argus C3 Service Note'); the site shows the author either way"
+            }
+          },
+          "required": [
+            "label",
+            "named"
+          ],
+          "additionalProperties": false
         }
       }
     },

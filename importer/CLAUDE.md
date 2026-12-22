@@ -172,6 +172,11 @@ State says where a row is; the date columns (`ArchiveUploaded`,
   only; a non-blank value overwrites (agreed — old values identified from filenames are often wrong), a blank
   never clears. Sets `guessed`, re-derives, refreshes `DuplicateOf`. Unknown
   vocabulary is written with a warning (a new make is legitimate).
+- `--answers FILE --text [--dry-run]` rewrites titles and descriptions (TitleOverride,
+  DescriptionOverride only) on a row in any state but set aside or withdrawn, through
+  `records.apply_edit`: a row on IA becomes `corrected`; an unpublished row's filename is
+  pinned in NewFilename (**agreed: a rewrite never changes a filename**). `--dry-run`
+  prints the old and new text as Markdown for review.
 - Claude's note is one `claude: …` segment of Notes, replaced on re-identify; other
   segments are kept. Non-repair documents get `claude: suggests out-of-scope: …`,
   unreadable files `claude: suggests error: …`; both still go to `guessed`, and the app
