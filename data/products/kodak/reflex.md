@@ -1,6 +1,5 @@
 ---
-model: "55"
+model: Reflex
 productType: film-cameras
 ---
-
 

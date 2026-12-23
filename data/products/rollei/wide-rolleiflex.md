@@ -1,6 +1,5 @@
 ---
-model: Mercury
+model: Wide Rolleiflex
 productType: film-cameras
 ---
-
 

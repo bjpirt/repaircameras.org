@@ -1,5 +1,6 @@
 ---
 name: Universal
+aliases:
+  - Univex
 ---
-
 
