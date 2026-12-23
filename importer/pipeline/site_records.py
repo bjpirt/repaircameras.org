@@ -215,13 +215,16 @@ def write_record(path: str, fields: dict):
 
 def set_list(path: str, key: str, values: list):
     """Replace (or add, after the scalar fields) one list field of a record's
-    frontmatter, leaving the rest of the hand-written file as it is."""
+    frontmatter, leaving the rest of the hand-written file as it is. An empty
+    list removes the field."""
     with open(path, encoding="utf-8") as fh:
         text = fh.read()
     end = text.index("\n---", 3)
     lines, rest = text[:end].split("\n"), text[end:]
-    block = [f"{key}:"] + [f"  - {yaml_scalar(v)}" for v in values]
+    block = [f"{key}:"] + [f"  - {yaml_scalar(v)}" for v in values] if values else []
     start = next((i for i, l in enumerate(lines) if re.match(rf"{re.escape(key)}:", l)), None)
+    if start is None and not block:
+        return
     if start is None:
         at = next((i for i, l in enumerate(lines[1:], 1)
                    if re.match(r"[A-Za-z][\w-]*:\s*$", l)), len(lines))
