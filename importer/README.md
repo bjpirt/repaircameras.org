@@ -793,7 +793,8 @@ go:
 - `covers-NN.png` and `.json`: a document the library files as its maker's own (an
   official type: service or repair manual, parts list, exploded diagram, service bulletin,
   adjustment guide or wiring diagram, whose Author is its make, and not marked
-  third-party) needs no agent when it really is the maker's, but the library only
+  third-party; or a repair guide whose author, written in, is its make. A published
+  row goes by its stored Author) needs no agent when it really is the maker's, but the library only
   assumes so. Their covers are tiled 16 to an image, labelled with their FileIDs, and
   the `.json` lists them with any cover text. An agent writes `verdicts-NN.json` beside
   them: `[{"FileID": "…", "official": "yes" | "no" | "unsure", "note": "…"}]`.
