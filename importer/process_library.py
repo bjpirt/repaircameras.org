@@ -983,11 +983,27 @@ def build_title(row: dict) -> str:
         if base:
             return base
     make, model, _type = row_product(row)
+    if model_names_make(make, model):
+        make = ""
     label = author_title(row)
     if label:
         return " ".join(b for b in (author_named(row), make, model, label) if b)
     bits = [make, model, doctype_display(doc_key(row)) if row.get("DocType") else ""]
     return " ".join(b for b in bits if b).strip()
+
+
+def model_names_make(make: str, model: str) -> bool:
+    """Whether a model starts with its make's name or an alias of it, as Fuji's
+    "Fujica ST801" does (the brand the camera wore), so a title leaves the make
+    out rather than reading "Fuji Fujica ST801"."""
+    if not make or not model:
+        return False
+    names = {make.lower()}
+    for record in vocabularies.MAKES:
+        if record["name"].lower() == make.lower():
+            names.update(a.lower() for a in record.get("aliases", []))
+    first = model.split()[0].lower()
+    return first in names and len(model.split()) > 1
 
 
 def author_title(row: dict) -> str:

@@ -86,3 +86,23 @@ def test_title_override_beats_a_course_lesson_title():
     row = make_row("x", "x.pdf", "guessed", DocType="lesson", Lesson="13",
                    LessonPart="Text", TitleOverride="My Title")
     assert pl.build_title(row) == "My Title"
+
+
+# --- A model that names its make ------------------------------------------ #
+
+def test_a_model_wearing_its_makes_alias_isnt_led_by_the_make():
+    """Fujica is an alias of the Fuji make: "Fujica ST801", not "Fuji Fujica ST801"."""
+    row = make_row("x", "x.pdf", "guessed", DocType="repair-manual", Manufacturer="Fuji",
+                   Model="Fujica ST801")
+    assert pl.build_title(row) == "Fujica ST801 Repair Manual"
+
+
+@pytest.mark.parametrize("make, model, expected", [
+    ("Fuji", "Fujica ST801", True),
+    ("Nikon", "Nikon", False),            # the model alone: keep the make
+    ("Nikon", "F3", False),
+    ("Canon", "Canonet QL17", False),     # a word that only starts like the make
+    ("", "Fujica ST801", False),
+])
+def test_model_names_make(make, model, expected):
+    assert pl.model_names_make(make, model) is expected
