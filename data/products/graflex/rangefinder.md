@@ -1,6 +1,6 @@
 ---
 model: Rangefinder
-productType: film-cameras
+productType: camera-accessories
 ---
 
 

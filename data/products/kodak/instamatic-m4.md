@@ -1,6 +1,6 @@
 ---
 model: Instamatic M4
-productType: film-cameras
+productType: cine-cameras
 ---
 
 
