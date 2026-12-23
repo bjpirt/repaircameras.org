@@ -10,6 +10,7 @@ const row = (fields: Partial<LibraryRow> = {}): LibraryRow => ({
   Title: "Nikon F2 Repair Manual",
   Description: "Repair manual for the Nikon F2",
   Author: "Nikon",
+  Pages: "12",
   ArchiveSize: "1234",
   DocType: "repair-manual",
   Series: "",
@@ -30,6 +31,7 @@ describe("publishedDocuments", () => {
         title: "Nikon F2 Repair Manual",
         description: "Repair manual for the Nikon F2",
         author: "Nikon",
+        pages: 12,
         size: 1234,
       },
       products: ["nikon/md-3"],
@@ -46,10 +48,11 @@ describe("publishedDocuments", () => {
 
   it("leaves out a series that isn't an issue's, and blank fields", () => {
     const [doc] = publishedDocuments([row({ Series: "national-camera", Description: "",
-      Author: "", ArchiveSize: "" })]);
+      Author: "", Pages: "", ArchiveSize: "" })]);
     expect(doc.entry).not.toHaveProperty("publication");
     expect(doc.entry).not.toHaveProperty("description");
     expect(doc.entry).not.toHaveProperty("author");
+    expect(doc.entry).not.toHaveProperty("pages");
     expect(doc.entry).not.toHaveProperty("size");
   });
 

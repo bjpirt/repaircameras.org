@@ -10,6 +10,8 @@ type IaFile = {
   description?: string;
   // Who wrote it (the library's Author)
   author?: string;
+  // How many pages the PDF has (the library's Pages)
+  pages?: number;
   size?: number;
   // Set when the file is an issue of a publication (see lib/publications.ts)
   publication?: string;

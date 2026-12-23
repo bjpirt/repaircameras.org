@@ -41,7 +41,7 @@ const filesSection = (heading: string, relatedArchives: string[], ia: Record<str
           <ResourceLink
             url={file.url}
             file={file}
-            badge="Internet Archive"
+            pages={file.pages}
             size={file.size}
             newTab={false}
           />

@@ -36,6 +36,7 @@ const issueLink = (issue: PublicationIssue) => (
   <ResourceLink
     url={issue.url}
     file={{ ...issue, title: issueLabel(issue) }}
+    pages={issue.pages}
     size={issue.size}
     newTab={false}
   />

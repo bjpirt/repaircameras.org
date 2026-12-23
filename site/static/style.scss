@@ -198,9 +198,11 @@ main {
   display: flex;
   margin: 10px 10px 0 0;
 
+  // The thumbnail stretches to the card's height, so a card whose text runs
+  // longer than the image is still one box
   .thumbnail {
     width: 130px;
-    height: 130px;
+    min-height: 130px;
     background: #ccc;
     display: flex;
     justify-content: center;
@@ -224,6 +226,15 @@ main {
     // A minimum, not a height: a long title grows the card instead of spilling out of it
     min-height: 130px;
 
+    // A long title stops after two lines
+    .resourceTitle {
+      display: -webkit-box;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 2;
+      line-clamp: 2;
+      overflow: hidden;
+    }
+
     .description {
       // Long descriptions (an issue listing every camera it covers) stop after three lines
       display: -webkit-box;
@@ -242,16 +253,14 @@ main {
   }
 }
 
-.resourceAuthor {
+// Who wrote it and what the file is, on one line under the title
+.resourceInfo {
   margin: 4px 0 0;
   font-size: 85%;
   color: #666;
-}
-
-.resourceMeta {
-  margin: 6px 0 0;
-  font-size: 85%;
-  color: #666;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 /* Publications */

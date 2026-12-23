@@ -77,9 +77,9 @@ describe("isPendingUpload", () => {
 
 describe("serializeIaEntry", () => {
   it("writes the fields in the existing files' order, leaving out unset ones", () => {
-    const json = serializeIaEntry({ title: "Issue", size: 10, author: "SPT Journal", file: "x.pdf",
+    const json = serializeIaEntry({ title: "Issue", size: 10, pages: 40, author: "SPT Journal", file: "x.pdf",
       identifier: "item", date: "1972-05" });
-    expect(Object.keys(JSON.parse(json))).toEqual(["identifier", "file", "title", "author", "size", "date"]);
+    expect(Object.keys(JSON.parse(json))).toEqual(["identifier", "file", "title", "author", "pages", "size", "date"]);
     expect(json.endsWith("}\n")).toBe(true);
   });
 

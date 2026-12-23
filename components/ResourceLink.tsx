@@ -1,11 +1,11 @@
 import Resource from "../lib/types/Resource";
-import { formatFileSize } from "../lib/formatSize";
+import { resourceInfo } from "../lib/resourceInfo";
 import { thumbnailUrl } from "../lib/thumbnails";
 
 type Props = {
   url: string;
   file: Resource;
-  badge?: string;
+  pages?: number;
   size?: number;
   // PDFs and external resources open in a new tab; on-site pages don't
   newTab?: boolean;
@@ -14,13 +14,11 @@ type Props = {
 export function ResourceLink({
   url,
   file,
-  badge,
+  pages,
   size,
   newTab = true,
 }: Props) {
-  const meta = [badge, size ? `PDF ${formatFileSize(size)}` : undefined].filter(
-    Boolean
-  );
+  const info = resourceInfo({ author: file.author, pages, size });
   const target = newTab ? "_blank" : undefined;
 
   return (
@@ -34,17 +32,17 @@ export function ResourceLink({
         </a>
       </div>
       <div class="details">
-        <a href={url} target={target}>
+        {/* The title and description are cut short to fit the card; hover shows
+            them in full, as does the file's page */}
+        <a class="resourceTitle" href={url} target={target} title={file.title}>
           {file.title}
         </a>
-        {file.author ? <p class="resourceAuthor">Author: {file.author}</p> : undefined}
-        {/* Cut short to fit the card; hover shows it all, as does the file's page */}
+        {info ? <p class="resourceInfo">{info}</p> : undefined}
         {file.description ? (
           <p class="description" title={file.description}>
             {file.description}
           </p>
         ) : undefined}
-        {meta.length > 0 ? <p class="resourceMeta">{meta.join(" · ")}</p> : undefined}
       </div>
     </div>
   );
