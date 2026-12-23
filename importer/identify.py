@@ -717,7 +717,7 @@ def prepare_text(args) -> int:
         return 0
     counts = text_work.prepare(todo, rows, args.prepare, args.per_batch)
     print(f"identify: prepared {counts['rows']} rows in {args.prepare}: "
-          f"{counts['factory']} factory manuals ({counts['cover_grids']} cover grids), "
+          f"{counts['factory']} factory documents ({counts['cover_grids']} cover grids), "
           f"{counts['agent_rows']} for agents in {counts['batches']} batches "
           f"({counts['with_text']} with text, {counts['sheets']} contact sheets)")
     return 0
