@@ -805,7 +805,8 @@ DOCTYPE_AUTHORS = {key: _SERIES[series]["author"]
 
 def build_author(row: dict) -> str:
     """AuthorOverride when set. Otherwise: National Camera's documents are its own;
-    manuals are authored by the manufacturer; publications by the journal.
+    manuals are authored by the manufacturer (unless Source says third-party);
+    publications by the journal.
     Articles and guides are left blank — they're written by named individuals,
     which only the document says, so that's AuthorOverride's job."""
     if override(row, "Author"):
@@ -818,6 +819,9 @@ def build_author(row: dict) -> str:
         # folder but wasn't published by the SPT Journal.
         return publication_series(row)[0]
     if cat == "manuals":
+        # A manual is its maker's, unless it's been found to be someone else's
+        if (row.get("Source") or "").strip() == "third-party":
+            return ""
         return row_product(row)[0]
     return ""
 
