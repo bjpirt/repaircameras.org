@@ -176,7 +176,7 @@ main #content {
 }
 .fileLink .thumbnail {
   width: 130px;
-  height: 130px;
+  min-height: 130px;
   background: #ccc;
   display: flex;
   justify-content: center;
@@ -196,6 +196,13 @@ main #content {
   width: 420px;
   min-height: 130px;
 }
+.fileLink .details .resourceTitle {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+}
 .fileLink .details .description {
   display: -webkit-box;
   -webkit-box-orient: vertical;
@@ -209,16 +216,13 @@ main #content {
   flex-wrap: wrap;
 }
 
-.resourceAuthor {
+.resourceInfo {
   margin: 4px 0 0;
   font-size: 85%;
   color: #666;
-}
-
-.resourceMeta {
-  margin: 6px 0 0;
-  font-size: 85%;
-  color: #666;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 /* Publications */
