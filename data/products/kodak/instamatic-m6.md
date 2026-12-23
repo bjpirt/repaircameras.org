@@ -1,6 +1,6 @@
 ---
 model: Instamatic M6
-productType: film-cameras
+productType: cine-cameras
 ---
 
 

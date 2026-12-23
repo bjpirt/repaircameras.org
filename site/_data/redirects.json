@@ -353,7 +353,7 @@
   },
   {
     "from": "/cameras/contax/rangefinder/",
-    "to": "/products/contax/rangefinder/"
+    "to": "/products/zeiss-ikon/contax-iii/"
   },
   {
     "from": "/cameras/contax/rts-ii/",
@@ -3174,5 +3174,17 @@
   {
     "from": "/products/bausch-lomb/unicum/",
     "to": "/products/bausch-lomb/unicum-shutter/"
+  },
+  {
+    "from": "/products/warner/",
+    "to": "/products/musashino-koki/"
+  },
+  {
+    "from": "/products/warner/rittreck-6x6/",
+    "to": "/products/musashino-koki/rittreck-6x6/"
+  },
+  {
+    "from": "/products/contax/rangefinder/",
+    "to": "/products/zeiss-ikon/contax-iii/"
   }
 ]
