@@ -259,12 +259,14 @@ def excerpt(path: str, pages: int) -> dict:
     return out
 
 
-def render(path: str, page: int, out_png: str, dpi: int) -> bool:
+def render(path: str, page: int, out_png: str, longest: int) -> bool:
+    """Render one page with its longest side `longest` pixels, so an outsized page
+    (a fold-out drawing) doesn't swell its grid and shrink every other tile."""
     stem = out_png[:-4]
     try:
-        subprocess.run(["pdftoppm", "-r", str(dpi), "-png", "-singlefile", "-f", str(page),
-                        "-l", str(page), path, stem], capture_output=True, timeout=120,
-                       check=True)
+        subprocess.run(["pdftoppm", "-scale-to", str(longest), "-png", "-singlefile",
+                        "-f", str(page), "-l", str(page), path, stem],
+                       capture_output=True, timeout=120, check=True)
     except (OSError, subprocess.SubprocessError):
         return False
     return os.path.exists(out_png)
@@ -293,7 +295,7 @@ def contact_sheet(path: str, pages: int, out_png: str, tmp_dir: str) -> bool:
     images = []
     for p in picks:
         png = os.path.join(tmp_dir, f"p{p}.png")
-        if render(path, p, png, dpi=45):
+        if render(path, p, png, longest=500):
             images.append(png)
     return montage(images, out_png, tile="3x")
 
@@ -365,7 +367,7 @@ def cover_grid(rows, out_png: str, tmp_dir: str) -> list:
     for r in rows:
         path = pdf_path(r)
         png = os.path.join(tmp_dir, f"{r['FileID']}.png")
-        if path and render(path, 1, png, dpi=30):
+        if path and render(path, 1, png, longest=330):
             images.append(png)
             labels.append(r["FileID"])
             done.append(r["FileID"])
