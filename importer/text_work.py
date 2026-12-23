@@ -168,14 +168,25 @@ def covered_phrase(row: dict) -> str:
 
 def is_factory_manual(row: dict) -> bool:
     """A document the library has as the maker's own: an official type (filed as
-    a manual; not a course lesson) whose author is its headline product's make,
-    with no other author written over it and not marked third-party."""
-    if pl.row_category(row) != "manuals" or row.get("DocType") == "lesson":
+    a manual; not a course lesson), or a repair guide, whose author is its headline
+    product's make, with no other author written over it and not marked
+    third-party. A repair guide's author is never assumed, so its maker is only
+    ever one that was written in."""
+    official = pl.row_category(row) == "manuals" or row.get("DocType") == "repair-guide"
+    if not official or row.get("DocType") == "lesson":
         return False
     if (row.get("Source") or "").strip() == "third-party":
         return False
     make = pl.row_product(row)[0]
-    return bool(make) and pl.build_author(row) == make
+    return bool(make) and _author(row) == make
+
+
+def _author(row: dict) -> str:
+    """The author the row shows: derived while it still is, else the one stored (a
+    published guide's may have been written in when it was filed)."""
+    if row.get("State") in pl.DERIVED_STATES:
+        return pl.build_author(row)
+    return pl.override(row, "Author") or row.get("Author") or pl.build_author(row)
 
 
 def factory_description(row: dict) -> str:
