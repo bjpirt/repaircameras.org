@@ -10,10 +10,15 @@ Three operations, all driven by the `/identify` Claude Code skill
                            vocabularies so they can never drift from the code
   identify ID --set C=V …  write Claude's answer for one row: overwrite the key
                            columns, set State = guessed, re-derive Title etc., save
-  identify --answers FILE --text [--dry-run]
+  identify --answers FILE --text [--dry-run] [--rename]
                            rewrite titles and descriptions (TitleOverride,
                            DescriptionOverride) on rows in any state, published
-                           ones included; --dry-run prints them for review
+                           ones included; --dry-run prints them for review;
+                           --rename lets an unpublished row's file take its new title
+  identify --text --prepare DIR [--list N] [--ids FILE] …
+                           prepare a run of that rewriting for the agents
+                           (text_work.py): batch files with each PDF's text or a
+                           contact sheet, and the factory formula for makers' manuals
   identify --answers FILE  the same for many rows in one save (a JSON list of
                            {"FileID", "set": {col: value}, "note"})
 
@@ -255,12 +260,13 @@ TEXT_COLUMNS = ("TitleOverride", "DescriptionOverride")
 TEXT_REFUSED_STATES = ("error", "out-of-scope", "duplicate", "multifile", pl.WITHDRAWN)
 
 
-def apply_text(row: dict, values: dict, note: str = None) -> dict:
+def apply_text(row: dict, values: dict, note: str = None, rename: bool = False) -> dict:
     """Write a new title and/or description into `row` in place, by the app's
     editing rules (library_app.records.apply_edit): a row on the Internet Archive
     is corrected, as the app's Reopen and Save do, so `process` sends the change;
     any other keeps its State. An unpublished row keeps its filename: the title
-    names the file, so the current name is pinned in NewFilename. Returns
+    names the file, so the current name is pinned in NewFilename — unless
+    `rename`, when the file takes the new title's name. Returns
     {column: (before, after)}."""
     from library_app import records         # the app imports this package's modules
 
@@ -274,7 +280,7 @@ def apply_text(row: dict, values: dict, note: str = None) -> dict:
     fields = {c: v for c, v in values.items() if v}
     if not fields and note is None:
         raise IdentifyError(f"{row['FileID']}: nothing to write")
-    if "TitleOverride" in fields and not (row.get("ArchiveId") or "").strip() \
+    if "TitleOverride" in fields and not rename and not (row.get("ArchiveId") or "").strip() \
             and not (row.get("NewFilename") or "").strip():
         fields["NewFilename"] = os.path.splitext(os.path.basename(pl.build_output_path(row)))[0]
     if note is not None:
@@ -293,7 +299,7 @@ def apply_text(row: dict, values: dict, note: str = None) -> dict:
     return changes
 
 
-def set_text_answers(answers: list, dry_run: bool = False) -> tuple:
+def set_text_answers(answers: list, dry_run: bool = False, rename: bool = False) -> tuple:
     """Apply many text answers with one load and one save (or none, with
     `dry_run`). Returns ([(row before, changes)], {FileID: reason skipped})."""
     rows = pl.load_library()
@@ -306,7 +312,7 @@ def set_text_answers(answers: list, dry_run: bool = False) -> tuple:
             continue
         before = dict(row)
         try:
-            changes = apply_text(row if not dry_run else dict(row), values, note)
+            changes = apply_text(row if not dry_run else dict(row), values, note, rename)
         except IdentifyError as e:
             skipped[file_id] = str(e)
             continue
@@ -644,10 +650,11 @@ def add_arguments(parser):
                                        "earlier note in Notes")
     parser.add_argument("--list", type=int, metavar="N",
                         help="print the next N new rows as JSON (takes a backup)")
-    parser.add_argument("--state", choices=IDENTIFIABLE_STATES, default="new",
-                        help="with --list: list rows in this state; guessed rows are "
-                             "identified again (they stay guessed, so take the whole list "
-                             "once rather than the next N each batch)")
+    parser.add_argument("--state", choices=IDENTIFIABLE_STATES + ("processed", "corrected"),
+                        help="with --list: list rows in this state (default new); guessed "
+                             "rows are identified again (they stay guessed, so take the whole "
+                             "list once rather than the next N each batch). With --prepare: "
+                             "only rows in this state (default processed, corrected and guessed)")
     parser.add_argument("--only", help="with --list: only rows whose RawPath contains this")
     parser.add_argument("--exclude", metavar="S",
                         help="with --list: leave out rows whose filename contains this "
@@ -669,6 +676,21 @@ def add_arguments(parser):
                              "withdrawn. A row on the Internet Archive becomes corrected "
                              "(process sends the change); an unpublished row keeps its "
                              "filename (pinned in NewFilename)")
+    parser.add_argument("--rename", action="store_true",
+                        help="with --answers --text: an unpublished row's file takes its new "
+                             "title's name instead of keeping its own")
+    parser.add_argument("--prepare", metavar="DIR",
+                        help="with --text: prepare a run of title and description rewriting "
+                             "in DIR (text_work.py). --list N, --ids FILE, --only, --state and "
+                             "--doc-type pick the rows")
+    parser.add_argument("--ids", metavar="FILE",
+                        help="with --prepare: only these rows (a JSON list of FileIDs)")
+    parser.add_argument("--doc-type", help="with --prepare: only rows of this DocType")
+    parser.add_argument("--per-batch", type=int, default=25,
+                        help="with --prepare: rows per agent batch (default 25)")
+    parser.add_argument("--include-written", action="store_true",
+                        help="with --prepare: also rows that already have a written "
+                             "description (DescriptionOverride of 12 words or more)")
     parser.add_argument("--dry-run", action="store_true",
                         help="with --answers --text: print the changes as Markdown for "
                              "review and write nothing")
@@ -678,17 +700,45 @@ def add_arguments(parser):
                              "and --set/--answers touch new rows only and leave them new")
 
 
+def prepare_text(args) -> int:
+    """identify --text --prepare DIR: write a run of title and description work."""
+    import text_work
+    if not args.text:
+        raise IdentifyError("--prepare goes with --text")
+    ids = None
+    if args.ids:
+        with open(args.ids, encoding="utf-8") as f:
+            ids = json.load(f)
+    rows = pl.load_library()
+    todo = text_work.text_rows(rows, args.list, args.state, args.only, args.doc_type, ids,
+                               args.include_written)
+    if not todo:
+        print("identify: no rows to prepare")
+        return 0
+    counts = text_work.prepare(todo, rows, args.prepare, args.per_batch)
+    print(f"identify: prepared {counts['rows']} rows in {args.prepare}: "
+          f"{counts['factory']} factory manuals ({counts['cover_grids']} cover grids), "
+          f"{counts['agent_rows']} for agents in {counts['batches']} batches "
+          f"({counts['with_text']} with text, {counts['sheets']} contact sheets)")
+    return 0
+
+
 def run(args) -> int:
     try:
         if args.brief:
             print(build_brief(pl.load_library(), quick=args.quick))
             return 0
+        if args.prepare:
+            return prepare_text(args)
+        state = args.state or "new"
+        if args.state in ("processed", "corrected"):
+            raise IdentifyError("--state processed/corrected only goes with --prepare")
         if args.list is not None:
-            if args.quick and args.state != "new":
+            if args.quick and state != "new":
                 raise IdentifyError("--quick only answers new rows")
             rows = pl.load_library()
             todo = rows_to_identify(rows, args.list, args.only, args.product_type, args.quick,
-                                    args.exclude, args.no_duplicates, args.state)
+                                    args.exclude, args.no_duplicates, state)
             if todo:
                 pl.backup_library("pre-quick-identify" if args.quick else "pre-identify")
             item = quick_work_item if args.quick else work_item
@@ -696,7 +746,7 @@ def run(args) -> int:
             return 0
         if args.answers and args.text:
             answers = read_answers(args.answers, TEXT_COLUMNS)
-            done, skipped = set_text_answers(answers, dry_run=args.dry_run)
+            done, skipped = set_text_answers(answers, dry_run=args.dry_run, rename=args.rename)
             if args.dry_run:
                 print(text_review(done))
             for file_id, reason in skipped.items():
@@ -704,8 +754,9 @@ def run(args) -> int:
             verb = "would write" if args.dry_run else "wrote"
             print(f"identify: {verb} {len(done)}, {len(skipped)} skipped")
             return 0
-        if args.text or args.dry_run:
-            raise IdentifyError("--text and --dry-run go with --answers FILE")
+        if args.text or args.dry_run or args.rename:
+            raise IdentifyError("--text, --dry-run and --rename go with --answers FILE "
+                                "(or --text with --prepare DIR)")
         if args.answers:
             answers = read_answers(args.answers)
             for file_id, values, _ in answers:
