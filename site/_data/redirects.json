@@ -3150,5 +3150,29 @@
   {
     "from": "/lenses/vivitar/series-1-macro-zoom-70-210mm/",
     "to": "/products/vivitar/series-1-macro-zoom-70-210mm/"
+  },
+  {
+    "from": "/products/univex/",
+    "to": "/products/universal/"
+  },
+  {
+    "from": "/products/univex/mercury/",
+    "to": "/products/universal/mercury/"
+  },
+  {
+    "from": "/products/univex/uniflex/",
+    "to": "/products/universal/uniflex/"
+  },
+  {
+    "from": "/products/perfex/33/",
+    "to": "/products/perfex/thirty-three/"
+  },
+  {
+    "from": "/products/perfex/55/",
+    "to": "/products/perfex/fifty-five/"
+  },
+  {
+    "from": "/products/bausch-lomb/unicum/",
+    "to": "/products/bausch-lomb/unicum-shutter/"
   }
 ]

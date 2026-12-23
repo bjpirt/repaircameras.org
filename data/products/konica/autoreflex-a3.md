@@ -1,6 +1,5 @@
 ---
-model: "33"
+model: Autoreflex A3
 productType: film-cameras
 ---
-
 
