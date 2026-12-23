@@ -17,8 +17,12 @@ Three operations, all driven by the `/identify` Claude Code skill
                            --rename lets an unpublished row's file take its new title
   identify --text --prepare DIR [--list N] [--ids FILE] …
                            prepare a run of that rewriting for the agents
-                           (text_work.py): batch files with each PDF's text or a
-                           contact sheet, and the factory formula for makers' manuals
+                           (text_work.py): cover grids for checking which documents
+                           are their maker's own, and batch files with each other
+                           PDF's text or a contact sheet
+  identify --text --prepare DIR --verdicts
+                           the second pass, once the covers are judged: the factory
+                           formula, Source = third-party, and batches for the rest
   identify --answers FILE  the same for many rows in one save (a JSON list of
                            {"FileID", "set": {col: value}, "note"})
 
@@ -255,13 +259,15 @@ def set_answers(answers: list, quick: bool = False) -> tuple:
 # --------------------------------------------------------------------------- #
 
 # What a text answer sets. Nothing else, so it can go to a row in any state.
-TEXT_COLUMNS = ("TitleOverride", "DescriptionOverride")
+# What a text answer may set: the title and description, and Source — to mark a
+# document the library had as its maker's own as third-party
+TEXT_COLUMNS = ("TitleOverride", "DescriptionOverride", "Source")
 # Rows a text answer can't go to: set aside (never published) or withdrawn.
 TEXT_REFUSED_STATES = ("error", "out-of-scope", "duplicate", "multifile", pl.WITHDRAWN)
 
 
 def apply_text(row: dict, values: dict, note: str = None, rename: bool = False) -> dict:
-    """Write a new title and/or description into `row` in place, by the app's
+    """Write a new title and/or description (or Source) into `row` in place, by the app's
     editing rules (library_app.records.apply_edit): a row on the Internet Archive
     is corrected, as the app's Reopen and Save do, so `process` sends the change;
     any other keeps its State. An unpublished row keeps its filename: the title
@@ -278,6 +284,8 @@ def apply_text(row: dict, values: dict, note: str = None, rename: bool = False) 
     if state in TEXT_REFUSED_STATES:
         raise IdentifyError(f"{row['FileID']} is {state!r}: set aside, so not rewritten")
     fields = {c: v for c, v in values.items() if v}
+    if fields.get("Source") and fields["Source"] not in pl.SOURCES:
+        raise IdentifyError(f"{row['FileID']}: Source must be one of {', '.join(pl.SOURCES)}")
     if not fields and note is None:
         raise IdentifyError(f"{row['FileID']}: nothing to write")
     if "TitleOverride" in fields and not rename and not (row.get("ArchiveId") or "").strip() \
@@ -335,6 +343,11 @@ def text_review(done: list) -> str:
             old, new = changes.get(col, (before.get(col, ""), before.get(col, "")))
             out.append(f"- **{label}**: {new}" if old == new
                        else f"- **{label}**: ~~{old}~~ → {new}")
+        if "Source" in changes:
+            out.append(f"- **Source**: {changes['Source'][0] or '(blank)'} → {changes['Source'][1]}")
+        if "Author" in changes:
+            out.append(f"- **Author**: {changes['Author'][0] or '(blank)'} → "
+                       f"{changes['Author'][1] or '(blank)'}")
         if "State" in changes:
             out.append(f"- **State**: {changes['State'][0]} → {changes['State'][1]} "
                        "(process sends the correction to the Internet Archive)")
@@ -683,6 +696,10 @@ def add_arguments(parser):
                         help="with --text: prepare a run of title and description rewriting "
                              "in DIR (text_work.py). --list N, --ids FILE, --only, --state and "
                              "--doc-type pick the rows")
+    parser.add_argument("--verdicts", action="store_true",
+                        help="with --prepare DIR: the second pass, once DIR's verdicts-*.json "
+                             "judge its covers: the factory formula for each yes, Source = "
+                             "third-party for each no, and batches for every no and unsure")
     parser.add_argument("--ids", metavar="FILE",
                         help="with --prepare: only these rows (a JSON list of FileIDs)")
     parser.add_argument("--doc-type", help="with --prepare: only rows of this DocType")
@@ -705,6 +722,15 @@ def prepare_text(args) -> int:
     import text_work
     if not args.text:
         raise IdentifyError("--prepare goes with --text")
+    if args.verdicts:
+        try:
+            counts = text_work.finish(pl.load_library(), args.prepare, args.per_batch)
+        except (OSError, ValueError, KeyError) as e:
+            raise IdentifyError(f"--verdicts: {e}")
+        print(f"identify: {counts['yes']} official (factory-answers.json), {counts['no']} "
+              f"third-party (source-answers.json), {counts['unsure']} unsure, "
+              f"{counts['unchecked']} without a verdict; {counts['batches']} more batches")
+        return 0
     ids = None
     if args.ids:
         with open(args.ids, encoding="utf-8") as f:
@@ -717,7 +743,7 @@ def prepare_text(args) -> int:
         return 0
     counts = text_work.prepare(todo, rows, args.prepare, args.per_batch)
     print(f"identify: prepared {counts['rows']} rows in {args.prepare}: "
-          f"{counts['factory']} factory documents ({counts['cover_grids']} cover grids), "
+          f"{counts['factory']} that may be their maker's own ({counts['cover_grids']} cover grids), "
           f"{counts['agent_rows']} for agents in {counts['batches']} batches "
           f"({counts['with_text']} with text, {counts['sheets']} contact sheets)")
     return 0

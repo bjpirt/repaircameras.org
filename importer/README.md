@@ -790,14 +790,32 @@ go:
   its cover, contents page and a few pages through it, or, for a PDF with no text layer,
   `sheets/<FileID>.png`, the cover and five pages tiled into one small image. An agent
   reads one batch file instead of opening the PDFs a page at a time.
-- `factory-answers.json`: a manufacturer's service or repair manual, parts list or
-  exploded diagram (Author is its make) needs no agent. Its description is the formula
-  "The original factory service manual from Nikon covering the F2 and F2AS cameras": each
-  model is named for what it is (camera, lens, shutter, flash, meter, projector), in the
-  plural when there are several, plus the languages its title names.
-- `covers-NN.png` and `.json`: those manuals' covers, a dozen to an image, to check they
-  really are the maker's own; the library assumes every manual is. Take out any that
-  aren't before applying `factory-answers.json`.
+- `covers-NN.png` and `.json`: a document the library files as its maker's own (an
+  official type: service or repair manual, parts list, exploded diagram, service bulletin,
+  adjustment guide or wiring diagram, whose Author is its make, and not marked
+  third-party) needs no agent when it really is the maker's, but the library only
+  assumes so. Their covers are tiled 16 to an image, labelled with their FileIDs, and
+  the `.json` lists them with any cover text. An agent writes `verdicts-NN.json` beside
+  them: `[{"FileID": "…", "official": "yes" | "no" | "unsure", "note": "…"}]`.
+
+Then the second pass reads the verdicts:
+
+```sh
+uv run python process_library.py identify --text --prepare runs/text-1 --verdicts
+```
+
+- `factory-answers.json`: each yes gets the formula "The original factory service manual
+  from Nikon covering the F2 and F2AS cameras". Each model is named for what it is
+  (camera, lens, shutter, flash, meter, projector), in the plural when there are several,
+  and the languages its title names are added.
+- `source-answers.json`: each no is marked `Source` = `third-party`. A manual marked so
+  no longer has its maker as its author (its AuthorOverride still can), and is never
+  checked again.
+- more `batch-NN.json` files: every no and unsure, with the verdict as `CoverCheck`, to
+  be described like the other rows.
+
+Apply each answers file with `--answers FILE --text` (`--rename` for unpublished rows).
+A text answer may set `Source` as well as the title and description.
 
 #### Re-deriving a frozen row
 

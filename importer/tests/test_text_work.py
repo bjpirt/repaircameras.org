@@ -74,13 +74,17 @@ def test_the_formula_gives_the_languages_a_title_names():
 @pytest.mark.parametrize("fields", [
     {"AuthorOverride": "National Camera"},        # someone else's manual
     {"DocType": "repair-guide"},                   # not one of the maker's kinds
+    {"Source": "third-party"},                     # found to be someone else's
 ])
 def test_no_formula_for_other_documents(fields):
     assert text_work.factory_description(manual(**fields)) == ""
 
 
 @pytest.mark.parametrize("doc_type, kind", [("parts-list", "parts list"),
-                                             ("exploded-diagram", "exploded diagram")])
+                                             ("exploded-diagram", "exploded diagram"),
+                                             ("service-bulletin", "service bulletin"),
+                                             ("adjustment-guide", "adjustment guide"),
+                                             ("wiring-diagram", "wiring diagram")])
 def test_a_makers_parts_list_or_exploded_diagram_gets_it_too(doc_type, kind):
     assert text_work.factory_description(manual(DocType=doc_type)) == \
         f"The original factory {kind} from Nikon covering the F2 camera."
@@ -129,26 +133,75 @@ def test_usable_text_needs_enough_words_of_letters():
 # identify --text --prepare
 # --------------------------------------------------------------------------- #
 
-def test_prepare_writes_the_formula_and_the_agents_batches(library, capsys, tmp_path):
-    out = tmp_path / "run"
+def prepare_run(capsys, out, *extra):
     with pytest.raises(SystemExit) as exit_:
-        pl.main(["identify", "--text", "--prepare", str(out)])
-    assert exit_.value.code == 0
-    printed = capsys.readouterr().out
+        pl.main(["identify", "--text", "--prepare", str(out), *extra])
+    return exit_.value.code, capsys.readouterr().out
+
+
+def test_prepare_grids_the_covers_that_may_be_official_and_batches_the_rest(library, capsys,
+                                                                            tmp_path):
+    out = tmp_path / "run"
+    code, printed = prepare_run(capsys, out)
+    assert code == 0
     # The Canon AE-1 service manual (guessed), the Olympus repair manual and the
-    # Retina parts list (processed) are the makers'; the Minolta guide goes to an agent
-    answers = json.loads((out / "factory-answers.json").read_text())
-    assert {a["FileID"]: a["set"]["DescriptionOverride"] for a in answers} == {
-        "aaa000000003": "The original factory service manual from Canon covering the AE-1 camera.",
-        "aaa000000005": "The original factory repair manual from Olympus covering the OM-1 camera.",
-        "aaa000000007": "The original factory parts list from Kodak covering the Retina IIIc camera.",
-    }
+    # Retina parts list (processed) may be their makers'; the Minolta guide goes to an agent
     covers = json.loads((out / "covers-01.json").read_text())
     assert [c["FileID"] for c in covers] == ["aaa000000003", "aaa000000005", "aaa000000007"]
+    assert covers[0]["DocType"] == "service-manual" and covers[0]["OnGrid"] is False  # no PDF
+    assert not (out / "factory-answers.json").exists()
     batch = json.loads((out / "batch-01.json").read_text())
     assert [i["FileID"] for i in batch] == ["aaa000000004"]
     assert batch[0]["Products"] == ["Minolta X-700"] and batch[0]["Missing"] is True
-    assert "prepared 4 rows" in printed and "3 factory documents" in printed
+    assert "prepared 4 rows" in printed and "3 that may be their maker's own" in printed
+
+
+def test_verdicts_give_the_formula_mark_third_party_and_batch_the_rest(library, capsys,
+                                                                       tmp_path):
+    out = tmp_path / "run"
+    prepare_run(capsys, out)
+    (out / "verdicts-01.json").write_text(json.dumps([
+        {"FileID": "aaa000000003", "official": "yes"},
+        {"FileID": "aaa000000005", "official": "no", "note": "a repair school's manual"},
+        {"FileID": "aaa000000007", "official": "unsure", "note": "no cover"},
+    ]))
+    code, printed = prepare_run(capsys, out, "--verdicts")
+    assert code == 0
+    assert "1 official" in printed and "1 third-party" in printed and "1 unsure" in printed
+    factory = json.loads((out / "factory-answers.json").read_text())
+    assert factory == [{"FileID": "aaa000000003", "note": "factory formula", "set": {
+        "DescriptionOverride": "The original factory service manual from Canon covering the AE-1 camera."}}]
+    assert json.loads((out / "source-answers.json").read_text()) == [{
+        "FileID": "aaa000000005", "set": {"Source": "third-party"},
+        "note": "a repair school's manual"}]
+    # numbered after the first pass's batch
+    recheck = json.loads((out / "batch-02.json").read_text())
+    assert [(i["FileID"], i["CoverCheck"]["official"]) for i in recheck] == [
+        ("aaa000000005", "no"), ("aaa000000007", "unsure")]
+
+
+def test_a_verdict_must_be_yes_no_or_unsure(library, capsys, tmp_path):
+    out = tmp_path / "run"
+    prepare_run(capsys, out)
+    (out / "verdicts-01.json").write_text(json.dumps([{"FileID": "aaa000000003",
+                                                       "official": "maybe"}]))
+    code, printed = prepare_run(capsys, out, "--verdicts")
+    assert code == 1 and "must be one of yes, no, unsure" in printed
+
+
+def test_a_source_answer_marks_a_manual_third_party_and_drops_the_maker_as_author(
+        library, capsys, tmp_path):
+    path = tmp_path / "source.json"
+    path.write_text(json.dumps([{"FileID": "aaa000000005", "set": {"Source": "third-party"}}]))
+    with pytest.raises(SystemExit) as exit_:
+        pl.main(["identify", "--answers", str(path), "--text"])
+    assert exit_.value.code == 0
+    row = read_library()["aaa000000005"]
+    assert (row["Source"], row["Author"]) == ("third-party", "")
+    path.write_text(json.dumps([{"FileID": "aaa000000005", "set": {"Source": "someone"}}]))
+    with pytest.raises(SystemExit) as exit_:
+        pl.main(["identify", "--answers", str(path), "--text"])
+    assert "skipped aaa000000005" in capsys.readouterr().out
 
 
 def test_prepare_takes_a_list_of_ids(library, capsys, tmp_path):

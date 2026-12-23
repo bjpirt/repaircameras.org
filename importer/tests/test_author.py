@@ -14,6 +14,13 @@ def test_manual_is_by_its_manufacturer():
     assert author(DocType="service-manual", Manufacturer="Nikon", Model="X") == "Nikon"
 
 
+def test_a_third_party_manual_has_no_author_without_override():
+    assert author(DocType="service-manual", Manufacturer="Nikon", Model="X",
+                  Source="third-party") == ""
+    assert author(DocType="service-manual", Manufacturer="Nikon", Model="X",
+                  Source="third-party", AuthorOverride="Ed Romney") == "Ed Romney"
+
+
 def test_guide_is_blank_without_override():
     assert author(DocType="repair-guide", Manufacturer="Minolta", Model="X") == ""
 

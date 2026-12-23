@@ -13,12 +13,18 @@ prepared here, once, by script, and each agent reads one batch file:
   * when it hasn't, one contact sheet: the cover and five pages, tiled into one
     small image.
 
-A manufacturer's service or repair manual, parts list or exploded diagram needs
-no agent to write: its
-description is the factory formula (factory_description), written straight into
-an answers file. The only thing to check is that it really is the maker's own
-manual — the library assumes every manual is (build_author) — so their covers
-are tiled into grids, a dozen to an image, for one agent to look through.
+A document the library files as the maker's own (an official type: a service or
+repair manual, parts list, exploded diagram, service bulletin, adjustment guide or
+wiring diagram, with the maker as its author) needs no agent to write when it
+really is: its description is the factory formula (factory_description). The
+library only assumes it is, so a run goes in two passes:
+
+  1. `prepare`: those documents' covers are tiled into grids, a dozen and a half
+     to an image, with any cover text alongside, for an agent to answer yes, no
+     or unsure for each. Every other row goes into the agents' batch files.
+  2. `finish` (after the verdicts are in): a yes gets the formula, written
+     straight into an answers file; a no is marked Source = third-party, and a
+     no or unsure goes into batch files to be described like the rest.
 """
 
 import json
@@ -32,8 +38,11 @@ import process_library as pl
 TEXT_STATES = ("processed", "corrected", "guessed")
 # Issues and lessons keep their series' wording
 SKIPPED_DOC_TYPES = ("issue", "lesson")
-# A manufacturer's document of these types gets the factory formula
-FACTORY_DOC_TYPES = ("service-manual", "repair-manual", "parts-list", "exploded-diagram")
+# Covers per grid in the first pass
+PER_GRID = 16
+# How much of a cover's text goes beside its grid
+COVER_TEXT_CHARS = 300
+VERDICTS = ("yes", "no", "unsure")
 # A description at least this long was written for the row, not derived
 WRITTEN_WORDS = 12
 # More covered models than this are summed up as "and N other models"
@@ -158,10 +167,12 @@ def covered_phrase(row: dict) -> str:
 
 
 def is_factory_manual(row: dict) -> bool:
-    """A service or repair manual, parts list or exploded diagram the library has
-    as the maker's own: its author is its headline product's make (no other
-    author written over it)."""
-    if row.get("DocType") not in FACTORY_DOC_TYPES:
+    """A document the library has as the maker's own: an official type (filed as
+    a manual; not a course lesson) whose author is its headline product's make,
+    with no other author written over it and not marked third-party."""
+    if pl.row_category(row) != "manuals" or row.get("DocType") == "lesson":
+        return False
+    if (row.get("Source") or "").strip() == "third-party":
         return False
     make = pl.row_product(row)[0]
     return bool(make) and pl.build_author(row) == make
@@ -364,23 +375,49 @@ def cover_grid(rows, out_png: str, tmp_dir: str) -> list:
     return done
 
 
-def prepare(rows, all_rows, out_dir: str, per_batch: int = 25, per_grid: int = 12,
-            progress=print) -> dict:
-    """Write a run's work into out_dir: batch-NN.json for the agents (with
-    sheets/ for PDFs without text), factory-answers.json with the formula for the
-    makers' manuals, and covers-NN.png/.json for checking those are the makers'.
-    Returns counts."""
-    os.makedirs(out_dir, exist_ok=True)
+def write_json(path: str, data) -> None:
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(data, f, indent=1, ensure_ascii=False)
+
+
+def cover_text(row: dict) -> str:
+    """The start of the cover's text, when the PDF has a text layer."""
+    path = pdf_path(row)
+    text = page_text(path, 1) if path else ""
+    return text[:COVER_TEXT_CHARS] if usable_text(page_text(path, 1, 2) if path else "") else ""
+
+
+def write_batches(rows, shared: set, out_dir: str, per_batch: int, first: int = 1,
+                  extra=None, progress=print) -> dict:
+    """batch-NN.json files of agent work, numbered from `first`. `extra` adds
+    fields to a row's item (FileID -> dict)."""
     sheet_dir = os.path.join(out_dir, "sheets")
     os.makedirs(sheet_dir, exist_ok=True)
-    shared = shared_titles(all_rows)
-    factory = [r for r in rows if factory_description(r)]
-    others = [r for r in rows if not factory_description(r)]
+    with_text = sheets = batches = 0
+    for i in range(0, len(rows), per_batch):
+        n = first + i // per_batch
+        items = []
+        for r in rows[i:i + per_batch]:
+            item = batch_item(r, shared, sheet_dir)
+            item.update((extra or {}).get(r["FileID"], {}))
+            with_text += "Text" in item
+            sheets += "Sheet" in item
+            items.append(item)
+        write_json(os.path.join(out_dir, f"batch-{n:02d}.json"), items)
+        batches += 1
+        progress(f"text: batch {n}: {len(items)} rows")
+    return {"batches": batches, "with_text": with_text, "sheets": sheets}
 
-    answers = [{"FileID": r["FileID"], "set": {"DescriptionOverride": factory_description(r)},
-                "note": "factory formula"} for r in factory]
-    with open(os.path.join(out_dir, "factory-answers.json"), "w", encoding="utf-8") as f:
-        json.dump(answers, f, indent=1, ensure_ascii=False)
+
+def prepare(rows, all_rows, out_dir: str, per_batch: int = 25, per_grid: int = PER_GRID,
+            progress=print) -> dict:
+    """The first pass. Into out_dir: covers-NN.png and .json, the covers of the
+    rows that may be their maker's own, for an agent to judge; batch-NN.json
+    (with sheets/ for PDFs without text) for every other row. Returns counts."""
+    os.makedirs(out_dir, exist_ok=True)
+    shared = shared_titles(all_rows)
+    factory = [r for r in rows if is_factory_manual(r)]
+    others = [r for r in rows if not is_factory_manual(r)]
 
     grids = 0
     for i in range(0, len(factory), per_grid):
@@ -390,28 +427,67 @@ def prepare(rows, all_rows, out_dir: str, per_batch: int = 25, per_grid: int = 1
         os.makedirs(tmp, exist_ok=True)
         ids = cover_grid(chunk, os.path.join(out_dir, f"covers-{n:02d}.png"), tmp)
         os.rmdir(tmp)
-        listing = [{"FileID": r["FileID"], "Title": r.get("Title"),
-                    "TitleShared": r.get("Title") in shared,
-                    "Description": factory_description(r), "OnGrid": r["FileID"] in ids}
-                   for r in chunk]
-        with open(os.path.join(out_dir, f"covers-{n:02d}.json"), "w", encoding="utf-8") as f:
-            json.dump(listing, f, indent=1, ensure_ascii=False)
+        listing = []
+        for r in chunk:
+            entry = {"FileID": r["FileID"], "Title": r.get("Title"), "DocType": r.get("DocType"),
+                     "Pages": page_count(r), "Filename": os.path.basename(r.get("RawPath") or ""),
+                     "OnGrid": r["FileID"] in ids}
+            text = cover_text(r)
+            if text:
+                entry["CoverText"] = text
+            listing.append(entry)
+        write_json(os.path.join(out_dir, f"covers-{n:02d}.json"), listing)
         grids += 1
         progress(f"text: covers {n}: {len(ids)} of {len(chunk)}")
 
-    with_text = sheets = 0
-    for i in range(0, len(others), per_batch):
-        n = i // per_batch + 1
-        items = []
-        for r in others[i:i + per_batch]:
-            item = batch_item(r, shared, sheet_dir)
-            with_text += "Text" in item
-            sheets += "Sheet" in item
-            items.append(item)
-        with open(os.path.join(out_dir, f"batch-{n:02d}.json"), "w", encoding="utf-8") as f:
-            json.dump(items, f, indent=1, ensure_ascii=False)
-        progress(f"text: batch {n}: {len(items)} rows")
-
+    counts = write_batches(others, shared, out_dir, per_batch, progress=progress)
     return {"rows": len(rows), "factory": len(factory), "cover_grids": grids,
-            "agent_rows": len(others), "batches": -(-len(others) // per_batch) if others else 0,
-            "with_text": with_text, "sheets": sheets}
+            "agent_rows": len(others), **counts}
+
+
+def read_verdicts(out_dir: str) -> dict:
+    """FileID -> {"official": yes/no/unsure, "note"} from out_dir's verdicts-*.json."""
+    out = {}
+    for name in sorted(os.listdir(out_dir)):
+        if name.startswith("verdicts-") and name.endswith(".json"):
+            with open(os.path.join(out_dir, name), encoding="utf-8") as f:
+                for v in json.load(f):
+                    official = str(v.get("official", "")).strip().lower()
+                    if official not in VERDICTS:
+                        raise ValueError(f"{name}: {v.get('FileID')}: official must be "
+                                         f"one of {', '.join(VERDICTS)}, not {official!r}")
+                    out[v["FileID"]] = {"official": official, "note": v.get("note") or ""}
+    return out
+
+
+def finish(all_rows, out_dir: str, per_batch: int = 25, progress=print) -> dict:
+    """The second pass, once the covers have their verdicts. Writes
+    factory-answers.json (the formula, for each yes), source-answers.json
+    (Source = third-party, for each no) and more batch-NN.json files (every no
+    and unsure, with its verdict, to be described like the rest). A cover
+    without a verdict is left for the next run."""
+    by_id = {r["FileID"]: r for r in all_rows}
+    shared = shared_titles(all_rows)
+    listed = []
+    for name in sorted(os.listdir(out_dir)):
+        if name.startswith("covers-") and name.endswith(".json"):
+            with open(os.path.join(out_dir, name), encoding="utf-8") as f:
+                listed += [e["FileID"] for e in json.load(f)]
+    verdicts = read_verdicts(out_dir)
+    yes = [by_id[i] for i in listed if verdicts.get(i, {}).get("official") == "yes"]
+    no = [by_id[i] for i in listed if verdicts.get(i, {}).get("official") == "no"]
+    unsure = [by_id[i] for i in listed if verdicts.get(i, {}).get("official") == "unsure"]
+
+    write_json(os.path.join(out_dir, "factory-answers.json"),
+               [{"FileID": r["FileID"], "set": {"DescriptionOverride": factory_description(r)},
+                 "note": "factory formula"} for r in yes if factory_description(r)])
+    write_json(os.path.join(out_dir, "source-answers.json"),
+               [{"FileID": r["FileID"], "set": {"Source": "third-party"},
+                 "note": verdicts[r["FileID"]]["note"] or "not the maker's own"} for r in no])
+
+    first = 1 + sum(1 for n in os.listdir(out_dir) if n.startswith("batch-") and n.endswith(".json"))
+    recheck = sorted(no + unsure, key=lambda r: r.get("RawPath") or "")
+    extra = {r["FileID"]: {"CoverCheck": verdicts[r["FileID"]]} for r in recheck}
+    counts = write_batches(recheck, shared, out_dir, per_batch, first, extra, progress)
+    return {"yes": len(yes), "no": len(no), "unsure": len(unsure),
+            "unchecked": len(listed) - len(yes) - len(no) - len(unsure), **counts}
