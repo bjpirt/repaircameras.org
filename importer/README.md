@@ -790,9 +790,11 @@ go:
   its cover, contents page and a few pages through it, or, for a PDF with no text layer,
   `sheets/<FileID>.png`, the cover and five pages tiled into one small image. An agent
   reads one batch file instead of opening the PDFs a page at a time.
-- `factory-answers.json`: a manufacturer's service or repair manual (Author is its make)
-  needs no agent. Its description is the formula "The original factory service manual
-  from Nikon covering the F2 and F2AS", plus the languages its title names.
+- `factory-answers.json`: a manufacturer's service or repair manual, parts list or
+  exploded diagram (Author is its make) needs no agent. Its description is the formula
+  "The original factory service manual from Nikon covering the F2 and F2AS cameras": each
+  model is named for what it is (camera, lens, shutter, flash, meter, projector), in the
+  plural when there are several, plus the languages its title names.
 - `covers-NN.png` and `.json`: those manuals' covers, a dozen to an image, to check they
   really are the maker's own; the library assumes every manual is. Take out any that
   aren't before applying `factory-answers.json`.

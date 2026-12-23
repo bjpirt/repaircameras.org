@@ -13,7 +13,8 @@ prepared here, once, by script, and each agent reads one batch file:
   * when it hasn't, one contact sheet: the cover and five pages, tiled into one
     small image.
 
-A manufacturer's service or repair manual needs no agent to write: its
+A manufacturer's service or repair manual, parts list or exploded diagram needs
+no agent to write: its
 description is the factory formula (factory_description), written straight into
 an answers file. The only thing to check is that it really is the maker's own
 manual — the library assumes every manual is (build_author) — so their covers
@@ -31,8 +32,8 @@ import process_library as pl
 TEXT_STATES = ("processed", "corrected", "guessed")
 # Issues and lessons keep their series' wording
 SKIPPED_DOC_TYPES = ("issue", "lesson")
-# A manufacturer's manual of these types gets the factory formula
-FACTORY_DOC_TYPES = ("service-manual", "repair-manual")
+# A manufacturer's document of these types gets the factory formula
+FACTORY_DOC_TYPES = ("service-manual", "repair-manual", "parts-list", "exploded-diagram")
 # A description at least this long was written for the row, not derived
 WRITTEN_WORDS = 12
 # More covered models than this are summed up as "and N other models"
@@ -90,22 +91,76 @@ def title_languages(title: str) -> list:
     return parts if parts and all(p in LANGUAGES for p in parts) else []
 
 
-def covered_models(row: dict) -> list:
-    """The headline model and the others the row covers, each with its make when
-    that isn't the headline's."""
-    make, model, _type = pl.row_product(row)
-    names = [model] if model else []
-    for other_make, other_model in pl._covered(row):
-        names.append(other_model if other_make == make else f"{other_make} {other_model}")
-    if len(names) > MAX_COVERED:
+# What a product of each type is called after its model ("the F2 camera"), and in
+# the plural; a type with none (accessories, darkroom, tools) names the model alone
+TYPE_NOUNS = {
+    "film-cameras": ("camera", "cameras"),
+    "digital-cameras": ("camera", "cameras"),
+    "cine-cameras": ("cine camera", "cine cameras"),
+    "lenses": ("lens", "lenses"),
+    "shutters": ("shutter", "shutters"),
+    "flashes": ("flash", "flashes"),
+    "meters": ("meter", "meters"),
+    "projectors": ("projector", "projectors"),
+}
+
+
+def covered_products(row: dict) -> list:
+    """(make, model, product type) of every product the row covers, the headline first."""
+    from pipeline import site_records
+    registry = site_records.default_registry()
+    out = []
+    for e in site_records.parse_entries(row.get("Products")):
+        if isinstance(e, tuple):
+            out.append(tuple(e))
+            continue
+        names = registry.names(e)
+        if names:
+            out.append((names[0], names[1], str(registry.products[e].get("productType") or "")))
+    return out
+
+
+def _noun(model: str, ptype: str):
+    """The (singular, plural) a model is named with, or None when its type has none
+    or its name already says it ("Synchro Compur Shutter")."""
+    nouns = TYPE_NOUNS.get(ptype)
+    if not nouns:
+        return None
+    last = model.lower().split()[-1:] or [""]
+    return None if last[0] in (nouns[0].split()[-1], nouns[1].split()[-1]) else nouns
+
+
+def covered_phrase(row: dict) -> str:
+    """What the row covers, each model named for what it is: "F2 and F2AS cameras",
+    "20mm f/2.8 lens", "F2 camera and the DE-1 finder"; models of another make
+    than the headline's keep their make. Blank when it covers nothing."""
+    products = covered_products(row)
+    if not products:
+        return ""
+    make = products[0][0]
+    groups = {}                     # (singular, plural) or None -> names, in order
+    for p_make, model, ptype in products:
+        name = model if p_make == make else f"{p_make} {model}"
+        groups.setdefault(_noun(model, ptype), []).append(name)
+    if len(products) > MAX_COVERED:
         shown = MAX_COVERED - 1
-        names = names[:shown] + [f"{len(names) - shown} other models"]
-    return names
+        names = [n for ns in groups.values() for n in ns]
+        (only,) = groups if len(groups) == 1 else (None,)
+        others = only[1] if only else "models"
+        return pl.join_and(names[:shown] + [f"{len(names) - shown} other {others}"])
+    parts = []
+    for nouns, names in groups.items():
+        text = pl.join_and(names)
+        if nouns:
+            text += " " + (nouns[1] if len(names) > 1 else nouns[0])
+        parts.append(text if not parts else f"the {text}")
+    return pl.join_and(parts)
 
 
 def is_factory_manual(row: dict) -> bool:
-    """A service or repair manual the library has as the maker's own: its author
-    is its headline product's make (no other author written over it)."""
+    """A service or repair manual, parts list or exploded diagram the library has
+    as the maker's own: its author is its headline product's make (no other
+    author written over it)."""
     if row.get("DocType") not in FACTORY_DOC_TYPES:
         return False
     make = pl.row_product(row)[0]
@@ -113,16 +168,16 @@ def is_factory_manual(row: dict) -> bool:
 
 
 def factory_description(row: dict) -> str:
-    """"The original factory service manual from Nikon covering the F2 and F2AS",
+    """"The original factory service manual from Nikon covering the F2 and F2AS cameras",
     in its languages when they aren't just English. Blank for any other row."""
     if not is_factory_manual(row):
         return ""
     make = pl.row_product(row)[0]
     kind = pl.doctype_display(row["DocType"]).lower()
     out = f"The original factory {kind} from {make}"
-    covered = covered_models(row)
+    covered = covered_phrase(row)
     if covered:
-        out += f" covering the {pl.join_and(covered)}"
+        out += f" covering the {covered}"
     languages = title_languages(row.get("Title"))
     if languages and languages != ["English"]:
         out += f", in {pl.join_and(languages)}"
