@@ -206,3 +206,12 @@ def test_reclassifying_and_aliasing_a_product(tmp_path):
     assert sr.add_aliases(root, "nikon/f2", ["F-2", "F2 Photomic"]) == ["F2 Photomic"]
     text = (tmp_path / "data/products/nikon/f2.md").read_text()
     assert "aliases:\n  - F2 Photomic\n" in text and text.endswith("The F2.\n")
+
+
+def test_set_list_with_nothing_removes_the_field(tmp_path):
+    path = tmp_path / "r.md"
+    path.write_text("---\nmodel: X\naliases:\n  - Y\nproductType: lenses\n---\n\nBody.\n")
+    sr.set_list(str(path), "aliases", [])
+    assert path.read_text() == "---\nmodel: X\nproductType: lenses\n---\n\nBody.\n"
+    sr.set_list(str(path), "aliases", [])
+    assert path.read_text() == "---\nmodel: X\nproductType: lenses\n---\n\nBody.\n"
