@@ -85,7 +85,7 @@ file itself.
 | `/identify [N]` (Claude Code) | Claude reads the next N `new` PDFs and writes Products, DocType etc. into each row, setting `State = guessed`. `/identify 5h=80 7d=70` instead runs batches of 10 until plan usage reaches either limit; add `type=film-cameras` (any product type) to either form to work on one product type, `exclude=S` to skip files whose name contains `S`, `nodups` to skip rows with a suspected duplicate, and `state=guessed` to identify `guessed` rows again. See "Identify with Claude, then review" below. |
 | `/quick-identify [only=S]` (Claude Code) | Claude fills every `new` row's Products, DocType etc. from its **filename and folder only** (no PDF reading), leaving it `new` and noting `claude: from filename` in Notes. Cheap first pass over a big import; scans first unless `scan=no`. See "Quick first pass from filenames" below. |
 | `uv run python -m library_app` | The library app: a searchable table of every record, an edit page with the PDF beside its fields (Confirm moves a row to `ready`), a **Scan for new files** button that runs `scan`, and a **Process files** button that runs `process --no-scan`. |
-| `uv run python process_library.py identify …` | What `/identify` drives: `--list N [--only S] [--exclude S] [--no-duplicates] [--product-type T] [--state guessed]` (`--exclude` matches the filename; `--no-duplicates` skips rows with a DuplicateOf; `--state guessed` lists guessed rows to identify again), `--brief`, `<FileID> --set Col=Val …` to write one row, and `--answers FILE` to write many in one save. `--quick` (what `/quick-identify` drives) makes each filename-only: names-only list, a brief that says not to open the PDFs, and answers that leave rows `new`. |
+| `uv run python process_library.py identify …` | What `/identify` drives: `--list N [--only S] [--exclude S] [--no-duplicates] [--product-type T] [--state guessed]` (`--exclude` matches the filename; `--no-duplicates` skips rows with a DuplicateOf; `--state guessed` lists guessed rows to identify again), `--brief`, `<FileID> --set Col=Val …` to write one row, `--answers FILE` to write many in one save, `--answers FILE --text [--dry-run] [--rename]` to rewrite titles and descriptions on rows in any state, and `--text --prepare DIR` to prepare a run of that rewriting for agents (see "Rewriting titles and descriptions"). `--quick` (what `/quick-identify` drives) makes each filename-only: names-only list, a brief that says not to open the PDFs, and answers that leave rows `new`. |
 | `uv run python process_library.py recompute` | Rebuild the derived columns on rows you've ticked `Recompute`, whatever their `State`. The per-row way to pick up an improved deriver without unfreezing everything. |
 | `uv run python process_library.py process` | **Run 2.** Move every row as far as it can go: scan, send corrections, upload `ready` rows, check `uploaded` ones for IA's thumbnail, link `archived` ones on the site. Re-run (or click the button) until everything is `processed`. |
 | `uv run python process_library.py archive-status` | Show IA's current rate-limit view for your account. |
@@ -630,24 +630,27 @@ under `oleson-tech-notes/` is `service-notes` by Rick Oleson (his BrightScreen s
 `installation-guide`), and a `ProSeal` file is an `installation-guide` by ProSeal.
 
 **Authors with their own titles.** A doc type's `authorTitles` (in `taxonomy/doc-types.json`)
-titles that author's documents of the kind `{author} {make} {model} {label}`, matching
-`AuthorOverride` exactly:
+titles that author's documents of the kind `{make} {model} {label}`, matching
+`AuthorOverride` exactly, and leads with the author when it's `named`:
 
-| DocType | AuthorOverride | Title |
-|---|---|---|
-| `service-notes` | `Rick Oleson` | Rick Oleson Mamiya C330 Service Note |
-| `installation-guide` | `Rick Oleson` | Rick Oleson Hasselblad 500CM Focusing Screen Installation Guide |
-| `installation-guide` | `ProSeal` | ProSeal Canon Canonet Light Seal Installation Guide |
+| DocType | AuthorOverride | `named` | Title |
+|---|---|---|---|
+| `service-notes` | `Rick Oleson` | no | Mamiya C330 Service Note |
+| `installation-guide` | `Rick Oleson` | no | Hasselblad 500CM Focusing Screen Installation Guide |
+| `installation-guide` | `ProSeal` | yes | ProSeal Canon Canonet Light Seal Installation Guide |
 
-The description follows (`Rick Oleson Service Note for the Mamiya C330`), and so does the
-filename. A Library note of Rick Oleson's has no product, so its TitleOverride reads
-`Rick Oleson - What's Bokeh Anyway?`.
+The description follows (`Service Note for the Mamiya C330`), and so does the filename. The
+site shows the author on its own line either way ("Author: Rick Oleson"). Rick Oleson's
+notes were named until December 2026, so the ones identified before then have filenames
+and IA identifiers beginning `rick-oleson-`; those stay. His titles and descriptions are
+being rewritten without his name, with the note's topic (`Argus C3 Service Note: Cleaning
+and Lubrication`) — see "Rewriting titles and descriptions".
 
 `service-notes` (`Service Notes`, Category `articles`) is a repairer's own notes on one
 camera — e.g. Rick Oleson's hand-drawn sheets: access, adjustments, fixes — as opposed to
 the manufacturer's `service-manual`. Like a repair guide it has no default Author: set
 `AuthorOverride` to the repairer. It's titled `Contax IIa Service Notes`, or
-`Rick Oleson Contax IIa Service Note` for his. Filenames rarely
+`Contax IIa Service Note` for Rick Oleson's. Filenames rarely
 say so (only `service-notes` / `tech-notes` are guessed), so expect to set it by hand or via
 `/identify`. Don't confuse it with Series `spt-service-notes`, whole issues of the SPT
 periodical.
@@ -743,6 +746,56 @@ deliberately *not* a 1970 issue.
 
 An *article* is named after its first product. One about several bodies equally lists the
 most representative first, or gets a Title override (`Yashica FR I and FR II SPT Article`).
+
+#### Rewriting titles and descriptions
+
+To improve the wording of rows already reviewed or published (Rick Oleson's notes, so far),
+write an answers file whose answers set only `TitleOverride` and `DescriptionOverride`,
+review it, then apply it:
+
+```sh
+uv run python process_library.py identify --answers text.json --text --dry-run > review.md
+uv run python process_library.py identify --answers text.json --text
+```
+
+```json
+[{"FileID": "…", "set": {"TitleOverride": "Argus C3 Service Note: Cleaning and Lubrication",
+  "DescriptionOverride": "Photographs and step-by-step text for …"},
+  "note": "a reviewer's note, if any"}]
+```
+
+`--dry-run` prints each row's title and description, old and new, as Markdown, and writes
+nothing. Applying takes a backup, then edits each row by the app's rules: a row on the
+Internet Archive becomes `corrected`, as the app's Reopen and Save make it, so the next
+`process` sends the new title and description; any other row keeps its State. **A rewrite
+doesn't change a filename** unless you ask: a published one is its item's, and an
+unpublished row's current name is pinned in `NewFilename`, since the title would otherwise
+rename it. With `--rename`, an unpublished row's file takes its new title's name instead
+(nothing is on the Internet Archive yet). Set-aside and withdrawn rows are skipped.
+
+To write the answers for many rows, prepare the work first (`text_work.py`):
+
+```sh
+uv run python process_library.py identify --text --prepare runs/text-1 --list 200
+uv run python process_library.py identify --text --prepare runs/pilot --ids pilot-ids.json
+```
+
+It picks published and guessed rows (`--state` narrows that; `--only S`, `--doc-type T`
+and `--ids FILE` pick rows), leaving out issues, lessons and rows that already have a
+written description of 12 words or more (`--include-written` keeps them). Into the folder
+go:
+
+- `batch-NN.json` (`--per-batch`, default 25): for each row, its values, its products'
+  names, /identify's note, whether another row has the same title, and either the text of
+  its cover, contents page and a few pages through it, or, for a PDF with no text layer,
+  `sheets/<FileID>.png`, the cover and five pages tiled into one small image. An agent
+  reads one batch file instead of opening the PDFs a page at a time.
+- `factory-answers.json`: a manufacturer's service or repair manual (Author is its make)
+  needs no agent. Its description is the formula "The original factory service manual
+  from Nikon covering the F2 and F2AS", plus the languages its title names.
+- `covers-NN.png` and `.json`: those manuals' covers, a dozen to an image, to check they
+  really are the maker's own; the library assumes every manual is. Take out any that
+  aren't before applying `factory-answers.json`.
 
 #### Re-deriving a frozen row
 

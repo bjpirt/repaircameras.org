@@ -10,6 +10,15 @@ Three operations, all driven by the `/identify` Claude Code skill
                            vocabularies so they can never drift from the code
   identify ID --set C=V …  write Claude's answer for one row: overwrite the key
                            columns, set State = guessed, re-derive Title etc., save
+  identify --answers FILE --text [--dry-run] [--rename]
+                           rewrite titles and descriptions (TitleOverride,
+                           DescriptionOverride) on rows in any state, published
+                           ones included; --dry-run prints them for review;
+                           --rename lets an unpublished row's file take its new title
+  identify --text --prepare DIR [--list N] [--ids FILE] …
+                           prepare a run of that rewriting for the agents
+                           (text_work.py): batch files with each PDF's text or a
+                           contact sheet, and the factory formula for makers' manuals
   identify --answers FILE  the same for many rows in one save (a JSON list of
                            {"FileID", "set": {col: value}, "note"})
 
@@ -69,19 +78,20 @@ class IdentifyError(Exception):
 # Writing an answer
 # --------------------------------------------------------------------------- #
 
-def parse_assignments(items) -> dict:
+def parse_assignments(items, settable=None) -> dict:
     """["DocType=article", "Notes=x=y"] -> {"DocType": "article", ...}; only the first '='
-    splits, so values may contain '='."""
+    splits, so values may contain '='. Only `settable` columns (SETTABLE by default)."""
+    settable = settable or SETTABLE
     values = {}
     for item in items or []:
         col, sep, value = item.partition("=")
         if not sep:
             raise IdentifyError(f"expected COLUMN=VALUE, got {item!r}")
         values[col.strip()] = value.strip()
-    unknown = [c for c in values if c not in SETTABLE]
+    unknown = [c for c in values if c not in settable]
     if unknown:
         raise IdentifyError(f"can't set {', '.join(unknown)} "
-                            f"(settable: {', '.join(SETTABLE)})")
+                            f"(settable: {', '.join(settable)})")
     return values
 
 
@@ -193,9 +203,10 @@ def set_answer(file_id: str, values: dict, note: str = None, quick: bool = False
     return changes
 
 
-def read_answers(path: str) -> list:
+def read_answers(path: str, settable=None) -> list:
     """An answers file: a JSON list of {"FileID", "set": {col: value}, "note"}.
-    Validated whole before anything is written."""
+    Validated whole before anything is written; `settable` narrows the columns
+    an answer may set (SETTABLE by default)."""
     try:
         with open(path, encoding="utf-8") as f:
             data = json.load(f)
@@ -209,8 +220,8 @@ def read_answers(path: str) -> list:
                 or not isinstance(item.get("set", {}), dict):
             raise IdentifyError(f"{path}: answer {i} needs a FileID and a \"set\" object")
         # JSON null means "no value", like an omitted key — never the text "None".
-        values = parse_assignments(f"{k}={'' if v is None else v}"
-                                   for k, v in item.get("set", {}).items())
+        values = parse_assignments((f"{k}={'' if v is None else v}"
+                                    for k, v in item.get("set", {}).items()), settable)
         answers.append((item["FileID"], values, item.get("note")))
     return answers
 
@@ -237,6 +248,111 @@ def set_answers(answers: list, quick: bool = False) -> tuple:
         duplicates.refresh(rows)
         pl.save_library(rows)
     return saved, skipped
+
+
+# --------------------------------------------------------------------------- #
+# Rewriting titles and descriptions (--answers --text)
+# --------------------------------------------------------------------------- #
+
+# What a text answer sets. Nothing else, so it can go to a row in any state.
+TEXT_COLUMNS = ("TitleOverride", "DescriptionOverride")
+# Rows a text answer can't go to: set aside (never published) or withdrawn.
+TEXT_REFUSED_STATES = ("error", "out-of-scope", "duplicate", "multifile", pl.WITHDRAWN)
+
+
+def apply_text(row: dict, values: dict, note: str = None, rename: bool = False) -> dict:
+    """Write a new title and/or description into `row` in place, by the app's
+    editing rules (library_app.records.apply_edit): a row on the Internet Archive
+    is corrected, as the app's Reopen and Save do, so `process` sends the change;
+    any other keeps its State. An unpublished row keeps its filename: the title
+    names the file, so the current name is pinned in NewFilename — unless
+    `rename`, when the file takes the new title's name. Returns
+    {column: (before, after)}."""
+    from library_app import records         # the app imports this package's modules
+
+    unknown = [c for c in values if c not in TEXT_COLUMNS]
+    if unknown:
+        raise IdentifyError(f"a text answer sets only {', '.join(TEXT_COLUMNS)}, "
+                            f"not {', '.join(unknown)}")
+    state = row.get("State", "")
+    if state in TEXT_REFUSED_STATES:
+        raise IdentifyError(f"{row['FileID']} is {state!r}: set aside, so not rewritten")
+    fields = {c: v for c, v in values.items() if v}
+    if not fields and note is None:
+        raise IdentifyError(f"{row['FileID']}: nothing to write")
+    if "TitleOverride" in fields and not rename and not (row.get("ArchiveId") or "").strip() \
+            and not (row.get("NewFilename") or "").strip():
+        fields["NewFilename"] = os.path.splitext(os.path.basename(pl.build_output_path(row)))[0]
+    if note is not None:
+        fields["Notes"] = with_note(row.get("Notes", ""), note)
+    action = "correct" if state in pl.ON_ARCHIVE_STATES else "save"
+    draft = dict(row)
+    try:
+        records.apply_edit(draft, fields, action)
+    except records.EditError as e:
+        raise IdentifyError(f"{row['FileID']}: {e}")
+    missing = records.library_needs(draft)
+    if missing and draft.get("State") in ("ready", pl.CORRECTED):
+        raise IdentifyError(f"{row['FileID']}: a Library document needs {' and '.join(missing)}")
+    changes = {c: (row.get(c, ""), draft[c]) for c in draft if row.get(c, "") != draft[c]}
+    row.update(draft)
+    return changes
+
+
+def set_text_answers(answers: list, dry_run: bool = False, rename: bool = False) -> tuple:
+    """Apply many text answers with one load and one save (or none, with
+    `dry_run`). Returns ([(row before, changes)], {FileID: reason skipped})."""
+    rows = pl.load_library()
+    by_id = {r["FileID"]: r for r in rows}
+    done, skipped = [], {}
+    for file_id, values, note in answers:
+        row = by_id.get(file_id)
+        if row is None:
+            skipped[file_id] = "no row with this FileID"
+            continue
+        before = dict(row)
+        try:
+            changes = apply_text(row if not dry_run else dict(row), values, note, rename)
+        except IdentifyError as e:
+            skipped[file_id] = str(e)
+            continue
+        done.append((before, changes))
+    if done and not dry_run:
+        print(f"identify: library backed up to {pl.backup_library('pre-text')}")
+        pl.save_library(rows)
+    return done, skipped
+
+
+def text_review(done: list) -> str:
+    """The changes as Markdown, one section per row, for reviewing before they're
+    written."""
+    out = [f"# Titles and descriptions: {len(done)} row(s)\n"]
+    for before, changes in done:
+        out.append(f"## {before.get('Title') or before['FileID']}\n")
+        out.append(f"`{before['FileID']}` · {before.get('State')} · {before.get('Pages') or '?'} "
+                   f"page(s) · `{before.get('RawPath')}`\n")
+        for col, label in (("Title", "Title"), ("Description", "Description")):
+            old, new = changes.get(col, (before.get(col, ""), before.get(col, "")))
+            out.append(f"- **{label}**: {new}" if old == new
+                       else f"- **{label}**: ~~{old}~~ → {new}")
+        if "State" in changes:
+            out.append(f"- **State**: {changes['State'][0]} → {changes['State'][1]} "
+                       "(process sends the correction to the Internet Archive)")
+        if "NewFilename" in changes:
+            out.append(f"- **Filename kept**: {changes['NewFilename'][1]}")
+        note = claude_note(changes["Notes"][1]) if "Notes" in changes else ""
+        if note:
+            out.append(f"- **Note**: {note}")
+        out.append("")
+    return "\n".join(out)
+
+
+def claude_note(notes: str) -> str:
+    """Claude's segment of Notes, without its prefix."""
+    for seg in (notes or "").split(NOTE_SEPARATOR):
+        if seg.strip().startswith(NOTE_PREFIX):
+            return seg.strip()[len(NOTE_PREFIX):].strip()
+    return ""
 
 
 # --------------------------------------------------------------------------- #
@@ -534,10 +650,11 @@ def add_arguments(parser):
                                        "earlier note in Notes")
     parser.add_argument("--list", type=int, metavar="N",
                         help="print the next N new rows as JSON (takes a backup)")
-    parser.add_argument("--state", choices=IDENTIFIABLE_STATES, default="new",
-                        help="with --list: list rows in this state; guessed rows are "
-                             "identified again (they stay guessed, so take the whole list "
-                             "once rather than the next N each batch)")
+    parser.add_argument("--state", choices=IDENTIFIABLE_STATES + ("processed", "corrected"),
+                        help="with --list: list rows in this state (default new); guessed "
+                             "rows are identified again (they stay guessed, so take the whole "
+                             "list once rather than the next N each batch). With --prepare: "
+                             "only rows in this state (default processed, corrected and guessed)")
     parser.add_argument("--only", help="with --list: only rows whose RawPath contains this")
     parser.add_argument("--exclude", metavar="S",
                         help="with --list: leave out rows whose filename contains this "
@@ -553,10 +670,57 @@ def add_arguments(parser):
     parser.add_argument("--answers", metavar="FILE",
                         help='write many answers in one save: a JSON list of '
                              '{"FileID", "set": {column: value}, "note"}')
+    parser.add_argument("--text", action="store_true",
+                        help="with --answers: answers that set only TitleOverride and "
+                             "DescriptionOverride, on a row in any state but set aside or "
+                             "withdrawn. A row on the Internet Archive becomes corrected "
+                             "(process sends the change); an unpublished row keeps its "
+                             "filename (pinned in NewFilename)")
+    parser.add_argument("--rename", action="store_true",
+                        help="with --answers --text: an unpublished row's file takes its new "
+                             "title's name instead of keeping its own")
+    parser.add_argument("--prepare", metavar="DIR",
+                        help="with --text: prepare a run of title and description rewriting "
+                             "in DIR (text_work.py). --list N, --ids FILE, --only, --state and "
+                             "--doc-type pick the rows")
+    parser.add_argument("--ids", metavar="FILE",
+                        help="with --prepare: only these rows (a JSON list of FileIDs)")
+    parser.add_argument("--doc-type", help="with --prepare: only rows of this DocType")
+    parser.add_argument("--per-batch", type=int, default=25,
+                        help="with --prepare: rows per agent batch (default 25)")
+    parser.add_argument("--include-written", action="store_true",
+                        help="with --prepare: also rows that already have a written "
+                             "description (DescriptionOverride of 12 words or more)")
+    parser.add_argument("--dry-run", action="store_true",
+                        help="with --answers --text: print the changes as Markdown for "
+                             "review and write nothing")
     parser.add_argument("--quick", action="store_true",
                         help="filename only (/quick-identify): --list gives names and skips "
                              "rows already answered so, --brief says not to open the PDFs, "
                              "and --set/--answers touch new rows only and leave them new")
+
+
+def prepare_text(args) -> int:
+    """identify --text --prepare DIR: write a run of title and description work."""
+    import text_work
+    if not args.text:
+        raise IdentifyError("--prepare goes with --text")
+    ids = None
+    if args.ids:
+        with open(args.ids, encoding="utf-8") as f:
+            ids = json.load(f)
+    rows = pl.load_library()
+    todo = text_work.text_rows(rows, args.list, args.state, args.only, args.doc_type, ids,
+                               args.include_written)
+    if not todo:
+        print("identify: no rows to prepare")
+        return 0
+    counts = text_work.prepare(todo, rows, args.prepare, args.per_batch)
+    print(f"identify: prepared {counts['rows']} rows in {args.prepare}: "
+          f"{counts['factory']} factory manuals ({counts['cover_grids']} cover grids), "
+          f"{counts['agent_rows']} for agents in {counts['batches']} batches "
+          f"({counts['with_text']} with text, {counts['sheets']} contact sheets)")
+    return 0
 
 
 def run(args) -> int:
@@ -564,17 +728,35 @@ def run(args) -> int:
         if args.brief:
             print(build_brief(pl.load_library(), quick=args.quick))
             return 0
+        if args.prepare:
+            return prepare_text(args)
+        state = args.state or "new"
+        if args.state in ("processed", "corrected"):
+            raise IdentifyError("--state processed/corrected only goes with --prepare")
         if args.list is not None:
-            if args.quick and args.state != "new":
+            if args.quick and state != "new":
                 raise IdentifyError("--quick only answers new rows")
             rows = pl.load_library()
             todo = rows_to_identify(rows, args.list, args.only, args.product_type, args.quick,
-                                    args.exclude, args.no_duplicates, args.state)
+                                    args.exclude, args.no_duplicates, state)
             if todo:
                 pl.backup_library("pre-quick-identify" if args.quick else "pre-identify")
             item = quick_work_item if args.quick else work_item
             print(json.dumps([item(r) for r in todo], indent=1, ensure_ascii=False))
             return 0
+        if args.answers and args.text:
+            answers = read_answers(args.answers, TEXT_COLUMNS)
+            done, skipped = set_text_answers(answers, dry_run=args.dry_run, rename=args.rename)
+            if args.dry_run:
+                print(text_review(done))
+            for file_id, reason in skipped.items():
+                print(f"identify: skipped {file_id}: {reason}")
+            verb = "would write" if args.dry_run else "wrote"
+            print(f"identify: {verb} {len(done)}, {len(skipped)} skipped")
+            return 0
+        if args.text or args.dry_run or args.rename:
+            raise IdentifyError("--text, --dry-run and --rename go with --answers FILE "
+                                "(or --text with --prepare DIR)")
         if args.answers:
             answers = read_answers(args.answers)
             for file_id, values, _ in answers:
