@@ -34,6 +34,7 @@ export function publishedDocuments(rows: LibraryRow[]): Document[] {
         title: row.Title,
         ...(row.Description && { description: row.Description }),
         ...(row.Author && { author: row.Author }),
+        ...(Number(row.Pages) > 0 && { pages: Number(row.Pages) }),
         ...(row.ArchiveSize && { size: Number(row.ArchiveSize) }),
         ...(row.IssueMonth && { publication: row.Series, date: row.IssueMonth }),
         ...(row.IssueMonth && row.IssueLabel && { issue: row.IssueLabel }),

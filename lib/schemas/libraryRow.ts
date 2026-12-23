@@ -15,6 +15,8 @@ export const LibraryRowSchema = z.looseObject({
   // Who wrote it: a person ("Rick Oleson"), the maker for a manufacturer's manual,
   // the series for a periodical; blank when unknown
   Author: z.string().default(""),
+  // How many pages the PDF has; blank when unknown
+  Pages: z.string().regex(/^\d*$/, "Pages must be a number").default(""),
   // Bytes of the PDF in the item
   ArchiveSize: z.string().regex(/^\d*$/, "ArchiveSize must be a number of bytes"),
   // What kind of document it is: a slug from taxonomy/doc-types.json

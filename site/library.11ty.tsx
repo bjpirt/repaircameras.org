@@ -43,7 +43,7 @@ export function render({ library, ia, page, collections: { all: allPages } }: Vi
                   <ResourceLink
                     url={file.url}
                     file={file}
-                    badge="Internet Archive"
+                    pages={file.pages}
                     size={file.size}
                     newTab={false}
                   />
