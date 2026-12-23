@@ -238,3 +238,19 @@ def test_rename_goes_with_answers(library, capsys):
     with pytest.raises(SystemExit) as exit_:
         pl.main(["identify", "--rename"])
     assert exit_.value.code == 1 and "go with --answers" in capsys.readouterr().out
+
+
+def test_render_caps_an_outsized_page(tmp_path):
+    """A fold-out drawing comes out no bigger than an ordinary page."""
+    import shutil
+    import pikepdf
+    from PIL import Image
+    if not shutil.which("pdftoppm"):
+        pytest.skip("pdftoppm not installed")
+    pdf = pikepdf.new()
+    pdf.add_blank_page(page_size=(2384, 3370))  # A0, in points
+    src = tmp_path / "big.pdf"
+    pdf.save(src)
+    out = tmp_path / "big.png"
+    assert text_work.render(str(src), 1, str(out), longest=330)
+    assert max(Image.open(out).size) == 330
