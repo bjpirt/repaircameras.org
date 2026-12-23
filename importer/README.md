@@ -85,7 +85,7 @@ file itself.
 | `/identify [N]` (Claude Code) | Claude reads the next N `new` PDFs and writes Products, DocType etc. into each row, setting `State = guessed`. `/identify 5h=80 7d=70` instead runs batches of 10 until plan usage reaches either limit; add `type=film-cameras` (any product type) to either form to work on one product type, `exclude=S` to skip files whose name contains `S`, `nodups` to skip rows with a suspected duplicate, and `state=guessed` to identify `guessed` rows again. See "Identify with Claude, then review" below. |
 | `/quick-identify [only=S]` (Claude Code) | Claude fills every `new` row's Products, DocType etc. from its **filename and folder only** (no PDF reading), leaving it `new` and noting `claude: from filename` in Notes. Cheap first pass over a big import; scans first unless `scan=no`. See "Quick first pass from filenames" below. |
 | `uv run python -m library_app` | The library app: a searchable table of every record, an edit page with the PDF beside its fields (Confirm moves a row to `ready`), a **Scan for new files** button that runs `scan`, and a **Process files** button that runs `process --no-scan`. |
-| `uv run python process_library.py identify …` | What `/identify` drives: `--list N [--only S] [--exclude S] [--no-duplicates] [--product-type T] [--state guessed]` (`--exclude` matches the filename; `--no-duplicates` skips rows with a DuplicateOf; `--state guessed` lists guessed rows to identify again), `--brief`, `<FileID> --set Col=Val …` to write one row, `--answers FILE` to write many in one save, and `--answers FILE --text [--dry-run]` to rewrite titles and descriptions on rows in any state (see "Rewriting titles and descriptions"). `--quick` (what `/quick-identify` drives) makes each filename-only: names-only list, a brief that says not to open the PDFs, and answers that leave rows `new`. |
+| `uv run python process_library.py identify …` | What `/identify` drives: `--list N [--only S] [--exclude S] [--no-duplicates] [--product-type T] [--state guessed]` (`--exclude` matches the filename; `--no-duplicates` skips rows with a DuplicateOf; `--state guessed` lists guessed rows to identify again), `--brief`, `<FileID> --set Col=Val …` to write one row, `--answers FILE` to write many in one save, `--answers FILE --text [--dry-run] [--rename]` to rewrite titles and descriptions on rows in any state, and `--text --prepare DIR` to prepare a run of that rewriting for agents (see "Rewriting titles and descriptions"). `--quick` (what `/quick-identify` drives) makes each filename-only: names-only list, a brief that says not to open the PDFs, and answers that leave rows `new`. |
 | `uv run python process_library.py recompute` | Rebuild the derived columns on rows you've ticked `Recompute`, whatever their `State`. The per-row way to pick up an improved deriver without unfreezing everything. |
 | `uv run python process_library.py process` | **Run 2.** Move every row as far as it can go: scan, send corrections, upload `ready` rows, check `uploaded` ones for IA's thumbnail, link `archived` ones on the site. Re-run (or click the button) until everything is `processed`. |
 | `uv run python process_library.py archive-status` | Show IA's current rate-limit view for your account. |
@@ -768,9 +768,34 @@ uv run python process_library.py identify --answers text.json --text
 nothing. Applying takes a backup, then edits each row by the app's rules: a row on the
 Internet Archive becomes `corrected`, as the app's Reopen and Save make it, so the next
 `process` sends the new title and description; any other row keeps its State. **A rewrite
-never changes a filename**: a published one is its item's, and an unpublished row's
-current name is pinned in `NewFilename`, since the title would otherwise rename it.
-Set-aside and withdrawn rows are skipped.
+doesn't change a filename** unless you ask: a published one is its item's, and an
+unpublished row's current name is pinned in `NewFilename`, since the title would otherwise
+rename it. With `--rename`, an unpublished row's file takes its new title's name instead
+(nothing is on the Internet Archive yet). Set-aside and withdrawn rows are skipped.
+
+To write the answers for many rows, prepare the work first (`text_work.py`):
+
+```sh
+uv run python process_library.py identify --text --prepare runs/text-1 --list 200
+uv run python process_library.py identify --text --prepare runs/pilot --ids pilot-ids.json
+```
+
+It picks published and guessed rows (`--state` narrows that; `--only S`, `--doc-type T`
+and `--ids FILE` pick rows), leaving out issues, lessons and rows that already have a
+written description of 12 words or more (`--include-written` keeps them). Into the folder
+go:
+
+- `batch-NN.json` (`--per-batch`, default 25): for each row, its values, its products'
+  names, /identify's note, whether another row has the same title, and either the text of
+  its cover, contents page and a few pages through it, or, for a PDF with no text layer,
+  `sheets/<FileID>.png`, the cover and five pages tiled into one small image. An agent
+  reads one batch file instead of opening the PDFs a page at a time.
+- `factory-answers.json`: a manufacturer's service or repair manual (Author is its make)
+  needs no agent. Its description is the formula "The original factory service manual
+  from Nikon covering the F2 and F2AS", plus the languages its title names.
+- `covers-NN.png` and `.json`: those manuals' covers, a dozen to an image, to check they
+  really are the maker's own; the library assumes every manual is. Take out any that
+  aren't before applying `factory-answers.json`.
 
 #### Re-deriving a frozen row
 
