@@ -73,11 +73,27 @@ def test_the_formula_gives_the_languages_a_title_names():
 
 @pytest.mark.parametrize("fields", [
     {"AuthorOverride": "National Camera"},        # someone else's manual
-    {"DocType": "repair-guide"},                   # not one of the maker's kinds
+    {"DocType": "repair-guide"},                   # a guide, and no author written in
+    {"DocType": "article", "AuthorOverride": "Nikon"},  # not an official kind
     {"Source": "third-party"},                     # found to be someone else's
 ])
 def test_no_formula_for_other_documents(fields):
     assert text_work.factory_description(manual(**fields)) == ""
+
+
+def test_a_published_guide_goes_by_its_stored_author():
+    row = manual(DocType="repair-guide")
+    row.update(State="processed", Author="Nikon")
+    assert text_work.factory_description(row).startswith("The original factory repair guide")
+    row = manual()
+    row.update(State="processed", Author="Rick Oleson")
+    assert text_work.factory_description(row) == ""
+
+
+def test_a_repair_guide_the_maker_wrote_gets_the_formula():
+    row = manual(DocType="repair-guide", AuthorOverride="Nikon")
+    assert text_work.factory_description(row) == \
+        "The original factory repair guide from Nikon covering the F2 camera."
 
 
 @pytest.mark.parametrize("doc_type, kind", [("parts-list", "parts list"),
