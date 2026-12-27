@@ -97,6 +97,14 @@ def test_a_model_wearing_its_makes_alias_isnt_led_by_the_make():
     assert pl.build_title(row) == "Fujica ST801 Repair Manual"
 
 
+def test_a_description_leaves_out_a_make_the_model_names():
+    """The description reads "Repair Manual for the Fujica ST801", as the title does."""
+    row = make_row("x", "x.pdf", "guessed", DocType="repair-manual", Manufacturer="Fuji",
+                   Model="Fujica ST801")
+    assert "Fuji Fujica" not in pl.build_description(row)
+    assert "Fujica ST801" in pl.build_description(row)
+
+
 @pytest.mark.parametrize("make, model, expected", [
     ("Fuji", "Fujica ST801", True),
     ("Nikon", "Nikon", False),            # the model alone: keep the make
