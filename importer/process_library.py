@@ -934,7 +934,8 @@ def build_description(row: dict) -> str:
         return course_lessons.build_description(row, join_and(issue_covered(row)))
     dt_disp = doctype_display(doc_key(row))
     make, model, _type = row_product(row)
-    subject = " ".join(x for x in (make, model) if x).strip()
+    subject = " ".join(x for x in ("" if model_names_make(make, model) else make, model)
+                       if x).strip()
     if row_category(row) == "publications":
         issue = (row.get("IssueDate") or "").strip()
         # An article about a camera says so; a whole issue reads as an issue of
