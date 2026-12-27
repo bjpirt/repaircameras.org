@@ -1741,9 +1741,9 @@
  {
   "FileID": "03bfe9667ae5",
   "RawPath": "s3-upload/learncamerarepair.com/downloads/pdf/Contax-Aria-Assembling-Chart.pdf",
-  "State": "processed",
+  "State": "corrected",
   "Recompute": "",
-  "DocType": "repair-guide",
+  "DocType": "exploded-diagram",
   "Series": "",
   "Source": "",
   "IssueDate": "",
@@ -2518,7 +2518,7 @@
  {
   "FileID": "04a0ff5e7f8a",
   "RawPath": "swiss-files/Contax/Zeiss Contax Iia-Iiia - repair manual.pdf",
-  "State": "guessed",
+  "State": "duplicate",
   "Recompute": "",
   "DocType": "service-manual",
   "Series": "",
@@ -2550,7 +2550,7 @@
   "Pages": "133",
   "Fingerprint": "5726104989745817125",
   "DuplicateOf": "1f9ab81764e6",
-  "Notes": "claude: Looks like the same dismantling instructions as 07cabbfb8402 (99 pages); possible duplicate."
+  "Notes": "claude: Looks like the same dismantling instructions as 07cabbfb8402 (99 pages); possible duplicate. | duplicate of 07cabbfb8402 (better copy; swap in once process can replace a published file)"
  },
  {
   "FileID": "04bebb863f17",
@@ -3702,7 +3702,7 @@
  {
   "FileID": "06983027f35f",
   "RawPath": "s3-upload/learncamerarepair.com/downloads/pdf/SPT-Canon-F1-1970s.pdf",
-  "State": "processed",
+  "State": "corrected",
   "Recompute": "",
   "DocType": "article",
   "Series": "spt-journal",
@@ -3713,12 +3713,12 @@
   "LessonTitle": "",
   "Products": "canon/f-1",
   "RelatedProducts": "",
-  "Title": "Canon F-1 SPT Article",
+  "Title": "Canon F-1 SPT Article: Adjustments and Revised Parts",
   "Author": "SPT Journal",
   "Description": "SPT Journal article on servicing the original Canon F-1 and other pre-A Canon SLRs, with photographs covering meter calibration, adjustments, disassembly and the speed bridge.",
   "NewFilename": "canon-f-1-spt-article-2.pdf",
   "AuthorOverride": "",
-  "TitleOverride": "Canon F-1 SPT Article",
+  "TitleOverride": "Canon F-1 SPT Article: Adjustments and Revised Parts",
   "DescriptionOverride": "SPT Journal article on servicing the original Canon F-1 and other pre-A Canon SLRs, with photographs covering meter calibration, adjustments, disassembly and the speed bridge.",
   "Keywords": "Canon, Canon F-1, spt-article, repaircameras.org",
   "OutputPath": "publications/spt-journal/canon-f-1-spt-article-2.pdf",
@@ -6958,9 +6958,9 @@
  {
   "FileID": "0bbb94a25799",
   "RawPath": "s3-upload/learncamerarepair.com/downloads/pdf/Seikosha-Mamiya-Shutter-Changes.pdf",
-  "State": "processed",
+  "State": "corrected",
   "Recompute": "",
-  "DocType": "service-manual",
+  "DocType": "service-bulletin",
   "Series": "",
   "Source": "third-party",
   "IssueDate": "",
@@ -12693,7 +12693,7 @@
  {
   "FileID": "156fa4042f3f",
   "RawPath": "swiss-files/Olympus/Olympus 35RD Shutter and Aperture blade cleaning (KYP article).pdf",
-  "State": "guessed",
+  "State": "duplicate",
   "Recompute": "",
   "DocType": "article",
   "Series": "",
@@ -12725,7 +12725,7 @@
   "Pages": "26",
   "Fingerprint": "899660254973541420",
   "DuplicateOf": "",
-  "Notes": "claude: Same article as 8b7f431eb8bd; likely duplicate."
+  "Notes": "claude: Same article as 8b7f431eb8bd; likely duplicate. | duplicate of 8b7f431eb8bd"
  },
  {
   "FileID": "1580c316adc2",
@@ -19096,13 +19096,13 @@
   "RawPath": "found-files/leica_shutter_split-ocr-sorted-a5.pdf",
   "State": "corrected",
   "Recompute": "",
-  "DocType": "article",
+  "DocType": "lesson",
   "Series": "national-camera",
   "Source": "third-party",
   "IssueDate": "",
   "Lesson": "",
   "LessonPart": "",
-  "LessonTitle": "",
+  "LessonTitle": "The Leica-Type Shutter",
   "Products": "leica/iii, leica/iiia, leica/iiic, leica/iiif, leica/iiig",
   "RelatedProducts": "",
   "Title": "Leica Shutter National Camera Manual",
@@ -19612,9 +19612,9 @@
  {
   "FileID": "20a651868de7",
   "RawPath": "s3-upload/learncamerarepair.com/downloads/pdf/Contax-RX-Assembly-Chart.pdf",
-  "State": "processed",
+  "State": "corrected",
   "Recompute": "",
-  "DocType": "repair-guide",
+  "DocType": "exploded-diagram",
   "Series": "",
   "Source": "",
   "IssueDate": "",
@@ -21018,7 +21018,7 @@
  {
   "FileID": "2298af9c5361",
   "RawPath": "swiss-files/Minolta/Minolta SRT-101 -Test - service manual.pdf",
-  "State": "guessed",
+  "State": "duplicate",
   "Recompute": "",
   "DocType": "service-manual",
   "Series": "",
@@ -21050,7 +21050,7 @@
   "Pages": "4",
   "Fingerprint": "14436103176134025081",
   "DuplicateOf": "39e893f7004a, c524ab60781c",
-  "Notes": "claude: Short excerpt of the full SR-T 101 service manual; candidate duplicate to drop."
+  "Notes": "claude: Short excerpt of the full SR-T 101 service manual; candidate duplicate to drop. | duplicate of ddfcf9cdad01"
  },
  {
   "FileID": "22a040d7d002",
@@ -26124,7 +26124,7 @@
  {
   "FileID": "2aefefbb49a6",
   "RawPath": "oleson-tech-notes/Miranda/Sensorex Series/Miranda Sensorex II.pdf",
-  "State": "processed",
+  "State": "corrected",
   "Recompute": "",
   "DocType": "service-notes",
   "Series": "",
@@ -26135,12 +26135,12 @@
   "LessonTitle": "",
   "Products": "miranda/sensorex-ii",
   "RelatedProducts": "",
-  "Title": "Rick Oleson Miranda Sensorex II Service Note",
+  "Title": "Miranda Sensorex II Service Note: Shutter Delay Mechanism",
   "Author": "Rick Oleson",
   "Description": "Rick Oleson Service Note for the Miranda Sensorex II",
   "NewFilename": "",
   "AuthorOverride": "Rick Oleson",
-  "TitleOverride": "",
+  "TitleOverride": "Miranda Sensorex II Service Note: Shutter Delay Mechanism",
   "DescriptionOverride": "",
   "Keywords": "Miranda, Miranda Sensorex II, service-notes, film-cameras, repaircameras.org",
   "OutputPath": "film-cameras/Miranda/rick-oleson-miranda-sensorex-ii-service-note.pdf",
@@ -28529,9 +28529,9 @@
  {
   "FileID": "2e3ac2afcbea",
   "RawPath": "s3-upload/learncamerarepair.com/downloads/pdf/Contax-RTSII-Assembly-Diagrams.pdf",
-  "State": "processed",
+  "State": "corrected",
   "Recompute": "",
-  "DocType": "repair-guide",
+  "DocType": "exploded-diagram",
   "Series": "",
   "Source": "",
   "IssueDate": "",
@@ -29528,7 +29528,7 @@
  {
   "FileID": "3072faef5787",
   "RawPath": "swiss-files/Norita/Norita Camera - repair manual.pdf",
-  "State": "guessed",
+  "State": "duplicate",
   "Recompute": "",
   "DocType": "article",
   "Series": "national-camera",
@@ -29560,7 +29560,7 @@
   "Pages": "66",
   "Fingerprint": "669152922936344576",
   "DuplicateOf": "44bc1968f74c",
-  "Notes": "claude: A 66-page course rather than an article, so DocType may be wrong; may duplicate the published NatCam Norita 66 guide."
+  "Notes": "claude: A 66-page course rather than an article, so DocType may be wrong; may duplicate the published NatCam Norita 66 guide. | duplicate of 44bc1968f74c"
  },
  {
   "FileID": "3076cd389079",
@@ -51138,7 +51138,7 @@
   "RawPath": "swiss-files/Kalart/Graflex Graflite flash bracket fitting and Kalart rangefinders - service bulletin.pdf",
   "State": "guessed",
   "Recompute": "",
-  "DocType": "installation-guide",
+  "DocType": "reference",
   "Series": "",
   "Source": "official",
   "IssueDate": "",
@@ -51147,15 +51147,15 @@
   "LessonTitle": "",
   "Products": "graflex/graflite",
   "RelatedProducts": "graflex/miniature-speed-graphic, graflex/anniversary-speed-graphic, graflex/3x4-anniversary-speed-graphic, graflex/pacemaker-crown-graphic, graflex/century-graphic, graflex/speed-graphic, kalart/rangefinder",
-  "Title": "Graflex Graflite Installation Guide",
+  "Title": "Graflex Graflite Flash Bracket Chart",
   "Author": "",
   "Description": "Graflex service sheet PS 1007: a chart of which Graflite flash bracket fits each Graflex press camera with its Kalart or Meyer rangefinder.",
   "NewFilename": "",
   "AuthorOverride": "",
-  "TitleOverride": "Graflex Graflite Installation Guide",
+  "TitleOverride": "Graflex Graflite Flash Bracket Chart",
   "DescriptionOverride": "Graflex service sheet PS 1007: a chart of which Graflite flash bracket fits each Graflex press camera with its Kalart or Meyer rangefinder.",
-  "Keywords": "Graflex, Graflex Graflite, installation-guide, flashes, repaircameras.org",
-  "OutputPath": "flashes/Graflex/graflex-graflite-installation-guide.pdf",
+  "Keywords": "Graflex, Graflex Graflite, reference, flashes, repaircameras.org",
+  "OutputPath": "flashes/Graflex/graflex-graflite-flash-bracket-chart.pdf",
   "IssueMonth": "",
   "IssueLabel": "",
   "PublishedPath": "",
@@ -55650,11 +55650,11 @@
  {
   "FileID": "5d9329478976",
   "RawPath": "s3-upload/learncamerarepair.com/downloads/pdf/Kodak-Ektra-Repair-Manual.pdf",
-  "State": "processed",
+  "State": "corrected",
   "Recompute": "",
-  "DocType": "repair-manual",
+  "DocType": "service-manual",
   "Series": "",
-  "Source": "",
+  "Source": "official",
   "IssueDate": "",
   "Lesson": "",
   "LessonPart": "",
@@ -59387,7 +59387,7 @@
  {
   "FileID": "63d7c697ea71",
   "RawPath": "swiss-files/Minolta/Minolta SRT-101 (V2) - service manual.pdf",
-  "State": "guessed",
+  "State": "duplicate",
   "Recompute": "",
   "DocType": "service-manual",
   "Series": "",
@@ -59419,7 +59419,7 @@
   "Pages": "96",
   "Fingerprint": "513171982862465805",
   "DuplicateOf": "d48bbd89d33d, ddfcf9cdad01",
-  "Notes": "claude: factory formula"
+  "Notes": "claude: factory formula | duplicate of ddfcf9cdad01"
  },
  {
   "FileID": "63d7fea646c0",
@@ -63383,7 +63383,7 @@
  {
   "FileID": "695392d46005",
   "RawPath": "swiss-files/Minolta/Minolta SRT metering system - reference table (1 page).pdf",
-  "State": "guessed",
+  "State": "duplicate",
   "Recompute": "",
   "DocType": "reference",
   "Series": "",
@@ -63415,7 +63415,7 @@
   "Pages": "1",
   "Fingerprint": "3562711704691671044",
   "DuplicateOf": "b2c7900c9b21, e66ea731b82c, c524ab60781c",
-  "Notes": "claude: Shorter version of c524ab60781c; possible duplicate, and thin content."
+  "Notes": "claude: Shorter version of c524ab60781c; possible duplicate, and thin content. | duplicate of c524ab60781c"
  },
  {
   "FileID": "695ac5fa9920",
@@ -63790,9 +63790,9 @@
  {
   "FileID": "69e63354b74e",
   "RawPath": "s3-upload/learncamerarepair.com/downloads/pdf/Minolta-Service-Bulletins.pdf",
-  "State": "processed",
+  "State": "corrected",
   "Recompute": "",
-  "DocType": "service-manual",
+  "DocType": "service-bulletin",
   "Series": "",
   "Source": "third-party",
   "IssueDate": "",
@@ -63801,12 +63801,12 @@
   "LessonTitle": "",
   "Products": "minolta/hi-matic-af2-m, minolta/x-700, minolta/xd11, minolta/xg-m, minolta/x-1, minolta/af-s, minolta/af-c, minolta/hi-matic-s2, minolta/al",
   "RelatedProducts": "",
-  "Title": "Assorted Minolta Service Notes",
+  "Title": "Minolta Service Bulletins (1983–1984)",
   "Author": "Minolta",
   "Description": "V&G compilation of Minolta service bulletins from 1983 and 1984 for the XG series, X-700, XD, AF-S and AF-C, with lens and power consumption tables and handwritten notes.",
   "NewFilename": "",
   "AuthorOverride": "",
-  "TitleOverride": "Assorted Minolta Service Notes",
+  "TitleOverride": "Minolta Service Bulletins (1983–1984)",
   "DescriptionOverride": "V&G compilation of Minolta service bulletins from 1983 and 1984 for the XG series, X-700, XD, AF-S and AF-C, with lens and power consumption tables and handwritten notes.",
   "Keywords": "Minolta, Minolta Various, service-manual, cameras, Minolta X-700, Minolta XK, Minolta XG-M, Minolta XD11, Minolta AF-S, Minolta AF-C, Minolta Hi-Matic AF2-M, Minolta Hi-Matic S2, Minolta AL, manual, repaircameras.org",
   "OutputPath": "cameras/Minolta/minolta-various-service-manual.pdf",
@@ -63864,9 +63864,9 @@
  {
   "FileID": "69ea135a0b37",
   "RawPath": "s3-upload/learncamerarepair.com/downloads/pdf/Contax-159-Assembly.pdf",
-  "State": "processed",
+  "State": "corrected",
   "Recompute": "",
-  "DocType": "repair-guide",
+  "DocType": "exploded-diagram",
   "Series": "",
   "Source": "",
   "IssueDate": "",
@@ -65418,7 +65418,7 @@
  {
   "FileID": "6c2a70141a5e",
   "RawPath": "swiss-files/Miranda/Miranda Sensorex - service manual.pdf",
-  "State": "guessed",
+  "State": "duplicate",
   "Recompute": "",
   "DocType": "service-manual",
   "Series": "",
@@ -65450,7 +65450,7 @@
   "Pages": "100",
   "Fingerprint": "7876535280165688091",
   "DuplicateOf": "d77bcd01e2ab, 21d5f2f5c9f3",
-  "Notes": "claude: Nothing in the pages tells it apart; same manual as 21d5f2f5c9f3."
+  "Notes": "claude: Nothing in the pages tells it apart; same manual as 21d5f2f5c9f3. | duplicate of 21d5f2f5c9f3"
  },
  {
   "FileID": "6c2b5317513d",
@@ -66132,15 +66132,15 @@
   "LessonTitle": "",
   "Products": "(JOBO, ATL-2, darkroom), (JOBO, ATL-3, darkroom)",
   "RelatedProducts": "",
-  "Title": "JOBO ATL-2 Service Manual (1987, Partial)",
+  "Title": "JOBO ATL-2 Service Manual with 1994 Fault Charts",
   "Author": "JOBO",
   "Description": "November 1987 service manual for the JOBO ATL-2 and ATL-3 processors, covering installation, block diagrams, circuit boards, troubleshooting fault codes and wiring harness connections.",
   "NewFilename": "",
   "AuthorOverride": "",
-  "TitleOverride": "JOBO ATL-2 Service Manual (1987, Partial)",
+  "TitleOverride": "JOBO ATL-2 Service Manual with 1994 Fault Charts",
   "DescriptionOverride": "November 1987 service manual for the JOBO ATL-2 and ATL-3 processors, covering installation, block diagrams, circuit boards, troubleshooting fault codes and wiring harness connections.",
   "Keywords": "JOBO, JOBO ATL-2, service-manual, darkroom, JOBO ATL-3, manual, repaircameras.org",
-  "OutputPath": "darkroom/JOBO/jobo-atl-2-service-manual-1987-partial.pdf",
+  "OutputPath": "darkroom/JOBO/jobo-atl-2-service-manual-with-1994-fault-charts.pdf",
   "IssueMonth": "",
   "IssueLabel": "",
   "PublishedPath": "",
@@ -66639,7 +66639,7 @@
  {
   "FileID": "6e886b59d5bd",
   "RawPath": "oleson-tech-notes/Rollei/Rolleicord/Rolleicord IV.pdf",
-  "State": "processed",
+  "State": "corrected",
   "Recompute": "",
   "DocType": "service-notes",
   "Series": "",
@@ -66650,12 +66650,12 @@
   "LessonTitle": "",
   "Products": "rollei/rolleicord-iv",
   "RelatedProducts": "",
-  "Title": "Rick Oleson Rollei Rolleicord IV Service Note",
+  "Title": "Rollei Rolleicord IV Service Note: Front Panel Removal",
   "Author": "Rick Oleson",
   "Description": "Rick Oleson Service Note for the Rollei Rolleicord IV",
   "NewFilename": "",
   "AuthorOverride": "Rick Oleson",
-  "TitleOverride": "",
+  "TitleOverride": "Rollei Rolleicord IV Service Note: Front Panel Removal",
   "DescriptionOverride": "",
   "Keywords": "Rollei, Rollei Rolleicord IV, service-notes, film-cameras, repaircameras.org",
   "OutputPath": "film-cameras/Rollei/rick-oleson-rollei-rolleicord-iv-service-note.pdf",
@@ -66824,7 +66824,7 @@
  {
   "FileID": "6f0aeb691a83",
   "RawPath": "swiss-files/Ihagee-Exakta/Exacta RTL 1000 Article - repair article (Camera Craftsman).pdf",
-  "State": "guessed",
+  "State": "duplicate",
   "Recompute": "",
   "DocType": "article",
   "Series": "camera-craftsman",
@@ -66856,7 +66856,7 @@
   "Pages": "4",
   "Fingerprint": "6992129986645283653",
   "DuplicateOf": "9ef307e5bddf",
-  "Notes": "content-dup of 2970940b9ada | claude: Title is shared but nothing in the pages tells this copy apart."
+  "Notes": "content-dup of 2970940b9ada | claude: Title is shared but nothing in the pages tells this copy apart. | duplicate of 9ef307e5bddf (better copy; swap in once process can replace a published file)"
  },
  {
   "FileID": "6f2e450475c6",
@@ -68674,7 +68674,7 @@
  {
   "FileID": "71b6f7c165f6",
   "RawPath": "swiss-files/Canon/Canonet G-Iii 17 (spt Journal) - adjustment guide.pdf",
-  "State": "guessed",
+  "State": "duplicate",
   "Recompute": "",
   "DocType": "article",
   "Series": "spt-journal",
@@ -68706,7 +68706,7 @@
   "Pages": "4",
   "Fingerprint": "8314602901384031593",
   "DuplicateOf": "4d837871cbcf, bfdabf94e374, d12159a07a23, bb152b433f1a",
-  "Notes": "claude: Same article as bfdabf94e374 in another scan; nothing tells the titles apart."
+  "Notes": "claude: Same article as bfdabf94e374 in another scan; nothing tells the titles apart. | duplicate of 72f09f99e1a4"
  },
  {
   "FileID": "71c9b0b322f0",
@@ -74372,9 +74372,9 @@
  {
   "FileID": "7c738caf61d2",
   "RawPath": "s3-upload/learncamerarepair.com/downloads/pdf/Pentax-Spotmatic-Parts.pdf",
-  "State": "processed",
+  "State": "corrected",
   "Recompute": "",
-  "DocType": "parts-list",
+  "DocType": "exploded-diagram",
   "Series": "",
   "Source": "",
   "IssueDate": "",
@@ -74853,9 +74853,9 @@
  {
   "FileID": "7ce872691d4e",
   "RawPath": "s3-upload/learncamerarepair.com/downloads/pdf/Minolta-MC-Rokkor-58mm-f14-Disasembly.pdf",
-  "State": "processed",
+  "State": "corrected",
   "Recompute": "",
-  "DocType": "repair-guide",
+  "DocType": "service-manual",
   "Series": "",
   "Source": "official",
   "IssueDate": "",
@@ -76148,7 +76148,7 @@
  {
   "FileID": "7fab0a710a35",
   "RawPath": "s3-upload/learncamerarepair.com/downloads/pdf/NatCam-Pentax-H3v-Guide.pdf",
-  "State": "processed",
+  "State": "corrected",
   "Recompute": "",
   "DocType": "article",
   "Series": "national-camera",
@@ -76159,12 +76159,12 @@
   "LessonTitle": "",
   "Products": "pentax/h3v",
   "RelatedProducts": "",
-  "Title": "Pentax H3v National Camera Guide",
+  "Title": "Pentax H3v National Camera Lesson: Shutter and Mirror Operation (1974)",
   "Author": "National Camera",
   "Description": "National Camera's 1974 repair course book for the Pentax H3v: numbered photographs and drawings covering the mirror mechanism, top cover, winding gears and shutter.",
   "NewFilename": "pentax-h3v-national-camera-guide.pdf",
   "AuthorOverride": "",
-  "TitleOverride": "Pentax H3v National Camera Guide",
+  "TitleOverride": "Pentax H3v National Camera Lesson: Shutter and Mirror Operation (1974)",
   "DescriptionOverride": "National Camera's 1974 repair course book for the Pentax H3v: numbered photographs and drawings covering the mirror mechanism, top cover, winding gears and shutter.",
   "Keywords": "Pentax, Pentax H3V, national-camera-guide, cameras, manual, repaircameras.org",
   "OutputPath": "cameras/Pentax/pentax-h3v-national-camera-guide.pdf",
@@ -85176,7 +85176,7 @@
  {
   "FileID": "8ed4f24ebda4",
   "RawPath": "oleson-tech-notes/000 - General Notes/Medium Format Focusing Screen Replacement - Various Models/Rolleicord screen installation.pdf",
-  "State": "processed",
+  "State": "withdrawn",
   "Recompute": "",
   "DocType": "service-notes",
   "Series": "",
@@ -85208,7 +85208,7 @@
   "Pages": "2",
   "Fingerprint": "1829884448914216986",
   "DuplicateOf": "89698d203f52",
-  "Notes": "claude: hand-drawn sheet signed RAO (1.14.06); model range I-Va from PDF title metadata"
+  "Notes": "claude: hand-drawn sheet signed RAO (1.14.06); model range I-Va from PDF title metadata | withdrawn: replaced by cb60f16b6019, which has these two pages plus the front panel page"
  },
  {
   "FileID": "8ed6956c9b2a",
@@ -87692,10 +87692,10 @@
  {
   "FileID": "928be8c377ad",
   "RawPath": "s3-upload/learncamerarepair.com/downloads/pdf/SPT-Canon-AE1-Guide.pdf",
-  "State": "processed",
+  "State": "corrected",
   "Recompute": "",
-  "DocType": "guide",
-  "Series": "",
+  "DocType": "article",
+  "Series": "spt-journal",
   "Source": "third-party",
   "IssueDate": "",
   "Lesson": "",
@@ -90663,15 +90663,15 @@
   "LessonTitle": "",
   "Products": "pentax/h3v",
   "RelatedProducts": "",
-  "Title": "Pentax H3V National Camera Article",
+  "Title": "Pentax H3v National Camera Manual 442",
   "Author": "National Camera",
   "Description": "National Camera manual 442 on the Pentax H3v, covering the diaphragm and mirror mechanisms, top cover, shutter curtains, wind shaft and gear timing on reassembly, with numbered figures.",
   "NewFilename": "",
   "AuthorOverride": "",
-  "TitleOverride": "Pentax H3V National Camera Article",
+  "TitleOverride": "Pentax H3v National Camera Manual 442",
   "DescriptionOverride": "National Camera manual 442 on the Pentax H3v, covering the diaphragm and mirror mechanisms, top cover, shutter curtains, wind shaft and gear timing on reassembly, with numbered figures.",
   "Keywords": "Pentax, Pentax H3V, article, national-camera, film-cameras, repaircameras.org",
-  "OutputPath": "film-cameras/Pentax/pentax-h3v-national-camera-article.pdf",
+  "OutputPath": "film-cameras/Pentax/pentax-h3v-national-camera-manual-442.pdf",
   "IssueMonth": "",
   "IssueLabel": "",
   "PublishedPath": "",
@@ -93834,7 +93834,7 @@
  {
   "FileID": "9dc116822fc9",
   "RawPath": "swiss-files/Nikon/Nikon L135AF - repair article (SPT).pdf",
-  "State": "guessed",
+  "State": "duplicate",
   "Recompute": "",
   "DocType": "article",
   "Series": "spt-journal",
@@ -93866,7 +93866,7 @@
   "Pages": "15",
   "Fingerprint": "10551209818749480237",
   "DuplicateOf": "c4709c2b56cc",
-  "Notes": "content-dup of 0dbc4230438e | content-dup of 11b9943b6762 | claude: Title is shared but nothing in the pages tells it apart; may be a duplicate."
+  "Notes": "content-dup of 0dbc4230438e | content-dup of 11b9943b6762 | claude: Title is shared but nothing in the pages tells it apart; may be a duplicate. | duplicate of c4709c2b56cc"
  },
  {
   "FileID": "9dc7f9034c5a",
@@ -96313,7 +96313,7 @@
  {
   "FileID": "a1e3e5498e0e",
   "RawPath": "swiss-files/Hasselblad/Hasselblad 500C CM - service manual.pdf",
-  "State": "guessed",
+  "State": "duplicate",
   "Recompute": "",
   "DocType": "repair-manual",
   "Series": "",
@@ -96345,7 +96345,7 @@
   "Pages": "57",
   "Fingerprint": "14786764767602445389",
   "DuplicateOf": "ef7d02346d85",
-  "Notes": "claude: Compilation of several documents from mixed sources."
+  "Notes": "claude: Compilation of several documents from mixed sources. | duplicate of ef7d02346d85"
  },
  {
   "FileID": "a1ea230b7772",
@@ -99458,9 +99458,9 @@
  {
   "FileID": "a6391195ac5e",
   "RawPath": "s3-upload/learncamerarepair.com/downloads/pdf/NatCam-Auto-Collimators.pdf",
-  "State": "processed",
+  "State": "corrected",
   "Recompute": "",
-  "DocType": "article",
+  "DocType": "guide",
   "Series": "national-camera",
   "Source": "third-party",
   "IssueDate": "",
@@ -102122,7 +102122,7 @@
  {
   "FileID": "ab557fc8abc8",
   "RawPath": "swiss-files/Prontor/Prontor shutters - repair manual.pdf",
-  "State": "guessed",
+  "State": "duplicate",
   "Recompute": "",
   "DocType": "repair-manual",
   "Series": "",
@@ -102154,7 +102154,7 @@
   "Pages": "154",
   "Fingerprint": "3690474714716126011",
   "DuplicateOf": "498fab320564",
-  "Notes": "make: Prontor | content-dup of 498fab320564 | content-dup of 6960d0d819d3 | claude: Duplicate of 498fab320564 with added page headers and footers; keep 498fab320564."
+  "Notes": "make: Prontor | content-dup of 498fab320564 | content-dup of 6960d0d819d3 | claude: Duplicate of 498fab320564 with added page headers and footers; keep 498fab320564. | duplicate of 498fab320564"
  },
  {
   "FileID": "ab5b611b6f4e",
@@ -102196,7 +102196,7 @@
  {
   "FileID": "ab6938efb89c",
   "RawPath": "originals-missing/canon-f-1-spt-article.pdf",
-  "State": "processed",
+  "State": "corrected",
   "Recompute": "",
   "DocType": "article",
   "Series": "spt-journal",
@@ -102207,12 +102207,12 @@
   "LessonTitle": "",
   "Products": "canon/f-1",
   "RelatedProducts": "",
-  "Title": "Canon F-1 SPT Article",
+  "Title": "Canon F-1 SPT Article by Leland Bartel (1974)",
   "Author": "SPT Journal",
   "Description": "SPT Journal article by Leland R. Bartel on servicing the Canon F-1: removing the prism and front plate, the curtain wind gears, curtain brakes and reassembly, with figures.",
   "NewFilename": "canon-f-1-spt-article",
   "AuthorOverride": "",
-  "TitleOverride": "Canon F-1 SPT Article",
+  "TitleOverride": "Canon F-1 SPT Article by Leland Bartel (1974)",
   "DescriptionOverride": "SPT Journal article by Leland R. Bartel on servicing the Canon F-1: removing the prism and front plate, the curtain wind gears, curtain brakes and reassembly, with figures.",
   "Keywords": "Canon, Canon F-1, spt-article, cameras, repaircameras.org",
   "OutputPath": "publications/spt-journal/canon-f-1-spt-article.pdf",
@@ -109929,7 +109929,7 @@
  {
   "FileID": "b8c5bdcb770a",
   "RawPath": "swiss-files/Mamiya/Mamiya Seiko Shutter NP - parts list.pdf",
-  "State": "guessed",
+  "State": "duplicate",
   "Recompute": "",
   "DocType": "parts-list",
   "Series": "",
@@ -109961,7 +109961,7 @@
   "Pages": "9",
   "Fingerprint": "10203770939377947565",
   "DuplicateOf": "79410a8816fb",
-  "Notes": "content-dup of 131b28b073b0 | claude: Nothing in the pages tells it apart; probably a duplicate of 79410a8816fb."
+  "Notes": "content-dup of 131b28b073b0 | claude: Nothing in the pages tells it apart; probably a duplicate of 79410a8816fb. | duplicate of 79410a8816fb"
  },
  {
   "FileID": "b8ca94e36ab1",
@@ -110484,9 +110484,9 @@
  {
   "FileID": "b9afa38ed9eb",
   "RawPath": "s3-upload/learncamerarepair.com/downloads/pdf/Nikon-DE-4-parts.pdf",
-  "State": "processed",
+  "State": "corrected",
   "Recompute": "",
-  "DocType": "exploded-diagram",
+  "DocType": "parts-list",
   "Series": "",
   "Source": "",
   "IssueDate": "",
@@ -114295,7 +114295,7 @@
  {
   "FileID": "bfdabf94e374",
   "RawPath": "swiss-files/Canon/Canonet G-Iii 17 (spt Journal) 2 - parts list.pdf",
-  "State": "guessed",
+  "State": "duplicate",
   "Recompute": "",
   "DocType": "article",
   "Series": "spt-journal",
@@ -114327,7 +114327,7 @@
   "Pages": "4",
   "Fingerprint": "8170487713308175721",
   "DuplicateOf": "4d837871cbcf, 71b6f7c165f6, d12159a07a23, bb152b433f1a",
-  "Notes": "content-dup of 71b6f7c165f6 | content-dup of 72f09f99e1a4 | content-dup of 81a97053e88d | content-dup of b81cc940c910 | claude: Looks like a duplicate scan of 71b6f7c165f6."
+  "Notes": "content-dup of 71b6f7c165f6 | content-dup of 72f09f99e1a4 | content-dup of 81a97053e88d | content-dup of b81cc940c910 | claude: Looks like a duplicate scan of 71b6f7c165f6. | duplicate of 72f09f99e1a4"
  },
  {
   "FileID": "bfffb69ebc15",
@@ -120067,9 +120067,9 @@
  {
   "FileID": "c930d3264f82",
   "RawPath": "s3-upload/learncamerarepair.com/downloads/pdf/Natcam-Canon-Ae1-Program-Guide.pdf",
-  "State": "processed",
+  "State": "corrected",
   "Recompute": "",
-  "DocType": "article",
+  "DocType": "guide",
   "Series": "national-camera",
   "Source": "third-party",
   "IssueDate": "",
@@ -125175,7 +125175,7 @@
   "RawPath": "s3-upload/learncamerarepair.com/downloads/pdf/Canonet-QL25-falcao.pdf",
   "State": "corrected",
   "Recompute": "",
-  "DocType": "article",
+  "DocType": "repair-guide",
   "Series": "",
   "Source": "",
   "IssueDate": "",
@@ -125184,12 +125184,12 @@
   "LessonTitle": "",
   "Products": "canon/canonet-ql25",
   "RelatedProducts": "",
-  "Title": "Canon Canonet QL25 Article",
+  "Title": "Canon Canonet QL25 Repair Guide",
   "Author": "Pedro Falcão",
   "Description": "Repair write-up by Pedro Falcão on the Canon Canonet QL25, with numbered photographs of removing the top cover and cleaning the shutter, aperture blades and slow-speed governor.",
   "NewFilename": "canon-canonet-article.pdf",
   "AuthorOverride": "",
-  "TitleOverride": "Canon Canonet QL25 Article",
+  "TitleOverride": "Canon Canonet QL25 Repair Guide",
   "DescriptionOverride": "Repair write-up by Pedro Falcão on the Canon Canonet QL25, with numbered photographs of removing the top cover and cleaning the shutter, aperture blades and slow-speed governor.",
   "Keywords": "Canon, Canon Canonet, article, cameras, repaircameras.org",
   "OutputPath": "cameras/Canon/canon-canonet-article.pdf",
@@ -125767,7 +125767,7 @@
   "RawPath": "swiss-files/Gaumont-Kalee/Gaumont-Kalee 19 20 21 projector - service manual.pdf",
   "State": "guessed",
   "Recompute": "",
-  "DocType": "repair-manual",
+  "DocType": "parts-list",
   "Series": "",
   "Source": "official",
   "IssueDate": "",
@@ -125783,7 +125783,7 @@
   "AuthorOverride": "",
   "TitleOverride": "Gaumont-Kalee 21 Parts List",
   "DescriptionOverride": "G.B.-Kalee spare parts catalogue and operating instructions for the GK-21, GK-20 and GK-19 projector mechanisms, with numbered plates and part lists for the intermittent unit, shutter and spool spindles.",
-  "Keywords": "Gaumont-Kalee, Gaumont-Kalee 21, repair-manual, projectors, Gaumont-Kalee 20, Gaumont-Kalee 19, manual, repaircameras.org",
+  "Keywords": "Gaumont-Kalee, Gaumont-Kalee 21, parts-list, projectors, Gaumont-Kalee 20, Gaumont-Kalee 19, manual, repaircameras.org",
   "OutputPath": "projectors/Gaumont-Kalee/gaumont-kalee-21-parts-list.pdf",
   "IssueMonth": "",
   "IssueLabel": "",
@@ -126394,7 +126394,7 @@
  {
   "FileID": "d48bbd89d33d",
   "RawPath": "swiss-files/Minolta/Minolta SRT-101SERVICE - service manual.pdf",
-  "State": "guessed",
+  "State": "duplicate",
   "Recompute": "",
   "DocType": "service-manual",
   "Series": "",
@@ -126426,7 +126426,7 @@
   "Pages": "96",
   "Fingerprint": "1952054609595022093",
   "DuplicateOf": "ddfcf9cdad01, 63d7c697ea71",
-  "Notes": "claude: factory formula"
+  "Notes": "claude: factory formula | duplicate of ddfcf9cdad01"
  },
  {
   "FileID": "d4924fbe5988",
@@ -130131,9 +130131,9 @@
  {
   "FileID": "db5cdbf393e7",
   "RawPath": "s3-upload/learncamerarepair.com/downloads/pdf/rolleiflex-sl35-service-article.pdf",
-  "State": "processed",
+  "State": "corrected",
   "Recompute": "",
-  "DocType": "repair-guide",
+  "DocType": "article",
   "Series": "",
   "Source": "",
   "IssueDate": "",
@@ -130142,12 +130142,12 @@
   "LessonTitle": "",
   "Products": "rollei/sl35",
   "RelatedProducts": "",
-  "Title": "Rollei SL35 Repair Guide",
+  "Title": "Rollei SL35 Article",
   "Author": "",
   "Description": "Magazine repair article on the Rolleiflex SL35 with photographs and schematics, covering the meter and mirror adjustments, the shutter, the shutter speed control bridge and removing the mirror cage.",
   "NewFilename": "rollei-sl35-repair-guide.pdf",
   "AuthorOverride": "",
-  "TitleOverride": "Rollei SL35 Repair Guide",
+  "TitleOverride": "Rollei SL35 Article",
   "DescriptionOverride": "Magazine repair article on the Rolleiflex SL35 with photographs and schematics, covering the meter and mirror adjustments, the shutter, the shutter speed control bridge and removing the mirror cage.",
   "Keywords": "Rollei, Rollei SL35, repair-guide, cameras, repaircameras.org",
   "OutputPath": "cameras/Rollei/rollei-sl35-repair-guide.pdf",
@@ -137716,7 +137716,7 @@
  {
   "FileID": "e8315350a9ae",
   "RawPath": "swiss-files/Yashica/Yashica Electro 35 - repair manual.pdf",
-  "State": "guessed",
+  "State": "duplicate",
   "Recompute": "",
   "DocType": "article",
   "Series": "national-camera",
@@ -137748,7 +137748,7 @@
   "Pages": "124",
   "Fingerprint": "877407191035357590",
   "DuplicateOf": "bf67f0adb512",
-  "Notes": "claude: DocType should probably be repair-guide, not article; looks like a duplicate of bf67f0adb512, and its later pages scanned poorly."
+  "Notes": "claude: DocType should probably be repair-guide, not article; looks like a duplicate of bf67f0adb512, and its later pages scanned poorly. | duplicate of bf67f0adb512"
  },
  {
   "FileID": "e835137e3cb7",
@@ -141268,7 +141268,7 @@
  {
   "FileID": "ee10730a3f78",
   "RawPath": "swiss-files/Mamiya/Mamiya 645J light seals - installation guide (ProSeal).pdf",
-  "State": "guessed",
+  "State": "duplicate",
   "Recompute": "",
   "DocType": "installation-guide",
   "Series": "",
@@ -141300,7 +141300,7 @@
   "Pages": "4",
   "Fingerprint": "3689381852501075765",
   "DuplicateOf": "561fd3df1c4f",
-  "Notes": "claude: Title shared with another document but nothing in these pages tells them apart; possible duplicate."
+  "Notes": "claude: Title shared with another document but nothing in these pages tells them apart; possible duplicate. | duplicate of 561fd3df1c4f"
  },
  {
   "FileID": "ee1e0ef85ed2",
@@ -141379,7 +141379,7 @@
  {
   "FileID": "ee30ad583f11",
   "RawPath": "s3-upload/learncamerarepair.com/downloads/pdf/Sunpak-Auto622-Flash-Service-Manual.pdf",
-  "State": "processed",
+  "State": "corrected",
   "Recompute": "",
   "DocType": "service-manual",
   "Series": "",
@@ -141390,12 +141390,12 @@
   "LessonTitle": "",
   "Products": "sunpak/auto-622",
   "RelatedProducts": "",
-  "Title": "Sunpak Auto 622 Service Manual",
+  "Title": "Sunpak Auto 622 Service Manual: Basic Body",
   "Author": "Sunpak",
   "Description": "Sunpak's service technical information for the Auto 622 flash, with specifications, circuit and wiring diagrams, troubleshooting flowcharts and a parts list for the basic body.",
   "NewFilename": "",
   "AuthorOverride": "",
-  "TitleOverride": "Sunpak Auto 622 Service Manual",
+  "TitleOverride": "Sunpak Auto 622 Service Manual: Basic Body",
   "DescriptionOverride": "Sunpak's service technical information for the Auto 622 flash, with specifications, circuit and wiring diagrams, troubleshooting flowcharts and a parts list for the basic body.",
   "Keywords": "Sunpak, Sunpak Auto 622, service-manual, flashes, manual, repaircameras.org",
   "OutputPath": "flashes/Sunpak/sunpak-auto-622-service-manual.pdf",
@@ -141527,9 +141527,9 @@
  {
   "FileID": "ee4b3f3a1c65",
   "RawPath": "s3-upload/learncamerarepair.com/downloads/pdf/Contax-RTSIII-Assembly-Drawings.pdf",
-  "State": "processed",
+  "State": "corrected",
   "Recompute": "",
-  "DocType": "repair-guide",
+  "DocType": "exploded-diagram",
   "Series": "",
   "Source": "",
   "IssueDate": "",
@@ -142206,11 +142206,11 @@
   "RelatedProducts": "",
   "Title": "Hasselblad 500C/M Repair Manual: Parts Lists",
   "Author": "Hasselblad",
-  "Description": "Parts lists and exploded drawings for the Hasselblad 500C/M, with sections for the 500C and SWC, giving part numbers by serial range alongside numbered drawings of each assembly.",
+  "Description": "Compilation for the Hasselblad 500C/M, 500C and SWC: a short repair article, Hasselblad parts lists with exploded drawings, a film magazine repair guide and Synchro-Compur shutter plates.",
   "NewFilename": "",
   "AuthorOverride": "",
   "TitleOverride": "Hasselblad 500C/M Repair Manual: Parts Lists",
-  "DescriptionOverride": "Parts lists and exploded drawings for the Hasselblad 500C/M, with sections for the 500C and SWC, giving part numbers by serial range alongside numbered drawings of each assembly.",
+  "DescriptionOverride": "Compilation for the Hasselblad 500C/M, 500C and SWC: a short repair article, Hasselblad parts lists with exploded drawings, a film magazine repair guide and Synchro-Compur shutter plates.",
   "Keywords": "Hasselblad, Hasselblad 500cm, repair-manual, cameras, manual, repaircameras.org",
   "OutputPath": "cameras/Hasselblad/hasselblad-500cm-repair-manual.pdf",
   "IssueMonth": "",
@@ -145264,7 +145264,7 @@
  {
   "FileID": "f4c7adcec4ff",
   "RawPath": "swiss-files/Minolta/Minolta 110 Zoom SPT 7-8-1980 - adjustment guide.pdf",
-  "State": "guessed",
+  "State": "duplicate",
   "Recompute": "",
   "DocType": "article",
   "Series": "spt-journal",
@@ -145296,7 +145296,7 @@
   "Pages": "4",
   "Fingerprint": "5825015649052193378",
   "DuplicateOf": "10c2b080251c, d6cd15e7bb81",
-  "Notes": "content-dup of 10c2b080251c | content-dup of e932dcee6d5d | claude: Reads as an adjustment data sheet rather than an article."
+  "Notes": "content-dup of 10c2b080251c | content-dup of e932dcee6d5d | claude: Reads as an adjustment data sheet rather than an article. | duplicate of 10c2b080251c"
  },
  {
   "FileID": "f4c9884a23df",
@@ -151406,7 +151406,7 @@
  {
   "FileID": "fee6cc041dad",
   "RawPath": "swiss-files/Minolta/Minolta Xd - repair manual.pdf",
-  "State": "guessed",
+  "State": "duplicate",
   "Recompute": "",
   "DocType": "repair-guide",
   "Series": "camera-craftsman",
@@ -151438,7 +151438,7 @@
   "Pages": "56",
   "Fingerprint": "4200391766329935431",
   "DuplicateOf": "c46892810df7, e443429253d9",
-  "Notes": "content-dup of 7117ad01af82 | claude: Same Camera Craftsman series as e443429253d9 (Minolta XD11 CCM Article); possible duplicate, and likely an article."
+  "Notes": "content-dup of 7117ad01af82 | claude: Same Camera Craftsman series as e443429253d9 (Minolta XD11 CCM Article); possible duplicate, and likely an article. | duplicate of e443429253d9"
  },
  {
   "FileID": "fefc9a3db77d",
