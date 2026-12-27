@@ -21,7 +21,7 @@
   },
   {
     "from": "/cameras/agfa/optima-1/",
-    "to": "/products/agfa/optima-1/"
+    "to": "/products/agfa/optima-i/"
   },
   {
     "from": "/cameras/agfa/silette-pronto/",
@@ -253,11 +253,11 @@
   },
   {
     "from": "/cameras/canon/ivs2/",
-    "to": "/products/canon/ivs2/"
+    "to": "/products/canon/iv-s2/"
   },
   {
     "from": "/cameras/canon/new-f1/",
-    "to": "/products/canon/new-f1/"
+    "to": "/products/canon/new-f-1/"
   },
   {
     "from": "/cameras/canon/p/",
@@ -269,7 +269,7 @@
   },
   {
     "from": "/cameras/canon/sureshot-supreme/",
-    "to": "/products/canon/sureshot-supreme/"
+    "to": "/products/canon/sure-shot-supreme/"
   },
   {
     "from": "/cameras/canon/t50/",
@@ -517,7 +517,7 @@
   },
   {
     "from": "/cameras/fuji/gw690/",
-    "to": "/products/fuji/gw690/"
+    "to": "/products/fuji/fujica-gw690/"
   },
   {
     "from": "/cameras/fuji/gw690ii/",
@@ -613,7 +613,7 @@
   },
   {
     "from": "/cameras/graflex/roll-film-holder/",
-    "to": "/products/graflex/roll-film-holder/"
+    "to": "/products/graflex/roll-holder/"
   },
   {
     "from": "/cameras/graflex/roll-holder/",
@@ -741,7 +741,7 @@
   },
   {
     "from": "/cameras/kiev/6c-ttl/",
-    "to": "/products/kiev/6c-ttl/"
+    "to": "/products/kiev/6c-ttl-prism-finder/"
   },
   {
     "from": "/cameras/kiev/6c/",
@@ -757,7 +757,7 @@
   },
   {
     "from": "/cameras/kmz/horizon/",
-    "to": "/products/kmz/horizon/"
+    "to": "/products/kmz/horizon-202/"
   },
   {
     "from": "/cameras/kodak/",
@@ -889,7 +889,7 @@
   },
   {
     "from": "/cameras/konica/t3/",
-    "to": "/products/konica/t3/"
+    "to": "/products/konica/autoreflex-t3/"
   },
   {
     "from": "/cameras/leica/",
@@ -937,11 +937,11 @@
   },
   {
     "from": "/cameras/linhof/super-technika/",
-    "to": "/products/linhof/super-technika/"
+    "to": "/products/linhof/super-technika-v/"
   },
   {
     "from": "/cameras/linhof/technica-v/",
-    "to": "/products/linhof/technica-v/"
+    "to": "/products/linhof/super-technika-v/"
   },
   {
     "from": "/cameras/mamiya/",
@@ -1097,19 +1097,19 @@
   },
   {
     "from": "/cameras/minolta/himatic-9/",
-    "to": "/products/minolta/himatic-9/"
+    "to": "/products/minolta/hi-matic-9/"
   },
   {
     "from": "/cameras/minolta/himatic-g/",
-    "to": "/products/minolta/himatic-g/"
+    "to": "/products/minolta/hi-matic-g/"
   },
   {
     "from": "/cameras/minolta/maxxum-7/",
-    "to": "/products/minolta/maxxum-7/"
+    "to": "/products/minolta/dynax-7/"
   },
   {
     "from": "/cameras/minolta/maxxum-9/",
-    "to": "/products/minolta/maxxum-9/"
+    "to": "/products/minolta/dynax-9/"
   },
   {
     "from": "/cameras/minolta/sr-1/",
@@ -1381,11 +1381,11 @@
   },
   {
     "from": "/cameras/nikon/n4004/",
-    "to": "/products/nikon/n4004/"
+    "to": "/products/nikon/f401/"
   },
   {
     "from": "/cameras/nikon/n6006/",
-    "to": "/products/nikon/n6006/"
+    "to": "/products/nikon/f601/"
   },
   {
     "from": "/cameras/nikon/nice-touch-l135-af/",
@@ -1685,11 +1685,11 @@
   },
   {
     "from": "/cameras/pentax/spotmatic-sp-f/",
-    "to": "/products/pentax/spotmatic-sp-f/"
+    "to": "/products/pentax/spotmatic-f/"
   },
   {
     "from": "/cameras/pentax/spotmatic-sp-ii/",
-    "to": "/products/pentax/spotmatic-sp-ii/"
+    "to": "/products/pentax/spotmatic-ii/"
   },
   {
     "from": "/cameras/pentax/spotmatic-sp/",
@@ -1697,11 +1697,11 @@
   },
   {
     "from": "/cameras/pentax/spotmatic-sp1000/",
-    "to": "/products/pentax/spotmatic-sp1000/"
+    "to": "/products/pentax/sp1000/"
   },
   {
     "from": "/cameras/pentax/spotmatic-sp500/",
-    "to": "/products/pentax/spotmatic-sp500/"
+    "to": "/products/pentax/sp500/"
   },
   {
     "from": "/cameras/pentax/spotmatic/",
@@ -1761,7 +1761,7 @@
   },
   {
     "from": "/cameras/polaroid/sx70/",
-    "to": "/products/polaroid/sx70/"
+    "to": "/products/polaroid/sx-70/"
   },
   {
     "from": "/cameras/praktica/",
@@ -1881,7 +1881,7 @@
   },
   {
     "from": "/cameras/rollei/camera-35/",
-    "to": "/products/rollei/camera-35/"
+    "to": "/products/rollei/35/"
   },
   {
     "from": "/cameras/rollei/rolleicord-ii/",
@@ -2037,7 +2037,7 @@
   },
   {
     "from": "/cameras/yashica/d-tlr/",
-    "to": "/products/yashica/d-tlr/"
+    "to": "/products/yashica/d/"
   },
   {
     "from": "/cameras/yashica/dental-eye-3/",
@@ -2093,7 +2093,7 @@
   },
   {
     "from": "/cameras/yashica/mat-em-tlr/",
-    "to": "/products/yashica/mat-em-tlr/"
+    "to": "/products/yashica/mat-em/"
   },
   {
     "from": "/cameras/yashica/t2/",
@@ -2241,7 +2241,7 @@
   },
   {
     "from": "/lenses/canon/ef-200mm-f1-8l/",
-    "to": "/products/canon/ef-200mm-f1-8l/"
+    "to": "/products/canon/ef-200mm-f1-8l-usm/"
   },
   {
     "from": "/lenses/canon/ef-200mm-f2-8l-ii-usm/",
@@ -2281,7 +2281,7 @@
   },
   {
     "from": "/lenses/canon/ef-28-80mm-f2-8-4l/",
-    "to": "/products/canon/ef-28-80mm-f2-8-4l/"
+    "to": "/products/canon/ef-28-80mm-f2-8-4l-usm/"
   },
   {
     "from": "/lenses/canon/ef-28-80mm-f3-5-5-6-ii/",
@@ -2477,7 +2477,7 @@
   },
   {
     "from": "/lenses/fuji/fujinon-ebc-50mm-f1-4/",
-    "to": "/products/fuji/fujinon-ebc-50mm-f1-4/"
+    "to": "/products/fuji/ebc-fujinon-50mm-f1-4/"
   },
   {
     "from": "/lenses/kmz/jupiter-3-5cm-f1-5/",
@@ -2625,7 +2625,7 @@
   },
   {
     "from": "/lenses/minolta/mc-58mm-f1-2/",
-    "to": "/products/minolta/mc-58mm-f1-2/"
+    "to": "/products/minolta/mc-rokkor-58mm-f1-2/"
   },
   {
     "from": "/lenses/minolta/mc-85mm-f1-7/",
@@ -2697,7 +2697,7 @@
   },
   {
     "from": "/lenses/nikon/af-s-28-300mm-f3-5-5-6g-ed-vr/",
-    "to": "/products/nikon/af-s-28-300mm-f3-5-5-6g-ed-vr/"
+    "to": "/products/nikon/af-s-nikkor-28-300mm-f3-5-5-6g-ed-vr/"
   },
   {
     "from": "/lenses/nikon/af-s-dx-nikkor-16-85mm-f3-5-5-6g-ed-vr/",
@@ -2869,7 +2869,7 @@
   },
   {
     "from": "/lenses/pentax/smc-takumar-50mm-f1-4/",
-    "to": "/products/pentax/smc-takumar-50mm-f1-4/"
+    "to": "/products/pentax/"
   },
   {
     "from": "/lenses/pentax/super-multi-coated-takumar-135mm-f2-5/",
@@ -2881,7 +2881,7 @@
   },
   {
     "from": "/lenses/sigma/105mm-f2-8-macro-ex-nikon/",
-    "to": "/products/sigma/105mm-f2-8-macro-ex-nikon/"
+    "to": "/products/sigma/105mm-f2-8-ex-macro-nikon/"
   },
   {
     "from": "/lenses/sigma/12-24mm-f4-5-5-6-d-ex-dg-aspherical-hsm-nikon/",
@@ -2933,7 +2933,7 @@
   },
   {
     "from": "/lenses/sigma/50mm-f2-8-macro-ex-nikon/",
-    "to": "/products/sigma/50mm-f2-8-macro-ex-nikon/"
+    "to": "/products/sigma/50mm-f2-8-ex-macro-nikon/"
   },
   {
     "from": "/lenses/sigma/600mm-f8-mirror-telephoto-canon/",
@@ -3186,5 +3186,237 @@
   {
     "from": "/products/contax/rangefinder/",
     "to": "/products/zeiss-ikon/contax-iii/"
+  },
+  {
+    "from": "/products/linhof/technica-v/",
+    "to": "/products/linhof/super-technika-v/"
+  },
+  {
+    "from": "/products/polaroid/sx70/",
+    "to": "/products/polaroid/sx-70/"
+  },
+  {
+    "from": "/products/kodak/reflex-1a/",
+    "to": "/products/kodak/reflex-ia/"
+  },
+  {
+    "from": "/products/agfa/optima-1/",
+    "to": "/products/agfa/optima-i/"
+  },
+  {
+    "from": "/products/canon/ivs2/",
+    "to": "/products/canon/iv-s2/"
+  },
+  {
+    "from": "/products/canon/new-f1/",
+    "to": "/products/canon/new-f-1/"
+  },
+  {
+    "from": "/products/canon/sureshot-supreme/",
+    "to": "/products/canon/sure-shot-supreme/"
+  },
+  {
+    "from": "/products/minolta/himatic-9/",
+    "to": "/products/minolta/hi-matic-9/"
+  },
+  {
+    "from": "/products/minolta/himatic-g/",
+    "to": "/products/minolta/hi-matic-g/"
+  },
+  {
+    "from": "/products/pentax/spotmatic-sp-f/",
+    "to": "/products/pentax/spotmatic-f/"
+  },
+  {
+    "from": "/products/pentax/spotmatic-sp-ii/",
+    "to": "/products/pentax/spotmatic-ii/"
+  },
+  {
+    "from": "/products/pentax/spotmatic-sp1000/",
+    "to": "/products/pentax/sp1000/"
+  },
+  {
+    "from": "/products/pentax/spotmatic-sp500/",
+    "to": "/products/pentax/sp500/"
+  },
+  {
+    "from": "/products/minolta/maxxum-7/",
+    "to": "/products/minolta/dynax-7/"
+  },
+  {
+    "from": "/products/minolta/maxxum-9/",
+    "to": "/products/minolta/dynax-9/"
+  },
+  {
+    "from": "/products/sigma/105mm-f2-8-macro-ex-nikon/",
+    "to": "/products/sigma/105mm-f2-8-ex-macro-nikon/"
+  },
+  {
+    "from": "/products/sigma/50mm-f2-8-macro-ex-nikon/",
+    "to": "/products/sigma/50mm-f2-8-ex-macro-nikon/"
+  },
+  {
+    "from": "/products/fuji/finepix-s3pro/",
+    "to": "/products/fuji/finepix-s3-pro/"
+  },
+  {
+    "from": "/products/rollei/camera-35/",
+    "to": "/products/rollei/35/"
+  },
+  {
+    "from": "/products/minolta/maxxum-5d/",
+    "to": "/products/minolta/dynax-5d/"
+  },
+  {
+    "from": "/products/fuji/gw690/",
+    "to": "/products/fuji/fujica-gw690/"
+  },
+  {
+    "from": "/products/ciro/ciroflex/",
+    "to": "/products/ciro/ciro-flex/"
+  },
+  {
+    "from": "/products/ciro/ciroflex-a/",
+    "to": "/products/ciro/ciro-flex-a/"
+  },
+  {
+    "from": "/products/ciro/ciroflex-f/",
+    "to": "/products/ciro/ciro-flex-f/"
+  },
+  {
+    "from": "/products/pentax/smc-takumar-50mm-f1-4/",
+    "to": "/products/pentax/"
+  },
+  {
+    "from": "/products/konica/t3/",
+    "to": "/products/konica/autoreflex-t3/"
+  },
+  {
+    "from": "/products/konica/tc/",
+    "to": "/products/konica/autoreflex-tc/"
+  },
+  {
+    "from": "/products/yashica/d-tlr/",
+    "to": "/products/yashica/d/"
+  },
+  {
+    "from": "/products/yashica/mat-em-tlr/",
+    "to": "/products/yashica/mat-em/"
+  },
+  {
+    "from": "/products/kalart/lens-coupled-range-finder/",
+    "to": "/products/kalart/rangefinder/"
+  },
+  {
+    "from": "/products/graflex/roll-film-holder/",
+    "to": "/products/graflex/roll-holder/"
+  },
+  {
+    "from": "/products/nikon/af-s-28-300mm-f3-5-5-6g-ed-vr/",
+    "to": "/products/nikon/af-s-nikkor-28-300mm-f3-5-5-6g-ed-vr/"
+  },
+  {
+    "from": "/products/canon/ef-200mm-f1-8l/",
+    "to": "/products/canon/ef-200mm-f1-8l-usm/"
+  },
+  {
+    "from": "/products/canon/ef-28-80mm-f2-8-4l/",
+    "to": "/products/canon/ef-28-80mm-f2-8-4l-usm/"
+  },
+  {
+    "from": "/products/canon/ef-15mm-f2-8/",
+    "to": "/products/canon/ef-15mm-f2-8-fisheye/"
+  },
+  {
+    "from": "/products/minolta/mc-58mm-f1-2/",
+    "to": "/products/minolta/mc-rokkor-58mm-f1-2/"
+  },
+  {
+    "from": "/products/fuji/fujinon-ebc-50mm-f1-4/",
+    "to": "/products/fuji/ebc-fujinon-50mm-f1-4/"
+  },
+  {
+    "from": "/products/minolta/sweet-digital/",
+    "to": "/products/minolta/dynax-5d/"
+  },
+  {
+    "from": "/products/minolta/5-digital/",
+    "to": "/products/minolta/dynax-5d/"
+  },
+  {
+    "from": "/products/pentacon/exakta-vx-iia/",
+    "to": "/products/ihagee/exakta-vx-iia/"
+  },
+  {
+    "from": "/products/pentacon/exakta-vx-iib/",
+    "to": "/products/ihagee/exakta-vx-iib/"
+  },
+  {
+    "from": "/products/zenobia/645/",
+    "to": "/products/daiichi/zenobia/"
+  },
+  {
+    "from": "/products/nikon/n4004/",
+    "to": "/products/nikon/f401/"
+  },
+  {
+    "from": "/products/nikon/n6006/",
+    "to": "/products/nikon/f601/"
+  },
+  {
+    "from": "/products/canon/eos-rebel-2000-date/",
+    "to": "/products/canon/eos-300-date/"
+  },
+  {
+    "from": "/products/canon/eos-rebel-ii/",
+    "to": "/products/canon/eos-1000n/"
+  },
+  {
+    "from": "/products/canon/eos-rebel-s-ii/",
+    "to": "/products/canon/eos-1000f-n/"
+  },
+  {
+    "from": "/products/canon/eos-rebel-s-ii-qd/",
+    "to": "/products/canon/eos-1000f-n-qd/"
+  },
+  {
+    "from": "/products/canon/eos-elan/",
+    "to": "/products/canon/eos-100/"
+  },
+  {
+    "from": "/products/nikon/ls-50ed/",
+    "to": "/products/nikon/coolscan-v-ed/"
+  },
+  {
+    "from": "/products/nikon/ls-4000ed/",
+    "to": "/products/nikon/super-coolscan-4000-ed/"
+  },
+  {
+    "from": "/products/nikon/ls-9000ed/",
+    "to": "/products/nikon/super-coolscan-9000-ed/"
+  },
+  {
+    "from": "/products/linhof/super-technika/",
+    "to": "/products/linhof/super-technika-v/"
+  },
+  {
+    "from": "/products/canon/eos-rebel-ii-qd/",
+    "to": "/products/canon/eos-1000n-qd/"
+  },
+  {
+    "from": "/products/zenobia/",
+    "to": "/products/daiichi/"
+  },
+  {
+    "from": "/products/kmz/horizon/",
+    "to": "/products/kmz/horizon-202/"
+  },
+  {
+    "from": "/products/konica/ee/",
+    "to": "/products/konica/eematic/"
+  },
+  {
+    "from": "/products/kiev/6c-ttl/",
+    "to": "/products/kiev/6c-ttl-prism-finder/"
   }
 ]

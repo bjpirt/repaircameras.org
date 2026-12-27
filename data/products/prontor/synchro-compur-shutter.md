@@ -1,5 +1,5 @@
 ---
-model: Synchro Compur Shutter
+model: Synchro-Compur Shutter
 productType: shutters
 ---
 

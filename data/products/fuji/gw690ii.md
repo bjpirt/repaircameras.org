@@ -1,5 +1,5 @@
 ---
-model: Gw690ii
+model: GW690II
 productType: film-cameras
 ---
 

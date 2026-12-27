@@ -1,5 +1,5 @@
 ---
-model: Nikkor ED 300mm f/2.8 IF Ai-S
+model: Nikkor ED 300mm f/2.8 IF AI-S
 productType: lenses
 ---
 
