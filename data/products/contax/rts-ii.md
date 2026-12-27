@@ -1,5 +1,5 @@
 ---
-model: RTS-II
+model: RTS II
 productType: film-cameras
 ---
 

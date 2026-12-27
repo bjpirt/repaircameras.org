@@ -1,5 +1,5 @@
 ---
-model: Ciro-Flex C
+model: Ciro-flex C
 productType: film-cameras
 ---
 
