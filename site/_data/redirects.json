@@ -121,7 +121,7 @@
   },
   {
     "from": "/cameras/canon/canonet-giii/",
-    "to": "/products/canon/canonet-giii/"
+    "to": "/products/canon/canonet-ql17-g-iii/"
   },
   {
     "from": "/cameras/canon/canonet-ql/",
@@ -1153,7 +1153,7 @@
   },
   {
     "from": "/cameras/minolta/xd11/",
-    "to": "/products/minolta/xd11/"
+    "to": "/products/minolta/xd7/"
   },
   {
     "from": "/cameras/minolta/xd7/",
@@ -1705,7 +1705,7 @@
   },
   {
     "from": "/cameras/pentax/spotmatic/",
-    "to": "/products/pentax/spotmatic/"
+    "to": "/products/pentax/spotmatic-sp/"
   },
   {
     "from": "/cameras/pentax/super-program/",
@@ -3133,7 +3133,7 @@
   },
   {
     "from": "/lenses/vivitar/series-1-70-210mm-f3-5-1-4x-zoom/",
-    "to": "/products/vivitar/series-1-70-210mm-f3-5-1-4x-zoom/"
+    "to": "/products/vivitar/series-1-70-210mm-f3-5/"
   },
   {
     "from": "/lenses/vivitar/series-1-70-210mm-f3-5/",
@@ -3149,7 +3149,7 @@
   },
   {
     "from": "/lenses/vivitar/series-1-macro-zoom-70-210mm/",
-    "to": "/products/vivitar/series-1-macro-zoom-70-210mm/"
+    "to": "/products/vivitar/series-1-70-210mm-f3-5/"
   },
   {
     "from": "/products/univex/",
@@ -3418,5 +3418,45 @@
   {
     "from": "/products/kiev/6c-ttl/",
     "to": "/products/kiev/6c-ttl-prism-finder/"
+  },
+  {
+    "from": "/products/canon/canonet-giii/",
+    "to": "/products/canon/canonet-ql17-g-iii/"
+  },
+  {
+    "from": "/products/pentax/spotmatic/",
+    "to": "/products/pentax/spotmatic-sp/"
+  },
+  {
+    "from": "/products/minolta/xd11/",
+    "to": "/products/minolta/xd7/"
+  },
+  {
+    "from": "/products/praktica/tl-super/",
+    "to": "/products/praktica/super-tl/"
+  },
+  {
+    "from": "/products/hanimex/nova-1b/",
+    "to": "/products/praktica/nova-1b/"
+  },
+  {
+    "from": "/products/canon/eos-rebel-ti/",
+    "to": "/products/canon/eos-300v/"
+  },
+  {
+    "from": "/products/canon/eos-kiss-5/",
+    "to": "/products/canon/eos-300v/"
+  },
+  {
+    "from": "/products/vivitar/series-1-70-210mm-f3-5-1-4x-zoom/",
+    "to": "/products/vivitar/series-1-70-210mm-f3-5/"
+  },
+  {
+    "from": "/products/vivitar/series-1-macro-zoom-70-210mm/",
+    "to": "/products/vivitar/series-1-70-210mm-f3-5/"
+  },
+  {
+    "from": "/products/olympus/infinity-stylus-zoom-115-dlx/",
+    "to": "/products/olympus/mju-zoom-115/"
   }
 ]
