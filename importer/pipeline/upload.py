@@ -187,6 +187,8 @@ def _upload_one(ctx, n, row, plan, plans, preparing, counts):
     upcoming = next((p for p in plans[n:] if "skip" not in p), None)
     if upcoming:
         preparing.start(upcoming)
+        if preparing.ahead and upcoming["to_compress"] and not preparing.ready(upcoming):
+            progress.ahead(f"compressing next: {os.path.basename(upcoming['dst'])}")
     _print_prepared(prepared)
     counts["compressed"] += prepared.compressed
     if prepared.error:
@@ -196,10 +198,12 @@ def _upload_one(ctx, n, row, plan, plans, preparing, counts):
     if args.skip_upload:
         return None
 
+    _still_ahead(progress, preparing, upcoming)
     progress.step("waiting for IA capacity")
     if not pl.wait_for_ia_capacity(identifier):
         print("         stopping: IA is still rate-limiting us.")
         return "stop"
+    _still_ahead(progress, preparing, upcoming)
     progress.step("uploading")
     try:
         url = pl.upload_to_archive(dst, identifier, pl.build_ia_metadata(row))
@@ -225,6 +229,13 @@ def _upload_one(ctx, n, row, plan, plans, preparing, counts):
     print(f"        uploaded: {url}")
     ctx.save()        # per upload: a crash after this must not re-upload it
     return None
+
+
+def _still_ahead(progress, preparing, upcoming):
+    """Drop "compressing next" from the progress line once that file is done.
+    Only the main thread prints status lines, so it's checked at each step."""
+    if upcoming and preparing.ready(upcoming):
+        progress.ahead("", emit=False)
 
 
 # -- preparing a file: compress if needed, then tag ---------------------------------

@@ -141,7 +141,8 @@ get through. So:
 - **The next file is compressed while this one uploads.** One background worker prepares
   (compresses and tags) the file after the one going up, never more than one ahead and never
   past `--limit`. The report still reads one file at a time: what the worker prints is held
-  back until its file's turn. If the run stops early (a spam flag, IA rate limiting), the file
+  back until its file's turn, and the progress line adds "· compressing next: <file>"
+  while it works. If the run stops early (a spam flag, IA rate limiting), the file
   prepared ahead is finished and kept ("prepared ahead; uploads next run"); Ctrl-C drops it
   without waiting, leaving nothing half-written. `--verbose` turns the overlap off, since
   pdfCompress's own output would interleave with the uploads.
@@ -1123,8 +1124,9 @@ the PDF. Since scan only identifies into *blank* key columns, the next scan keep
    `raw-files/`, is the slow part of `process`, so it has its own button and Process
    files leaves it out. Scan after dropping new PDFs in; process after confirming rows. A
    panel shows what it's doing now ("Uploading 3 of 8: nikon-f4-parts.pdf — compressing")
-   above the full log, with a **Stop** button (like Ctrl+C: it finishes nothing half-way,
-   and everything done so far is saved). The run belongs to the server, so you can close
+   above the full log; while a file uploads and the next one compresses in the background,
+   it says so ("… — uploading · compressing next: nikon-f4-repair.pdf"). It has a **Stop**
+   button (like Ctrl+C: it finishes nothing half-way, and everything done so far is saved). The run belongs to the server, so you can close
    the panel or the tab and come back; that run's button then reads **Show progress** and
    the other is disabled. When it ends, the table reloads with the new States. One run at
    a time, of either kind; Process files needs `repo_path` in `config.json`.

@@ -376,6 +376,40 @@ def test_verbose_prepares_each_file_in_turn(ia, configured, compressor):
     assert len(ia.uploads) == 2
 
 
+def statuses(out):
+    return [s["text"] for s in map(progress.parse, out.splitlines()) if s]
+
+
+def test_the_progress_line_shows_the_file_compressing_next(ia, configured, compressor,
+                                                           monkeypatch, capsys):
+    raw_rows("F3", "FM2")
+    uploaded = threading.Event()
+    # Hold the second compression until the first upload is under way, so the
+    # line is sure to catch it still running.
+    compressor.hook = lambda src: src.endswith("n2.pdf") and uploaded.wait(5)
+    real_upload = ia.upload
+
+    def upload(path, identifier, metadata):
+        uploaded.set()
+        return real_upload(path, identifier, metadata)
+    monkeypatch.setattr(pl, "upload_to_archive", upload)
+
+    process("--status-lines")
+    texts = statuses(capsys.readouterr().out)
+    assert ("Uploading 1 of 2: nikon-f3-repair-manual.pdf — uploading · "
+            "compressing next: nikon-fm2-repair-manual.pdf") in texts
+    # Once it's that file's turn, the line is about it alone.
+    second = [t for t in texts if t.startswith("Uploading 2 of 2")]
+    assert second and not any("next" in t for t in second)
+
+
+def test_the_progress_line_names_no_next_file_when_nothing_runs_ahead(ia, configured,
+                                                                      compressor, capsys):
+    raw_rows("F3", "FM2")
+    process("--status-lines", "--verbose")
+    assert not any("compressing next" in t for t in statuses(capsys.readouterr().out))
+
+
 def test_stdout_is_restored_after_the_stage(ia, configured, compressor):
     import sys
     before = sys.stdout
@@ -883,6 +917,9 @@ def test_describe_and_parse():
     assert progress.describe({"label": "Uploading", "n": 2, "of": 5, "file": "a.pdf",
                               "step": "tagging"}) == "Uploading 2 of 5: a.pdf — tagging"
     assert progress.describe({"label": "Finished"}) == "Finished"
+    assert progress.describe({"label": "Uploading", "n": 1, "of": 2, "file": "a.pdf",
+                              "step": "uploading", "next": "compressing next: b.pdf"}) \
+        == "Uploading 1 of 2: a.pdf — uploading · compressing next: b.pdf"
     assert progress.parse("plain log line") is None
     assert progress.parse(progress.PREFIX + "{broken") is None
     assert progress.parse(progress.PREFIX + '{"stage": "x"}') == {"stage": "x"}
