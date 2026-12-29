@@ -1,0 +1,6 @@
+---
+model: SV
+productType: shutters
+---
+
+

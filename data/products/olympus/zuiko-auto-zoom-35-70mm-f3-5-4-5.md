@@ -1,0 +1,6 @@
+---
+model: Zuiko Auto-Zoom 35-70mm f/3.5-4.5
+productType: lenses
+---
+
+

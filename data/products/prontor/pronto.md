@@ -1,0 +1,6 @@
+---
+model: Pronto
+productType: shutters
+---
+
+
