@@ -23,6 +23,8 @@ type IaFile = {
   products?: string[];
   // The products it's useful for without covering them (the library's RelatedProducts)
   related?: string[];
+  // What kind of document it is, a slug from taxonomy/doc-types.json
+  docType?: string;
   url: string;
   detailsUrl: string;
   downloadUrl: string;

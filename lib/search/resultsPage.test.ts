@@ -94,6 +94,35 @@ describe("the results page", () => {
     expect(root.querySelector("details")!.open).toBe(true);
   });
 
+  it("folds each filter under its heading until it's used", () => {
+    const opened = () =>
+      [...root.querySelectorAll<HTMLDetailsElement>("[data-group]")].filter((g) => g.open).map((g) => g.dataset.group);
+    const fold = (key: string) => root.querySelector<HTMLDetailsElement>(`[data-group=${key}]`)!;
+    open("");
+    expect(opened()).toEqual([]);
+    open("?type=film-cameras");
+    expect(opened()).toEqual(["type"]);
+
+    // They stay as they're left when another is used
+    fold("make").open = true;
+    fold("type").open = false;
+    box("make", "nikon").click();
+    expect(opened()).toEqual(["make"]);
+    box("make", "nikon").click();
+    expect(opened()).toEqual(["make"]);
+    button(/Clear/)!.click();
+    expect(opened()).toEqual([]);
+  });
+
+  it("offers products or documents until a style, film or mount leaves only products", () => {
+    open("?type=film-cameras");
+    expect(box("show", "documents")).not.toBeNull();
+    box("style", "slr").click();
+    expect(box("show", "documents")).toBeNull();
+    expect(section("documents")).toBeNull();
+    expect(links("products")).toHaveLength(3);
+  });
+
   it("heads a style's results with its title, and sorts them", () => {
     open("?type=lenses");
     const select = () => root.querySelector("select")!;

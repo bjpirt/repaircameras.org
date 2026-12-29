@@ -29,12 +29,8 @@ export type DocumentResult = {
   docType: string;
   author?: string;
   thumbnail?: string;
-  // Of the products it covers
-  types: string[];
-  makes: string[];
-  styles: string[];
-  film: string[];
-  mounts: string[];
+  // The make and type of each product it covers
+  covers: { make: string; type: string }[];
 };
 
 export type Results = {
@@ -123,7 +119,6 @@ export function createSearcher(index: SearchIndex): Searcher {
 
   const documents = index.documents.map((d): Entry<DocumentResult> => {
     const covered = (d.products ?? []).map((p) => products[p]);
-    const all = (key: "styles" | "film" | "mounts") => unique(covered.flatMap((p) => p.result[key]));
     return {
       result: {
         url: `/files/${d.id}/`,
@@ -131,11 +126,7 @@ export function createSearcher(index: SearchIndex): Searcher {
         docType: d.type,
         author: d.author,
         thumbnail: d.thumbnail,
-        types: unique(covered.map((p) => p.result.type)),
-        makes: unique(covered.map((p) => p.result.makeId)),
-        styles: all("styles"),
-        film: all("film"),
-        mounts: all("mounts"),
+        covers: covered.map((p) => ({ make: p.result.makeId, type: p.result.type })),
       },
       name: d.title,
       fields: [

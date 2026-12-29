@@ -531,17 +531,25 @@ main {
     cursor: pointer;
   }
 
+  .filterGroup {
+    border-top: 1px solid #ccc;
+
+    &[open] {
+      padding-bottom: 12px;
+    }
+  }
+
   // Beside the results there's no need to fold them away
   @media (min-width: 801px) {
     flex-grow: 0;
 
-    &[open] summary {
+    &[open] > summary {
       display: none;
     }
   }
 
   fieldset {
-    margin: 0 0 20px;
+    margin: 0 0 12px;
     padding: 0;
     border: 0;
   }
@@ -737,6 +745,143 @@ main .productGrid {
     &:hover {
       text-decoration: underline;
     }
+  }
+}
+
+/* A make's page */
+
+.makeFilter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  margin-top: 16px;
+
+  input {
+    width: 360px;
+    max-width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #767676;
+    border-radius: 6px;
+    background: #fff;
+    color: #222;
+    font: 16px Arial, Helvetica, sans-serif;
+  }
+}
+
+.makeAll[hidden],
+.makeFilter[hidden],
+.makeNav[hidden],
+main .productGrid li[hidden] {
+  display: none;
+}
+
+.makeHeading {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+
+  h4 {
+    margin: 14px 0 8px;
+    font-size: 18px;
+    font-weight: bold;
+  }
+}
+
+.makeAll {
+  flex-shrink: 0;
+  font-size: 15px;
+}
+
+// The page's sections, beside them as it scrolls. A phone has the types alone
+.makeNav {
+  flex: 1 0 220px;
+
+  ul {
+    margin: 0;
+    list-style: none;
+  }
+
+  li {
+    margin: 0;
+  }
+
+  a {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+    padding: 6px 0;
+    font-size: 15px;
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+
+  ul ul {
+    padding-left: 14px;
+  }
+
+  @media (max-width: 800px) {
+    > ul {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0 20px;
+    }
+
+    ul ul {
+      display: none;
+    }
+  }
+
+  @media (min-width: 801px) {
+    flex: 0 0 220px;
+    position: sticky;
+    top: 0;
+    max-height: 100vh;
+    padding: 16px 8px 16px 0;
+    overflow-y: auto;
+  }
+}
+
+.makePage-few {
+  max-width: 1000px;
+}
+
+.makeProduct {
+  margin-bottom: 16px;
+  padding: 2px 20px 8px;
+  background: #fff;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+
+main .makeDocument {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 8px 0;
+  border-top: 1px solid #e4e4e4;
+  color: #222;
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+  }
+
+  img {
+    flex-shrink: 0;
+    width: 36px;
+    height: 48px;
+    object-fit: contain;
+  }
+
+  .searchDetail {
+    flex-shrink: 0;
+    margin-left: auto;
   }
 }
 

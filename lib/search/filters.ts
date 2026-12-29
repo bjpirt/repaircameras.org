@@ -69,23 +69,27 @@ export const filterLabels = (index: SearchIndex): Record<FilterKey, Labels> => (
   doc: index.docTypes,
 });
 
-const productValues = (p: ProductResult): Record<FilterKey, string[]> => ({
-  type: [p.type],
-  style: p.styles,
-  make: [p.makeId],
-  film: p.film,
-  mount: p.mounts,
+// What only a product has. A document can cover cameras of several styles, so
+// choosing one of these finds products alone
+const PRODUCT_FILTERS = ["style", "film", "mount"] as const;
+
+// What's shown, whatever `show` asks for
+export const shown = ({ show, chosen }: SearchState): Show =>
+  PRODUCT_FILTERS.some((key) => chosen[key].length > 0) ? "products" : show;
+
+type Values = Record<FilterKey, string[]>;
+
+// What the filters look at: a result passes if any one of its sets of values
+// does. A document has a set for each product it covers, so one covering a
+// Canon lens and a Nikon camera isn't about a Canon camera
+const productValues = (p: ProductResult): Values[] => [
   // A product has a kind of document when one covers it
-  doc: p.docTypes,
-});
-const documentValues = (d: DocumentResult): Record<FilterKey, string[]> => ({
-  type: d.types,
-  style: d.styles,
-  make: d.makes,
-  film: d.film,
-  mount: d.mounts,
-  doc: [d.docType],
-});
+  { type: [p.type], style: p.styles, make: [p.makeId], film: p.film, mount: p.mounts, doc: p.docTypes },
+];
+const documentValues = ({ docType, covers }: DocumentResult): Values[] => {
+  const about = { ...noFilters(), doc: [docType] };
+  return covers.length === 0 ? [about] : covers.map(({ make, type }) => ({ ...about, make: [make], type: [type] }));
+};
 
 export type FilterOption = { value: string; label: string; count: number; chosen: boolean };
 export type FilterGroup = { key: FilterKey; heading: string; options: FilterOption[] };
@@ -108,8 +112,9 @@ const byFocalLength = (a: ProductResult, b: ProductResult) =>
 // The results with any of the values chosen in each filter, and the values
 // worth offering: each with how many results choosing it would show
 export function applyFilters(results: Results, state: SearchState, index: SearchIndex): Filtered {
-  const { chosen, show, sort } = state;
-  const passes = (values: Record<FilterKey, string[]>, except?: FilterKey) =>
+  const { chosen, sort } = state;
+  const show = shown(state);
+  const passes = (values: Values, except?: FilterKey) =>
     FILTERS.every(
       ({ key }) => key === except || chosen[key].length === 0 || chosen[key].some((v) => values[key].includes(v)),
     );
@@ -121,8 +126,11 @@ export function applyFilters(results: Results, state: SearchState, index: Search
 
   const groups = FILTERS.map(({ key, heading }): FilterGroup => {
     const counts = new Map<string, number>();
-    for (const { values } of [...allProducts, ...allDocuments]) {
-      if (passes(values, key)) for (const v of values[key]) counts.set(v, (counts.get(v) ?? 0) + 1);
+    // Choosing a style finds products alone, so only they count towards one
+    const counted = (PRODUCT_FILTERS as readonly FilterKey[]).includes(key) ? allProducts : [...allProducts, ...allDocuments];
+    for (const { values } of counted) {
+      const its = new Set(values.filter((set) => passes(set, key)).flatMap((set) => set[key]));
+      for (const v of its) counts.set(v, (counts.get(v) ?? 0) + 1);
     }
     let options = Object.entries(labels[key])
       .map(([value, label]) => ({ value, label, count: counts.get(value) ?? 0, chosen: chosen[key].includes(value) }))
@@ -140,8 +148,8 @@ export function applyFilters(results: Results, state: SearchState, index: Search
     // One value to choose narrows nothing
   }).filter(({ options }) => options.length > 1 || options.some((o) => o.chosen));
 
-  const products = allProducts.filter(({ values }) => passes(values)).map(({ item }) => item);
-  const documents = allDocuments.filter(({ values }) => passes(values)).map(({ item }) => item);
+  const products = allProducts.filter(({ values }) => values.some((set) => passes(set))).map(({ item }) => item);
+  const documents = allDocuments.filter(({ values }) => values.some((set) => passes(set))).map(({ item }) => item);
   if (sort) products.sort(sort === "name" ? byName : byFocalLength);
   if (sort === "name") documents.sort((a, b) => names(a.title, b.title));
 

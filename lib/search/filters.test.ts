@@ -39,8 +39,28 @@ describe("applyFilters", () => {
     expect(filtered("?type=film-cameras&mount=nikon-f").products.map((p) => p.model).sort()).toEqual(["F", "F3"]);
   });
 
-  it("filters documents by the products they cover", () => {
-    expect(filtered("?film=35mm").documents.map((d) => d.title)).not.toContain("Making Bellows");
+  it("finds only products by style, film or mount, which documents don't have", () => {
+    expect(filtered("?film=35mm").products).toHaveLength(3);
+    for (const address of ["?film=35mm", "?style=slr", "?mount=nikon-f", "?film=35mm&show=documents"]) {
+      expect(filtered(address).documents).toEqual([]);
+      expect(filtered(address).products.length).toBeGreaterThan(0);
+    }
+    // and counts only them
+    expect(group("?type=film-cameras", "style")!.options.map((o) => o.count)).toEqual([3, 1]);
+    expect(group("?show=documents&type=film-cameras", "style")).toBeUndefined();
+  });
+
+  it("filters documents by make and type together on one product they cover", () => {
+    const index = testIndex();
+    index.documents.push({ id: "both", title: "Canon camera and Nikon lens", type: "article", products: [4, 2] });
+    const titles = (address: string) =>
+      applyFilters(createSearcher(index).search(""), readState(address), index).documents.map((d) => d.title);
+    expect(titles("?make=nikon")).toContain("Canon camera and Nikon lens");
+    expect(titles("?make=nikon&type=lenses")).toEqual(["Canon camera and Nikon lens"]);
+    expect(titles("?make=nikon&type=film-cameras")).not.toContain("Canon camera and Nikon lens");
+  });
+
+  it("filters by kind of document", () => {
     expect(filtered("?doc=parts-list")).toMatchObject({
       products: [{ model: "F3" }],
       documents: [{ title: "Nikon F3 Parts List" }],
