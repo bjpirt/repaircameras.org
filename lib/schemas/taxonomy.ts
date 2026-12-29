@@ -165,7 +165,7 @@ const namedEntry = { slug, label: z.string().min(1) };
 // camera can be a TLR). A type that isn't listed has no styles
 export const StyleSchema = z.strictObject({
   ...namedEntry,
-  title: z.string().min(1).describe("Its page's heading (Twin-lens reflex cameras)"),
+  title: z.string().min(1).describe("The heading of a search for it (Twin-lens reflex cameras)"),
   description: z.string().min(1).describe("One line under the heading, saying what they are"),
 });
 export type Style = z.infer<typeof StyleSchema>;
@@ -227,12 +227,13 @@ export function taxonomyProblems(taxonomy: Taxonomy): string[] {
   duplicates("topic", taxonomy.topics.map((t) => t.slug));
   duplicates("film", taxonomy.film.map((f) => f.slug));
   if (taxonomy.styles.some(({ styles }) => styles.some((s) => s.slug === "other"))) {
-    problems.push("a style can't be called other, the page for products without one");
+    problems.push("a style can't be called other, which finds products without one");
   }
   duplicates("mount", taxonomy.mounts.map((m) => m.slug));
   duplicates("styles for product type", taxonomy.styles.map((s) => s.productType));
-  for (const { productType, styles } of taxonomy.styles) {
-    duplicates(`${productType} style`, styles.map((s) => s.slug));
+  // Across every type, as a search names one alone: /search/?style=tlr
+  duplicates("style", taxonomy.styles.flatMap((t) => t.styles.map((s) => s.slug)));
+  for (const { productType } of taxonomy.styles) {
     if (!productTypes.has(productType)) problems.push(`styles names unknown product type ${productType}`);
   }
   for (const film of taxonomy.film) {

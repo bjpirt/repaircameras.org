@@ -490,6 +490,28 @@ main {
   color: #595959;
 }
 
+.searchSummary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  max-width: 1200px;
+}
+
+.searchSort {
+  font-size: 15px;
+
+  select {
+    padding: 7px 8px;
+    border: 1px solid #767676;
+    border-radius: 6px;
+    background: #fff;
+    color: #222;
+    font: 15px Arial, Helvetica, sans-serif;
+  }
+}
+
 .searchLayout {
   display: flex;
   flex-wrap: wrap;
@@ -641,27 +663,14 @@ main .searchCard {
   }
 }
 
-/* Browsing by type, style and mount */
-
-[hidden] {
-  display: none !important;
-}
+/* Product type pages, and products' specs */
 
 .browsePage {
   max-width: 1200px;
-
-  .page-title-row {
-    flex-wrap: wrap;
-    margin-bottom: 10px;
-  }
 }
 
 main .browseIntro {
   color: #595959;
-
-  &:empty {
-    margin: 0;
-  }
 }
 
 .styleTiles {
@@ -727,64 +736,6 @@ main .productGrid {
 
     &:hover {
       text-decoration: underline;
-    }
-  }
-}
-
-.browseAside {
-  flex: 1 0 240px;
-  max-width: 100%;
-
-  @media (min-width: 801px) {
-    flex: 0 0 240px;
-  }
-
-  h3 {
-    margin: 0 0 6px;
-    font-size: 16px;
-  }
-
-  nav ul {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 4px 16px;
-    list-style: none;
-
-    @media (min-width: 801px) {
-      flex-direction: column;
-    }
-  }
-
-  nav li {
-    margin: 4px 0;
-    font-size: 15px;
-  }
-}
-
-.listSort {
-  display: flex;
-  flex-shrink: 0;
-
-  button {
-    padding: 8px 12px;
-    border: 1px solid #333;
-    background: #fff;
-    color: #222;
-    font: 14px Arial, Helvetica, sans-serif;
-    cursor: pointer;
-
-    &:first-child {
-      border-radius: 6px 0 0 6px;
-    }
-
-    &:last-child {
-      border-left: 0;
-      border-radius: 0 6px 6px 0;
-    }
-
-    &[aria-pressed="true"] {
-      background: #333;
-      color: #fff;
     }
   }
 }

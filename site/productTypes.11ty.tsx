@@ -41,7 +41,7 @@ export function render({ typeBrowse, page, collections }: any) {
                 <a href={style.url}>
                   <span class="styleTileName">
                     <b>{style.label}</b>
-                    <span class="searchCount">{String(style.products.length)}</span>
+                    <span class="searchCount">{String(style.count)}</span>
                   </span>
                   <span class="searchDetail">{style.examples.join(", ")}</span>
                 </a>

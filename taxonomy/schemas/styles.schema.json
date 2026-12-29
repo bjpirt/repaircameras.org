@@ -25,7 +25,7 @@
             "title": {
               "type": "string",
               "minLength": 1,
-              "description": "Its page's heading (Twin-lens reflex cameras)"
+              "description": "The heading of a search for it (Twin-lens reflex cameras)"
             },
             "description": {
               "type": "string",

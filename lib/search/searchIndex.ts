@@ -21,11 +21,16 @@ export type SearchProduct = {
   model: string;
   aliases?: string[];
   type: string;
-  // Keys of the index's styles: "{product type}/{style}"
   styles?: string[];
   film?: string[];
   mounts?: string[];
+  // A lens's shortest and longest, in mm
+  focalLength?: [number, number];
+  maxAperture?: number;
 };
+
+// A style is of one product type, and heads a search for it with its title
+export type SearchStyle = { label: string; type: string; title: string; description: string };
 
 export type SearchDocument = {
   id: string;
@@ -39,7 +44,7 @@ export type SearchDocument = {
 
 export type SearchIndex = {
   types: Labels;
-  styles: Labels;
+  styles: Record<string, SearchStyle>;
   film: Labels;
   mounts: Labels;
   docTypes: Labels;
@@ -59,7 +64,7 @@ export type SearchSources = {
 const list = <T>(values: T[] | undefined): T[] | undefined => (values && values.length > 0 ? values : undefined);
 
 // Labels by key in the vocabulary's order, of the values something has
-const labels = (entries: [string, string][], used: Set<string>): Labels =>
+const labels = <T = string>(entries: [string, T][], used: Set<string>): Record<string, T> =>
   Object.fromEntries(entries.filter(([key]) => used.has(key)));
 
 export function buildSearchIndex({ catalog, taxonomy, documents, thumbnails }: SearchSources): SearchIndex {
@@ -75,9 +80,11 @@ export function buildSearchIndex({ catalog, taxonomy, documents, thumbnails }: S
     model: product.model,
     aliases: list(product.aliases),
     type: product.productType,
-    styles: list(product.styles?.map((style) => `${product.productType}/${style}`)),
+    styles: list(product.styles),
     film: list(product.film),
     mounts: list(product.mounts),
+    focalLength: product.focalLength && [product.focalLength.min, product.focalLength.max],
+    maxAperture: product.maxAperture,
   }));
 
   const used = (values: (p: SearchProduct) => string[] | undefined) =>
@@ -87,8 +94,8 @@ export function buildSearchIndex({ catalog, taxonomy, documents, thumbnails }: S
   return {
     types: labels(taxonomy["product-types"].map((t) => [t.slug, t.label]), used((p) => [p.type])),
     styles: labels(
-      taxonomy.styles.flatMap((t) =>
-        t.styles.map((s): [string, string] => [`${t.productType}/${s.slug}`, s.label]),
+      taxonomy.styles.flatMap(({ productType: type, styles }) =>
+        styles.map(({ slug, ...style }): [string, SearchStyle] => [slug, { ...style, type }]),
       ),
       used((p) => p.styles),
     ),

@@ -94,6 +94,23 @@ describe("the results page", () => {
     expect(root.querySelector("details")!.open).toBe(true);
   });
 
+  it("heads a style's results with its title, and sorts them", () => {
+    open("?type=lenses");
+    const select = () => root.querySelector("select")!;
+    expect([...select().options].map((o) => o.textContent)).toEqual(["Most documented", "A–Z", "Focal length"]);
+    select().focus();
+    select().value = "focal-length";
+    select().dispatchEvent(new Event("change", { bubbles: true }));
+    expect(window.location.search).toBe("?type=lenses&sort=focal-length");
+    expect(links("products")).toEqual(["/products/nikon/nikkor-50mm-f-1-4/", "/products/nikon/nikkor-105mm-f-3-5/"]);
+    expect(document.activeElement).toBe(select());
+
+    open("?type=film-cameras&style=tlr");
+    expect(root.querySelector("h2")!.textContent).toBe("Twin-lens reflex cameras");
+    expect(root.textContent).toContain("Two lenses");
+    expect(document.title).toBe("Repair Cameras | Twin-lens reflex cameras");
+  });
+
   it("offers everything to filter with no query", () => {
     open("");
     expect(root.querySelector("h2")!.textContent).toBe("Search");

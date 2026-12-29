@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { browseUrls, buildBrowse, countLine, specLines } from "./browse";
+import { buildBrowse, countLine, specLines } from "./browse";
 import { buildCatalog } from "./catalog";
 import type { Document } from "./documents";
 import type { Make, Product } from "./schemas/records";
@@ -59,79 +59,23 @@ const catalog = buildCatalog(
 );
 const browse = buildBrowse(catalog, taxonomy);
 const type = (slug: string) => browse.types.find((t) => t.page.type.slug === slug)!;
-const stylePage = (url: string) => browse.styles.find((s) => s.url === url)!;
-const mount = (slug: string) => browse.mounts.find((m) => m.slug === slug)!;
-const outline = (page: { sections: { title: string; products: { page: { product: Product } }[] }[] }) =>
-  page.sections.map((s) => [s.title, s.products.map((p) => p.page.product.model)]);
-
-describe("style pages", () => {
-  it("are built for the styles that have products, and for those with none", () => {
-    expect(browseUrls(browse)).toEqual([
-      "/film-cameras/styles/slr/",
-      "/film-cameras/styles/other/",
-      "/lenses/styles/standard/",
-      "/lenses/styles/zoom/",
-      "/lenses/styles/macro/",
-      "/lenses/mounts/nikon-f/",
-      "/lenses/mounts/m42/",
-    ]);
-    expect(stylePage("/film-cameras/styles/other/")).toMatchObject({ label: "Other", title: "Other film cameras" });
-  });
-
-  it("put the most documented make and product first, knowing their place in the A–Z", () => {
-    const slr = stylePage("/film-cameras/styles/slr/");
-    expect(outline(slr)).toEqual([["Canon", ["AE-1"]], ["Nikon", ["FM", "F2"]], ["Bronica", ["S2"]]]);
-    expect(slr.sections.map((s) => s.second)).toEqual([1, 2, 0]);
-    expect(slr.sections[1].products.map((p) => p.second)).toEqual([1, 0]);
-    expect(slr.sections[1].url).toBe("/film-cameras/nikon/");
-  });
-
-  it("put lenses in order of focal length, then aperture, then those that don't say", () => {
-    expect(outline(stylePage("/lenses/styles/standard/"))).toEqual([["Nikon", ["50mm f/1.4", "50mm f/2", "Another"]]]);
-  });
-
-  it("offer the filters that have a choice", () => {
-    expect(stylePage("/film-cameras/styles/slr/").filters).toMatchObject([
-      { key: "make", options: [{ label: "Bronica", count: 1 }, { label: "Canon", count: 1 }, { label: "Nikon", count: 2 }] },
-      { key: "film", options: [{ value: "35mm", count: 3 }, { value: "120", count: 1 }] },
-      { key: "mount", options: [{ value: "nikon-f", count: 2 }, { value: "canon-fd", count: 1 }] },
-    ]);
-    expect(stylePage("/lenses/styles/standard/").filters).toEqual([]);
-  });
-
-  it("give an example from each of the most documented makes", () => {
-    expect(stylePage("/film-cameras/styles/slr/").examples).toEqual(["Canon AE-1", "Nikon FM", "Bronica S2"]);
-  });
-});
-
-describe("mount pages", () => {
-  it("list a mount's lenses under each of their styles, and the bodies that take it", () => {
-    const nikon = mount("nikon-f");
-    expect(outline(nikon)).toEqual([
-      ["Standard", ["50mm f/1.4", "50mm f/2", "Another"]],
-      ["Zoom", ["Macro Zoom"]],
-      ["Macro", ["Macro Zoom", "Micro 105mm"]],
-    ]);
-    expect(nikon.lenses).toHaveLength(5);
-    expect(outline({ sections: nikon.bodies })).toEqual([["Nikon", ["F2", "FM"]]]);
-    expect(nikon.bodyCount).toBe(2);
-  });
-
-  it("aren't built for a mount with no lenses", () => {
-    expect(mount("canon-fd")).toBeUndefined();
-  });
-});
 
 describe("type pages", () => {
-  it("link to styles, film searches, mounts and makes with their counts", () => {
-    const cameras = type("film-cameras");
-    expect(cameras.styles.map((s) => s.label)).toEqual(["SLR", "Other"]);
-    expect(cameras.film[1]).toEqual({ label: "120", url: "/search/?show=products&type=film-cameras&film=120", count: 1 });
-    expect(cameras.mounts).toEqual([]);
-    expect(cameras.makes).toContainEqual({ label: "Nikon", url: "/film-cameras/nikon/", count: 3 });
+  it("link to a search for each style that has products, and for those with none", () => {
+    expect(type("film-cameras").styles).toEqual([
+      { label: "SLR", url: "/search/?type=film-cameras&style=slr", count: 4, examples: ["Canon AE-1", "Nikon FM", "Bronica S2"] },
+      { label: "Other", url: "/search/?type=film-cameras&style=other", count: 1, examples: ["Nikon Mystery"] },
+    ]);
+    expect(type("lenses").styles[0].url).toBe("/search/?type=lenses&style=standard&sort=focal-length");
+  });
+
+  it("link to a search for each film and lens mount, and to the makes' pages", () => {
+    expect(type("film-cameras").film[1]).toEqual({ label: "120", url: "/search/?type=film-cameras&film=120", count: 1 });
+    expect(type("film-cameras").mounts).toEqual([]);
+    expect(type("film-cameras").makes).toContainEqual({ label: "Nikon", url: "/film-cameras/nikon/", count: 3 });
     expect(type("lenses").mounts).toEqual([
-      { label: "Nikon F", url: "/lenses/mounts/nikon-f/", count: 5 },
-      { label: "M42", url: "/lenses/mounts/m42/", count: 1 },
+      { label: "Nikon F", url: "/search/?type=lenses&mount=nikon-f&sort=focal-length", count: 5 },
+      { label: "M42", url: "/search/?type=lenses&mount=m42&sort=focal-length", count: 1 },
     ]);
   });
 
@@ -154,10 +98,10 @@ describe("specLines", () => {
 
   it("links a body to its style and the lenses that fit it", () => {
     expect(lines("nikon/f2")).toEqual([
-      { label: "Style", values: [{ text: "SLR", url: "/film-cameras/styles/slr/" }] },
-      { label: "Film", values: [{ text: "35mm" }] },
-      { label: "Lens mount", values: [{ text: "Nikon F", url: undefined }] },
-      { label: "Lenses", values: [{ text: "For the Nikon F mount", url: "/lenses/mounts/nikon-f/" }] },
+      { label: "Style", values: [{ text: "SLR", url: "/search/?type=film-cameras&style=slr" }] },
+      { label: "Film", values: [{ text: "35mm", url: "/search/?type=film-cameras&film=35mm" }] },
+      { label: "Lens mount", values: [{ text: "Nikon F" }] },
+      { label: "Lenses", values: [{ text: "For the Nikon F mount", url: "/search/?type=lenses&mount=nikon-f&sort=focal-length" }] },
     ]);
     // No lenses for it, so nothing to link to
     expect(lines("canon/ae-1").map((l) => l.label)).toEqual(["Style", "Film", "Lens mount"]);
@@ -165,7 +109,7 @@ describe("specLines", () => {
 
   it("gives a lens's mounts, focal length and aperture", () => {
     expect(lines("vivitar/zoom").slice(1)).toEqual([
-      { label: "Lens mount", values: [{ text: "Nikon F", url: "/lenses/mounts/nikon-f/" }, { text: "M42", url: "/lenses/mounts/m42/" }] },
+      { label: "Lens mount", values: [{ text: "Nikon F", url: "/search/?type=lenses&mount=nikon-f&sort=focal-length" }, { text: "M42", url: "/search/?type=lenses&mount=m42&sort=focal-length" }] },
       { label: "Focal length", values: [{ text: "35–85mm" }] },
     ]);
     expect(lines("nikon/50-14").slice(2)).toEqual([

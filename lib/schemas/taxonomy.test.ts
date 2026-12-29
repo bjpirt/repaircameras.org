@@ -96,10 +96,10 @@ describe("taxonomyProblems", () => {
     ]);
   });
 
-  it("keeps the address of the page for products with no style", () => {
+  it("keeps the search for products with no style", () => {
     const taxonomy = minimal();
     taxonomy.styles[0].styles.push(style("other", "Other"));
-    expect(taxonomyProblems(taxonomy)).toEqual(["a style can't be called other, the page for products without one"]);
+    expect(taxonomyProblems(taxonomy)).toEqual(["a style can't be called other, which finds products without one"]);
   });
 
   it("reports styles, film and mounts used twice or for a product type that doesn't exist", () => {
@@ -111,7 +111,7 @@ describe("taxonomyProblems", () => {
     expect(taxonomyProblems(taxonomy)).toEqual([
       "film 120 is listed twice",
       "mount m42 is listed twice",
-      "film-cameras style tlr is listed twice",
+      "style tlr is listed twice",
       "styles names unknown product type cameras",
       "film 120 names unknown product type cine",
     ]);

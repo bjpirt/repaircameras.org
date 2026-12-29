@@ -1,5 +1,6 @@
 import { makeUrl, productUrl } from "../catalog";
 import { compact, matchMisspelled, matchWord, prepare, queryWords, type Text } from "./match";
+import { OTHER_STYLE } from "./filters";
 import type { SearchIndex } from "./searchIndex";
 
 // Searching the index in the browser: makes, products and documents matching a
@@ -10,11 +11,14 @@ export type MakeResult = { url: string; name: string; products: number };
 export type ProductResult = {
   url: string;
   make: string;
+  makeId: string;
   model: string;
   type: string;
   styles: string[];
   film: string[];
   mounts: string[];
+  focalLength?: [number, number];
+  maxAperture?: number;
   documents: number;
   docTypes: string[];
 };
@@ -27,6 +31,7 @@ export type DocumentResult = {
   thumbnail?: string;
   // Of the products it covers
   types: string[];
+  makes: string[];
   styles: string[];
   film: string[];
   mounts: string[];
@@ -74,13 +79,16 @@ export function createSearcher(index: SearchIndex): Searcher {
     documents: productsOf[i],
   }));
 
+  // The types whose products are sorted into styles
+  const styled = new Set(Object.values(index.styles).map((s) => s.type));
+
   const products = index.products.map((p, i): Entry<ProductResult> => {
     const make = index.makes[p.make];
     const { styles = [], film = [], mounts = [], aliases = [] } = p;
     const names = [p.model, ...aliases];
     const specs = [
       index.types[p.type],
-      ...styles.map((s) => index.styles[s]),
+      ...styles.map((s) => index.styles[s].label),
       ...film.map((f) => index.film[f]),
       ...mounts.map((m) => index.mounts[m]),
     ];
@@ -88,11 +96,14 @@ export function createSearcher(index: SearchIndex): Searcher {
       result: {
         url: productUrl(p.id),
         make: make.name,
+        makeId: make.id,
         model: p.model,
         type: p.type,
-        styles,
+        styles: styles.length === 0 && styled.has(p.type) ? [OTHER_STYLE] : styles,
         film,
         mounts,
+        focalLength: p.focalLength,
+        maxAperture: p.maxAperture,
         documents: covering[i].length,
         docTypes: unique(covering[i].map((d) => index.documents[d].type)),
       },
@@ -121,6 +132,7 @@ export function createSearcher(index: SearchIndex): Searcher {
         author: d.author,
         thumbnail: d.thumbnail,
         types: unique(covered.map((p) => p.result.type)),
+        makes: unique(covered.map((p) => p.result.makeId)),
         styles: all("styles"),
         film: all("film"),
         mounts: all("mounts"),

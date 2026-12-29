@@ -1,10 +1,21 @@
 import { el, plural } from "./dom";
-import { applyFilters, hasFilters, readState, writeState, type FilterGroup, type Show } from "./filters";
+import {
+  applyFilters,
+  describeSearch,
+  hasFilters,
+  noFilters,
+  readState,
+  writeState,
+  type FilterGroup,
+  type Show,
+  type Sort,
+} from "./filters";
 import type { DocumentResult, MakeResult, ProductResult, Searcher } from "./search";
 import type { SearchIndex } from "./searchIndex";
 import { PLACEHOLDER_THUMBNAIL_URL } from "../thumbnails";
 
-const PRODUCTS_AT_FIRST = 10;
+// Fewer when searching, so the documents aren't far below
+const productsAtFirst = (query: string) => (query ? 10 : 50);
 const DOCUMENTS_AT_FIRST = 12;
 const MORE = 50;
 
@@ -19,14 +30,14 @@ const SHOW: [Show, string][] = [
 export function showResults(root: HTMLElement, index: SearchIndex, searcher: Searcher): void {
   let state = readState(window.location.search);
   const results = searcher.search(state.query);
-  let productsShown = PRODUCTS_AT_FIRST;
+  let productsShown = productsAtFirst(state.query);
   let documentsShown = DOCUMENTS_AT_FIRST;
   // Folded away on a phone, where they'd push the results off the screen
   const narrow = window.matchMedia?.("(max-width: 800px)").matches ?? false;
 
   const change = (next: typeof state) => {
     state = next;
-    productsShown = PRODUCTS_AT_FIRST;
+    productsShown = productsAtFirst(state.query);
     documentsShown = DOCUMENTS_AT_FIRST;
     window.history.replaceState(null, "", window.location.pathname + writeState(state));
     render();
@@ -48,6 +59,17 @@ export function showResults(root: HTMLElement, index: SearchIndex, searcher: Sea
 
   const filterGroup = ({ key, heading, options }: FilterGroup) =>
     fieldset(heading, ...options.map((o) => choice("checkbox", key, o.value, o.chosen, o.label, o.count)));
+
+  const sortMenu = (lenses: boolean) => {
+    const orders: [Sort | "", string][] = [
+      ["", state.query ? "Best match" : "Most documented"],
+      ["name", "A–Z"],
+      ...(lenses || state.sort === "focal-length" ? [["focal-length", "Focal length"] as [Sort, string]] : []),
+    ];
+    const select = el("select", { name: "sort" }, ...orders.map(([value, label]) => el("option", { value }, label)));
+    select.value = state.sort ?? "";
+    return el("label", { class: "searchSort" }, "Sort ", select);
+  };
 
   const makeRow = (m: MakeResult) =>
     el(
@@ -80,9 +102,10 @@ export function showResults(root: HTMLElement, index: SearchIndex, searcher: Sea
     el("section", { "data-kind": heading.toLowerCase() }, el("h3", {}, heading, " ", el("span", { class: "searchCount" }, count.toLocaleString("en"))), ...contents);
 
   function render() {
-    const { makes, products, documents, groups } = applyFilters(results, state, index);
+    const { makes, products, documents, groups, lenses } = applyFilters(results, state, index);
     const total = makes.length + products.length + documents.length;
-    const title = state.query ? `Results for “${state.query}”` : "Search";
+    const { title, description } = describeSearch(state, index);
+    document.title = `Repair Cameras | ${title}`;
 
     const open = root.querySelector("details")?.open ?? !narrow;
     const filters = el(
@@ -122,22 +145,30 @@ export function showResults(root: HTMLElement, index: SearchIndex, searcher: Sea
     );
 
     // Drawing the page again mustn't lose the reader's place in the filters
-    const focused = root.contains(document.activeElement) ? (document.activeElement as HTMLInputElement) : undefined;
+    const focused = root.contains(document.activeElement) ? (document.activeElement as HTMLInputElement | HTMLSelectElement) : undefined;
     const scrolled = new Map(
       [...root.querySelectorAll("fieldset")].map((f) => [
         f.querySelector("legend")!.textContent,
         f.querySelector(".searchChoices")!.scrollTop,
       ]),
     );
-    root.replaceChildren(
+    const page = [
       el("h2", {}, title),
-      el("p", { class: "searchCount", role: "status" }, plural(total, "result")),
+      description && el("p", {}, description),
+      el(
+        "div",
+        { class: "searchSummary" },
+        el("p", { class: "searchCount", role: "status" }, plural(total, "result")),
+        total > 1 && sortMenu(lenses),
+      ),
       el("div", { class: "searchLayout" }, filters, found),
-    );
+    ];
+    root.replaceChildren(...page.filter((part) => part !== undefined && part !== ""));
     for (const f of root.querySelectorAll("fieldset")) {
       f.querySelector(".searchChoices")!.scrollTop = scrolled.get(f.querySelector("legend")!.textContent) ?? 0;
     }
-    if (focused?.name) {
+    if (focused instanceof HTMLSelectElement) root.querySelector("select")?.focus();
+    else if (focused?.name) {
       [...root.querySelectorAll<HTMLInputElement>("input")]
         .find((i) => i.name === focused.name && i.value === focused.value)
         ?.focus();
@@ -146,6 +177,7 @@ export function showResults(root: HTMLElement, index: SearchIndex, searcher: Sea
 
   root.addEventListener("change", (event) => {
     const input = event.target as HTMLInputElement;
+    if (input.name === "sort") return change({ ...state, sort: (input.value as Sort) || undefined });
     if (input.name === "show") return change({ ...state, show: input.value as Show });
     const key = input.name as FilterGroup["key"];
     const others = state.chosen[key].filter((v) => v !== input.value);
@@ -155,7 +187,7 @@ export function showResults(root: HTMLElement, index: SearchIndex, searcher: Sea
     const button = (event.target as HTMLElement).closest("button");
     if (!button) return;
     if (button.dataset.clear !== undefined) {
-      return change({ ...state, chosen: { type: [], style: [], film: [], mount: [], doc: [] } });
+      return change({ ...state, chosen: noFilters() });
     }
     const kind = button.dataset.more;
     // Focus goes to the first of the results that appear
