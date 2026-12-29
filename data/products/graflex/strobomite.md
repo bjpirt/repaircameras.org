@@ -1,0 +1,6 @@
+---
+model: Strobomite
+productType: flashes
+---
+
+

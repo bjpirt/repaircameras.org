@@ -1,0 +1,6 @@
+---
+model: Stroboflash
+productType: flashes
+---
+
+
