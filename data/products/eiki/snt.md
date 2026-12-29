@@ -1,0 +1,6 @@
+---
+model: SNT
+productType: projectors
+---
+
+

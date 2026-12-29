@@ -1,0 +1,6 @@
+---
+model: RM
+productType: projectors
+---
+
+
