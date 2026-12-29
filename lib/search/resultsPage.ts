@@ -180,7 +180,11 @@ export function showResults(root: HTMLElement, index: SearchIndex, searcher: Sea
     ];
     root.replaceChildren(...page.filter((part) => part !== undefined && part !== ""));
     for (const g of root.querySelectorAll<HTMLElement>("[data-group]")) {
-      g.querySelector(".searchChoices")!.scrollTop = scrolled.get(g.dataset.group) ?? 0;
+      const choices = g.querySelector(".searchChoices")!;
+      const chosen = choices.querySelector("input:checked")?.closest("label");
+      // A long list opens at what's chosen in it
+      const toChosen = chosen ? chosen.getBoundingClientRect().top - choices.getBoundingClientRect().top : 0;
+      choices.scrollTop = scrolled.get(g.dataset.group) ?? toChosen;
     }
     if (focused instanceof HTMLSelectElement) root.querySelector("select")?.focus();
     else if (focused?.name) {
