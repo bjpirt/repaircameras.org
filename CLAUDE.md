@@ -88,6 +88,7 @@ A missing thumbnail doesn't fail the build: it logs a warning and the page shows
 - **`eleventy.config.js`**: Custom extensions for TSX/SCSS compilation using tsx and sass packages
 - **`tsconfig.json`**: JSX configuration with `jsx-async-runtime` for async component rendering
 - Output directory: `_site/` (default Eleventy output)
+- **`SITE_ENV=beta`** builds the beta (`isBeta()` in `lib/build/siteEnv.ts`): robots.txt blocks everything, every page has `noindex` and a Beta banner linking to the live site, and there is no admin, content index or "Edit this page" link. Unset builds the live site; any other value fails the build. Pushing to the `beta` branch deploys it to beta.repaircameras.org (`.github/workflows/deploy-beta.yml`)
 
 ### Shared Library (`lib/`)
 
@@ -219,7 +220,7 @@ build never walks them.
 
 - **Every feature must have tests.** Write unit tests for all new functionality — reducers, services, components, and utilities.
 - Admin unit tests use **Vitest** with **@testing-library/react** and **@testing-library/user-event**
-- Test files live alongside source files with `.test.ts` / `.test.tsx` suffix
+- Test files live alongside source files with `.test.ts` / `.test.tsx` suffix. `lib/` and `components/` (the site's own TSX, rendered with `jsxToString`) are tested by the admin's Vitest too
 - Mock external services (GitHub API, config) using `vi.mock()`
 - Run tests with `npm run admin:test` or `cd admin && npx vitest run`
 - Run the TypeScript check (`cd admin && npx tsc --noEmit`) and ensure the site builds (`npm run build`) after changes

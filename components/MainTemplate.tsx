@@ -1,4 +1,6 @@
 import Breadcrumbs from "./Breadcrumbs";
+import { BetaBanner } from "./BetaBanner";
+import { isBeta } from "../lib/build/siteEnv";
 import { canonicalUrl } from "../lib/siteUrl";
 
 type Props = {
@@ -18,6 +20,8 @@ export function MainTemplate({
   preMain,
   pageScripts,
 }: Props): JSX.Element {
+  const beta = isBeta();
+
   return (
     <html lang="en">
       <head>
@@ -29,10 +33,12 @@ export function MainTemplate({
           content="A repository of useful manuals and resources to help you repair your camera"
         />
         <title>{title ? `Repair Cameras | ${title}` : "Repair Cameras"}</title>
+        {beta ? <meta name="robots" content="noindex" /> : undefined}
         <link rel="canonical" href={canonicalUrl(page.url)} />
         <link rel="stylesheet" href="/static/style.css" />
       </head>
       <body>
+        {beta ? <BetaBanner /> : undefined}
         <header>
           <a href="/">
             <h1>🛠️ 📷 Repair Cameras</h1>

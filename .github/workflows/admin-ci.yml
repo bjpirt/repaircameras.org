@@ -4,8 +4,10 @@ on:
   pull_request:
     paths:
       - "admin/**"
-      # lib/ is tested by the admin's runner, including the taxonomy schemas
+      # lib/ (including the taxonomy schemas) and components/ are tested by the
+      # admin's runner
       - "lib/**"
+      - "components/**"
       - "taxonomy/**"
   push:
     branches:

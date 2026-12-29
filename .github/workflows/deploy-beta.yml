@@ -1,0 +1,50 @@
+name: Deploy Beta
+
+# Builds the beta branch and publishes it at https://beta.repaircameras.org,
+# which GitHub Pages serves from the gh-pages branch of
+# bjpirt/beta.repaircameras.org
+
+permissions:
+  contents: read
+
+on:
+  push:
+    branches: [beta]
+
+# Only the newest push needs deploying
+concurrency:
+  group: deploy-beta
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-24.04
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Use Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Check file links
+        run: npx tsx bin/check-links.ts
+
+      - name: Build site
+        run: npm run build
+        env:
+          SITE_ENV: beta
+
+      - name: Deploy
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          deploy_key: ${{ secrets.BETA_DEPLOY_KEY }}
+          external_repository: bjpirt/beta.repaircameras.org
+          publish_branch: gh-pages
+          publish_dir: ./_site
+          cname: beta.repaircameras.org

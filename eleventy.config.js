@@ -4,6 +4,9 @@ import * as sass from "sass";
 import { resolve } from "path";
 
 export async function eleventySetup(eleventyConfig) {
+  // Imported here, not above: TypeScript only loads once tsx/esm has run
+  const { isBeta } = await import("./lib/build/siteEnv.ts");
+
   eleventyConfig.addExtension(["11ty.jsx", "11ty.ts", "11ty.tsx"], {
     key: "11ty.js",
     compile: function () {
@@ -51,7 +54,8 @@ export async function eleventySetup(eleventyConfig) {
 
   eleventyConfig.addPassthroughCopy("site/static/img/*");
   eleventyConfig.addPassthroughCopy("site/static/js/*.js");
-  eleventyConfig.addPassthroughCopy("site/admin");
+  // The admin is only on the live site, even if there's a local build of it
+  if (!isBeta()) eleventyConfig.addPassthroughCopy("site/admin");
 
   return {
     dir: {
