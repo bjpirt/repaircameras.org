@@ -1,20 +1,10 @@
-import { build } from "esbuild";
+import { bundle } from "../lib/build/bundle.ts";
 import { SEARCH_SCRIPT_URL } from "../lib/search/searchIndex.ts";
 
-// The search script, bundled from lib/search/ for browsers
+// The search script, which every page loads
 export const data = {
   eleventyExcludeFromCollections: true,
   permalink: SEARCH_SCRIPT_URL,
 };
 
-export async function render() {
-  const { outputFiles } = await build({
-    entryPoints: ["lib/search/main.ts"],
-    bundle: true,
-    minify: true,
-    write: false,
-    format: "iife",
-    target: "es2020",
-  });
-  return outputFiles[0].text;
-}
+export const render = () => bundle("lib/search/main.ts");

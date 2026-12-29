@@ -4,6 +4,7 @@ import { MainTemplate } from "@components/MainTemplate";
 import PageMetadata, { Page } from "../lib/types/PageMetadata";
 import { ResourceLink } from "@components/ResourceLink";
 import { relatedFilesFor } from "../lib/relatedFiles";
+import type { SpecLine } from "../lib/browse";
 import { alsoKnownAs } from "../lib/aliases";
 import { EditPageLink } from "@components/EditPageLink";
 
@@ -25,6 +26,8 @@ type ViewProps = {
   // Documents useful for it that don't cover it (a motor drive's manual on a body's page)
   relatedDocuments?: string[];
   aliases?: string[];
+  // Its style, film, mount and so on
+  specs?: SpecLine[];
   troubleshooting?: TroubleshootingEntry[];
   page: Page;
   collections: {
@@ -109,6 +112,7 @@ export function item({
   relatedArchives,
   relatedDocuments,
   aliases,
+  specs = [],
   troubleshooting,
   page,
   collections: { all: allPages },
@@ -123,6 +127,23 @@ export function item({
           <EditPageLink page={page} />
         </div>
         {knownAs ? <p class="also-known-as">{knownAs}</p> : undefined}
+        {specs.length > 0 ? (
+          <dl class="specs">
+            {specs.map(({ label, values }) => (
+              <div>
+                <dt>{label}</dt>
+                <dd>
+                  {values.map(({ text, url }, i) => (
+                    <>
+                      {i > 0 ? ", " : ""}
+                      {url ? <a href={url}>{text}</a> : text}
+                    </>
+                  ))}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        ) : undefined}
         {content}
 
         {troubleshooting?.length > 0

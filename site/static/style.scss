@@ -641,6 +641,170 @@ main .searchCard {
   }
 }
 
+/* Browsing by type, style and mount */
+
+[hidden] {
+  display: none !important;
+}
+
+.browsePage {
+  max-width: 1200px;
+
+  .page-title-row {
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+  }
+}
+
+main .browseIntro {
+  color: #595959;
+
+  &:empty {
+    margin: 0;
+  }
+}
+
+.styleTiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 16px;
+
+  a {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 16px;
+    background: #fff;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    color: #222;
+    text-decoration: none;
+
+    &:hover {
+      border-color: #333;
+
+      b {
+        text-decoration: underline;
+      }
+    }
+  }
+}
+
+.styleTileName {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 18px;
+}
+
+// Columns of names, each with a number
+main .productGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  column-gap: 32px;
+  padding: 6px 20px;
+  background: #fff;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  list-style: none;
+
+  li {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    margin: 0;
+    // Covered by the box's edge under the last row
+    box-shadow: 0 1px 0 #e4e4e4;
+  }
+
+  a {
+    flex: 1;
+    padding: 8px 0;
+    color: #222;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}
+
+.browseAside {
+  flex: 1 0 240px;
+  max-width: 100%;
+
+  @media (min-width: 801px) {
+    flex: 0 0 240px;
+  }
+
+  h3 {
+    margin: 0 0 6px;
+    font-size: 16px;
+  }
+
+  nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 16px;
+    list-style: none;
+
+    @media (min-width: 801px) {
+      flex-direction: column;
+    }
+  }
+
+  nav li {
+    margin: 4px 0;
+    font-size: 15px;
+  }
+}
+
+.listSort {
+  display: flex;
+  flex-shrink: 0;
+
+  button {
+    padding: 8px 12px;
+    border: 1px solid #333;
+    background: #fff;
+    color: #222;
+    font: 14px Arial, Helvetica, sans-serif;
+    cursor: pointer;
+
+    &:first-child {
+      border-radius: 6px 0 0 6px;
+    }
+
+    &:last-child {
+      border-left: 0;
+      border-radius: 0 6px 6px 0;
+    }
+
+    &[aria-pressed="true"] {
+      background: #333;
+      color: #fff;
+    }
+  }
+}
+
+.specs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 40px;
+  margin: 16px 0;
+
+  dt {
+    font-size: 14px;
+    color: #595959;
+  }
+
+  dd {
+    margin: 2px 0 0;
+  }
+}
+
 /* linkList */
 
 .linkList {

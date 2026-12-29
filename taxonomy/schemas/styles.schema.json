@@ -21,11 +21,23 @@
             "label": {
               "type": "string",
               "minLength": 1
+            },
+            "title": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Its page's heading (Twin-lens reflex cameras)"
+            },
+            "description": {
+              "type": "string",
+              "minLength": 1,
+              "description": "One line under the heading, saying what they are"
             }
           },
           "required": [
             "slug",
-            "label"
+            "label",
+            "title",
+            "description"
           ],
           "additionalProperties": false
         },

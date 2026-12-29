@@ -1,5 +1,6 @@
 import { item } from "../_layouts/item.11ty.tsx";
 import { renderMarkdown } from "../lib/markdown.ts";
+import { specLines } from "../lib/browse.ts";
 import { makeTypeUrl, typeUrl, type ProductPage } from "../lib/catalog.ts";
 
 // A product's page: its description, the documents that cover it, those related
@@ -28,6 +29,7 @@ export function render(data: any) {
     manufacturer: productPage.make.name,
     model: product.model,
     aliases: product.aliases,
+    specs: specLines(productPage, data.catalog.browse, data.taxonomy),
     troubleshooting: product.troubleshooting,
     relatedLinks: product.relatedLinks,
     relatedArchives: productPage.documents,

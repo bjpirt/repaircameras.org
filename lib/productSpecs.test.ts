@@ -3,8 +3,8 @@ import { pickSpecs, specProblems } from "./productSpecs";
 
 const vocabularies = {
   styles: [
-    { productType: "film-cameras", styles: [{ slug: "tlr", label: "TLR" }] },
-    { productType: "lenses", styles: [{ slug: "zoom", label: "Zoom" }] },
+    { productType: "film-cameras", styles: [{ slug: "tlr", label: "TLR", title: "TLRs", description: "Two lenses" }] },
+    { productType: "lenses", styles: [{ slug: "zoom", label: "Zoom", title: "Zooms", description: "They zoom" }] },
   ],
   film: [
     { slug: "120", label: "120", productTypes: ["film-cameras"] },

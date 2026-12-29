@@ -163,9 +163,15 @@ const namedEntry = { slug, label: z.string().min(1) };
 
 // taxonomy/styles.json: the kinds of product within a product type (a film
 // camera can be a TLR). A type that isn't listed has no styles
+export const StyleSchema = z.strictObject({
+  ...namedEntry,
+  title: z.string().min(1).describe("Its page's heading (Twin-lens reflex cameras)"),
+  description: z.string().min(1).describe("One line under the heading, saying what they are"),
+});
+export type Style = z.infer<typeof StyleSchema>;
 export const TypeStylesSchema = z.strictObject({
   productType: slug,
-  styles: z.array(z.strictObject(namedEntry)).min(1).describe("In the order the site lists them"),
+  styles: z.array(StyleSchema).min(1).describe("In the order the site lists them"),
 });
 export const StylesSchema = z.array(TypeStylesSchema);
 
@@ -220,6 +226,9 @@ export function taxonomyProblems(taxonomy: Taxonomy): string[] {
   duplicates("series", taxonomy.series.map((s) => s.slug));
   duplicates("topic", taxonomy.topics.map((t) => t.slug));
   duplicates("film", taxonomy.film.map((f) => f.slug));
+  if (taxonomy.styles.some(({ styles }) => styles.some((s) => s.slug === "other"))) {
+    problems.push("a style can't be called other, the page for products without one");
+  }
   duplicates("mount", taxonomy.mounts.map((m) => m.slug));
   duplicates("styles for product type", taxonomy.styles.map((s) => s.productType));
   for (const { productType, styles } of taxonomy.styles) {

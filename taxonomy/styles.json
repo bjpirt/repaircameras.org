@@ -4,43 +4,63 @@
     "styles": [
       {
         "slug": "slr",
-        "label": "SLR"
+        "label": "SLR",
+        "title": "Single-lens reflex cameras",
+        "description": "A mirror shows the view through the same lens that takes the picture"
       },
       {
         "slug": "rangefinder",
-        "label": "Rangefinder"
+        "label": "Rangefinder",
+        "title": "Rangefinder cameras",
+        "description": "Focused by lining up two images of the subject"
       },
       {
         "slug": "tlr",
-        "label": "TLR"
+        "label": "TLR",
+        "title": "Twin-lens reflex cameras",
+        "description": "Two matched lenses: one to focus through, one to take the picture"
       },
       {
         "slug": "large-format-and-press",
-        "label": "Large format and press"
+        "label": "Large format and press",
+        "title": "Large format and press cameras",
+        "description": "View, field and press cameras, mostly for sheet film"
       },
       {
         "slug": "folding",
-        "label": "Folding"
+        "label": "Folding",
+        "title": "Folding cameras",
+        "description": "The lens folds into the body when it isn't in use"
       },
       {
         "slug": "compact-and-viewfinder",
-        "label": "Compact and viewfinder"
+        "label": "Compact and viewfinder",
+        "title": "Compact and viewfinder cameras",
+        "description": "A simple viewfinder, with the focus fixed, set by scale or automatic"
       },
       {
         "slug": "instant",
-        "label": "Instant"
+        "label": "Instant",
+        "title": "Instant cameras",
+        "description": "For film that develops itself just after the picture is taken"
       },
       {
         "slug": "subminiature",
-        "label": "Subminiature"
+        "label": "Subminiature",
+        "title": "Subminiature cameras",
+        "description": "Tiny cameras for very small film, such as 16mm and Minox"
       },
       {
         "slug": "half-frame",
-        "label": "Half-frame"
+        "label": "Half-frame",
+        "title": "Half-frame cameras",
+        "description": "Pictures half the usual 35mm size, so twice as many fit on a roll"
       },
       {
         "slug": "stereo",
-        "label": "Stereo"
+        "label": "Stereo",
+        "title": "Stereo cameras",
+        "description": "Two pictures taken side by side, to be seen in 3D"
       }
     ]
   },
@@ -49,19 +69,27 @@
     "styles": [
       {
         "slug": "dslr",
-        "label": "DSLR"
+        "label": "DSLR",
+        "title": "Digital SLRs",
+        "description": "A mirror shows the view through the same lens that takes the picture"
       },
       {
         "slug": "mirrorless",
-        "label": "Mirrorless"
+        "label": "Mirrorless",
+        "title": "Mirrorless cameras",
+        "description": "Interchangeable lenses, with a screen or electronic viewfinder instead of a mirror"
       },
       {
         "slug": "compact-and-bridge",
-        "label": "Compact and bridge"
+        "label": "Compact and bridge",
+        "title": "Compact and bridge cameras",
+        "description": "Digital cameras with a lens that's built in"
       },
       {
         "slug": "video",
-        "label": "Video"
+        "label": "Video",
+        "title": "Video cameras",
+        "description": "Made for recording video"
       }
     ]
   },
@@ -70,39 +98,57 @@
     "styles": [
       {
         "slug": "wide-angle",
-        "label": "Wide-angle"
+        "label": "Wide-angle",
+        "title": "Wide-angle lenses",
+        "description": "Take in a wider view than a standard lens"
       },
       {
         "slug": "standard",
-        "label": "Standard"
+        "label": "Standard",
+        "title": "Standard lenses",
+        "description": "A natural-looking view: about 50mm on a 35mm camera"
       },
       {
         "slug": "telephoto",
-        "label": "Telephoto"
+        "label": "Telephoto",
+        "title": "Telephoto lenses",
+        "description": "Longer than a standard lens, for portraits and distant subjects"
       },
       {
         "slug": "zoom",
-        "label": "Zoom"
+        "label": "Zoom",
+        "title": "Zoom lenses",
+        "description": "The focal length can be changed"
       },
       {
         "slug": "macro",
-        "label": "Macro"
+        "label": "Macro",
+        "title": "Macro lenses",
+        "description": "Focus close enough to fill the frame with something small"
       },
       {
         "slug": "fisheye",
-        "label": "Fisheye"
+        "label": "Fisheye",
+        "title": "Fisheye lenses",
+        "description": "An extremely wide view, with straight lines bent into curves"
       },
       {
         "slug": "mirror",
-        "label": "Mirror"
+        "label": "Mirror",
+        "title": "Mirror lenses",
+        "description": "Long lenses made short and light by folding the light path with mirrors"
       },
       {
         "slug": "tilt-shift",
-        "label": "Tilt-shift"
+        "label": "Tilt-shift",
+        "title": "Tilt-shift lenses",
+        "description": "Move against the film, to straighten buildings or tilt the plane of focus"
       },
       {
         "slug": "converters-and-adapters",
-        "label": "Converters and adapters"
+        "label": "Converters and adapters",
+        "title": "Converters and adapters",
+        "description": "Fit between a lens and a camera, or on the front of a lens"
       }
     ]
   },
@@ -111,31 +157,45 @@
     "styles": [
       {
         "slug": "motor-drives-and-winders",
-        "label": "Motor drives and winders"
+        "label": "Motor drives and winders",
+        "title": "Motor drives and winders",
+        "description": "Wind the film on after each picture"
       },
       {
         "slug": "finders-and-focusing-units",
-        "label": "Finders and focusing units"
+        "label": "Finders and focusing units",
+        "title": "Finders and focusing units",
+        "description": "Interchangeable viewfinders, metering heads and focusing aids"
       },
       {
         "slug": "backs-and-film-holders",
-        "label": "Backs and film holders"
+        "label": "Backs and film holders",
+        "title": "Backs and film holders",
+        "description": "Hold the film, or change what a camera can take"
       },
       {
         "slug": "power-and-battery-grips",
-        "label": "Power and battery grips"
+        "label": "Power and battery grips",
+        "title": "Power and battery grips",
+        "description": "Grips and packs that power a camera"
       },
       {
         "slug": "rangefinders",
-        "label": "Rangefinders"
+        "label": "Rangefinders",
+        "title": "Rangefinders",
+        "description": "Separate rangefinders for measuring the distance to the subject"
       },
       {
         "slug": "close-up",
-        "label": "Close-up"
+        "label": "Close-up",
+        "title": "Close-up equipment",
+        "description": "For focusing closer than the lens can alone"
       },
       {
         "slug": "adapters-and-cables",
-        "label": "Adapters and cables"
+        "label": "Adapters and cables",
+        "title": "Adapters and cables",
+        "description": "Connect one piece of equipment to another"
       }
     ]
   },
@@ -144,15 +204,21 @@
     "styles": [
       {
         "slug": "flatbed-scanners",
-        "label": "Flatbed scanners"
+        "label": "Flatbed scanners",
+        "title": "Flatbed scanners",
+        "description": "Scan prints and documents laid on glass"
       },
       {
         "slug": "film-scanners",
-        "label": "Film scanners"
+        "label": "Film scanners",
+        "title": "Film scanners",
+        "description": "Made for scanning negatives and slides"
       },
       {
         "slug": "printers",
-        "label": "Printers"
+        "label": "Printers",
+        "title": "Printers",
+        "description": "For printing photographs and documents"
       }
     ]
   }

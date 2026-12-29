@@ -8,6 +8,7 @@ import fs from "fs";
 import { readLibrary } from "../lib/build/library.ts";
 import { readRecords } from "../lib/build/records.ts";
 import { readTaxonomy } from "../lib/build/taxonomy.ts";
+import { browseUrls, buildBrowse } from "../lib/browse.ts";
 import { buildCatalog } from "../lib/catalog.ts";
 import { checkCatalog } from "../lib/catalogChecks.ts";
 import { publishedDocuments } from "../lib/documents.ts";
@@ -28,8 +29,9 @@ const linkIds = fs
   .map((name) => name.replace(/\.json$/, ""));
 const redirects = redirectList(JSON.parse(fs.readFileSync("site/_data/redirects.json", "utf8")));
 
+const otherPages = [...OTHER_PAGES, ...browseUrls(buildBrowse(catalog, taxonomy))];
 const library = buildLibrary(documents, taxonomy["doc-types"]);
-const { broken, unused } = checkCatalog(catalog, documents, linkIds, redirects, OTHER_PAGES, library);
+const { broken, unused } = checkCatalog(catalog, documents, linkIds, redirects, otherPages, library);
 
 for (const message of unused) console.warn(`Unused: ${message}`);
 for (const message of broken) console.error(`Broken: ${message}`);
