@@ -1,0 +1,6 @@
+---
+model: Caramate
+productType: projectors
+---
+
+
