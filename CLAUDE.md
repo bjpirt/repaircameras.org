@@ -44,6 +44,7 @@ The site's pages are generated from records and the importer's library (phase 3 
   - `/{product-type}/` lists makes, and `/{product-type}/{make}/` that make's products of the type (`productTypes.11ty.tsx`, `makeTypes.11ty.tsx`)
   - `/files/{id}/` for each document (`iaFiles.11ty.tsx`)
   - `/library/`: the Library, documents about no product (general books, articles, guides and tables), grouped by doc type (`site/library.11ty.tsx`, from `lib/library.ts` via `site/_data/library.js`). A document is in it when its Products is empty and it isn't an issue or a course lesson, the importer's rule too (`site_records.is_library`); its file page's breadcrumbs go Home › Library
+  - `/search/`: the search results (`site/search.11ty.tsx`), found and filtered in the browser
 - Static assets: `site/static/`
 
 Old URLs (`/cameras/…` and the old lens pages) redirect through `site/_data/redirects.json`, which the product migration wrote.
@@ -82,6 +83,8 @@ A missing thumbnail doesn't fail the build: it logs a warning and the page shows
 **Redirects**: when a page moves, add its old and new URL to `site/_data/redirects.json`. `site/redirects.11ty.js` writes a page at the old URL that refreshes to the new one (`lib/redirects.ts`). The sitemap leaves these pages out.
 
 **Content index**: `site/contentIndex.11ty.js` publishes `/admin/content-index.json`, a summary of every product type, make, product, document (with its products, and `library: true` when the Library lists it), link and publication built by `lib/contentIndex.ts` from the catalog. The admin uses it to search content without reading hundreds of files from GitHub.
+
+**Search** (`lib/search/`): runs in the browser, with no server. `site/searchIndex.11ty.js` publishes `/search/index.json` (`searchIndex.ts`: every make, product and document with the labels the filters show), and `site/searchScript.11ty.js` bundles `main.ts` with esbuild into `/static/js/search.js`, which every page loads; the index is only downloaded once a search box is used. `match.ts` compares typed words with names (ignoring punctuation and accents, with near misspellings only when nothing else matches), `search.ts` ranks makes, products and documents, `filters.ts` holds the results page's filters (kept in its address, e.g. `/search/?q=nikon&type=lenses`), and `suggestions.ts` and `resultsPage.ts` draw them. `components/SearchBox.tsx` is in the header of every page but the home page, which has a larger one in its banner. Add text to the page with `el()` (`dom.ts`), never as HTML, as it includes what the visitor typed.
 
 ### Build Configuration
 

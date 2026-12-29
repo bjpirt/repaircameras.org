@@ -3,6 +3,7 @@ import PageMetadata, { Page } from "../lib/types/PageMetadata";
 import Link from "../lib/types/Link";
 import IaFile from "../lib/types/IaFile";
 import Publication from "../lib/types/Publication";
+import { SearchBox } from "@components/SearchBox";
 import { PublicationLink } from "@components/PublicationLink";
 import type { Catalog } from "../lib/catalog";
 import type { Library } from "../lib/library";
@@ -41,6 +42,7 @@ export function index({
           An open archive of {resourceCount} resources covering{" "}
           {productCount} cameras, lenses and more from {makeCount} manufacturers
         </h2>
+        <SearchBox large />
       </div>
     ) : undefined;
 

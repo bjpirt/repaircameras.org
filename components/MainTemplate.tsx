@@ -1,6 +1,8 @@
 import Breadcrumbs from "./Breadcrumbs";
 import { BetaBanner } from "./BetaBanner";
+import { SearchBox } from "./SearchBox";
 import { isBeta } from "../lib/build/siteEnv";
+import { SEARCH_SCRIPT_URL } from "../lib/search/searchIndex";
 import { canonicalUrl } from "../lib/siteUrl";
 
 type Props = {
@@ -43,6 +45,8 @@ export function MainTemplate({
           <a href="/">
             <h1>🛠️ 📷 Repair Cameras</h1>
           </a>
+          {/* The home page has a larger one in its banner */}
+          {page.url === "/" ? undefined : <SearchBox />}
         </header>
         <div id="breadcrumbs">
           {page.url !== "/" ? (
@@ -51,6 +55,7 @@ export function MainTemplate({
         </div>
         {preMain ? preMain : undefined}
         <main>{children}</main>
+        <script src={SEARCH_SCRIPT_URL} defer></script>
         {pageScripts}
         <footer>
           <ul>
