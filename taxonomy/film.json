@@ -118,5 +118,10 @@
     "slug": "super-8",
     "label": "Super 8",
     "productTypes": ["cine-cameras"]
+  },
+  {
+    "slug": "single-8",
+    "label": "Single-8",
+    "productTypes": ["cine-cameras"]
   }
 ]

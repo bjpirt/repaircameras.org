@@ -1,6 +1,12 @@
 ---
 model: ESII Motor Drive
-productType: camera-accessories
+productType: film-cameras
+styles:
+  - slr
+film:
+  - 35mm
+mounts:
+  - m42
 ---
 
 

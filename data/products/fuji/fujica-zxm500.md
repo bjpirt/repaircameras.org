@@ -1,6 +1,8 @@
 ---
 model: Fujica ZXM500
-productType: film-cameras
+productType: cine-cameras
+film:
+  - single-8
 ---
 
 

@@ -1,6 +1,8 @@
 ---
 model: Fujica P2
-productType: film-cameras
+productType: cine-cameras
+film:
+  - single-8
 ---
 
 

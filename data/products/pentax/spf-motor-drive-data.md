@@ -1,6 +1,12 @@
 ---
 model: SPF Motor Drive Data
-productType: camera-accessories
+productType: film-cameras
+styles:
+  - slr
+film:
+  - 35mm
+mounts:
+  - m42
 ---
 
 

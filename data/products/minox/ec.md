@@ -7,4 +7,4 @@ film:
   - minox
 ---
 
-The Minox EC is an ultra-compact 35mm camera known for its tiny size and discreet design. It features a fixed 35mm f/3.5 lens. Exposure is fully automatic, controlled by a built-in CdS light meter. It has a programmed electronic shutter. Focusing is done via a zone focusing system with distance symbols. Its small size makes it highly portable and ideal for candid street photography. It requires batteries for operation. Despite its simplicity, it delivers surprisingly good image quality for its size.
+The Minox EC is a subminiature camera that takes 8x11mm pictures on Minox film. It has a fixed-focus lens and automatic exposure, and needs a battery to work.

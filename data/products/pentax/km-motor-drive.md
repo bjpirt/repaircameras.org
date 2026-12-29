@@ -1,6 +1,12 @@
 ---
 model: KM Motor Drive
-productType: camera-accessories
+productType: film-cameras
+styles:
+  - slr
+film:
+  - 35mm
+mounts:
+  - pentax-k
 ---
 
 

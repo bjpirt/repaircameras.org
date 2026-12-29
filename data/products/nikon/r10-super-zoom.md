@@ -1,6 +1,8 @@
 ---
 model: R10 Super Zoom
-productType: film-cameras
+productType: cine-cameras
+film:
+  - super-8
 ---
 
 
