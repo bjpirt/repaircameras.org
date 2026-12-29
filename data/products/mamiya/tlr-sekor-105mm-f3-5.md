@@ -1,6 +1,8 @@
 ---
 model: TLR Sekor 105mm f/3.5
 productType: lenses
+styles:
+  - standard
 mounts:
   - mamiya-tlr
 focalLength:

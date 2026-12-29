@@ -3,6 +3,8 @@ model: Karat
 productType: film-cameras
 styles:
   - folding
+film:
+  - 35mm
 ---
 
 
