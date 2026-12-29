@@ -1,6 +1,10 @@
 ---
 model: Ikoflex Ic
 productType: film-cameras
+styles:
+  - tlr
+film:
+  - "120"
 ---
 
 

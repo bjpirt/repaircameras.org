@@ -1,6 +1,12 @@
 ---
 model: Auto-Reflex
 productType: film-cameras
+styles:
+  - slr
+film:
+  - 35mm
+mounts:
+  - konica-ar
 aliases:
   - Autoreflex
   - Auto Reflex

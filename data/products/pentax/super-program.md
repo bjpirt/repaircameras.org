@@ -1,6 +1,12 @@
 ---
 model: Super Program
 productType: film-cameras
+styles:
+  - slr
+film:
+  - 35mm
+mounts:
+  - pentax-k
 aliases:
   - Super A
   - Super-A

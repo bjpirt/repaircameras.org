@@ -1,6 +1,12 @@
 ---
 model: EOS 50
 productType: film-cameras
+styles:
+  - slr
+film:
+  - 35mm
+mounts:
+  - canon-ef
 aliases:
   - EOS ELAN II
   - EOS 55

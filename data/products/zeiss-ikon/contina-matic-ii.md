@@ -1,6 +1,10 @@
 ---
 model: Contina Matic II
 productType: film-cameras
+styles:
+  - compact-and-viewfinder
+film:
+  - 35mm
 ---
 
 

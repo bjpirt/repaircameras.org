@@ -1,6 +1,11 @@
 ---
 model: Vitoret DR
 productType: film-cameras
+styles:
+  - rangefinder
+  - compact-and-viewfinder
+film:
+  - 35mm
 ---
 
 

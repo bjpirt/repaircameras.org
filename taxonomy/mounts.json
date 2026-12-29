@@ -266,6 +266,77 @@
     "label": "Nikonos"
   },
   {
+    "slug": "fujita-66",
+    "label": "Fujita 66",
+    "note": "Kalimar Reflex and Kalimar 660 too"
+  },
+  {
+    "slug": "exakta-6x6",
+    "label": "Exakta 6x6",
+    "note": "Ihagee's own 6x6 cameras; the 1980s Exakta 66 takes Pentacon Six lenses"
+  },
+  {
+    "slug": "clarus",
+    "label": "Clarus"
+  },
+  {
+    "slug": "ducati-sogno",
+    "label": "Ducati Sogno"
+  },
+  {
+    "slug": "fujica-g690",
+    "label": "Fujica G690"
+  },
+  {
+    "slug": "graflex-ke-4",
+    "label": "Graflex KE-4"
+  },
+  {
+    "slug": "graflex-xl",
+    "label": "Graflex XL"
+  },
+  {
+    "slug": "kodak-signet-80",
+    "label": "Kodak Signet 80"
+  },
+  {
+    "slug": "koni-omegaflex",
+    "label": "Koni-Omegaflex"
+  },
+  {
+    "slug": "kw-pilot-super",
+    "label": "KW Pilot Super"
+  },
+  {
+    "slug": "nord",
+    "label": "Nord"
+  },
+  {
+    "slug": "perfex",
+    "label": "Perfex"
+  },
+  {
+    "slug": "universal-mercury",
+    "label": "Universal Mercury"
+  },
+  {
+    "slug": "yashica-af",
+    "label": "Yashica AF"
+  },
+  {
+    "slug": "werra",
+    "label": "Werra"
+  },
+  {
+    "slug": "agfa-ambi-silette",
+    "label": "Agfa Ambi Silette"
+  },
+  {
+    "slug": "agfa-ambiflex",
+    "label": "Agfa Ambiflex",
+    "note": "Agfaflex too"
+  },
+  {
     "slug": "sony-e",
     "label": "Sony E"
   },

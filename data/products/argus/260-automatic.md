@@ -1,6 +1,10 @@
 ---
 model: 260 Automatic
 productType: film-cameras
+styles:
+  - compact-and-viewfinder
+film:
+  - "126"
 ---
 
 

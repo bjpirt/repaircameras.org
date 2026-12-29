@@ -1,6 +1,10 @@
 ---
 model: Optima I
 productType: film-cameras
+styles:
+  - compact-and-viewfinder
+film:
+  - 35mm
 aliases:
   - Optima 1
 ---

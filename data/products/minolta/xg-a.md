@@ -1,6 +1,12 @@
 ---
 model: XG-A
 productType: film-cameras
+styles:
+  - slr
+film:
+  - 35mm
+mounts:
+  - minolta-sr
 aliases:
   - XG-1(n)
 ---

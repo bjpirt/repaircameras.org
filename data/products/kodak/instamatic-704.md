@@ -1,6 +1,10 @@
 ---
 model: Instamatic 704
 productType: film-cameras
+styles:
+  - compact-and-viewfinder
+film:
+  - "126"
 ---
 
 

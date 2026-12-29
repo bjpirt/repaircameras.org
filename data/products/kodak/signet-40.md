@@ -1,6 +1,11 @@
 ---
 model: Signet 40
 productType: film-cameras
+styles:
+  - rangefinder
+  - compact-and-viewfinder
+film:
+  - 35mm
 ---
 
 

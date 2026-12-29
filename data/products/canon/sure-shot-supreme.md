@@ -1,6 +1,10 @@
 ---
 model: Sure Shot Supreme
 productType: film-cameras
+styles:
+  - compact-and-viewfinder
+film:
+  - 35mm
 aliases:
   - Autoboy 3
   - Top Shot

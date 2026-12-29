@@ -1,6 +1,10 @@
 ---
 model: Signet 50
 productType: film-cameras
+styles:
+  - compact-and-viewfinder
+film:
+  - 35mm
 ---
 
 

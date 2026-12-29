@@ -1,6 +1,8 @@
 ---
 model: Grafmatic 23 Sheet Film Holder
 productType: camera-accessories
+styles:
+  - backs-and-film-holders
 aliases:
   - Grafmatic 23
 ---

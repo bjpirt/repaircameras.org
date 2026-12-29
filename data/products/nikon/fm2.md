@@ -1,6 +1,12 @@
 ---
 model: FM2
 productType: film-cameras
+styles:
+  - slr
+film:
+  - 35mm
+mounts:
+  - nikon-f
 aliases:
   - FM2n
   - FM2 / FM2n

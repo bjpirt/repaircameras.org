@@ -1,6 +1,10 @@
 ---
 model: Instamatic 314
 productType: film-cameras
+styles:
+  - compact-and-viewfinder
+film:
+  - "126"
 ---
 
 

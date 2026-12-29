@@ -1,6 +1,12 @@
 ---
 model: XG-E
 productType: film-cameras
+styles:
+  - slr
+film:
+  - 35mm
+mounts:
+  - minolta-sr
 aliases:
   - XG-2
   - XG-7

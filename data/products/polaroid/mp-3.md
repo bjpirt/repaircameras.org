@@ -1,6 +1,10 @@
 ---
 model: MP-3
 productType: film-cameras
+styles:
+  - large-format-and-press
+film:
+  - 4x5
 ---
 
 

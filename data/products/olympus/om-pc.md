@@ -1,6 +1,12 @@
 ---
 model: OM-PC
 productType: film-cameras
+styles:
+  - slr
+film:
+  - 35mm
+mounts:
+  - olympus-om
 aliases:
   - OM-40
 ---

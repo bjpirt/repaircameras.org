@@ -1,6 +1,11 @@
 ---
 model: Canonet QL17 G-III
 productType: film-cameras
+styles:
+  - rangefinder
+  - compact-and-viewfinder
+film:
+  - 35mm
 aliases:
   - Canonet Giii
   - Canonet G-III 17

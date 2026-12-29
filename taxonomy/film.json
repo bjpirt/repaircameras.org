@@ -30,6 +30,11 @@
     "productTypes": ["film-cameras"]
   },
   {
+    "slug": "122",
+    "label": "122",
+    "productTypes": ["film-cameras"]
+  },
+  {
     "slug": "828",
     "label": "828",
     "productTypes": ["film-cameras"]
@@ -60,8 +65,18 @@
     "productTypes": ["film-cameras", "cine-cameras"]
   },
   {
+    "slug": "70mm",
+    "label": "70mm",
+    "productTypes": ["film-cameras"]
+  },
+  {
     "slug": "2x3",
     "label": "2x3 sheet film",
+    "productTypes": ["film-cameras"]
+  },
+  {
+    "slug": "3x4",
+    "label": "3x4 sheet film",
     "productTypes": ["film-cameras"]
   },
   {

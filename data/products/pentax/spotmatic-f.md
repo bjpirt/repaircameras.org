@@ -1,6 +1,12 @@
 ---
 model: Spotmatic F
 productType: film-cameras
+styles:
+  - slr
+film:
+  - 35mm
+mounts:
+  - m42
 aliases:
   - Spotmatic SP F
   - SP F

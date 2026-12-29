@@ -1,6 +1,11 @@
 ---
 model: Karat 36
 productType: film-cameras
+styles:
+  - rangefinder
+  - folding
+film:
+  - 35mm
 ---
 
 

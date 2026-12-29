@@ -1,6 +1,11 @@
 ---
 model: SWC
 productType: film-cameras
+styles:
+  - compact-and-viewfinder
+film:
+  - "120"
+  - "220"
 ---
 
 
