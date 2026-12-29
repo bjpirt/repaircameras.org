@@ -41,6 +41,16 @@ describe("record files", () => {
     expect(parseProductFile("x", text)).toMatchObject({ model: "139", aliases: ["139Q"] });
   });
 
+  it("round-trips a product's specs, after its type", () => {
+    const text =
+      "---\nmodel: 70-210mm f/3.5-4.5\nproductType: lenses\nstyles:\n  - zoom\nmounts:\n  - nikon-f\n" +
+      "focalLength:\n  min: 70\n  max: 210\nmaxAperture: 3.5\naliases:\n  - X\n---\n\nA zoom.\n";
+    expect(serializeProductFile(parseProductFile("x", text))).toBe(text);
+
+    const camera = '---\nmodel: "635"\nproductType: film-cameras\nfilm:\n  - "120"\n  - 35mm\n---\n\nA TLR.\n';
+    expect(serializeProductFile(parseProductFile("x", camera))).toBe(camera);
+  });
+
   it("round-trips a make", () => {
     const make = { name: "Nikon", aliases: ["Nikkormat"], body: "" };
     expect(parseMakeFile("x", serializeMakeFile(make))).toEqual(make);

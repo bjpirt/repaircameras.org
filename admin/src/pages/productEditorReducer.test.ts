@@ -60,6 +60,17 @@ describe("buildAndValidate", () => {
     });
   });
 
+  it("keeps the specs it doesn't edit", () => {
+    const specs = { styles: ["slr"], film: ["35mm"], mounts: ["nikon-f"] };
+    const state = productEditorReducer(createInitialState(), {
+      type: "LOAD",
+      product: {
+        model: "FE", productType: "film-cameras", ...specs, aliases: [], relatedLinks: [], troubleshooting: [], body: "",
+      },
+    });
+    expect(buildAndValidate(state, types, new Set())).toMatchObject({ product: specs });
+  });
+
   it("refuses an unknown product type and a new link whose id is taken", () => {
     const state = apply(
       { type: "SET_FIELD", field: "productType", value: "spaceships" },

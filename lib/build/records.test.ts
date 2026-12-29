@@ -68,6 +68,13 @@ describe("readRecords", () => {
       .rejects.toThrow("productType spaceships isn't in taxonomy/product-types.json");
   });
 
+  it("refuses a style its product type doesn't have", async () => {
+    const dir = data({ "makes/nikon.md": nikon,
+      "products/nikon/f2.md": "---\nmodel: F2\nproductType: film-cameras\nstyles:\n  - zoom\n---\n" });
+    await expect(async () => readRecords(dir, await readTaxonomy(TAXONOMY)))
+      .rejects.toThrow("products/nikon/f2.md: styles: zoom isn't one for film-cameras");
+  });
+
   it("refuses a make name or alias another make has, whatever its case", async () => {
     const dir = data({ "makes/fuji.md": "---\nname: Fuji\naliases:\n  - Fujica\n---\n",
       "makes/fujica.md": "---\nname: FUJICA\n---\n" });

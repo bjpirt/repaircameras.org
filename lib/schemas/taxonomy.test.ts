@@ -18,6 +18,9 @@ const minimal = (): Taxonomy => ({
   }],
   "doc-type-identification": { rules: [{ docType: "article", keywords: ["article"] }] },
   topics: [],
+  styles: [{ productType: "film-cameras", styles: [{ slug: "tlr", label: "TLR" }] }],
+  film: [{ slug: "120", label: "120", productTypes: ["film-cameras"] }],
+  mounts: [{ slug: "m42", label: "M42" }],
 });
 
 describe("DocTypeSchema", () => {
@@ -89,6 +92,21 @@ describe("taxonomyProblems", () => {
 
     expect(taxonomyProblems(taxonomy)).toEqual([
       "document key spt-journal-issue is listed twice",
+    ]);
+  });
+
+  it("reports styles, film and mounts used twice or for a product type that doesn't exist", () => {
+    const taxonomy = minimal();
+    taxonomy.styles[0].styles.push({ slug: "tlr", label: "Twin lens" });
+    taxonomy.styles.push({ productType: "cameras", styles: [{ slug: "slr", label: "SLR" }] });
+    taxonomy.film.push({ slug: "120", label: "120 roll", productTypes: ["cine"] });
+    taxonomy.mounts.push({ slug: "m42", label: "Pentax screw" });
+    expect(taxonomyProblems(taxonomy)).toEqual([
+      "film 120 is listed twice",
+      "mount m42 is listed twice",
+      "film-cameras style tlr is listed twice",
+      "styles names unknown product type cameras",
+      "film 120 names unknown product type cine",
     ]);
   });
 

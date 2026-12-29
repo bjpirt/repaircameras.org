@@ -1,6 +1,7 @@
 import { ProductRecordSchema } from "@shared/schemas/records";
 import type { ProductFile } from "@shared/recordFiles";
-import type { TroubleshootingEntry } from "@shared/schemas/records";
+import { pickSpecs } from "@shared/productSpecs";
+import type { ProductSpecs, TroubleshootingEntry } from "@shared/schemas/records";
 
 // State for editing a product's record (data/products/{make}/{model}.md).
 // Products are created by the importer with the first document about them;
@@ -23,6 +24,8 @@ export interface ProductEditorState {
   relatedLinks: string[];
   troubleshooting: TroubleshootingEntry[];
   body: string;
+  // Not edited here yet, but kept when the record is saved
+  specs: ProductSpecs;
   newLinks: NewLinkFormState[];
 
   loading: boolean;
@@ -61,6 +64,7 @@ export const createInitialState = (): ProductEditorState => ({
   relatedLinks: [],
   troubleshooting: [],
   body: "",
+  specs: {},
   newLinks: [],
   loading: true,
   saving: false,
@@ -94,6 +98,7 @@ export function productEditorReducer(state: ProductEditorState, action: ProductE
         relatedLinks: product.relatedLinks,
         troubleshooting: product.troubleshooting,
         body: product.body,
+        specs: pickSpecs(product),
         loading: false,
         isDirty: false,
       };
@@ -197,6 +202,7 @@ export function buildAndValidate(
   const result = ProductRecordSchema.safeParse({
     model: state.model.trim(),
     productType: state.productType,
+    ...state.specs,
     aliases: state.aliases,
     relatedLinks,
     troubleshooting: state.troubleshooting,

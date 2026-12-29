@@ -3,6 +3,7 @@
 import fs from "fs";
 import Path from "path";
 import { parseFrontmatter } from "../frontmatter.ts";
+import { specProblems } from "../productSpecs.ts";
 import { parseEntry } from "../schemas/parseEntry.ts";
 import {
   MakeRecordSchema,
@@ -41,7 +42,8 @@ function readFolder<T>(dir: string, schema: Parameters<typeof parseEntry>[0]) {
 }
 
 // Reads every record, failing with the file and the problem if one is invalid,
-// names a make or product type that doesn't exist, or gives a make a name or alias
+// names a make or product type that doesn't exist, has a style, film or mount its
+// product type can't have, or gives a make a name or alias
 // another make has (whatever its case), since the importer identifies makes by them
 export function readRecords(dir: string, taxonomy: Taxonomy): Records {
   const makes = Object.fromEntries(
@@ -67,6 +69,8 @@ export function readRecords(dir: string, taxonomy: Taxonomy): Records {
     if (!productTypes.has(p.productType)) {
       throw new Error(`${path}: productType ${p.productType} isn't in taxonomy/product-types.json`);
     }
+    const problems = specProblems(p, taxonomy);
+    if (problems.length > 0) throw new Error(`${path}: ${problems.join("; ")}`);
     products[p.id] = { ...p, make };
   }
   const series = Object.fromEntries(readSeriesRecords(Path.join(dir, "series")).map((s) => [s.id, s]));

@@ -1,0 +1,159 @@
+[
+  {
+    "productType": "film-cameras",
+    "styles": [
+      {
+        "slug": "slr",
+        "label": "SLR"
+      },
+      {
+        "slug": "rangefinder",
+        "label": "Rangefinder"
+      },
+      {
+        "slug": "tlr",
+        "label": "TLR"
+      },
+      {
+        "slug": "large-format-and-press",
+        "label": "Large format and press"
+      },
+      {
+        "slug": "folding",
+        "label": "Folding"
+      },
+      {
+        "slug": "compact-and-viewfinder",
+        "label": "Compact and viewfinder"
+      },
+      {
+        "slug": "instant",
+        "label": "Instant"
+      },
+      {
+        "slug": "subminiature",
+        "label": "Subminiature"
+      },
+      {
+        "slug": "half-frame",
+        "label": "Half-frame"
+      },
+      {
+        "slug": "stereo",
+        "label": "Stereo"
+      }
+    ]
+  },
+  {
+    "productType": "digital-cameras",
+    "styles": [
+      {
+        "slug": "dslr",
+        "label": "DSLR"
+      },
+      {
+        "slug": "mirrorless",
+        "label": "Mirrorless"
+      },
+      {
+        "slug": "compact-and-bridge",
+        "label": "Compact and bridge"
+      },
+      {
+        "slug": "video",
+        "label": "Video"
+      }
+    ]
+  },
+  {
+    "productType": "lenses",
+    "styles": [
+      {
+        "slug": "wide-angle",
+        "label": "Wide-angle"
+      },
+      {
+        "slug": "standard",
+        "label": "Standard"
+      },
+      {
+        "slug": "telephoto",
+        "label": "Telephoto"
+      },
+      {
+        "slug": "zoom",
+        "label": "Zoom"
+      },
+      {
+        "slug": "macro",
+        "label": "Macro"
+      },
+      {
+        "slug": "fisheye",
+        "label": "Fisheye"
+      },
+      {
+        "slug": "mirror",
+        "label": "Mirror"
+      },
+      {
+        "slug": "tilt-shift",
+        "label": "Tilt-shift"
+      },
+      {
+        "slug": "converters-and-adapters",
+        "label": "Converters and adapters"
+      }
+    ]
+  },
+  {
+    "productType": "camera-accessories",
+    "styles": [
+      {
+        "slug": "motor-drives-and-winders",
+        "label": "Motor drives and winders"
+      },
+      {
+        "slug": "finders-and-focusing-units",
+        "label": "Finders and focusing units"
+      },
+      {
+        "slug": "backs-and-film-holders",
+        "label": "Backs and film holders"
+      },
+      {
+        "slug": "power-and-battery-grips",
+        "label": "Power and battery grips"
+      },
+      {
+        "slug": "rangefinders",
+        "label": "Rangefinders"
+      },
+      {
+        "slug": "close-up",
+        "label": "Close-up"
+      },
+      {
+        "slug": "adapters-and-cables",
+        "label": "Adapters and cables"
+      }
+    ]
+  },
+  {
+    "productType": "scanners-printers",
+    "styles": [
+      {
+        "slug": "flatbed-scanners",
+        "label": "Flatbed scanners"
+      },
+      {
+        "slug": "film-scanners",
+        "label": "Film scanners"
+      },
+      {
+        "slug": "printers",
+        "label": "Printers"
+      }
+    ]
+  }
+]

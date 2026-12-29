@@ -20,7 +20,7 @@ def taxonomy_copy(tmp_path):
 
 def test_every_file_loads():
     for name in ["product-types", "product-type-identification", "doc-types",
-                 "doc-type-identification", "topics"]:
+                 "doc-type-identification", "topics", "styles", "film", "mounts"]:
         vocabularies.load(name)
 
 
