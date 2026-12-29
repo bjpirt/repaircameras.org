@@ -138,6 +138,13 @@ get through. So:
 - Output is staged at `<OutputPath>`, so a re-run **picks up where the last one stopped**.
   A file already staged is used as-is and never recompressed; delete it to redo one.
 - `--no-compress` skips those rows, for a quick upload-only pass over already-published ones.
+- **The next file is compressed while this one uploads.** One background worker prepares
+  (compresses and tags) the file after the one going up, never more than one ahead and never
+  past `--limit`. The report still reads one file at a time: what the worker prints is held
+  back until its file's turn. If the run stops early (a spam flag, IA rate limiting), the file
+  prepared ahead is finished and kept ("prepared ahead; uploads next run"); Ctrl-C drops it
+  without waiting, leaving nothing half-written. `--verbose` turns the overlap off, since
+  pdfCompress's own output would interleave with the uploads.
 - Nothing is left behind by a failure, so it retries next time.
 - **The copy pdfCompress gets is cleaned first** (`pipeline/pdf_repair.py`): decrypted, and with an
   empty form removed. Many scans carry an owner password that restricts editing but opens

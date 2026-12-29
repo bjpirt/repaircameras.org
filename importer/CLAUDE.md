@@ -306,6 +306,14 @@ State says where a row is; the date columns (`ArchiveUploaded`,
   what makes runs resumable. Defaults 300 dpi mono / 200 dpi colour (measured);
   **never grayscale by default** (colour plates matter); don't use
   `--verify-compression` on bilevel work (its SSIM fails legible line art).
+- **Compressing overlaps uploading** (`pipeline/upload.py`, `_Preparer`): one worker thread
+  compresses and tags the next file while the main thread uploads this one, at most one
+  ahead and only within `--limit`. Only the main thread touches the library and IA; the
+  worker only reads its row. Its printing goes through `_ThreadOutput`, a per-thread
+  sys.stdout stand-in (redirect_stdout is global and would swallow the main report), and is
+  printed in order when its file comes up. A stop keeps the file prepared ahead; an
+  exception abandons it (compress_to's temp dir leaves nothing). `--verbose` and dry runs
+  prepare in turn, on the main thread.
 - **pdfCompress's split/join (pdfseparate → pdfunite) breaks on two things in the
   scans**, so `pipeline/pdf_repair.py` strips them from the copy it's given: encryption (owner
   password with an empty user password — opens without a prompt, but pdfunite refuses

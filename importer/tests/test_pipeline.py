@@ -5,6 +5,7 @@ fake (FakeIA), and tagging just copies the file — pikepdf isn't under test."""
 import json
 import os
 import shutil
+import threading
 
 import pytest
 
@@ -250,6 +251,137 @@ def test_published_row_with_no_copy_left_is_compressed_from_raw(ia, configured, 
     assert compressed == [os.path.join(pl.INCOMING, "n.pdf")]
     assert ia.uploads == [ID]
     assert row_n1()["State"] == "processed"
+
+
+# -- compressing the next file while this one uploads ------------------------------
+
+def raw_rows(*models):
+    """Ready rows with only a raw scan, so each has to be compressed first."""
+    rows = []
+    for i, model in enumerate(models, 1):
+        row = nikon(Model=model)
+        row["FileID"], row["RawPath"] = f"n{i}", f"n{i}.pdf"
+        pl.derive_row(row)
+        with open(os.path.join(pl.INCOMING, row["RawPath"]), "wb") as fh:
+            fh.write(b"%PDF-1.4 raw " + model.encode())
+        rows.append(row)
+    save(*rows)
+    return rows
+
+
+class Calls(list):
+    hook = None          # called with each source before it's "compressed"
+
+
+@pytest.fixture
+def compressor(monkeypatch):
+    """A fake pdfcompress recording which raw scans it compressed, on which thread."""
+    calls = Calls()
+    monkeypatch.setattr(pl, "find_pdfcompress", lambda: ("pdfcompress", ""))
+
+    def fake_compress(exe, src, dst, opts, verbose=False):
+        calls.append((os.path.basename(src), threading.current_thread()))
+        if calls.hook:
+            calls.hook(src)
+        print(f"        compressing {os.path.basename(src)}")
+        os.makedirs(os.path.dirname(dst), exist_ok=True)
+        shutil.copyfile(src, dst)
+        return os.path.getsize(dst)
+    monkeypatch.setattr(pl, "compress_to", fake_compress)
+    return calls
+
+
+def test_the_next_file_compresses_while_this_one_uploads(ia, configured, compressor, monkeypatch):
+    raw_rows("F3", "FM2")
+    second_started = threading.Event()
+    compressor.hook = lambda src: src.endswith("n2.pdf") and second_started.set()
+    real_upload = ia.upload
+
+    def upload(path, identifier, metadata):
+        if identifier.endswith("f3-repair-manual"):
+            # Without the overlap the second file can't start until this returns.
+            assert second_started.wait(5), "the next file wasn't compressed during the upload"
+        return real_upload(path, identifier, metadata)
+    monkeypatch.setattr(pl, "upload_to_archive", upload)
+
+    assert process() == 0
+    assert [name for name, _ in compressor] == ["n1.pdf", "n2.pdf"]
+    assert all(t is not threading.main_thread() for _, t in compressor)
+    lib = read_library()
+    assert ia.uploads == ["repaircameras-nikon-f3-repair-manual",
+                          "repaircameras-nikon-fm2-repair-manual"]
+    assert lib["n1"]["ArchiveId"] and lib["n2"]["ArchiveId"]
+
+
+def test_the_report_reads_one_file_at_a_time(ia, configured, compressor, capsys):
+    raw_rows("F3", "FM2")
+    process()
+    out = capsys.readouterr().out
+    order = [out.index(text) for text in (
+        "n1.pdf (raw — compressing)", "compressing n1.pdf", "uploaded: https://archive.org/details/repaircameras-nikon-f3",
+        "n2.pdf (raw — compressing)", "compressing n2.pdf", "uploaded: https://archive.org/details/repaircameras-nikon-fm2")]
+    assert order == sorted(order)
+    assert "2 compressed, 2 uploaded" in out
+
+
+def test_a_file_prepared_ahead_is_kept_when_the_run_stops(ia, configured, compressor, capsys,
+                                                          monkeypatch):
+    raw_rows("F3", "FM2", "FE")
+
+    def spam(path, identifier, metadata):
+        raise RuntimeError("Your upload appears to be spam")
+    monkeypatch.setattr(pl, "upload_to_archive", spam)
+    process()
+    out = capsys.readouterr().out
+    assert "flagged this account's upload rate as spam" in out
+    assert "(prepared ahead; uploads next run)" in out
+    # The first file and the one prepared ahead; never the third.
+    assert [name for name, _ in compressor] == ["n1.pdf", "n2.pdf"]
+    lib = read_library()
+    assert not any(lib[i]["ArchiveId"] for i in ("n1", "n2", "n3"))
+
+    compressor.clear()
+    monkeypatch.setattr(pl, "upload_to_archive", ia.upload)
+    process()
+    assert [name for name, _ in compressor] == ["n3.pdf"]      # the others were staged
+    assert len(ia.uploads) == 3
+
+
+def test_limit_compresses_nothing_past_the_batch(ia, configured, compressor):
+    raw_rows("F3", "FM2", "FE")
+    process("--limit", "2")
+    assert [name for name, _ in compressor] == ["n1.pdf", "n2.pdf"]
+    assert len(ia.uploads) == 2
+
+
+def test_a_failed_compression_ahead_doesnt_stop_the_others(ia, configured, compressor, capsys):
+    raw_rows("F3", "FM2", "FE")
+
+    def fail_second(src):
+        if src.endswith("n2.pdf"):
+            raise RuntimeError("encrypted")
+    compressor.hook = fail_second
+    process()
+    out = capsys.readouterr().out
+    assert "COMPRESSION FAILED" in out and "encrypted" in out
+    lib = read_library()
+    assert lib["n1"]["ArchiveId"] and lib["n3"]["ArchiveId"] and not lib["n2"]["ArchiveId"]
+    assert "1 failed" in out
+
+
+def test_verbose_prepares_each_file_in_turn(ia, configured, compressor):
+    raw_rows("F3", "FM2")
+    process("--verbose")
+    assert [t for _, t in compressor] == [threading.main_thread()] * 2
+    assert len(ia.uploads) == 2
+
+
+def test_stdout_is_restored_after_the_stage(ia, configured, compressor):
+    import sys
+    before = sys.stdout
+    raw_rows("F3")
+    process()
+    assert sys.stdout is before
 
 
 def test_a_row_that_would_reuse_another_rows_item_is_held_back(ia, configured, capsys):
