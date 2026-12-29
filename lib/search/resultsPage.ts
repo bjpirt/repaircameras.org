@@ -182,9 +182,11 @@ export function showResults(root: HTMLElement, index: SearchIndex, searcher: Sea
     for (const g of root.querySelectorAll<HTMLElement>("[data-group]")) {
       const choices = g.querySelector(".searchChoices")!;
       const chosen = choices.querySelector("input:checked")?.closest("label");
-      // A long list opens at what's chosen in it
-      const toChosen = chosen ? chosen.getBoundingClientRect().top - choices.getBoundingClientRect().top : 0;
-      choices.scrollTop = scrolled.get(g.dataset.group) ?? toChosen;
+      // The list being used stays where it is; others show what's chosen in them
+      choices.scrollTop =
+        chosen && focused?.name !== g.dataset.group
+          ? chosen.getBoundingClientRect().top - choices.getBoundingClientRect().top
+          : (scrolled.get(g.dataset.group) ?? 0);
     }
     if (focused instanceof HTMLSelectElement) root.querySelector("select")?.focus();
     else if (focused?.name) {
