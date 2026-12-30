@@ -46,7 +46,7 @@ and the app back up for themselves (`backup_library()`). Backups are gitignored.
   module (as below), and prefer a flag on an existing command to a new subcommand.
 - `pipeline/` — the `process` command, a module per stage: `run.py` (order, `Context`,
   reconcile), `upload.py`, `archive.py` (adopt/correct/check/rederive), `repo.py`
-  (linking the site), `site_records.py` (reading and writing the repo's `data/` records),
+  (linking the site), `covers.py` (first-page pictures), `site_records.py` (reading and writing the repo's `data/` records),
   `product_specs.py` (what styles, film, mounts, focal length and aperture a product can have),
   `consistency.py` (the last stage), `pdf_repair.py`
   (cleans a PDF before compressing/tagging), `config.py` (`config.json`: `repo_path`),
@@ -251,7 +251,7 @@ State says where a row is; the date columns (`ArchiveUploaded`,
   sends the staged file itself), so its size is `ArchiveSize`. `process` ends with
   `pipeline/consistency.py`, which reports any processed row whose PDF isn't named
   after its item, whose staged copy is missing or another size, whose OutputPath
-  another published row shares, whose thumbnail is missing, whose Products name a
+  another published row shares, whose thumbnail or cover is missing, whose Products name a
   product with no record, or still hold a proposal. It only reports.
 - **`ArchiveSize`** (bytes of that PDF, as IA lists it) is set when a row is linked or
   renamed. **`IssueMonth`/`IssueLabel`** (`1972-05`, `May-June`) are derived from
@@ -369,6 +369,11 @@ State says where a row is; the date columns (`ArchiveUploaded`,
   `document_id`, the identifier without its prefix, so a rename never moves it), then
   sets `RepoUpdated` and `State = processed`. Thumbnails are left uncommitted for you to
   commit with library.json.
+- **Covers** (`pipeline/covers.py`, the stage after link): page 1 of each published row's
+  staged copy as `site/_data/covers/<stem>.jpg`, 600px wide at JPEG quality 65 (agreed: about
+  33 KB each, and they stay in git's history for good). Only missing ones are made, so it
+  catches up by itself; delete one to remake it. `process --covers [--pdfs DIR]` runs it alone
+  and never writes library.json; `--pdfs` reads another checkout's `processed-files/`.
 - **`Products` and `RelatedProducts`** (`", "`-separated) decide which product pages
   list a document: Products what it covers, headline first; RelatedProducts what it's
   useful for without documenting (a motor drive's bodies), shown under "Related

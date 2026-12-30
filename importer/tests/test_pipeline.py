@@ -995,6 +995,8 @@ def consistent(configured, **kw):
                 **{"Products": "nikon/f3", **kw})
     stage_file(row, b"x" * 10)
     (configured / "site/_data/ia" / f"{STEM}.jpg").write_bytes(b"jpeg")
+    (configured / "site/_data/covers").mkdir()
+    (configured / "site/_data/covers" / f"{STEM}.jpg").write_bytes(b"jpeg")
     product_record(configured, "nikon/f3")
     return row
 
@@ -1002,7 +1004,7 @@ def consistent(configured, **kw):
 def test_consistency_passes_when_everything_agrees(ia, configured, capsys):
     save(consistent(configured))
     process()
-    assert "every published row, staged copy, thumbnail and product agree" in \
+    assert "every published row, staged copy, picture and product agree" in \
         capsys.readouterr().out
 
 

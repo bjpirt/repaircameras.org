@@ -111,7 +111,8 @@ through these stages in order, each picking its own rows by State:
 4. **upload** — `ready` rows: compress if needed, tag, upload → `uploaded`.
 5. **check** — `uploaded` rows: once IA lists the file and has made the thumbnail → `archived`.
 6. **link** — `archived` rows: Products checked, IA's thumbnail fetched for the site → `processed`.
-7. **consistency** — every `processed` row checked against its item, staged copy, thumbnail and product records (reports only).
+7. **covers** — published rows without a cover: a 600px picture of the PDF's first page → `site/_data/covers/` (below).
+8. **consistency** — every `processed` row checked against its item, staged copy, thumbnail, cover and product records (reports only).
 
 So a single run can take a corrected row all the way back to `processed`,
 and a file uploaded today is usually picked up by a run an hour or two later. Nothing is
@@ -537,7 +538,7 @@ Every `process` ends with a consistency check of the published rows. It reports 
 whose PDF isn't named after its item, whose staged copy under `processed-files/` is
 missing or isn't the uploaded file (a different size from the item's), whose
 OutputPath another published row shares, whose thumbnail `site/_data/ia/<stem>.jpg` is
-missing (the site shows a placeholder), that list a product with no record or still carry
+missing (the site shows a placeholder), that have no cover, that list a product with no record or still carry
 a proposal. It changes nothing.
 
 #### Withdrawing a published document
@@ -551,6 +552,23 @@ never picks it up, it's never pruned, and no other row can take its IA identifie
 rows, so the next build drops a withdrawn one.
 
 Rows not yet uploaded need nothing — `process` sends the current metadata when it uploads.
+
+### Covers
+
+A cover is a picture of a document's first page, 600 pixels wide, for its page on the
+site: `site/_data/covers/<stem>.jpg`, named like its thumbnail. `process` makes one for
+every published row that hasn't got one, from the staged copy, and leaves them
+uncommitted. To make one again, delete it and run `process`.
+
+`process --covers` does only that: no scan, nothing sent to the Internet Archive and
+`library.json` untouched. In a checkout without the PDFs (a git worktree, say), add
+`--pdfs <another checkout>/processed-files` to read them from there:
+
+```sh
+uv run python process_library.py process --covers --repo .. --pdfs ~/repaircameras.org/processed-files
+```
+
+`--only` and `--dry-run` work with it too.
 
 ### Linking the site
 
@@ -1055,7 +1073,7 @@ you'd rather not copy in what you already have.
   `/identify-products`.
 - `pipeline/` — the `process` command, one module per stage: `run.py` (order, shared
   context, reconcile), `upload.py`, `archive.py` (adopt, correct, check, rederive),
-  `repo.py` (linking the site), `site_records.py` (reading `data/`), `consistency.py`, `pdf_repair.py`
+  `repo.py` (linking the site), `covers.py` (first-page pictures), `site_records.py` (reading `data/`), `consistency.py`, `pdf_repair.py`
   (strips encryption and empty/broken forms that break pdfCompress's page join or IA's
   PDF check), plus `config.py` (`config.json`) and `progress.py` (the `@@status` lines).
 - `config.json` — per-machine settings for `process` (`repo_path`). Gitignored.

@@ -15,7 +15,7 @@ from dataclasses import dataclass, field
 
 import process_library as pl
 
-from . import archive, config, consistency, repo, site_records, upload
+from . import archive, config, consistency, covers, repo, site_records, upload
 from .progress import Progress
 
 # The columns --only searches, so one needle finds a row at any stage.
@@ -69,6 +69,17 @@ def run(args) -> int:
                   f"(no {needed}/)")
             return 1
 
+    if args.pdfs and not args.covers:
+        print("process: --pdfs goes with --covers")
+        return 1
+    if args.covers:
+        # Alone, it reads the library and writes only pictures: no scan, no
+        # backup, nothing sent to IA.
+        if args.pdfs and not os.path.isdir(args.pdfs):
+            print(f"process: no folder {args.pdfs}")
+            return 1
+        return 1 if covers.run(Context(args, pl.load_library(), repo_root, progress)) else 0
+
     uses_ia = not args.skip_upload
     if uses_ia and not args.dry_run:
         ok, why = pl.ia_credentials_ok()
@@ -109,7 +120,10 @@ def run(args) -> int:
         section("link — archived → processed")
         repo.link(ctx)
 
-    section("consistency — published rows, staged copies, thumbnails and products")
+    section("covers — published documents without one")
+    covers.run(ctx)
+
+    section("consistency — published rows, staged copies, pictures and products")
     consistency.report(ctx)
 
     progress.stage("done", "Finished")
