@@ -1,10 +1,14 @@
 import { item } from "../_layouts/item.11ty.tsx";
 import { renderMarkdown } from "../lib/markdown.ts";
 import { specLines } from "../lib/browse.ts";
+import { goesWith, groupDocuments, similarProducts } from "../lib/productPage.ts";
+import { relatedFilesFor } from "../lib/relatedFiles.ts";
 import { makeTypeUrl, typeUrl, type ProductPage } from "../lib/catalog.ts";
+import type { DocType } from "../lib/schemas/taxonomy.ts";
 
-// A product's page: its description, the documents that cover it, those related
-// to it, and its links
+// A product's page: its description, the documents that cover it (its make's own,
+// then the independent ones), those related to it, its links, and beside them
+// the products it goes with and similar ones
 export const data = {
   pagination: { data: "catalog.products", size: 1, alias: "productPage", addAllPagesToCollections: true, resolve: "values" },
   eleventyComputed: {
@@ -26,13 +30,15 @@ export function render(data: any) {
     ...data,
     content: renderMarkdown(product.body),
     title: productPage.title,
-    manufacturer: productPage.make.name,
-    model: product.model,
+    productPage,
     aliases: product.aliases,
     specs: specLines(productPage, data.catalog.browse, data.taxonomy),
     troubleshooting: product.troubleshooting,
     relatedLinks: product.relatedLinks,
-    relatedArchives: productPage.documents,
-    relatedDocuments: productPage.related,
+    documents: groupDocuments(productPage.documents, productPage.make, data.ia),
+    relatedDocuments: relatedFilesFor(productPage.related, data.ia),
+    docTypes: Object.fromEntries(data.taxonomy["doc-types"].map((d: DocType) => [d.slug, d.display])),
+    similar: similarProducts(productPage, data.catalog),
+    goesWith: goesWith(productPage, data.catalog),
   });
 }

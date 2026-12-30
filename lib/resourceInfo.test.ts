@@ -7,6 +7,10 @@ describe("resourceInfo", () => {
       .toBe("Rick Oleson | 12 page PDF 4.2 MB");
   });
 
+  it("starts with the kind of document when it's given", () => {
+    expect(resourceInfo({ kind: "Parts List", author: "Nikon", pages: 2 })).toBe("Parts List | Nikon | 2 page PDF");
+  });
+
   it("leaves out what isn't known", () => {
     expect(resourceInfo({ author: "Argus", size: 113664 })).toBe("Argus | PDF 111 KB");
     expect(resourceInfo({ pages: 1 })).toBe("1 page PDF");

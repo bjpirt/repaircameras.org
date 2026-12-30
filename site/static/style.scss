@@ -1006,6 +1006,93 @@ main .makeDocument {
   }
 }
 
+/* Product pages: the documents, and beside them the products like it */
+
+.productLayout {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 0 32px;
+  max-width: 1200px;
+}
+
+.productMain {
+  flex: 999 1 560px;
+  min-width: 0;
+
+  .fileList {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 380px), 1fr));
+    gap: 12px;
+  }
+
+  .fileLink {
+    width: auto;
+
+    .thumbnail {
+      width: 100px;
+
+      img {
+        max-width: 80px;
+      }
+    }
+  }
+
+  // The kind, author and size don't fit on one line of a card this narrow
+  .resourceInfo {
+    white-space: normal;
+  }
+}
+
+.productDocuments .browseIntro {
+  margin: -4px 0 12px;
+  font-size: 14px;
+}
+
+.productAside {
+  flex: 1 1 260px;
+  margin-top: 24px;
+
+  section {
+    margin-bottom: 20px;
+    padding: 14px 20px;
+    background: #fff;
+    border: 1px solid $line;
+    border-radius: 8px;
+  }
+
+  h2 {
+    margin: 0 0 6px;
+    font-size: 16px;
+  }
+
+  ul {
+    margin: 0;
+    list-style: none;
+  }
+
+  li {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    margin: 0;
+    padding: 6px 0;
+    border-bottom: 1px solid $line-light;
+    font-size: 15px;
+  }
+
+  section > ul:last-child li:last-child {
+    border-bottom: 0;
+  }
+}
+
+.productAsideAll {
+  display: block;
+  padding-top: 10px;
+  font-size: 15px;
+}
+
 /* Home page, under its banner */
 
 .homePage {
