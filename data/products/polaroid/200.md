@@ -7,6 +7,8 @@ styles:
   - instant
 film:
   - instant-pack
+specsChecked:
+  mounts: "none: fixed lens"
 ---
 
 

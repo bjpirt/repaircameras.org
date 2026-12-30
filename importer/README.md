@@ -85,7 +85,8 @@ file itself.
 | `/identify [N]` (Claude Code) | Claude reads the next N `new` PDFs and writes Products, DocType etc. into each row, setting `State = guessed`. `/identify 5h=80 7d=70` instead runs batches of 10 until plan usage reaches either limit; add `type=film-cameras` (any product type) to either form to work on one product type, `exclude=S` to skip files whose name contains `S`, `nodups` to skip rows with a suspected duplicate, and `state=guessed` to identify `guessed` rows again. See "Identify with Claude, then review" below. |
 | `/quick-identify [only=S]` (Claude Code) | Claude fills every `new` row's Products, DocType etc. from its **filename and folder only** (no PDF reading), leaving it `new` and noting `claude: from filename` in Notes. Cheap first pass over a big import; scans first unless `scan=no`. See "Quick first pass from filenames" below. |
 | `uv run python -m library_app` | The library app: a searchable table of every record, an edit page with the PDF beside its fields (Confirm moves a row to `ready`), a **Scan for new files** button that runs `scan`, and a **Process files** button that runs `process --no-scan`. |
-| `uv run python process_library.py identify …` | What `/identify` drives: `--list N [--only S] [--exclude S] [--no-duplicates] [--product-type T] [--state guessed]` (`--exclude` matches the filename; `--no-duplicates` skips rows with a DuplicateOf; `--state guessed` lists guessed rows to identify again), `--brief`, `<FileID> --set Col=Val …` to write one row, `--answers FILE` to write many in one save, `--answers FILE --text [--dry-run] [--rename]` to rewrite titles and descriptions on rows in any state, and `--text --prepare DIR` to prepare a run of that rewriting for agents (see "Rewriting titles and descriptions"). `--quick` (what `/quick-identify` drives) makes each filename-only: names-only list, a brief that says not to open the PDFs, and answers that leave rows `new`. |
+| `/identify-products [N]` (Claude Code) | Claude looks up products missing a style, film, lens mount, focal length or aperture and fills them in. `type=lenses`, `only=nikon/` narrow it; `unsure` goes back to those it couldn't settle. See "Filling in products' details" below. |
+| `uv run python process_library.py identify …` | What `/identify` drives: `--list N [--only S] [--exclude S] [--no-duplicates] [--product-type T] [--state guessed]` (`--exclude` matches the filename; `--no-duplicates` skips rows with a DuplicateOf; `--state guessed` lists guessed rows to identify again), `--brief`, `<FileID> --set Col=Val …` to write one row, `--answers FILE` to write many in one save, `--answers FILE --text [--dry-run] [--rename]` to rewrite titles and descriptions on rows in any state, and `--text --prepare DIR` to prepare a run of that rewriting for agents (see "Rewriting titles and descriptions"). `--quick` (what `/quick-identify` drives) makes each filename-only: names-only list, a brief that says not to open the PDFs, and answers that leave rows `new`. `--products` (what `/identify-products` drives) works on product records instead: `--list N [--product-type T] [--only S] [--unsure]`, `--brief` and `--answers FILE [--dry-run]`. |
 | `uv run python process_library.py recompute` | Rebuild the derived columns on rows you've ticked `Recompute`, whatever their `State`. The per-row way to pick up an improved deriver without unfreezing everything. |
 | `uv run python process_library.py process` | **Run 2.** Move every row as far as it can go: scan, send corrections, upload `ready` rows, check `uploaded` ones for IA's thumbnail, link `archived` ones on the site. Re-run (or click the button) until everything is `processed`. |
 | `uv run python process_library.py archive-status` | Show IA's current rate-limit view for your account. |
@@ -389,7 +390,23 @@ filters by. What's offered depends on the type (a tool has none), from `taxonomy
 **Edit** changes them; that saves to the product's record at once, not with the row. Type a
 focal length as `50`, or `70-210` for a zoom. Changing a product's type takes off what the
 new type can't have, and asks first, naming it. A product made by confirming a proposal has
-none until you add them.
+none until you add them, or `/identify-products` does.
+
+**Filling in products' details.** In Claude Code, **`/identify-products 60`** takes the next
+60 products missing a specification, looks each up (what Claude knows of it, its
+documents, the web) and fills in what's certain. It never changes one a product has, and
+writes only `data/products/`, which it leaves uncommitted for you to look over. What stays
+blank gets a note in the product's record saying why, so later runs pass over it:
+
+```yaml
+specsChecked:
+  film: "unsure: perhaps 35mm, but no source shows its film"
+  mounts: "none: fixed lens"
+```
+
+**Edit** shows these notes. Filling in the field removes its note, and changing the
+product's type removes them all. `/identify-products unsure` goes back to the unsure ones,
+for example after adding a mount to `taxonomy/mounts.json`.
 
 **Missing records.** An id with no record would fail the site's build, so the link stage
 leaves the row `archived` and the correct stage leaves it `corrected`, saying which id is
@@ -1018,8 +1035,10 @@ you'd rather not copy in what you already have.
   Claude's agents and a long `scan`/`process` never undo each other.
 - `identify.py` — the `identify` command (Claude's answers → `guessed`; `--quick`
   filename answers stay `new`).
+- `product_details.py` — `identify --products`: finding products' missing details and writing them.
 - `../.claude/skills/identify/` (at the repo root, so they load from there) — the `/identify` Claude Code skill that drives it;
-  `../.claude/skills/quick-identify/` — `/quick-identify`, the filename-only pass.
+  `../.claude/skills/quick-identify/` — `/quick-identify`, the filename-only pass; `../.claude/skills/identify-products/` —
+  `/identify-products`.
 - `pipeline/` — the `process` command, one module per stage: `run.py` (order, shared
   context, reconcile), `upload.py`, `archive.py` (adopt, correct, check, rederive),
   `repo.py` (linking the site), `site_records.py` (reading `data/`), `consistency.py`, `pdf_repair.py`

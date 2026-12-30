@@ -6,6 +6,8 @@ styles:
   - compact-and-viewfinder
 film:
   - 35mm
+specsChecked:
+  mounts: "none: fixed lens"
 aliases:
   - Canonet Giii
   - Canonet G-III 17

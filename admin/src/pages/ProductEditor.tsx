@@ -159,6 +159,7 @@ export default function ProductEditor() {
         product={state}
         vocabularies={index?.specs}
         removed={removedSpecs(state, index?.specs)}
+        notes={state.checked.productType === state.productType ? state.checked.notes : undefined}
         onAdd={(field, slug) => dispatch({ type: "ADD_SPEC", field, slug })}
         onRemove={(field, slug) => dispatch({ type: "REMOVE_SPEC", field, slug })}
         onType={(field, value) => dispatch({ type: "SET_FIELD", field, value })}

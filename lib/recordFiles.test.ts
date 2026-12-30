@@ -51,6 +51,15 @@ describe("record files", () => {
     expect(serializeProductFile(parseProductFile("x", camera))).toBe(camera);
   });
 
+  it("round-trips the notes on blank specs, as the importer writes them", () => {
+    const text =
+      "---\nmodel: Memo\nproductType: film-cameras\nfilm:\n  - 35mm\nspecsChecked:\n" +
+      '  styles: "unsure: it\'s folding, or a box"\n  mounts: "none: fixed lens"\naliases:\n  - X\n---\n\nA camera.\n';
+    expect(serializeProductFile(parseProductFile("x", text))).toBe(text);
+    expect(() => parseProductFile("x", text.replace("none: fixed", "fixed"))).toThrow(/none: /);
+    expect(() => parseProductFile("x", text.replace("mounts:", "mount:"))).toThrow();
+  });
+
   it("round-trips a make", () => {
     const make = { name: "Nikon", aliases: ["Nikkormat"], body: "" };
     expect(parseMakeFile("x", serializeMakeFile(make))).toEqual(make);

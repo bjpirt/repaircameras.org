@@ -5,6 +5,8 @@ styles:
   - compact-and-viewfinder
 film:
   - "127"
+specsChecked:
+  mounts: "none: fixed lens"
 ---
 
 

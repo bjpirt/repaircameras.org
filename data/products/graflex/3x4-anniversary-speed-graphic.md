@@ -5,6 +5,8 @@ styles:
   - large-format-and-press
 film:
   - 3x4
+specsChecked:
+  mounts: "none: lenses are fitted on boards"
 ---
 
 

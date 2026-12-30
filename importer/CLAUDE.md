@@ -53,7 +53,8 @@ and the app back up for themselves (`backup_library()`). Backups are gitignored.
   `progress.py` (`@@status` lines). It imports `process_library`; the reverse only
   lazily, inside functions (`cmd_process`, compression and tagging use `pdf_repair`).
 - `library_store.py` — format and merge-on-save. `identify.py` — the `identify`
-  command (the repo-root `.claude/skills/identify/` drives it). `duplicates.py` — `DuplicateOf`.
+  command (the repo-root `.claude/skills/identify/` drives it). `product_details.py` — `identify
+  --products` (`/identify-products`), on product records rather than rows. `duplicates.py` — `DuplicateOf`.
   `clashes.py` — two rows
   sharing an OutputPath or IA identifier (see process). `course_lessons.py` — the
   National Camera repair course's identifying and naming. `find_duplicates.py` —
@@ -381,7 +382,13 @@ State says where a row is; the date columns (`ArchiveUploaded`,
   `pipeline/product_specs.py` ports the rules of `lib/productSpecs.ts`, which fails the site's
   build on a spec its type can't have, so change both together. `set_product_type` therefore takes those off.
   The app edits them with `POST /api/product-specs` (`static/specs.js` draws the fields);
-  `write_specs` rewrites just those lines. A proposal carries none.
+  `write_specs` rewrites just those lines. A proposal carries none (agreed: `/identify`
+  doesn't propose them); `/identify-products` finds products missing one and fills it in,
+  never overwriting.
+- **`specsChecked`** in a record says why a spec that was looked up is still blank: `none: fixed
+  lens` or `unsure: …`, by field. `/identify-products` passes over a blank with a note (`--unsure`
+  goes back to the unsure ones). Filling the field drops its note and reclassifying the product
+  drops them all, here and in the admin alike; the site's build fails on one for a filled field.
 - Journal issues reach the site through their series: `data/series/<Series>.md` must
   exist and `IssueMonth` be set, or it appears nowhere; both are reported.
 - The importer reads records' frontmatter without a YAML dependency

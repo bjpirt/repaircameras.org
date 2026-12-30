@@ -212,7 +212,8 @@ def field_lines(key: str, value) -> list:
     if isinstance(value, list):
         return [f"{key}:"] + [f"  - {yaml_scalar(v)}" for v in value] if value else []
     if isinstance(value, dict):
-        return [f"{key}:"] + [f"  {k}: {v}" for k, v in value.items()]
+        return [f"{key}:"] + [f"  {k}: {yaml_scalar(v) if isinstance(v, str) else v}"
+                               for k, v in value.items()] if value else []
     return [f"{key}: {yaml_scalar(value) if isinstance(value, str) else value}"]
 
 
@@ -239,7 +240,7 @@ def set_list(path: str, key: str, values: list):
     if start is None:
         at = next((i for i, l in enumerate(lines[1:], 1)
                    if (m := re.match(r"([A-Za-z][\w-]*):\s*$", l))
-                   and m[1] not in product_specs.FIELDS), len(lines))
+                   and m[1] not in (*product_specs.FIELDS, product_specs.CHECKED)), len(lines))
         lines[at:at] = block
     else:
         stop = start + 1
@@ -264,21 +265,23 @@ def set_field(path: str, key: str, value: str):
         fh.write(head + rest)
 
 
-def write_specs(path: str, specs: dict):
-    """Give a product's record these specs, after its productType, in place of those
-    it has, leaving the rest of the hand-written file exactly as it is."""
+def write_specs(path: str, specs: dict, checked: dict):
+    """Give a product's record these specs and notes on its blank ones, after its
+    productType, in place of those it has, leaving the rest of the hand-written file
+    exactly as it is."""
     with open(path, encoding="utf-8") as fh:
         text = fh.read()
     end = text.index("\n---", 3)
     kept, in_spec = [], False
     for line in text[:end].split("\n"):
         if m := re.match(r"([A-Za-z][\w-]*):", line):
-            in_spec = m[1] in product_specs.FIELDS
+            in_spec = m[1] in (*product_specs.FIELDS, product_specs.CHECKED)
         if not in_spec:
             kept.append(line)
     at = next(i for i, l in enumerate(kept) if l.startswith("productType:")) + 1
-    kept[at:at] = [line for field in product_specs.FIELDS if field in specs
-                   for line in field_lines(field, specs[field])]
+    fields = [(f, specs[f]) for f in product_specs.FIELDS if f in specs]
+    fields.append((product_specs.CHECKED, checked))
+    kept[at:at] = [line for field, value in fields for line in field_lines(field, value)]
     with open(path, "w", encoding="utf-8") as fh:
         fh.write("\n".join(kept) + text[end:])
 
@@ -525,25 +528,29 @@ def realise_proposals(repo_root: str, row: dict, dry_run: bool = False) -> list:
 
 def set_product_type(repo_root: str, product_id: str, ptype: str) -> list:
     """Reclassify a product: every row it heads follows when next derived. The specs
-    its new type can't have would fail the site's build, so they come off; returns
-    their labels."""
+    its new type can't have would fail the site's build, so they come off, as do the
+    notes on blank ones, which were about the old type; returns the specs' labels."""
     if ptype not in pl.PRODUCT_TYPES:
         raise ValueError(f"{ptype!r} isn't a product type")
     path = product_path(repo_root, product_id)
-    specs, removed = product_specs.fit(ptype, product_specs.read(frontmatter(path)))
+    record = frontmatter(path)
+    if record.get("productType") == ptype:
+        return []
+    specs, removed = product_specs.fit(ptype, product_specs.read(record))
     set_field(path, "productType", ptype)
-    if removed:
-        write_specs(path, specs)
+    if removed or product_specs.read_checked(record):
+        write_specs(path, specs, {})
     forget_registry()
     return removed
 
 
 def set_specs(repo_root: str, product_id: str, fields: dict) -> dict:
-    """Replace a product's specs with those typed in the app (product_specs.parse).
-    Returns them; raises ValueError when its type can't have one."""
+    """Replace a product's specs with those typed in the app (product_specs.parse),
+    dropping the notes on those now filled in. Returns the specs; raises ValueError when its type can't have one."""
     path = product_path(repo_root, product_id)
-    specs = product_specs.parse(str(frontmatter(path).get("productType") or ""), fields)
-    write_specs(path, specs)
+    record = frontmatter(path)
+    specs = product_specs.parse(str(record.get("productType") or ""), fields)
+    write_specs(path, specs, product_specs.still_blank(product_specs.read_checked(record), specs))
     forget_registry()
     return specs
 

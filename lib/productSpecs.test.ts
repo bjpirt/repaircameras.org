@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { fitListSpecs, pickSpecs, specProblems } from "./productSpecs";
+import { fitListSpecs, pickChecked, pickSpecs, specProblems } from "./productSpecs";
 
 const vocabularies = {
   styles: [
@@ -43,6 +43,28 @@ describe("specProblems", () => {
       "mounts: nikon-z isn't one for lenses",
       "mounts: nikon-f is listed twice",
     ]);
+  });
+});
+
+describe("specsChecked", () => {
+  const specsChecked = { mounts: "none: fixed lens" };
+
+  it("is only for blank specs the type can have", () => {
+    expect(problems({ productType: "film-cameras", specsChecked })).toEqual([]);
+    expect(problems({ productType: "film-cameras", mounts: ["nikon-f"], specsChecked })).toEqual([
+      "specsChecked: mounts is filled in, so it can't say why it's blank",
+    ]);
+    expect(problems({ productType: "flashes", specsChecked: { ...specsChecked, maxAperture: "unsure: x" } })).toEqual([
+      "specsChecked: flashes don't have mounts",
+      "specsChecked: flashes don't have maxAperture",
+    ]);
+  });
+
+  it("loses the notes on specs that are filled in", () => {
+    const both = { ...specsChecked, film: "unsure: no box" };
+    expect(pickChecked(both, { film: ["120"] })).toEqual(specsChecked);
+    expect(pickChecked(specsChecked, { mounts: ["nikon-f"] })).toBeUndefined();
+    expect(pickChecked(undefined, {})).toBeUndefined();
   });
 });
 

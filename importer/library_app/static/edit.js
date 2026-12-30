@@ -177,6 +177,8 @@ function editSpecs(id) {
   dialogSpecs = specEditor(document.getElementById("specs-fields"), meta.product_specs);
   dialogSpecs.show(product.productType, product.specs);
   document.getElementById("specs-title").textContent = `${id} (${product.productType})`;
+  document.getElementById("specs-notes").innerHTML = checkedNotes(product.checked)
+    .map((line) => `<p>${escapeHtml(line)}</p>`).join("");
   document.getElementById("specs-error").textContent = "";
   document.getElementById("specs-dialog").showModal();
 }

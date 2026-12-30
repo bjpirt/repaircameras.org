@@ -8,6 +8,8 @@ film:
   - 4x5
   - instant-pack
   - instant-roll
+specsChecked:
+  mounts: "none: lenses are fitted on boards"
 ---
 
 

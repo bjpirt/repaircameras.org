@@ -26,6 +26,10 @@ Three operations, all driven by the `/identify` Claude Code skill
   identify --answers FILE  the same for many rows in one save (a JSON list of
                            {"FileID", "set": {col: value}, "note"})
 
+`--products` (driven by `/identify-products`) works on product records instead of rows,
+filling in the styles, film, mounts, focal lengths and apertures they lack: see
+product_details.py.
+
 `--quick` (driven by `/quick-identify`) is the filename-only variant: `--list`
 gives just names (no pdfinfo) and skips rows already answered that way, `--brief`
 says to judge from the name alone, and an answer touches only `new` rows and
@@ -717,6 +721,35 @@ def add_arguments(parser):
                              "and --set/--answers touch new rows only and leave them new")
 
 
+    parser.add_argument("--products", action="store_true",
+                        help="work on product records, not rows (/identify-products): --list N "
+                             "gives the next products missing a style, film, mount, focal length "
+                             "or aperture nobody has looked up (narrowed by --product-type and by "
+                             "--only, part of an id), --brief the instructions, and --answers FILE "
+                             "[--dry-run] writes them to data/products/")
+    parser.add_argument("--unsure", action="store_true",
+                        help="with --products --list: the products looked up before and left "
+                             "unsure, instead")
+
+
+def product_command(args) -> int:
+    """identify --products: its own module, which works on records."""
+    import product_details
+    others = {"FILEID": args.file_id, "--set": args.assignments, "--note": args.note,
+              "--state": args.state, "--exclude": args.exclude, "--quick": args.quick,
+              "--no-duplicates": args.no_duplicates, "--text": args.text,
+              "--rename": args.rename, "--prepare": args.prepare}
+    wrong = [flag for flag, value in others.items() if value]
+    if wrong:
+        raise IdentifyError(f"{', '.join(wrong)} can't go with --products")
+    if args.unsure and args.list is None:
+        raise IdentifyError("--unsure goes with --products --list N")
+    try:
+        return product_details.run(args)
+    except product_details.DetailsError as e:
+        raise IdentifyError(str(e))
+
+
 def prepare_text(args) -> int:
     """identify --text --prepare DIR: write a run of title and description work."""
     import text_work
@@ -751,6 +784,10 @@ def prepare_text(args) -> int:
 
 def run(args) -> int:
     try:
+        if args.products:
+            return product_command(args)
+        if args.unsure:
+            raise IdentifyError("--unsure goes with --products --list N")
         if args.brief:
             print(build_brief(pl.load_library(), quick=args.quick))
             return 0

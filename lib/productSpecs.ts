@@ -1,4 +1,4 @@
-import { PRODUCT_SPECS, type ProductRecord, type ProductSpecs } from "./schemas/records";
+import { PRODUCT_SPECS, type ProductRecord, type ProductSpecs, type SpecsChecked } from "./schemas/records";
 
 // Checks a product's specs (styles, film, mounts, focal length, aperture)
 // against the vocabularies and its product type. The importer has a port of these
@@ -35,8 +35,15 @@ export const specChoices = (
 export const pickSpecs = (product: ProductSpecs): ProductSpecs =>
   Object.fromEntries(PRODUCT_SPECS.filter((f) => product[f] !== undefined).map((f) => [f, product[f]]));
 
+// The notes on why specs are blank, less those for specs the product now has.
+// Undefined when none are left
+export function pickChecked(checked: SpecsChecked | undefined, specs: ProductSpecs): SpecsChecked | undefined {
+  const left = PRODUCT_SPECS.filter((field) => checked?.[field] && specs[field] === undefined);
+  return left.length > 0 ? Object.fromEntries(left.map((field) => [field, checked?.[field]])) : undefined;
+}
+
 export function specProblems(
-  product: Pick<ProductRecord, "productType"> & ProductSpecs,
+  product: Pick<ProductRecord, "productType" | "specsChecked"> & ProductSpecs,
   vocabularies: SpecVocabularies,
 ): string[] {
   const { productType } = product;
@@ -52,9 +59,16 @@ export function specProblems(
   const lensOnly = (["focalLength", "maxAperture"] as const).filter(
     (field) => !isLens(productType) && product[field] !== undefined,
   );
+  const canHave = (field: (typeof PRODUCT_SPECS)[number]) =>
+    field === "focalLength" || field === "maxAperture" ? isLens(productType) : choices[field].length > 0;
+  const noted = PRODUCT_SPECS.filter((field) => product.specsChecked?.[field] !== undefined);
   return [
     ...LIST_SPECS.flatMap(listProblems),
     ...lensOnly.map((field) => `${field}: only lenses have one`),
+    ...noted
+      .filter((field) => product[field] !== undefined)
+      .map((field) => `specsChecked: ${field} is filled in, so it can't say why it's blank`),
+    ...noted.filter((field) => !canHave(field)).map((field) => `specsChecked: ${productType} don't have ${field}`),
   ];
 }
 

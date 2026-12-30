@@ -275,6 +275,25 @@ def test_reclassifying_takes_off_what_the_new_type_cant_have(tmp_path):
         "focalLength:\n  min: 70\n  max: 210\nmaxAperture: 4\n", "")
 
 
+NOTES = "specsChecked:\n  film: \"unsure: no box\"\n  mounts: \"none: fixed lens\"\n"
+
+
+def test_notes_on_blank_specs_go_when_filled_in_or_reclassified(tmp_path):
+    root = str(records(tmp_path))
+    path = tmp_path / "data/products/nikon/one.md"
+    head = "---\nmodel: One\nproductType: film-cameras\n"
+    write(path, f"{head}{NOTES}---\n\nBody.\n")
+    sr.set_product_type(root, "nikon/one", "film-cameras")             # as it is already
+    sr.set_specs(root, "nikon/one", {})
+    assert path.read_text() == f"{head}{NOTES}---\n\nBody.\n"
+    sr.add_aliases(root, "nikon/one", ["1"])
+    assert path.read_text() == f"{head}{NOTES}aliases:\n  - \"1\"\n---\n\nBody.\n"
+    sr.set_specs(root, "nikon/one", {"film": ["120"]})
+    assert sr.frontmatter(path)["specsChecked"] == {"mounts": "none: fixed lens"}
+    sr.set_product_type(root, "nikon/one", "cine-cameras")
+    assert "specsChecked" not in path.read_text()
+
+
 def test_a_new_product_has_its_specs(tmp_path):
     root = str(records(tmp_path))
     sr.create_product(root, "Nikon", "FE", "film-cameras", ["FE Black"],

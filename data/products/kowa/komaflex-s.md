@@ -5,6 +5,8 @@ styles:
   - slr
 film:
   - "127"
+specsChecked:
+  mounts: "none: fixed lens"
 ---
 
 

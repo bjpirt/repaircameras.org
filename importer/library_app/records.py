@@ -347,6 +347,7 @@ def products_view(row: dict, draft: dict, records) -> tuple:
                 specs = product_specs.read(record or {})
                 items.append({"id": e, "new": False, "known": record is not None,
                               "productType": ptype, "specs": product_specs.form(specs),
+                              "checked": product_specs.read_checked(record or {}),
                               "summary": product_specs.summary(ptype, specs)})
         shown[col] = items
     if site_records.has_headline(draft) and not shown["Products"]:

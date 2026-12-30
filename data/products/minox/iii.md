@@ -5,6 +5,8 @@ styles:
   - subminiature
 film:
   - minox
+specsChecked:
+  mounts: "none: fixed lens"
 ---
 
 

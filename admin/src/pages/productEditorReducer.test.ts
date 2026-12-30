@@ -145,6 +145,27 @@ describe("specs", () => {
     });
   });
 
+  it("keeps the notes on blank specs until they're filled in or the type changes", () => {
+    const specsChecked = { mounts: "none: fixed lens", film: "unsure: no box" };
+    const camera = { productType: "film-cameras", specsChecked };
+    expect(build(load(camera))).toEqual({ product: product(camera) });
+
+    const filled = load(camera, { type: "ADD_SPEC", field: "film", slug: "120" });
+    expect(build(filled)).toEqual({
+      product: product({ productType: "film-cameras", film: ["120"], specsChecked: { mounts: "none: fixed lens" } }),
+    });
+
+    const retyped = load(camera, type("productType", "lenses"));
+    expect(build(retyped)).toEqual({ product: product({}) });
+    expect(build(productEditorReducer(retyped, type("productType", "film-cameras")))).toEqual({ product: product(camera) });
+
+    // Once saved as another type they're gone for good
+    const saved = productEditorReducer(retyped, { type: "SAVE_SUCCESS", saved: product({}) });
+    expect(build(productEditorReducer(saved, type("productType", "film-cameras")))).toEqual({
+      product: product({ productType: "film-cameras" }),
+    });
+  });
+
   it("leaves out what a new type can't have, but only once it's saved", () => {
     const lens = { styles: ["zoom"], mounts: ["nikon-f"], focalLength: { min: 70, max: 210 }, maxAperture: 4 };
     const state = load(lens, type("productType", "camera-accessories"));

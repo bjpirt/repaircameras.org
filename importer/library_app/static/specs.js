@@ -25,6 +25,12 @@ function lostSpecs(vocabulary, type, product) {
   return lost;
 }
 
+// Why specs are blank though they've been looked up (a record's specsChecked)
+const SPEC_NAMES = { styles: "Style", film: "Film", mounts: "Lens mount",
+  focalLength: "Focal length", maxAperture: "Aperture" };
+const checkedNotes = (checked) => Object.entries(checked || {})
+  .map(([field, note]) => `${SPEC_NAMES[field]} is blank after checking (${note})`);
+
 // Fills `container` with the fields a type has. show(type, values) redraws them,
 // leaving out values the type can't have; values() reads them.
 function specEditor(container, vocabulary) {

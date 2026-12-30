@@ -490,6 +490,16 @@ def test_setting_a_products_specs(checkout):
         records.set_product_specs({"id": "nikon/f9", "specs": {}})
 
 
+def test_the_preview_says_why_a_spec_is_blank(checkout):
+    records.add_product({"make": "Nikon", "model": "One", "productType": "film-cameras"})
+    path = checkout / "data/products/nikon/one.md"
+    path.write_text(path.read_text().replace(
+        "film-cameras\n", "film-cameras\nspecsChecked:\n  mounts: \"none: fixed lens\"\n"))
+    row = guessed()
+    [shown] = records.preview(row, {"Products": "nikon/one"}, [row])["products"]["Products"]
+    assert shown["checked"] == {"mounts": "none: fixed lens"}
+
+
 def test_a_product_with_a_bad_spec_isnt_made(checkout):
     with pytest.raises(records.EditError, match="focal length"):
         records.add_product({"make": "Leitz", "model": "Elmar", "productType": "lenses",

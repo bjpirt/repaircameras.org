@@ -11,6 +11,9 @@ the two the same (tests/test_product_specs.py checks every record against these)
 
 Specs are a dict holding only the fields a product has. `form` and `parse` turn them
 into what the library app shows and back: a focal length is typed "50" or "70-210".
+A record's `specsChecked` says why specs that were looked up are still blank, as
+{field: "none: fixed lens"} (it has none) or {field: "unsure: …"} (couldn't be settled).
+`identify --products` (product_details.py) writes these and passes over what has one.
 This module knows nothing about files; site_records.py reads and writes the records.
 """
 
@@ -20,6 +23,7 @@ import vocabularies
 
 LISTS = ("styles", "film", "mounts")
 FIELDS = (*LISTS, "focalLength", "maxAperture")
+CHECKED = "specsChecked"
 # The types whose products can have a lens mount
 MOUNT_TYPES = ("lenses", "film-cameras", "digital-cameras", "cine-cameras")
 _NUMBER = r"(\d*\.?\d+)"
@@ -36,6 +40,32 @@ def choices(ptype: str) -> dict:
 
 def is_lens(ptype: str) -> bool:
     return ptype == "lenses"
+
+
+def fields(ptype: str) -> list:
+    """The specs a type can have, in the order records hold them."""
+    allowed = choices(ptype)
+    return [f for f in LISTS if allowed[f]] + (["focalLength", "maxAperture"]
+                                               if is_lens(ptype) else [])
+
+
+def note(text: str) -> str:
+    """A note on a blank spec, tidied: one line, and no double quotes, which the site's
+    YAML would quote differently. Raises ValueError unless it's "none: …" or "unsure: …"."""
+    tidy = " ".join(str(text or "").split()).replace('"', "'")
+    if not re.match(r"(none|unsure): \S", tidy):
+        raise ValueError(f"{tidy!r} should be 'none: ' or 'unsure: ' and the reason")
+    return tidy
+
+
+def read_checked(record: dict) -> dict:
+    """The notes on blank specs in a record's frontmatter."""
+    return dict(record.get(CHECKED) or {})
+
+
+def still_blank(checked: dict, specs: dict) -> dict:
+    """The notes less those on specs the product now has."""
+    return {f: checked[f] for f in FIELDS if f in checked and f not in specs}
 
 
 def _number(text):

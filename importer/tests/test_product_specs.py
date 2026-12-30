@@ -14,7 +14,7 @@ ZOOM = {"styles": ["zoom"], "mounts": ["nikon-f"], "focalLength": {"min": 70, "m
 
 
 def test_every_record_reads_back_as_written(tmp_path):
-    """The real records: allowed by these rules as by the site's (lib/productSpecs.ts),
+    """The real records, with the notes on their blanks: allowed by these rules as by the site's (lib/productSpecs.ts),
     the same through the app's form, and written back unchanged."""
     paths = glob.glob(os.path.join(vocabularies.REPO_ROOT, sr.PRODUCTS_DIR, "*", "*.md"))
     assert len(paths) > 1000
@@ -26,7 +26,10 @@ def test_every_record_reads_back_as_written(tmp_path):
         with open(path, encoding="utf-8") as fh:
             text = fh.read()
         copy.write_text(text, encoding="utf-8")
-        sr.write_specs(str(copy), specs)
+        checked = ps.read_checked(record)
+        assert ps.still_blank({f: ps.note(n) for f, n in checked.items()}, specs) == checked, path
+        assert set(checked) <= set(ps.fields(record["productType"])), path
+        sr.write_specs(str(copy), specs, checked)
         assert copy.read_text(encoding="utf-8") == text, path
 
 

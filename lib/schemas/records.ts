@@ -52,6 +52,24 @@ const productSpecs = {
 };
 export const PRODUCT_SPECS = ["styles", "film", "mounts", "focalLength", "maxAperture"] as const;
 
+// Why a spec is blank, once someone has looked it up: "none: fixed lens" when the
+// product has none, "unsure: …" when it couldn't be settled. Written by the importer's
+// /identify-products, which passes over what has one; pages don't show it
+const checkedNote = z
+  .string()
+  .regex(/^(none|unsure): \S.*$/, 'Must be "none: " or "unsure: " and the reason')
+  .optional();
+const specsChecked = z
+  .strictObject({
+    styles: checkedNote,
+    film: checkedNote,
+    mounts: checkedNote,
+    focalLength: checkedNote,
+    maxAperture: checkedNote,
+  } satisfies Record<(typeof PRODUCT_SPECS)[number], typeof checkedNote>)
+  .optional()
+  .describe("Why each spec that was looked up is still blank");
+
 // data/products/{make}/{model}.md — one product, of one product type. Its id is
 // "{make}/{model}", and its make's name comes from the make record.
 export const ProductRecordSchema = z.strictObject({
@@ -62,6 +80,7 @@ export const ProductRecordSchema = z.strictObject({
     .pipe(z.string().min(1, "Model is required")),
   productType: slug.describe("A product type from taxonomy/product-types.json"),
   ...productSpecs,
+  specsChecked,
   aliases: z
     .array(z.string().min(1))
     .default([])
@@ -86,6 +105,7 @@ export const SeriesRecordSchema = z.discriminatedUnion("kind", [
 export type MakeRecord = z.infer<typeof MakeRecordSchema>;
 export type ProductRecord = z.infer<typeof ProductRecordSchema>;
 export type ProductSpecs = Pick<ProductRecord, (typeof PRODUCT_SPECS)[number]>;
+export type SpecsChecked = NonNullable<ProductRecord["specsChecked"]>;
 export type SeriesRecord = z.infer<typeof SeriesRecordSchema>;
 
 // A record as read: its id (its path under its folder, without .md) and its

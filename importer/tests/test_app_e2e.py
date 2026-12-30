@@ -659,6 +659,9 @@ def test_adding_a_lens_with_its_specs(page, base, tmp_path):
 
 def test_editing_a_products_specs(page, base, tmp_path):
     products = nikon_checkout(tmp_path)
+    f3 = products / "f3.md"
+    f3.write_text(f3.read_text().replace(
+        "\n---\n", "\nspecsChecked:\n  film: \"unsure: 35mm?\"\n---\n", 1))
     open_edit(page, base, "aaa000000003")
     before = read_library()["aaa000000003"]
     page.fill("#f-Products", "nikon/f3")
@@ -667,6 +670,7 @@ def test_editing_a_products_specs(page, base, tmp_path):
     shown.get_by_role("button", name="Edit").click()
     dialog = page.locator("#specs-dialog")
     expect(dialog).to_contain_text("nikon/f3 (film-cameras)")
+    expect(dialog).to_contain_text("Film is blank after checking (unsure: 35mm?)")
     dialog.get_by_label("Add a film").select_option("35mm")
     page.keyboard.press("Control+Enter")                 # saves the specs, not the record
     expect(dialog).to_be_hidden()

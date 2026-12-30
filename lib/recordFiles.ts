@@ -53,7 +53,19 @@ export const serializeProductFile = ({
   aliases,
   relatedLinks,
   troubleshooting,
+  specsChecked,
   body,
   ...specs
 }: ProductFile): string =>
-  stringifyFrontmatter({ model, productType, ...pickSpecs(specs), aliases, relatedLinks, troubleshooting }, body);
+  stringifyFrontmatter(
+    {
+      model,
+      productType,
+      ...pickSpecs(specs),
+      ...(specsChecked ? { specsChecked } : {}),
+      aliases,
+      relatedLinks,
+      troubleshooting,
+    },
+    body,
+  );

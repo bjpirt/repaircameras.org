@@ -35,7 +35,7 @@ The site's pages are generated from records and the importer's library (phase 3 
 
 - **Records** in `data/`, markdown with frontmatter whose body is the page's description, read and checked by `lib/build/records.ts` (schemas in `lib/schemas/records.ts`):
   - `data/makes/{make}.md`: `name`, `aliases` (other names the importer recognises it by; no two makes may share one)
-  - `data/products/{make}/{model}.md`: `model`, `productType` (a slug from `taxonomy/product-types.json`), the optional specs `styles`, `film`, `mounts` (lists of slugs from `taxonomy/styles.json`, `film.json` and `mounts.json`), `focalLength` (`min` and `max` in mm) and `maxAperture`, `aliases`, `relatedLinks`, `troubleshooting`. Its id is `{make}/{model}`
+  - `data/products/{make}/{model}.md`: `model`, `productType` (a slug from `taxonomy/product-types.json`), the optional specs `styles`, `film`, `mounts` (lists of slugs from `taxonomy/styles.json`, `film.json` and `mounts.json`), `focalLength` (`min` and `max` in mm) and `maxAperture`, `specsChecked` (why a spec that was looked up is still blank, by field: `none: fixed lens` or `unsure: …`; pages don't show it), `aliases`, `relatedLinks`, `troubleshooting`. Its id is `{make}/{model}`
   - `data/series/{slug}.md`: periodicals and courses: `title`, `hint`, `docTypes`, `kind`, the importer's fields and an optional `cover`. A periodical gets a page at `/publications/{slug}/`; a course has none yet
 - **Documents**: the published rows of `importer/library.json`. A row's `Products` column lists the ids of the products it covers, the headline first, and `RelatedProducts` those it's useful for without covering (a motor drive's bodies). The importer writes every value; the site only reads them (`lib/documents.ts`). Thumbnails are `site/_data/ia/{id}.jpg`, where `{id}` is the archive.org identifier without `repaircameras-`
 - **Pages** (`lib/catalog.ts` works out which and holds the URL rules, `site/_data/catalog.js` builds it):
@@ -100,7 +100,7 @@ A missing thumbnail doesn't fail the build: it logs a warning and the page shows
 - Data file schemas: `lib/schemas/` — `records.ts`, `taxonomy.ts`, `iaEntry.ts`, `link.ts`, plus `parseEntry.ts` for validating a file with a helpful error
 - `lib/frontmatter.ts` — generic YAML frontmatter parse/stringify; `lib/recordFiles.ts` — reads and writes one make, product or series record as text (the admin's saves; every record round-trips unchanged)
 - `lib/contentIndex.ts` — the admin's content index (product types, makes, products, files with their products, links, publications), built from the catalog
-- `lib/productSpecs.ts` — checks a product's styles, film, mounts, focal length and aperture against the taxonomy and its product type (a bad one fails the build)
+- `lib/productSpecs.ts` — checks a product's styles, film, mounts, focal length and aperture against the taxonomy and its product type (a bad one fails the build), and that `specsChecked` only explains blank ones
 - `lib/slug.ts` — slugs (the importer's `site_records.slugify` ports it)
 - `lib/build/` — Node-only helpers for the Eleventy data files (reading JSON entries, generating thumbnails); never imported by the admin
 - Shared between site (via tsx at runtime) and admin (via `@shared/*` path alias). Site data files import from `lib/` with the `.ts` extension
@@ -154,7 +154,7 @@ Routes mirror the site's URLs, so a page's "Edit this page" link is `/admin` + i
 
 - `/products` — Searchable list of makes and their products (the home page)
 - `/products/{make}` — Edit a make: name, other names, description; lists its products by type
-- `/products/{make}/{model}` — Edit a product: model, product type, other names, specs (styles, film, mounts, focal length and aperture, as far as its type has them; changing the type removes the rest on saving), description, links, troubleshooting; lists the documents that cover it and those related to it
+- `/products/{make}/{model}` — Edit a product: model, product type, other names, specs (styles, film, mounts, focal length and aperture, as far as its type has them; changing the type removes the rest on saving; a spec that was looked up and left blank says why), description, links, troubleshooting; lists the documents that cover it and those related to it
 - `/files`, `/files/{id}` — Search and view documents: details, where they are on the archive, and the products listing them (corrected in the library app)
 - `/cameras/*`, `/lenses/*` — the old addresses, sent to `/products`
 - `/links`, `/links/{id}` — Search and edit links
@@ -214,7 +214,7 @@ and fetches each one's thumbnail into `site/_data/ia/`. Linking checks a row's
 `Products` and `RelatedProducts` against `data/products/`, since a missing record fails the build. It's its own uv project with its own
 [CLAUDE.md](importer/CLAUDE.md) and [README](importer/README.md): read those before
 touching it, and run its commands from `importer/` (`uv sync`, `uv run pytest`).
-Its Claude skills, `/identify` and `/quick-identify`, are in `.claude/skills/` here
+Its Claude skills, `/identify`, `/quick-identify` and `/identify-products` (which fills in products' missing specs), are in `.claude/skills/` here
 at the root so they load from a session started at the repo root.
 
 Its PDFs live at the repo root in `raw-files/` and `processed-files/` — 60+ GB,

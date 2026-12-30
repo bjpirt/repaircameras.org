@@ -6,6 +6,8 @@ styles:
 film:
   - "120"
   - 2x3
+specsChecked:
+  mounts: "none: lenses are fitted on boards"
 ---
 
 

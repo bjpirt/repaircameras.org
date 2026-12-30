@@ -1,7 +1,7 @@
 import { ProductRecordSchema } from "@shared/schemas/records";
 import type { ProductFile } from "@shared/recordFiles";
-import { fitListSpecs, isLens, type ListSpec, type SpecVocabularies } from "@shared/productSpecs";
-import type { ProductSpecs, TroubleshootingEntry } from "@shared/schemas/records";
+import { fitListSpecs, isLens, pickChecked, type ListSpec, type SpecVocabularies } from "@shared/productSpecs";
+import type { ProductSpecs, SpecsChecked, TroubleshootingEntry } from "@shared/schemas/records";
 
 // State for editing a product's record (data/products/{make}/{model}.md).
 // Products are created by the importer with the first document about them;
@@ -33,6 +33,8 @@ export interface ProductEditorState {
   focalLength: string;
   longestFocalLength: string;
   maxAperture: string;
+  // Why each blank spec is blank, for the type the product was saved as
+  checked: { productType: string; notes: SpecsChecked | undefined };
   newLinks: NewLinkFormState[];
 
   loading: boolean;
@@ -82,6 +84,7 @@ export const createInitialState = (): ProductEditorState => ({
   focalLength: "",
   longestFocalLength: "",
   maxAperture: "",
+  checked: { productType: "", notes: undefined },
   newLinks: [],
   loading: true,
   saving: false,
@@ -91,13 +94,14 @@ export const createInitialState = (): ProductEditorState => ({
   saveSuccess: false,
 });
 
-const specFields = ({ styles, film, mounts, focalLength, maxAperture }: ProductSpecs) => ({
+const specFields = ({ productType, specsChecked, styles, film, mounts, focalLength, maxAperture }: ProductFile) => ({
   styles: styles ?? [],
   film: film ?? [],
   mounts: mounts ?? [],
   focalLength: focalLength ? String(focalLength.min) : "",
   longestFocalLength: focalLength && focalLength.max !== focalLength.min ? String(focalLength.max) : "",
   maxAperture: maxAperture === undefined ? "" : String(maxAperture),
+  checked: { productType, notes: specsChecked },
 });
 
 const edited = (state: ProductEditorState, changes: Partial<ProductEditorState>): ProductEditorState => ({
@@ -253,6 +257,12 @@ function readLensFields(state: ProductEditorState): Pick<ProductSpecs, LensSpec>
   };
 }
 
+// The notes saving will keep: those for specs still blank, unless the type changes
+function keptNotes(state: ProductEditorState, specs: ProductSpecs): SpecsChecked | undefined {
+  const { productType, notes } = state.checked;
+  return productType === state.productType ? pickChecked(notes, specs) : undefined;
+}
+
 // What saving will take off the product because its type can't have it
 export function removedSpecs(state: ProductEditorState, vocabularies: SpecVocabularies | undefined): string[] {
   const lists = vocabularies ? fitListSpecs(state.productType, state, vocabularies).removed : [];
@@ -279,13 +289,18 @@ export function buildAndValidate(
     ? fitListSpecs(state.productType, state, vocabularies).specs
     : state;
   const { errors: lensErrors, ...lensSpecs } = isLens(state.productType) ? readLensFields(state) : { errors: [] };
-  const result = ProductRecordSchema.safeParse({
-    model: state.model.trim(),
-    productType: state.productType,
+  const specs: ProductSpecs = {
     ...(styles.length > 0 ? { styles } : {}),
     ...(film.length > 0 ? { film } : {}),
     ...(mounts.length > 0 ? { mounts } : {}),
     ...lensSpecs,
+  };
+  const specsChecked = keptNotes(state, specs);
+  const result = ProductRecordSchema.safeParse({
+    model: state.model.trim(),
+    productType: state.productType,
+    ...specs,
+    ...(specsChecked ? { specsChecked } : {}),
     aliases: state.aliases,
     relatedLinks,
     troubleshooting: state.troubleshooting,

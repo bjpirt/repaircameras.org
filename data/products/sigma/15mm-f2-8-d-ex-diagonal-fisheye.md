@@ -8,6 +8,8 @@ focalLength:
   min: 15
   max: 15
 maxAperture: 2.8
+specsChecked:
+  mounts: "unsure: perhaps nikon-f: the D suggests the Nikon version, but the name gives no mount"
 ---
 
 
