@@ -383,11 +383,12 @@ main {
 
   h2 {
     font-size: 200%;
-    margin-bottom: 30px;
+    // Each on its own line, its background only as wide as its text
+    width: fit-content;
+    margin: 0 auto 30px;
     padding: 15px;
     font-weight: bold;
     background: #fff;
-    display: inline-block;
 
     &.sub {
       font-size: 20px;
