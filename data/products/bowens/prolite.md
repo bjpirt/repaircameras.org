@@ -1,0 +1,6 @@
+---
+model: Prolite
+productType: flashes
+---
+
+
