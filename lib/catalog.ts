@@ -43,11 +43,19 @@ export type Catalog = {
   makeTypes: MakeTypePage[];
   makes: MakePage[];
   products: Record<string, ProductPage>;
+  // Document id -> the ids of the products listing it, by title. Absent when
+  // none do
+  listedBy: Record<string, DocumentListing>;
 };
+
+// The products a document covers, and those it's related to
+export type DocumentListing = { documents: string[]; related: string[] };
 
 // Model names in natural order, so "35" sorts before "139"
 const byModel = (a: ProductPage, b: ProductPage) =>
   a.product.model.localeCompare(b.product.model, undefined, { numeric: true });
+const byTitle = (a: ProductPage, b: ProductPage) =>
+  a.title.localeCompare(b.title, undefined, { numeric: true });
 const byName = (a: { make: Make }, b: { make: Make }) => a.make.name.localeCompare(b.make.name);
 
 export const MAKES_URL = "/products/";
@@ -95,6 +103,13 @@ export function buildCatalog(
     };
   }
 
+  const listedBy: Record<string, DocumentListing> = {};
+  for (const page of Object.values(products).sort(byTitle)) {
+    for (const list of ["documents", "related"] as const) {
+      for (const id of page[list]) (listedBy[id] ??= { documents: [], related: [] })[list].push(page.id);
+    }
+  }
+
   const makeTypes: MakeTypePage[] = [];
   for (const type of productTypes) {
     for (const make of Object.values(records.makes)) {
@@ -124,5 +139,5 @@ export function buildCatalog(
     }))
     .sort(byName);
 
-  return { types: typePages, makeTypes, makes, products };
+  return { types: typePages, makeTypes, makes, products, listedBy };
 }

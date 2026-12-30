@@ -19,10 +19,25 @@ const breadcrumbForPage = (page: PageMetadata): Breadcrumb => {
   };
 };
 
+// Every page by its URL, worked out once for each list of pages: every page has
+// breadcrumbs, and searching the list for each took a quarter of the build
+const indexes = new WeakMap<PageMetadata[], Map<string, PageMetadata>>();
+
 const findFullPage = (
   url: string,
   allPages: PageMetadata[]
-): PageMetadata | undefined => allPages.find((p) => p.page.url === url);
+): PageMetadata | undefined => {
+  let index = indexes.get(allPages);
+  if (!index) {
+    index = new Map();
+    for (const page of allPages) {
+      // The first, if two have the same URL
+      if (!index.has(page.page.url)) index.set(page.page.url, page);
+    }
+    indexes.set(allPages, index);
+  }
+  return index.get(url);
+};
 
 const getParentUrl = (url: string): string => {
   return `${url.split("/").slice(0, -2).join("/")}/`;

@@ -35,9 +35,7 @@ export const data = {
 // The products whose pages list this file, so a manual page links back into the
 // site: those it covers, or those it's related to
 const usedBy = (iaFile: IaFile, catalog: Catalog, list: "documents" | "related"): ProductPage[] =>
-  Object.values(catalog.products)
-    .filter((p) => p[list].includes(iaFile.id))
-    .sort((a, b) => a.title.localeCompare(b.title, undefined, { numeric: true }));
+  (catalog.listedBy[iaFile.id]?.[list] ?? []).map((id) => catalog.products[id]);
 
 const productList = (heading: string, products: ProductPage[]) => (
   <div class="iaUsedBy">
