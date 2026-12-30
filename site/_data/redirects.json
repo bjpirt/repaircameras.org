@@ -3510,5 +3510,17 @@
   {
     "from": "/film-cameras/sankyo/",
     "to": "/products/sankyo/"
+  },
+  {
+    "from": "/products/waltz/electric/",
+    "to": "/products/walz/electric/"
+  },
+  {
+    "from": "/products/waltz/",
+    "to": "/products/walz/"
+  },
+  {
+    "from": "/film-cameras/waltz/",
+    "to": "/film-cameras/walz/"
   }
 ]
