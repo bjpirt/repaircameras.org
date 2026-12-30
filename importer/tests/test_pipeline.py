@@ -227,6 +227,24 @@ def test_skip_upload_tags_but_sends_nothing(ia, configured):
     assert row_n1()["State"] == "ready" and ia.uploads == []
 
 
+def test_no_upload_links_finished_items_but_uploads_nothing(ia, configured):
+    rows = [nikon(), make_row("u2", "u.pdf", "uploaded", ArchiveId="repaircameras-x",
+                              OutputPath="cameras/nikon/x.pdf")]
+    ia.add("repaircameras-x", "x.pdf", 10, thumb=True)
+    save(*rows)
+    stage_file(rows[0])
+    process("--no-upload")
+    lib = read_library()
+    assert ia.uploads == [] and lib["n1"]["State"] == "ready"
+    assert lib["u2"]["State"] in ("archived", "processed")
+
+
+def test_no_upload_and_skip_upload_refused_together(ia, configured, capsys):
+    save(nikon())
+    assert process("--no-upload", "--skip-upload") == 1
+    assert "don't go together" in capsys.readouterr().out
+
+
 def test_published_row_with_no_copy_left_is_compressed_from_raw(ia, configured, monkeypatch):
     """A row first published from the site's retired site/files/ has no staged copy;
     --force-upload recompresses the raw scan rather than skipping."""

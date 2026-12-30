@@ -276,7 +276,8 @@ State says where a row is; the date columns (`ArchiveUploaded`,
 - One pass, stages in order (`pipeline/run.py`): backup, scan (`--no-scan`), reconcile,
   [adopt], correct, upload, check, link. Each stage selects its own rows by State +
   `--only`, and saves per row, so a Stop or crash loses at most the row in hand.
-  `--limit` counts uploads only. `--dry-run` doesn't scan and writes nothing.
+  `--limit` counts uploads only (`--limit 0` is no limit); `--no-upload` skips the upload
+  stage alone, `--skip-upload` everything after copy+tag. `--dry-run` doesn't scan and writes nothing.
 - The repo comes from `--repo`, else `repo_path` in gitignored `config.json` (relative to
   this folder; `..`, the repo this lives in). Tests redirect `config.CONFIG_PATH`.
 - `--status-lines` (on `scan` too) prints `@@status {json}` lines (`progress.py`) between the report
