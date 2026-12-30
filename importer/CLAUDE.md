@@ -115,7 +115,7 @@ State says where a row is; the date columns (`ArchiveUploaded`,
 | State | What scan does |
 | --- | --- |
 | `new` | fills **blank** key columns by identifying, recomputes derived columns |
-| `guessed`, `later` | recomputes derived columns, **never guesses** — Claude's/your values stand. `later` = parked by you; `identify` skips it |
+| `guessed`, `later` | recomputes derived columns, **never guesses** — Claude's/your values stand. `later` = parked by you; `identify` skips it unless `--state later` (it then becomes `guessed`) |
 | `ready` | nothing — every column frozen, derived ones included |
 | `uploaded`, `archived`, `processed` | nothing — set only by `process`; read-only in the app |
 | `corrected` | nothing — on IA, edited in the app since; `process` sends it. With the three above, `ON_ARCHIVE_STATES` |
