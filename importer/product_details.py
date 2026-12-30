@@ -230,7 +230,9 @@ Keep each to one short line.
   backs. A camera for "120 or 220" gets both.
 - **mounts** (list; lenses and cameras): a camera's mount, only if its lenses
   interchange (otherwise `fixed` or `board`); the mounts a lens was made in. An independent
-  maker's lens sold in several, whose version nobody can tell, is `unsure`.
+  maker's lens sold in several gets only those its own `documents` show, with a part or a
+  drawing for that version (a general key to mount letters isn't enough); if they show
+  none, `unsure`.
 - **focalLength** (lenses), in mm: `"50"`, or `"70-210"` for a zoom.
 - **maxAperture** (lenses): the widest f-number, `"2.8"` (`"3.5"` for an f/3.5-4.5).
 - A record for a family of lenses gets only what's true of all of them; the rest is
