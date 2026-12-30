@@ -12,6 +12,7 @@ export function render({ catalog, taxonomy, ia, links, publications, library }) 
   const index = buildContentIndex({
     catalog,
     productTypes: taxonomy["product-types"],
+    specs: taxonomy,
     ia,
     links,
     publications,

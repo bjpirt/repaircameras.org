@@ -50,6 +50,7 @@ const sources = (overrides: Partial<ContentSources> = {}): ContentSources => ({
     { id: "md-3-manual", products: ["nikon/md-3"], related: ["nikon/f2"], docType: "repair-manual", entry: { identifier: "repaircameras-md-3-manual", file: "md-3-manual.pdf", title: "MD-3" } },
   ]),
   productTypes,
+  specs: { styles: [], film: [], mounts: [] },
   ia: {},
   links: {},
   publications: {},
@@ -62,6 +63,19 @@ describe("buildContentIndex", () => {
       { slug: "film-cameras", label: "Film cameras" },
       { slug: "lenses", label: "Lenses" },
     ]);
+  });
+
+  it("lists the styles, film and mounts a product can have, without what only the site shows", () => {
+    const styles = [{ slug: "slr", label: "SLR", title: "Single-lens reflex cameras", description: "A mirror" }];
+    const specs = {
+      styles: [{ productType: "film-cameras", styles }],
+      film: [{ slug: "120", label: "120", productTypes: ["film-cameras"] }],
+      mounts: [{ slug: "m42", label: "M42" }, { slug: "canon-ef", label: "Canon EF", note: "EF-S too" }],
+    };
+    expect(buildContentIndex(sources({ specs })).specs).toEqual({
+      ...specs,
+      styles: [{ productType: "film-cameras", styles: [{ slug: "slr", label: "SLR" }] }],
+    });
   });
 
   it("indexes makes by name with their aliases", () => {

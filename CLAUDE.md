@@ -83,7 +83,7 @@ A missing thumbnail doesn't fail the build: it logs a warning and the page shows
 
 **Redirects**: when a page moves, add its old and new URL to `site/_data/redirects.json`. `site/redirects.11ty.js` writes a page at the old URL that refreshes to the new one (`lib/redirects.ts`). The sitemap leaves these pages out.
 
-**Content index**: `site/contentIndex.11ty.js` publishes `/admin/content-index.json`, a summary of every product type, make, product, document (with its products, and `library: true` when the Library lists it), link and publication built by `lib/contentIndex.ts` from the catalog. The admin uses it to search content without reading hundreds of files from GitHub.
+**Content index**: `site/contentIndex.11ty.js` publishes `/admin/content-index.json`, a summary of every product type, the styles, film and mounts products can have, make, product, document (with its products, and `library: true` when the Library lists it), link and publication built by `lib/contentIndex.ts` from the catalog. The admin uses it to search content without reading hundreds of files from GitHub.
 
 **Search** (`lib/search/`): runs in the browser, with no server. `site/searchIndex.11ty.js` publishes `/search/index.json` (`searchIndex.ts`: every make, product and document with the labels the filters show), and `site/searchScript.11ty.js` bundles `main.ts` with esbuild (`lib/build/bundle.ts`) into `/static/js/search.js`, which every page loads; the index is only downloaded once a search box is used. `match.ts` compares typed words with names (ignoring punctuation and accents, with near misspellings only when nothing else matches), `search.ts` ranks makes, products and documents, `filters.ts` holds the results page's filters and sort order (kept in its address, e.g. `/search/?q=nikon&type=lenses`; choosing a style, film or mount shows only products, since a document can cover several; with nothing typed they name the page, and `searchUrl()` makes a link to one), and `suggestions.ts` and `resultsPage.ts` draw them. `components/SearchBox.tsx` is in the header of every page but the home page, which has a larger one in its banner. Add text to the page with `el()` (`dom.ts`), never as HTML, as it includes what the visitor typed.
 
@@ -134,7 +134,7 @@ A React single-page app for managing site content via GitHub's API. Built with V
 
 ```
 admin/src/
-├── components/       # Reusable UI (AliasesEditor, ResourcePicker, LinkCreator, ThumbnailInput, TroubleshootingEditor, ContentTabs, EditorMessages, LeaveConfirmation)
+├── components/       # Reusable UI (AliasesEditor, ProductSpecsEditor, ResourcePicker, LinkCreator, ThumbnailInput, TroubleshootingEditor, ContentTabs, EditorMessages, LeaveConfirmation)
 ├── content/          # Content index provider, product search, slug checks
 ├── drafts/           # Draft provider, storage, pull request summary, DraftBar
 ├── hooks/            # useAuth, useUnsavedEdits
@@ -154,7 +154,7 @@ Routes mirror the site's URLs, so a page's "Edit this page" link is `/admin` + i
 
 - `/products` — Searchable list of makes and their products (the home page)
 - `/products/{make}` — Edit a make: name, other names, description; lists its products by type
-- `/products/{make}/{model}` — Edit a product: model, product type, other names, description, links, troubleshooting; lists the documents that cover it and those related to it
+- `/products/{make}/{model}` — Edit a product: model, product type, other names, specs (styles, film, mounts, focal length and aperture, as far as its type has them; changing the type removes the rest on saving), description, links, troubleshooting; lists the documents that cover it and those related to it
 - `/files`, `/files/{id}` — Search and view documents: details, where they are on the archive, and the products listing them (corrected in the library app)
 - `/cameras/*`, `/lenses/*` — the old addresses, sent to `/products`
 - `/links`, `/links/{id}` — Search and edit links

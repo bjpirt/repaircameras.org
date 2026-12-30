@@ -3,6 +3,8 @@ import { useEffect, useRef, useState } from "react";
 interface Resource {
   id: string;
   title: string;
+  // Shown beside its title in the results, and searched
+  note?: string;
 }
 
 interface Props {
@@ -16,7 +18,7 @@ interface Props {
 
 const MAX_RESULTS = 20;
 
-// Attach existing files or links to a page by searching their titles
+// Attach existing links, or a product's lens mounts, by searching their titles
 export default function ResourcePicker({ resources, selectedIds, placeholder, onAdd, onRemove }: Props) {
   const [query, setQuery] = useState("");
   const [open, setOpen] = useState(false);
@@ -35,7 +37,7 @@ export default function ResourcePicker({ resources, selectedIds, placeholder, on
   const results = query
     ? resources
         .filter((resource) => !selectedIds.includes(resource.id))
-        .filter((resource) => `${resource.title} ${resource.id}`.toLowerCase().includes(lowerQuery))
+        .filter((resource) => `${resource.title} ${resource.id} ${resource.note ?? ""}`.toLowerCase().includes(lowerQuery))
         .slice(0, MAX_RESULTS)
     : [];
 
@@ -62,6 +64,7 @@ export default function ResourcePicker({ resources, selectedIds, placeholder, on
           <input
             type="text"
             placeholder={placeholder}
+            aria-label={placeholder}
             value={query}
             onChange={(e) => {
               setQuery(e.target.value);
@@ -82,6 +85,7 @@ export default function ResourcePicker({ resources, selectedIds, placeholder, on
                     }}
                   >
                     {resource.title}
+                    {resource.note && <span className="picker-note"> {resource.note}</span>}
                   </button>
                 </li>
               ))}

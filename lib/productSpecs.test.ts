@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { pickSpecs, specProblems } from "./productSpecs";
+import { fitListSpecs, pickSpecs, specProblems } from "./productSpecs";
 
 const vocabularies = {
   styles: [
@@ -43,6 +43,27 @@ describe("specProblems", () => {
       "mounts: nikon-z isn't one for lenses",
       "mounts: nikon-f is listed twice",
     ]);
+  });
+});
+
+describe("fitListSpecs", () => {
+  const camera = { styles: ["tlr"], film: ["120"], mounts: ["nikon-f"] };
+
+  it("keeps what the type can have", () => {
+    expect(fitListSpecs("film-cameras", camera, vocabularies)).toEqual({ specs: camera, removed: [] });
+  });
+
+  it("takes off what another type has, naming it", () => {
+    expect(fitListSpecs("lenses", camera, vocabularies)).toEqual({
+      specs: { styles: [], film: [], mounts: ["nikon-f"] },
+      removed: ["TLR", "120"],
+    });
+    expect(fitListSpecs("tools", camera, vocabularies).removed).toEqual(["TLR", "120", "Nikon F"]);
+  });
+
+  it("keeps a value the vocabularies don't have yet", () => {
+    const specs = { styles: [], film: [], mounts: ["nikon-z"] };
+    expect(fitListSpecs("lenses", specs, vocabularies)).toEqual({ specs, removed: [] });
   });
 });
 

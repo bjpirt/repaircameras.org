@@ -66,6 +66,51 @@ describe("ProductEditor", () => {
     expect(savedText()).toContain("productType: camera-accessories");
   });
 
+  it("sets a camera's style, film and mount", async () => {
+    const user = userEvent.setup();
+    renderRoutes(routes, "/products/nikon/fe");
+    await user.click(await screen.findByLabelText("SLR"));
+    await user.click(screen.getByLabelText("35mm / 135"));
+    await user.type(screen.getByLabelText("Search lens mounts..."), "nikon");
+    await user.click(screen.getByRole("button", { name: "Nikon F" }));
+    expect(screen.queryByLabelText("Focal length (mm)")).not.toBeInTheDocument();
+    await user.click(screen.getByText("Save to draft"));
+
+    await waitFor(() => expect(draftState.current!.saveChanges).toHaveBeenCalled());
+    expect(savedText()).toContain("styles:\n  - slr\nfilm:\n  - 35mm\nmounts:\n  - nikon-f\n");
+  });
+
+  it("finds a mount by its note", async () => {
+    const user = userEvent.setup();
+    renderRoutes(routes, "/products/nikon/fe");
+    await user.type(await screen.findByLabelText("Search lens mounts..."), "FL and R");
+    expect(screen.getByRole("button", { name: /Canon FD/ })).toBeInTheDocument();
+  });
+
+  it("offers a lens's fields when it becomes a lens, and says what saving removes", async () => {
+    const user = userEvent.setup();
+    renderRoutes(routes, "/products/nikon/fe");
+    await user.click(await screen.findByLabelText("SLR"));
+    await user.selectOptions(screen.getByLabelText("Product type"), "lenses");
+    expect(screen.getByRole("status")).toHaveTextContent("doesn't have: SLR.");
+    expect(screen.queryByLabelText("35mm / 135")).not.toBeInTheDocument();
+    await user.click(screen.getByLabelText("Zoom"));
+    await user.type(screen.getByLabelText("Focal length (mm)"), "35");
+    await user.type(screen.getByLabelText(/^Longest focal length/), "70");
+    await user.type(screen.getByLabelText(/^Maximum aperture/), "3.5");
+    await user.click(screen.getByText("Save to draft"));
+
+    await waitFor(() => expect(draftState.current!.saveChanges).toHaveBeenCalled());
+    expect(savedText()).toContain("styles:\n  - zoom\nfocalLength:\n  min: 35\n  max: 70\nmaxAperture: 3.5\n");
+  });
+
+  it("has no specifications for a type without any", async () => {
+    const user = userEvent.setup();
+    renderRoutes(routes, "/products/nikon/fe");
+    await user.selectOptions(await screen.findByLabelText("Product type"), "camera-accessories");
+    expect(screen.queryByRole("heading", { name: "Specifications" })).not.toBeInTheDocument();
+  });
+
   it("adds an existing link and other names", async () => {
     const user = userEvent.setup();
     renderRoutes(routes, "/products/nikon/fe");

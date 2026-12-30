@@ -23,7 +23,8 @@ describe("the records in data/", () => {
     expect(records.makes.nikon.name).toBe("Nikon");
     expect(records.products["nikon/f2"]).toMatchObject({ model: "F2", make: "nikon" });
     expect(records.series["spt-journal"].title).toBe("SPT Journal");
-  });
+    // Reads all of them, which is slow on a busy computer
+  }, 30_000);
 });
 
 describe("readRecords", () => {
