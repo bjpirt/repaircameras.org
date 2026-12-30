@@ -72,6 +72,12 @@ def test_note_replaces_claude_segment_and_keeps_others():
     assert identify.with_note("", "first") == "claude: first"
 
 
+def test_with_note_keeps_your_note_on_the_line_after_claudes():
+    notes = "claude: factory formula\nTODO: Check extra pages | not-dup: abc"
+    assert identify.with_note(notes, "corrections list first") == \
+        "TODO: Check extra pages | not-dup: abc | claude: corrections list first"
+
+
 def test_parse_assignments():
     assert identify.parse_assignments(["DocType=parts-list", "Products=(A, B=c, lenses)"]) == {
         "DocType": "parts-list", "Products": "(A, B=c, lenses)"}
