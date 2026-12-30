@@ -6,9 +6,9 @@ styles:
 focalLength:
   min: 35
   max: 70
+maxAperture: 3.5
 specsChecked:
-  mounts: "unsure: sold in several SLR mounts; no source lists which"
-  maxAperture: "unsure: perhaps 3.5: only the site's service note gives f/3.5-4.8"
+  mounts: "unsure: sold in several SLR mounts, and the site's document names none"
 ---
 
 

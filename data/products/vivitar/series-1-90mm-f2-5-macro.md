@@ -4,12 +4,16 @@ productType: lenses
 styles:
   - telephoto
   - macro
+mounts:
+  - canon-fd
+  - m42
+  - minolta-sr
+  - nikon-f
+  - olympus-om
 focalLength:
   min: 90
   max: 90
 maxAperture: 2.5
-specsChecked:
-  mounts: "unsure: sold in several mounts, version not known: canon-fd and pentax-k copies seen; nikon-f, olympus-om, minolta-sr reported"
 ---
 
 

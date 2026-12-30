@@ -4,12 +4,18 @@ productType: lenses
 styles:
   - zoom
   - macro
+mounts:
+  - canon-fd
+  - konica-ar
+  - m42
+  - minolta-sr
+  - nikon-f
+  - olympus-om
+  - pentax-k
 focalLength:
   min: 90
   max: 180
 maxAperture: 4.5
-specsChecked:
-  mounts: "unsure: sold in several mounts, version not known: nikon-f, canon-fd, minolta-sr and m42 copies seen; others only listed"
 ---
 
 

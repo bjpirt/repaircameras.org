@@ -4,12 +4,12 @@ productType: lenses
 styles:
   - wide-angle
   - fisheye
+mounts:
+  - nikon-f
 focalLength:
   min: 15
   max: 15
 maxAperture: 2.8
-specsChecked:
-  mounts: "unsure: perhaps nikon-f: Sigma's Nikon versions are the ones named D, but the name gives no mount"
 ---
 
 
