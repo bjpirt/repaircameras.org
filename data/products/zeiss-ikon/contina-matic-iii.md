@@ -5,8 +5,8 @@ styles:
   - viewfinder
 film:
   - 35mm
-specsChecked:
-  mounts: "unsure: no such mount in the list: Zeiss Ikon Pantar front components"
+mounts:
+  - zeiss-ikon-pantar
 ---
 
 

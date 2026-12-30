@@ -15,6 +15,11 @@
     "note": "EF-S too"
   },
   {
+    "slug": "canon-ex",
+    "label": "Canon EX",
+    "note": "Only the front of the lens is swapped"
+  },
+  {
     "slug": "minolta-sr",
     "label": "Minolta SR",
     "note": "MC and MD lenses"
@@ -218,6 +223,16 @@
   {
     "slug": "contax-645",
     "label": "Contax 645"
+  },
+  {
+    "slug": "contaflex-pro-tessar",
+    "label": "Contaflex Pro-Tessar",
+    "note": "Only the front of the lens is swapped: the Contaflex III, IV, Rapid and Super models"
+  },
+  {
+    "slug": "zeiss-ikon-pantar",
+    "label": "Zeiss Ikon Pantar",
+    "note": "Only the front of the lens is swapped: the Contaflex Alpha, Beta and Prima, and the Contina III"
   },
   {
     "slug": "pentacon-six",

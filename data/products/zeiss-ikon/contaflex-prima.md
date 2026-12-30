@@ -5,8 +5,8 @@ styles:
   - slr
 film:
   - 35mm
-specsChecked:
-  mounts: "unsure: no such mount in the list: Contaflex Pantar (interchangeable front components)"
+mounts:
+  - zeiss-ikon-pantar
 ---
 
 
