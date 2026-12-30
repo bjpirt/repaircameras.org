@@ -385,75 +385,185 @@ main {
   }
 }
 
-/* Internet Archive hosted files */
+/* A document's page: its first page beside its details */
 
-.iaReader {
-  margin: 20px 0;
+.filePage {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 24px 48px;
+  max-width: 1200px;
+  margin-top: 16px;
+}
 
-  .iaReader-facade {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    padding: 16px;
+.fileCover {
+  flex: 0 1 360px;
+  max-width: 100%;
+
+  // Smaller on a phone, so the title isn't pushed off the screen
+  @media (max-width: 800px) {
+    flex-basis: 220px;
+  }
+}
+
+.fileCover-link {
+  position: relative;
+  display: block;
+
+  img {
+    display: block;
+    width: 100%;
+    // A web page saved as one long page is cut off, not shown whole
+    max-height: 620px;
+    object-fit: cover;
+    object-position: top;
     background: #fff;
-    border: 1px solid $line;
-    border-radius: 8px;
-    cursor: pointer;
-    font: inherit;
-    text-align: left;
-
-    &:hover .iaReader-cta {
-      text-decoration: underline;
-    }
-
-    img {
-      max-width: 110px;
-      filter: drop-shadow(1px 2px 3px rgba(0, 0, 0, 0.3));
-    }
+    border-radius: 6px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08), 0 8px 24px rgba(0, 0, 0, 0.14);
   }
 
-  .iaReader-cta {
-    color: $link;
-    font-size: 110%;
+  &:hover .fileCover-cta {
+    background: $ink-hover;
   }
+}
+
+.fileCover-cta {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 8px 18px;
+  background: $ink;
+  border-radius: 999px;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+// The reader needs the page's width, so the details move under it
+.fileCover-reading {
+  flex: 1 0 100%;
 }
 
 .iaReader-embed {
+  display: block;
   width: 100%;
-  max-width: 720px;
-  height: 680px;
+  height: 80vh;
+  min-height: 480px;
   border: 1px solid $line;
 }
 
-.iaActions {
-  margin: 20px 0 10px;
+.fileAbout {
+  flex: 1 1 400px;
+  min-width: 0;
 
-  .iaDownload {
-    display: inline-block;
-    padding: 10px 16px;
-    background: $ink;
+  h1 {
+    margin-top: 0;
+  }
+}
+
+.fileButtons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 20px 0;
+
+  a {
+    padding: 11px 20px;
+    border: 1px solid $ink;
     border-radius: 8px;
-    color: #fff;
+    font-weight: 600;
     text-decoration: none;
+  }
+
+  .fileDownload {
+    background: $ink;
+    color: #fff;
 
     &:hover {
       background: $ink-hover;
     }
   }
+
+  .fileRead {
+    background: #fff;
+    color: $ink;
+
+    &:hover {
+      background: $tint;
+    }
+  }
 }
 
-.iaAuthor {
-  margin-top: -0.5em;
-  color: $muted;
+.fileDetails {
+  width: 100%;
+  border: 1px solid $line;
+  border-radius: 8px;
+  border-spacing: 0;
+  background: #fff;
+  font-size: 15px;
+
+  th,
+  td {
+    padding: 10px 16px;
+    border-bottom: 1px solid $line-light;
+    text-align: left;
+    vertical-align: top;
+  }
+
+  th {
+    width: 34%;
+    color: $muted;
+    font-weight: 400;
+  }
+
+  tr:last-child > * {
+    border-bottom: 0;
+  }
+
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    margin: 0;
+  }
 }
 
-.iaAttribution {
-  font-size: 85%;
-  color: $muted;
-}
+.moreDocuments {
+  max-width: 1200px;
+  margin-top: 40px;
 
-.iaUsedBy {
-  margin-top: 30px;
+  ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+    gap: 18px;
+    margin: 0;
+    list-style: none;
+  }
+
+  li {
+    margin: 0;
+    font-size: 14px;
+  }
+
+  a {
+    display: block;
+  }
+
+  // Every picture has the same space, so the titles line up
+  img {
+    display: block;
+    width: 110px;
+    height: 146px;
+    margin-bottom: 8px;
+    object-fit: contain;
+    object-position: left bottom;
+    filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.25));
+  }
 }
 
 .content {

@@ -30,6 +30,8 @@ type IaFile = {
   downloadUrl: string;
   embedUrl: string;
   thumbnail: ImageCollection;
+  // Where its cover is, a 600px picture of its first page, once it has one
+  cover?: string;
 };
 
 export default IaFile;

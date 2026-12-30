@@ -12,7 +12,6 @@ type ImageMetadata = {
 
 export type ImageCollection = {
   webp: ImageMetadata[];
-  jpeg: ImageMetadata[];
 };
 
 export default ImageMetadata;

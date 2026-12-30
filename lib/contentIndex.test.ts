@@ -21,7 +21,6 @@ const withThumbnail: ImageCollection = {
       size: 1,
     },
   ],
-  jpeg: [],
 };
 
 const productTypes: ProductType[] = [

@@ -1,13 +1,21 @@
-// Swap the cover facade for the Internet Archive reader on click, so IA's
+// Open the Internet Archive reader where the cover is, across the page, so IA's
 // viewer scripts only load for readers who ask for them.
-document.querySelectorAll("[data-ia-embed]").forEach((facade) => {
-  facade.addEventListener("click", () => {
+const readLinks = document.querySelectorAll("[data-ia-embed]");
+readLinks.forEach((link) => {
+  link.addEventListener("click", (event) => {
+    // Opening it in a new tab still goes to the Internet Archive
+    if (event.metaKey || event.ctrlKey || event.shiftKey) return;
+    event.preventDefault();
     const iframe = document.createElement("iframe");
-    iframe.src = facade.dataset.iaEmbed;
-    iframe.title = facade.dataset.iaTitle;
+    iframe.src = link.dataset.iaEmbed;
+    iframe.title = link.dataset.iaTitle;
     iframe.className = "iaReader-embed";
     iframe.setAttribute("allowfullscreen", "");
-    iframe.setAttribute("loading", "lazy");
-    facade.replaceWith(iframe);
+    const cover = document.querySelector(".fileCover");
+    cover.replaceChildren(iframe);
+    cover.classList.add("fileCover-reading");
+    document.querySelector(".fileRead").remove();
+    cover.scrollIntoView({ block: "nearest" });
+    iframe.focus();
   });
 });

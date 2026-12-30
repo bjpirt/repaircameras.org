@@ -1,19 +1,32 @@
 import { MainTemplate } from "@components/MainTemplate";
 import { EditPageLink } from "@components/EditPageLink";
+import { FileButtons, FileCover, FileDetails, MoreForProduct } from "@components/FileDetails";
 import PageMetadata, { Page } from "../lib/types/PageMetadata";
 import IaFile from "../lib/types/IaFile";
-import { formatFileSize } from "../lib/formatSize";
-import { thumbnailUrl } from "../lib/thumbnails";
+import type Publication from "../lib/types/Publication";
 import type { Catalog, ProductPage } from "../lib/catalog";
+import { fileTrail, moreDocuments } from "../lib/filePage";
 import type { Library } from "../lib/library";
+import type { Taxonomy } from "../lib/schemas/taxonomy";
 
 type ViewProps = {
   iaFile: IaFile;
+  ia: Record<string, IaFile>;
   catalog: Catalog;
+  taxonomy: Taxonomy;
   page: Page;
   collections: { all: PageMetadata[] };
 };
 
+type TrailData = {
+  iaFile: IaFile;
+  catalog: Catalog;
+  publications: Record<string, Publication>;
+  library: Library;
+};
+
+// A document's page: its first page large, how to read or download it, what's
+// known of it, and other documents for the same product
 export const data = {
   pagination: {
     data: "ia",
@@ -26,61 +39,24 @@ export const data = {
   eleventyComputed: {
     permalink: ({ iaFile }: { iaFile: IaFile }) => iaFile.url,
     title: ({ iaFile }: { iaFile: IaFile }) => iaFile.title,
-    // A Library document's trail goes through the Library: Home › Library › it
-    trail: ({ iaFile, library }: { iaFile: IaFile; library: Library }) =>
-      library.documents.includes(iaFile.id) ? [{ title: "Library", url: library.url }] : undefined,
+    trail: ({ iaFile, catalog, publications, library }: TrailData) =>
+      fileTrail(iaFile, catalog, publications, library),
   },
-};
-
-// The products whose pages list this file, so a manual page links back into the
-// site: those it covers, or those it's related to
-const usedBy = (iaFile: IaFile, catalog: Catalog, list: "documents" | "related"): ProductPage[] =>
-  (catalog.listedBy[iaFile.id]?.[list] ?? []).map((id) => catalog.products[id]);
-
-const productList = (heading: string, products: ProductPage[]) => (
-  <div class="iaUsedBy">
-    <h2>{heading}</h2>
-    <ul>
-      {products.map((product) => (
-        <li>
-          <a href={product.url}>{product.title}</a>
-        </li>
-      ))}
-    </ul>
-  </div>
-);
-
-const readerFacade = (iaFile: IaFile) => {
-  return (
-    <div class="iaReader">
-      <button
-        type="button"
-        class="iaReader-facade"
-        data-ia-embed={iaFile.embedUrl}
-        data-ia-title={iaFile.title}
-      >
-        <img src={thumbnailUrl(iaFile.thumbnail)} alt={`Cover of ${iaFile.title}`} />
-        <span class="iaReader-cta">Read online</span>
-      </button>
-      <noscript>
-        <p>
-          <a href={iaFile.detailsUrl} target="_blank" rel="noopener">
-            Read this file on the Internet Archive
-          </a>
-        </p>
-      </noscript>
-    </div>
-  );
 };
 
 export function iaFiles({
   iaFile,
+  ia,
   catalog,
+  taxonomy,
   page,
   collections: { all: allPages },
 }: ViewProps): JSX.Element {
-  const products = usedBy(iaFile, catalog, "documents");
-  const related = usedBy(iaFile, catalog, "related");
+  // The products whose pages list it: those it covers, and those it's related to
+  const listing = (list: "documents" | "related"): ProductPage[] =>
+    (catalog.listedBy[iaFile.id]?.[list] ?? []).map((id) => catalog.products[id]);
+  const docTypes = Object.fromEntries(taxonomy["doc-types"].map((d) => [d.slug, d.display]));
+  const more = moreDocuments(iaFile, catalog, ia);
 
   return (
     <MainTemplate
@@ -89,34 +65,24 @@ export function iaFiles({
       allPages={allPages}
       pageScripts={<script src="/static/js/ia-embed.js" defer></script>}
     >
-      <div id="content">
-        <div class="page-title-row">
-          <h1>{iaFile.title}</h1>
-          <EditPageLink page={page} />
+      <div class="filePage">
+        <FileCover file={iaFile} />
+        <div class="fileAbout">
+          <div class="page-title-row">
+            <h1>{iaFile.title}</h1>
+            <EditPageLink page={page} />
+          </div>
+          {iaFile.description ? <p>{iaFile.description}</p> : undefined}
+          <FileButtons file={iaFile} />
+          <FileDetails
+            file={iaFile}
+            kind={docTypes[iaFile.docType ?? ""]}
+            covers={listing("documents")}
+            related={listing("related")}
+          />
         </div>
-        {iaFile.author ? <p class="iaAuthor">Author: {iaFile.author}</p> : undefined}
-        {iaFile.description ? <p>{iaFile.description}</p> : undefined}
-
-        {readerFacade(iaFile)}
-
-        <p class="iaActions">
-          <a class="iaDownload" href={iaFile.downloadUrl}>
-            Download PDF
-            {iaFile.size ? ` (${formatFileSize(iaFile.size)})` : ""}
-          </a>
-        </p>
-
-        <p class="iaAttribution">
-          This file is hosted by the{" "}
-          <a href={iaFile.detailsUrl} target="_blank" rel="noopener">
-            Internet Archive
-          </a>
-          .
-        </p>
-
-        {products.length > 0 ? productList("What this file covers", products) : undefined}
-        {related.length > 0 ? productList("Also useful for", related) : undefined}
       </div>
+      {more ? <MoreForProduct more={more} docTypes={docTypes} /> : undefined}
     </MainTemplate>
   );
 }

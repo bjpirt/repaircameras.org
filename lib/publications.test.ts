@@ -19,7 +19,7 @@ const iaFile = (overrides: Partial<IaFile> & { id: string }): IaFile => ({
   detailsUrl: "",
   downloadUrl: "",
   embedUrl: "",
-  thumbnail: { webp: [], jpeg: [] },
+  thumbnail: { webp: [] },
   ...overrides,
 });
 

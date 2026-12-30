@@ -6,6 +6,7 @@ import { resolve } from "path";
 export async function eleventySetup(eleventyConfig) {
   // Imported here, not above: TypeScript only loads once tsx/esm has run
   const { isBeta } = await import("./lib/build/siteEnv.ts");
+  const { COVERS_DIR, COVERS_URL } = await import("./lib/covers.ts");
 
   eleventyConfig.addExtension(["11ty.jsx", "11ty.ts", "11ty.tsx"], {
     key: "11ty.js",
@@ -54,6 +55,8 @@ export async function eleventySetup(eleventyConfig) {
 
   eleventyConfig.addPassthroughCopy("site/static/img/*");
   eleventyConfig.addPassthroughCopy("site/static/js/*.js");
+  // Each document's first page, for its own page
+  eleventyConfig.addPassthroughCopy({ [COVERS_DIR]: COVERS_URL });
   // Inter, served from here so that visitors' browsers don't ask Google for it
   const inter = "node_modules/@fontsource-variable/inter";
   eleventyConfig.addPassthroughCopy({
