@@ -376,7 +376,7 @@ main {
 
 #banner {
   text-align: center;
-  padding: 100px 0;
+  padding: 70px 0;
   background-image: url("/static/img/home-bg.jpg");
   background-size: cover;
   background-position: center;
@@ -390,7 +390,7 @@ main {
     display: inline-block;
 
     &.sub {
-      font-size: 180%;
+      font-size: 20px;
     }
   }
 }
@@ -899,6 +899,105 @@ main .makeDocument {
   dd {
     margin: 2px 0 0;
   }
+}
+
+/* Home page, under its banner */
+
+.homePage {
+  margin: 24px auto 0;
+
+  section {
+    margin-bottom: 40px;
+  }
+
+  h2 {
+    margin: 0 0 14px;
+    font-size: 24px;
+  }
+}
+
+.typeCards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 16px;
+}
+
+.typeCard,
+.homeCard {
+  padding: 16px;
+  background: #fff;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+
+main .typeCard {
+  h3 {
+    margin: 0;
+    font-size: 18px;
+  }
+
+  p {
+    margin: 2px 0 12px;
+  }
+}
+
+main .homeCard {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  color: #222;
+  text-decoration: none;
+
+  &:hover b,
+  &:focus-visible b {
+    text-decoration: underline;
+  }
+}
+
+.makeCards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(180px, 45%), 1fr));
+  gap: 12px;
+}
+
+.homeMore {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+}
+
+main .pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  list-style: none;
+
+  li {
+    margin: 0;
+  }
+
+  a {
+    display: block;
+    padding: 5px 10px;
+    background: #eee;
+    border-radius: 999px;
+    color: #222;
+    font-size: 14px;
+    text-decoration: none;
+
+    &:hover,
+    &:focus-visible {
+      text-decoration: underline;
+    }
+  }
+}
+
+main .pills-large a {
+  padding: 8px 14px;
+  background: #fff;
+  border: 1px solid #ccc;
+  font-size: 15px;
 }
 
 /* linkList */

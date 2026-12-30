@@ -53,7 +53,7 @@ Old URLs (`/cameras/…` and the old lens pages) redirect through `site/_data/re
 
 - **Layouts**: `_layouts/` - TSX templates using `.11ty.tsx` extension
   - `item.11ty.tsx` - Renders a product page (called by `site/products.11ty.tsx`)
-  - `mainIndex.11ty.tsx` - The home page: makes by product type, and publications
+  - `mainIndex.11ty.tsx` - The home page: the search box, then a card for each product type linking to its commonest styles (lens mounts for lenses, film or makes for types with no styles), the most documented makes and models, publications and the Library (chosen by `lib/homePage.ts`, drawn by `components/HomeSections.tsx`)
   - `content.11ty.tsx` - Generic content pages
 
 - **Components**: `components/` - Reusable TSX components
