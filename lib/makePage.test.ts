@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { buildCatalog } from "./catalog";
 import type { Document } from "./documents";
-import { layOutMake, makeSummary } from "./makePage";
+import { layOutMake, layOutMakeType, makeSummary } from "./makePage";
 import type { Product } from "./schemas/records";
 
 const types = [
@@ -80,6 +80,23 @@ describe("layOutMake", () => {
     ]);
     expect(lenses.lists[0].all).toBe("/search/?type=lenses&style=zoom&make=nikon&sort=focal-length");
     expect(flashes.lists[0].all).toBe("/search/?type=flashes&make=nikon&sort=name");
+  });
+});
+
+describe("layOutMakeType", () => {
+  const layOutType = (products: Product[]) => {
+    const nikon = { id: "nikon", name: "Nikon", aliases: [], body: "" };
+    const records = { makes: { nikon }, products: Object.fromEntries(products.map((p) => [p.id, p])) };
+    return layOutMakeType(buildCatalog(records, types, []).makeTypes[0], taxonomy);
+  };
+
+  it("lays out one type's products, going by how many of them there are", () => {
+    const few = layOutType([product("F", "film-cameras", ["slr"]), ...many(13, "lenses")]);
+    expect(few).toMatchObject({ few: true, products: 1, sections: [{ id: "film-cameras", url: undefined }] });
+    const { few: isFew, sections } = layOutType([...many(13, "film-cameras", ["slr"]), product("T", "film-cameras", ["tlr"])]);
+    expect(isFew).toBe(false);
+    expect(sections).toHaveLength(1);
+    expect(sections[0].lists.map((l) => l.style)).toEqual(["SLR", "TLR"]);
   });
 });
 

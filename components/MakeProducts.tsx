@@ -1,3 +1,5 @@
+import type { Make } from "../lib/schemas/records";
+import type { Taxonomy } from "../lib/schemas/taxonomy";
 import type { ProductPage } from "../lib/catalog";
 import { FEW, type MakeLayout, type MakeList } from "../lib/makePage";
 import { relatedFilesFor } from "../lib/relatedFiles";
@@ -31,6 +33,15 @@ const allLink = ({ all, products }: MakeList) =>
     </a>
   ) : undefined;
 
+const navLink = (id: string, label: JSX.Element, count: number) => (
+  <a href={`#${id}`}>
+    {label}
+    <span class="searchCount">{String(count)}</span>
+  </a>
+);
+const styleLinks = (lists: MakeList[]) =>
+  lists.map((list) => <li>{navLink(list.id, <span>{list.style}</span>, list.products.length)}</li>);
+
 // A make with many products: a section for each type, split by style
 export function ManyProducts({ make, layout }: { make: string; layout: MakeLayout }) {
   return (
@@ -39,44 +50,38 @@ export function ManyProducts({ make, layout }: { make: string; layout: MakeLayou
         <input
           type="search"
           aria-label={`Filter ${make}'s products`}
-          placeholder={`Filter ${make}'s ${layout.products} products`}
+          placeholder={`Filter ${layout.products} products`}
           autocapitalize="off"
           spellcheck="false"
         />
         <span class="searchCount" role="status"></span>
       </form>
       <div class="searchLayout">
-        <nav class="makeNav" aria-label="On this page" data-make-nav>
-          <ul>
-            {layout.sections.map(({ id, title, count, lists }) => (
-              <li>
-                <a href={`#${id}`}>
-                  <b>{title}</b>
-                  <span class="searchCount">{String(count)}</span>
-                </a>
-                {lists.length > 1 ? (
-                  <ul>
-                    {lists.map((list) => (
-                      <li>
-                        <a href={`#${list.id}`}>
-                          <span>{list.style}</span>
-                          <span class="searchCount">{String(list.products.length)}</span>
-                        </a>
-                      </li>
-                    ))}
-                  </ul>
-                ) : undefined}
-              </li>
-            ))}
-          </ul>
-        </nav>
+        {layout.sections.some((s) => s.url || s.lists.length > 1) ? (
+          <nav class="makeNav" aria-label="On this page" data-make-nav>
+            <ul>
+              {layout.sections.map(({ id, title, url, count, lists }) =>
+                url ? (
+                  <li>
+                    {navLink(id, <b>{title}</b>, count)}
+                    {lists.length > 1 ? <ul>{styleLinks(lists)}</ul> : undefined}
+                  </li>
+                ) : (
+                  styleLinks(lists)
+                ),
+              )}
+            </ul>
+          </nav>
+        ) : undefined}
         <div class="searchResults">
           {layout.sections.map(({ id, title, url, count, lists }) => (
             <section id={id} data-make-section>
               <div class="makeHeading">
-                <h3>
-                  <a href={url}>{title}</a> <span class="searchCount">{String(count)}</span>
-                </h3>
+                {url ? (
+                  <h3>
+                    <a href={url}>{title}</a> <span class="searchCount">{String(count)}</span>
+                  </h3>
+                ) : undefined}
                 {lists.length === 1 && !lists[0].style ? allLink(lists[0]) : undefined}
               </div>
               {lists.map((list) =>
@@ -117,9 +122,11 @@ export function FewProducts({ layout, ia, styles, docTypes }: FewProps) {
     <>
       {layout.sections.map(({ title, url, count, lists }) => (
         <section>
-          <h3>
-            <a href={url}>{title}</a> <span class="searchCount">{String(count)}</span>
-          </h3>
+          {url ? (
+            <h3>
+              <a href={url}>{title}</a> <span class="searchCount">{String(count)}</span>
+            </h3>
+          ) : undefined}
           {lists
             .flatMap((l) => l.products)
             .map(({ product, url, documents: covering, related }) => (
@@ -146,6 +153,26 @@ export function FewProducts({ layout, ia, styles, docTypes }: FewProps) {
             ))}
         </section>
       ))}
+    </>
+  );
+}
+
+type Props = { make: Make; layout: MakeLayout; ia: Record<string, IaFile>; taxonomy: Taxonomy };
+
+// Whichever suits how many there are
+export function MakeProducts({ make, layout, ia, taxonomy }: Props) {
+  if (!layout.few) return <ManyProducts make={make.name} layout={layout} />;
+  return (
+    <>
+      <FewProducts
+        layout={layout}
+        ia={ia}
+        styles={Object.fromEntries(taxonomy.styles.flatMap((t) => t.styles.map((s) => [s.slug, s.label])))}
+        docTypes={Object.fromEntries(taxonomy["doc-types"].map((d) => [d.slug, d.display]))}
+      />
+      <p class="makeContribute">
+        <b>Have a {make.name} document we don't?</b> <a href="/contributing/">Contribute it</a>
+      </p>
     </>
   );
 }

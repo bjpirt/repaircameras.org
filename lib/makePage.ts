@@ -1,10 +1,12 @@
-import type { MakePage, ProductPage } from "./catalog";
+import type { MakePage, MakeTypePage, ProductPage } from "./catalog";
 import type { Taxonomy } from "./schemas/taxonomy";
 import { OTHER_STYLE, searchUrl } from "./search/filters";
 
 // How a make's page (/products/{make}/) lays its products out: one with a few
 // shows each with its documents; one with many shows a section for each type,
-// split by style, with the most documented first and links to search for all
+// split by style, with the most documented first and links to search for all.
+// The page of its products of one type (/{type}/{make}/) is the same, with that
+// type's section alone
 
 // The most products a make can have for its page to show their documents. Also
 // how many a list on a longer page shows before "All 49"
@@ -19,7 +21,8 @@ export type MakeList = {
   all?: string;
   products: ProductPage[];
 };
-export type MakeSection = { id: string; title: string; url: string; count: number; lists: MakeList[] };
+// Without a url on the page about that type alone, which needs no heading for it
+export type MakeSection = { id: string; title: string; url?: string; count: number; lists: MakeList[] };
 
 export type MakeLayout = {
   few: boolean;
@@ -79,6 +82,11 @@ export function layOutMake({ make, types }: MakePage, taxonomy: Pick<Taxonomy, "
     documents: new Set(all.flatMap((p) => p.documents)).size,
     sections,
   };
+}
+
+export function layOutMakeType(page: MakeTypePage, taxonomy: Pick<Taxonomy, "styles">): MakeLayout {
+  const layout = layOutMake({ ...page, types: [page] }, taxonomy);
+  return { ...layout, sections: layout.sections.map((s) => ({ ...s, url: undefined })) };
 }
 
 const count = (n: number, one: string) => `${n} ${one}${n === 1 ? "" : "s"}`;

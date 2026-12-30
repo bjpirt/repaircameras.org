@@ -81,6 +81,32 @@ describe("ManyProducts", () => {
   });
 });
 
+describe("on a page about one type", () => {
+  const show = async (lists: MakeList[]) => {
+    const all = layout(lists);
+    const alone = { ...all, sections: all.sections.map((s) => ({ ...s, url: undefined })) };
+    document.body.innerHTML = await jsxToString(<ManyProducts make="Nikon" layout={alone} />);
+  };
+
+  it("leaves out the type's heading, and links to its styles", async () => {
+    await show([
+      { id: "film-cameras-slr", style: "SLR", products: slrs },
+      { id: "film-cameras-tlr", style: "TLR", products: [product("T")] },
+    ]);
+    expect(document.querySelector("h3")).toBeNull();
+    expect([...document.querySelectorAll("nav a")].map((a) => a.getAttribute("href"))).toEqual([
+      "#film-cameras-slr",
+      "#film-cameras-tlr",
+    ]);
+  });
+
+  it("has no side links when the type isn't split, but still links to them all", async () => {
+    await show([{ id: "film-cameras", all: "/search/?type=film-cameras", products: slrs }]);
+    expect(document.querySelector("nav")).toBeNull();
+    expect(document.querySelector("[data-make-all]")!.textContent).toBe("All 14");
+  });
+});
+
 describe("FewProducts", () => {
   it("shows each product with its style and documents", async () => {
     const ia = {
