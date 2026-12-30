@@ -308,13 +308,25 @@ State says where a row is; the date columns (`ArchiveUploaded`,
   what makes runs resumable. Defaults 300 dpi mono / 200 dpi colour (measured);
   **never grayscale by default** (colour plates matter); don't use
   `--verify-compression` on bilevel work (its SSIM fails legible line art).
+- **Compressing overlaps uploading** (`pipeline/upload.py`, `_Preparer`): one worker thread
+  compresses and tags the next file while the main thread uploads this one, at most one
+  ahead and only within `--limit`. Only the main thread touches the library and IA; the
+  worker only reads its row. Its printing goes through `_ThreadOutput`, a per-thread
+  sys.stdout stand-in (redirect_stdout is global and would swallow the main report), and is
+  printed in order when its file comes up. A stop keeps the file prepared ahead; an
+  exception abandons it (compress_to's temp dir leaves nothing). `--verbose` and dry runs
+  prepare in turn, on the main thread.
 - **pdfCompress's split/join (pdfseparate → pdfunite) breaks on two things in the
   scans**, so `pipeline/pdf_repair.py` strips them from the copy it's given: encryption (owner
   password with an empty user password — opens without a prompt, but pdfunite refuses
   to merge it) and an `/AcroForm` without real fields (pdfunite copies a form from any
   input but the first with stale references; IA then rejects the upload as "Syntax
   error detected in pdf data" — poppler's `Can't get Fields array` — though qpdf calls
-  it fine). `tag_pdf` drops such a form too, so already-staged files heal on re-run.
+  it fine). A third gets through the join but not IA's check: layers (`/OCProperties`)
+  without the default configuration `/D` the standard requires (Word's Acrobat PDFMaker
+  writes a header/footer layer and no `/D`; poppler: `Expected the default config`).
+  `repair_layers` adds a `/D` turning every layer on, or drops `/OCProperties` if it lists
+  none. `tag_pdf` runs both repairs too, so already-staged files heal on re-run.
   To check a file the way IA does: `pdftotext f.pdf /dev/null` must print nothing.
 - PDF metadata (`PDF_METADATA`) via pikepdf XMP with `set_pikepdf_as_editor=False`,
   saved linearized.

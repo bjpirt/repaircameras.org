@@ -1,0 +1,6 @@
+---
+model: Galaxy
+productType: projectors
+---
+
+

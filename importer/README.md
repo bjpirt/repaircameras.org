@@ -139,14 +139,24 @@ get through. So:
 - Output is staged at `<OutputPath>`, so a re-run **picks up where the last one stopped**.
   A file already staged is used as-is and never recompressed; delete it to redo one.
 - `--no-compress` skips those rows, for a quick upload-only pass over already-published ones.
+- **The next file is compressed while this one uploads.** One background worker prepares
+  (compresses and tags) the file after the one going up, never more than one ahead and never
+  past `--limit`. The report still reads one file at a time: what the worker prints is held
+  back until its file's turn, and the progress line adds "· compressing next: <file>"
+  while it works. If the run stops early (a spam flag, IA rate limiting), the file
+  prepared ahead is finished and kept ("prepared ahead; uploads next run"); Ctrl-C drops it
+  without waiting, leaving nothing half-written. `--verbose` turns the overlap off, since
+  pdfCompress's own output would interleave with the uploads.
 - Nothing is left behind by a failure, so it retries next time.
 - **The copy pdfCompress gets is cleaned first** (`pipeline/pdf_repair.py`): decrypted, and with an
   empty form removed. Many scans carry an owner password that restricts editing but opens
   without a prompt, which `pdfunite` (inside pdfCompress) refuses to merge ("Could not
   merge encrypted files"). And Acrobat's empty form (`/AcroForm` with no fields) comes out
   of `pdfunite` pointing at the wrong object, which IA rejects as "Syntax error detected
-  in pdf data". Tagging removes a form like that too, so a file already staged with one is
-  fixed by the next run without recompressing. A file that needs a password to *open*
+  in pdf data". IA rejects layers (`/OCProperties`) without their required default
+  settings (`/D`) the same way; Word's Acrobat plug-in writes them for headers and footers,
+  so they're given settings that show every layer. Tagging repairs forms and layers too, so
+  a file already staged with either is fixed by the next run without recompressing. A file that needs a password to *open*
   still fails. To check a file the way IA does, `pdftotext file.pdf /dev/null` should
   print nothing.
 
@@ -1149,8 +1159,9 @@ the PDF. Since scan only identifies into *blank* key columns, the next scan keep
    `raw-files/`, is the slow part of `process`, so it has its own button and Process
    files leaves it out. Scan after dropping new PDFs in; process after confirming rows. A
    panel shows what it's doing now ("Uploading 3 of 8: nikon-f4-parts.pdf — compressing")
-   above the full log, with a **Stop** button (like Ctrl+C: it finishes nothing half-way,
-   and everything done so far is saved). The run belongs to the server, so you can close
+   above the full log; while a file uploads and the next one compresses in the background,
+   it says so ("… — uploading · compressing next: nikon-f4-repair.pdf"). It has a **Stop**
+   button (like Ctrl+C: it finishes nothing half-way, and everything done so far is saved). The run belongs to the server, so you can close
    the panel or the tab and come back; that run's button then reads **Show progress** and
    the other is disabled. When it ends, the table reloads with the new States. One run at
    a time, of either kind; Process files needs `repo_path` in `config.json`.

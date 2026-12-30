@@ -1,0 +1,6 @@
+---
+model: Shutter
+productType: shutters
+---
+
+

@@ -1,0 +1,6 @@
+---
+model: Instructor
+productType: projectors
+---
+
+

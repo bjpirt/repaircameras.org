@@ -1,0 +1,6 @@
+---
+model: SLK
+productType: shutters
+---
+
+

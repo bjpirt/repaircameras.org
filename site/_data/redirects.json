@@ -3534,5 +3534,9 @@
   {
     "from": "/film-cameras/tayoca/",
     "to": "/film-cameras/tougodo/"
+  },
+  {
+    "from": "/products/alpa/reflex-6/",
+    "to": "/products/alpa/6/"
   }
 ]
