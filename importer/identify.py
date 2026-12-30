@@ -55,7 +55,9 @@ import duplicates
 import process_library as pl
 import vocabularies
 
-IDENTIFIABLE_STATES = ("new", "guessed")
+# `later` rows are parked by you: never listed unless asked for (--state later),
+# and identifying one makes it guessed like any other.
+IDENTIFIABLE_STATES = ("new", "guessed", "later")
 # A filename-only answer never touches a row Claude has read (guessed), and
 # leaves the row `new` so /identify still reads the PDF.
 QUICK_STATES = ("new",)
@@ -390,7 +392,8 @@ def pdf_info(path: str) -> dict:
 def rows_to_identify(rows, limit: int, only: str = None, product_type: str = None,
                      quick: bool = False, exclude: str = None,
                      no_duplicates: bool = False, state: str = "new") -> list:
-    """The next `limit` rows in `state` (new, or guessed to identify them again),
+    """The next `limit` rows in `state` (new; guessed to identify them again; later
+    for rows you parked),
     in RawPath order so batches are predictable.
 
     `product_type` matches the type of the row's current headline product, which
@@ -665,8 +668,9 @@ def add_arguments(parser):
                         help="print the next N new rows as JSON (takes a backup)")
     parser.add_argument("--state", choices=IDENTIFIABLE_STATES + ("processed", "corrected"),
                         help="with --list: list rows in this state (default new); guessed "
-                             "rows are identified again (they stay guessed, so take the whole "
-                             "list once rather than the next N each batch). With --prepare: "
+                             "rows are identified again, and later rows (parked) become "
+                             "guessed when identified. Either way take the whole list once "
+                             "rather than the next N each batch. With --prepare: "
                              "only rows in this state (default processed, corrected and guessed)")
     parser.add_argument("--only", help="with --list: only rows whose RawPath contains this")
     parser.add_argument("--exclude", metavar="S",

@@ -118,15 +118,26 @@ def test_set_on_ready_row_refused_and_unchanged(library, capsys):
     assert read_library()["aaa000000006"] == before
 
 
-def test_later_rows_are_left_for_you(library, capsys):
+def test_later_rows_are_listed_only_when_asked_for(library, capsys):
     store = pl.LibraryStore(pl.LIBRARY_PATH, pl.COLUMNS)
     rows = store.load()
     next(r for r in rows if r["FileID"] == "aaa000000001")["State"] = "later"
     store.save(rows)
     listed = [i["FileID"] for i in json.loads(cli(capsys, "--list", "100")[1])]
     assert "aaa000000001" not in listed
-    code, out = cli(capsys, "aaa000000001", "--set", "Products=(Nikon, F3HP, film-cameras)")
-    assert code == 1 and "identify only touches" in out
+    listed = [i["FileID"] for i in json.loads(cli(capsys, "--list", "100", "--state", "later")[1])]
+    assert listed == ["aaa000000001"]
+
+
+def test_identifying_a_later_row_makes_it_guessed(library, capsys):
+    store = pl.LibraryStore(pl.LIBRARY_PATH, pl.COLUMNS)
+    rows = store.load()
+    next(r for r in rows if r["FileID"] == "aaa000000001")["State"] = "later"
+    store.save(rows)
+    code, _ = cli(capsys, "aaa000000001", "--set", "Products=(Nikon, F3HP, film-cameras)")
+    row = read_library()["aaa000000001"]
+    assert code == 0
+    assert (row["State"], row["Products"]) == ("guessed", "(Nikon, F3HP, film-cameras)")
 
 
 def test_set_unknown_row_or_column_fails(library, capsys):
