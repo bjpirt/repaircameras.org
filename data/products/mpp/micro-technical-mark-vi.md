@@ -1,6 +1,12 @@
 ---
 model: Micro-Technical Mark VI
 productType: film-cameras
+styles:
+  - large-format-and-press
+film:
+  - 4x5
+specsChecked:
+  mounts: board
 ---
 
 
