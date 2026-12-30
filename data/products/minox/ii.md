@@ -6,7 +6,7 @@ styles:
 film:
   - minox
 specsChecked:
-  mounts: "none: fixed lens"
+  mounts: fixed
 ---
 
 

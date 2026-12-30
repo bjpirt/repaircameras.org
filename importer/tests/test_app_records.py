@@ -494,10 +494,10 @@ def test_the_preview_says_why_a_spec_is_blank(checkout):
     records.add_product({"make": "Nikon", "model": "One", "productType": "film-cameras"})
     path = checkout / "data/products/nikon/one.md"
     path.write_text(path.read_text().replace(
-        "film-cameras\n", "film-cameras\nspecsChecked:\n  mounts: \"none: fixed lens\"\n"))
+        "film-cameras\n", "film-cameras\nspecsChecked:\n  mounts: fixed\n"))
     row = guessed()
     [shown] = records.preview(row, {"Products": "nikon/one"}, [row])["products"]["Products"]
-    assert shown["checked"] == {"mounts": "none: fixed lens"}
+    assert shown["checked"] == {"mounts": "fixed"}
 
 
 def test_a_product_with_a_bad_spec_isnt_made(checkout):

@@ -7,7 +7,7 @@ styles:
 film:
   - 4x5
 specsChecked:
-  mounts: "none: lenses are fitted on boards"
+  mounts: board
 aliases:
   - Technika V
   - Technica V

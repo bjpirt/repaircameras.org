@@ -6,7 +6,7 @@ styles:
 film:
   - "828"
 specsChecked:
-  mounts: "none: fixed lens"
+  mounts: fixed
 ---
 
 

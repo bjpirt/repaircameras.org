@@ -146,13 +146,13 @@ describe("specs", () => {
   });
 
   it("keeps the notes on blank specs until they're filled in or the type changes", () => {
-    const specsChecked = { mounts: "none: fixed lens", film: "unsure: no box" };
+    const specsChecked = { mounts: "fixed", film: "unsure: no box" };
     const camera = { productType: "film-cameras", specsChecked };
     expect(build(load(camera))).toEqual({ product: product(camera) });
 
     const filled = load(camera, { type: "ADD_SPEC", field: "film", slug: "120" });
     expect(build(filled)).toEqual({
-      product: product({ productType: "film-cameras", film: ["120"], specsChecked: { mounts: "none: fixed lens" } }),
+      product: product({ productType: "film-cameras", film: ["120"], specsChecked: { mounts: "fixed" } }),
     });
 
     const retyped = load(camera, type("productType", "lenses"));

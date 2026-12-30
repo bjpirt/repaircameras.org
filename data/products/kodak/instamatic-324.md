@@ -6,7 +6,7 @@ styles:
 film:
   - "126"
 specsChecked:
-  mounts: "none: fixed lens"
+  mounts: fixed
 ---
 
 

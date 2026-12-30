@@ -6,7 +6,7 @@ styles:
 film:
   - 4x5
 specsChecked:
-  mounts: "none: lenses are fitted on boards"
+  mounts: board
 aliases:
   - Speed Graphic 45
   - Pacemaker Speed Graphic

@@ -7,7 +7,7 @@ film:
   - "120"
   - "220"
 specsChecked:
-  mounts: "none: fixed lens"
+  mounts: fixed
 ---
 
 

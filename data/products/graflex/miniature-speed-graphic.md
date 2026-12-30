@@ -6,7 +6,7 @@ styles:
 film:
   - 2x3
 specsChecked:
-  mounts: "none: lenses are fitted on boards"
+  mounts: board
 ---
 
 

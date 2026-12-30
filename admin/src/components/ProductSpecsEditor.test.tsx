@@ -10,7 +10,7 @@ const show = (mounts: string[]) =>
       product={{ ...createInitialState(), productType: "film-cameras", mounts }}
       vocabularies={testIndex().specs}
       removed={[]}
-      notes={{ mounts: "none: fixed lens" }}
+      notes={{ mounts: "fixed" }}
       onAdd={vi.fn()}
       onRemove={vi.fn()}
       onType={vi.fn()}
@@ -20,7 +20,7 @@ const show = (mounts: string[]) =>
 describe("ProductSpecsEditor", () => {
   it("says why a spec is blank", () => {
     show([]);
-    expect(screen.getByText("Lens mount is blank after checking (none: fixed lens)")).toBeInTheDocument();
+    expect(screen.getByText("Lens mount is blank after checking (fixed)")).toBeInTheDocument();
   });
 
   it("stops saying so once it's filled in", () => {

@@ -385,8 +385,8 @@ State says where a row is; the date columns (`ArchiveUploaded`,
   `write_specs` rewrites just those lines. A proposal carries none (agreed: `/identify`
   doesn't propose them); `/identify-products` finds products missing one and fills it in,
   never overwriting.
-- **`specsChecked`** in a record says why a spec that was looked up is still blank: `none: fixed
-  lens` or `unsure: …`, by field. `/identify-products` passes over a blank with a note (`--unsure`
+- **`specsChecked`** in a record says why a spec that was looked up is still blank: `none: …`
+  or `unsure: …`, by field, or for a camera's mounts just `fixed` or `board` (agreed). `/identify-products` passes over a blank with a note (`--unsure`
   goes back to the unsure ones). Filling the field drops its note and reclassifying the product
   drops them all, here and in the admin alike; the site's build fails on one for a filled field.
 - Journal issues reach the site through their series: `data/series/<Series>.md` must

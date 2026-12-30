@@ -6,7 +6,7 @@ styles:
 film:
   - 35mm
 specsChecked:
-  mounts: "none: fixed lens"
+  mounts: fixed
 aliases:
   - Stylus Epic
 ---

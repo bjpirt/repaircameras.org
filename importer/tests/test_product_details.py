@@ -17,7 +17,7 @@ RECORDS = {
                               "  - folding\naliases:\n  - Isolette L\n---\n\nA folder.\n",
     "products/agfa/memo": "---\nmodel: Memo\nproductType: film-cameras\nstyles:\n  - folding\n"
                           "specsChecked:\n  film: \"unsure: its own cassettes\"\n"
-                          "  mounts: \"none: fixed lens\"\n---\n\n\n",
+                          "  mounts: fixed\n---\n\n\n",
     "products/nikon/md-3": "---\nmodel: MD-3\nproductType: tools\n---\n\n\n",
     "products/nikon/zoom": "---\nmodel: Zoom\nproductType: lenses\nstyles:\n  - zoom\nmounts:\n"
                            "  - nikon-f\n---\n\nIt zooms.\n",
@@ -105,6 +105,12 @@ def test_an_answer_fills_blanks_and_notes_the_rest(checkout):
     assert pd.products_to_find(sr.Registry(str(checkout)), 10) == ["nikon/zoom"]
 
 
+@pytest.mark.parametrize("word", ["fixed", "board"])
+def test_a_camera_with_no_mount_says_so_in_a_word(checkout, word):
+    answer(checkout, {"id": "agfa/isolette", "set": {"film": ["120"]}, "blank": {"mounts": word}})
+    assert f"specsChecked:\n  mounts: {word}\naliases:" in text_of(checkout, "agfa/isolette")
+
+
 def test_what_a_product_has_is_never_overwritten(checkout):
     before = text_of(checkout, "nikon/zoom")
     [(_, found, notes, warnings)], _ = answer(
@@ -119,7 +125,7 @@ def test_what_a_product_has_is_never_overwritten(checkout):
 def test_settling_an_unsure_one_replaces_its_note(checkout):
     answer(checkout, {"id": "agfa/memo", "set": {"film": ["35mm"]}})
     record = sr.frontmatter(checkout / "data/products/agfa/memo.md")
-    assert record["film"] == ["35mm"] and record["specsChecked"] == {"mounts": "none: fixed lens"}
+    assert record["film"] == ["35mm"] and record["specsChecked"] == {"mounts": "fixed"}
     answer(checkout, {"id": "agfa/memo", "blank": {"mounts": "unsure: perhaps not"}})
     record = sr.frontmatter(checkout / "data/products/agfa/memo.md")
     assert record["specsChecked"] == {"mounts": "unsure: perhaps not"}
@@ -132,7 +138,8 @@ def test_settling_an_unsure_one_replaces_its_note(checkout):
     ({"id": "agfa/isolette", "set": {"film": "120"}}, "should be a list"),
     ({"id": "agfa/isolette", "set": {"maxAperture": "2"}}, "maxAperture isn't one of its details"),
     ({"id": "nikon/md-3", "blank": {"mounts": "none: x"}}, "it has none"),
-    ({"id": "agfa/isolette", "blank": {"mounts": "fixed lens"}}, "should be 'none: '"),
+    ({"id": "agfa/isolette", "blank": {"mounts": "fixed lens"}}, "should be 'fixed', 'board', or"),
+    ({"id": "agfa/isolette", "blank": {"film": "fixed"}}, "should be 'none: '"),
     ({"id": "agfa/isolette", "set": {"film": ["120"]}, "blank": {"film": "none: x"}}, "both"),
     ({"id": "nikon/zoom", "set": {"focalLength": "210-70"}}, "focal length"),
 ])
@@ -171,7 +178,7 @@ def test_the_brief_lists_every_choice(capsys):
     slugs = [e["slug"] for e in vocabularies.MOUNTS + vocabularies.FILM]
     slugs += [s["slug"] for t in vocabularies.STYLES for s in t["styles"]]
     assert code == 0 and all(f"`{slug}`" in brief for slug in slugs)
-    assert '"blank": {"mounts": "none: fixed lens"}' in brief
+    assert '"blank": {"mounts": "fixed"}' in brief
 
 
 @pytest.mark.parametrize("argv,problem", [

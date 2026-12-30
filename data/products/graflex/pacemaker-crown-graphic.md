@@ -7,7 +7,7 @@ film:
   - 2x3
   - 4x5
 specsChecked:
-  mounts: "none: lenses are fitted on boards"
+  mounts: board
 ---
 
 

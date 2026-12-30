@@ -9,7 +9,7 @@ film:
   - instant-pack
   - instant-roll
 specsChecked:
-  mounts: "none: lenses are fitted on boards"
+  mounts: board
 ---
 
 

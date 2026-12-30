@@ -4,7 +4,7 @@ productType: cine-cameras
 film:
   - standard-8
 specsChecked:
-  mounts: "none: fixed lens"
+  mounts: fixed
 ---
 
 

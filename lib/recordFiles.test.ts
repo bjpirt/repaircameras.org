@@ -54,9 +54,10 @@ describe("record files", () => {
   it("round-trips the notes on blank specs, as the importer writes them", () => {
     const text =
       "---\nmodel: Memo\nproductType: film-cameras\nfilm:\n  - 35mm\nspecsChecked:\n" +
-      '  styles: "unsure: it\'s folding, or a box"\n  mounts: "none: fixed lens"\naliases:\n  - X\n---\n\nA camera.\n';
+      '  styles: "unsure: it\'s folding, or a box"\n  film: "none: x"\n  mounts: fixed\naliases:\n  - X\n---\n\nA camera.\n';
     expect(serializeProductFile(parseProductFile("x", text))).toBe(text);
-    expect(() => parseProductFile("x", text.replace("none: fixed", "fixed"))).toThrow(/none: /);
+    expect(() => parseProductFile("x", text.replace("mounts: fixed", "mounts: fixed lens"))).toThrow(/"board"/);
+    expect(() => parseProductFile("x", text.replace('"none: x"', "fixed"))).toThrow(/none: /);
     expect(() => parseProductFile("x", text.replace("mounts:", "mount:"))).toThrow();
   });
 

@@ -52,18 +52,23 @@ const productSpecs = {
 };
 export const PRODUCT_SPECS = ["styles", "film", "mounts", "focalLength", "maxAperture"] as const;
 
-// Why a spec is blank, once someone has looked it up: "none: fixed lens" when the
-// product has none, "unsure: …" when it couldn't be settled. Written by the importer's
+// Why a spec is blank, once someone has looked it up: "none: …" when the product has
+// none, "unsure: …" when it couldn't be settled. A camera with no lens mount just says
+// "fixed" (its lens is) or "board" (its lenses are fitted on boards). Written by the importer's
 // /identify-products, which passes over what has one; pages don't show it
 const checkedNote = z
   .string()
   .regex(/^(none|unsure): \S.*$/, 'Must be "none: " or "unsure: " and the reason')
   .optional();
+const mountNote = z
+  .string()
+  .regex(/^(fixed|board|(none|unsure): \S.*)$/, 'Must be "fixed", "board", or "none: " or "unsure: " and the reason')
+  .optional();
 const specsChecked = z
   .strictObject({
     styles: checkedNote,
     film: checkedNote,
-    mounts: checkedNote,
+    mounts: mountNote,
     focalLength: checkedNote,
     maxAperture: checkedNote,
   } satisfies Record<(typeof PRODUCT_SPECS)[number], typeof checkedNote>)

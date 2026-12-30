@@ -401,8 +401,11 @@ blank gets a note in the product's record saying why, so later runs pass over it
 ```yaml
 specsChecked:
   film: "unsure: perhaps 35mm, but no source shows its film"
-  mounts: "none: fixed lens"
+  mounts: fixed
 ```
+
+A camera with no lens mount is `fixed`, or `board` when its lenses are fitted on boards.
+Other notes start `none:` or `unsure:` and give the reason.
 
 **Edit** shows these notes. Filling in the field removes its note, and changing the
 product's type removes them all. `/identify-products unsure` goes back to the unsure ones,

@@ -12,7 +12,8 @@ the two the same (tests/test_product_specs.py checks every record against these)
 Specs are a dict holding only the fields a product has. `form` and `parse` turn them
 into what the library app shows and back: a focal length is typed "50" or "70-210".
 A record's `specsChecked` says why specs that were looked up are still blank, as
-{field: "none: fixed lens"} (it has none) or {field: "unsure: …"} (couldn't be settled).
+{field: "none: …"} (it has none) or {field: "unsure: …"} (couldn't be settled); a camera
+with no mount just says "fixed" (its lens is) or "board" (its lenses go on boards).
 `identify --products` (product_details.py) writes these and passes over what has one.
 This module knows nothing about files; site_records.py reads and writes the records.
 """
@@ -24,6 +25,8 @@ import vocabularies
 LISTS = ("styles", "film", "mounts")
 FIELDS = (*LISTS, "focalLength", "maxAperture")
 CHECKED = "specsChecked"
+# The one-word notes on a camera with no lens mount
+NO_MOUNT = ("fixed", "board")
 # The types whose products can have a lens mount
 MOUNT_TYPES = ("lenses", "film-cameras", "digital-cameras", "cine-cameras")
 _NUMBER = r"(\d*\.?\d+)"
@@ -49,12 +52,17 @@ def fields(ptype: str) -> list:
                                                if is_lens(ptype) else [])
 
 
-def note(text: str) -> str:
+def note(field: str, text: str) -> str:
     """A note on a blank spec, tidied: one line, and no double quotes, which the site's
-    YAML would quote differently. Raises ValueError unless it's "none: …" or "unsure: …"."""
+    YAML would quote differently. Raises ValueError unless it's "none: …" or "unsure: …",
+    or for mounts, one of NO_MOUNT."""
     tidy = " ".join(str(text or "").split()).replace('"', "'")
+    if field == "mounts" and tidy in NO_MOUNT:
+        return tidy
     if not re.match(r"(none|unsure): \S", tidy):
-        raise ValueError(f"{tidy!r} should be 'none: ' or 'unsure: ' and the reason")
+        words = "'fixed', 'board', or " if field == "mounts" else ""
+        raise ValueError(f"{field}: {tidy!r} should be {words}'none: ' or 'unsure: ' "
+                         "and the reason")
     return tidy
 
 

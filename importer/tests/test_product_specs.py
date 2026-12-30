@@ -27,7 +27,7 @@ def test_every_record_reads_back_as_written(tmp_path):
             text = fh.read()
         copy.write_text(text, encoding="utf-8")
         checked = ps.read_checked(record)
-        assert ps.still_blank({f: ps.note(n) for f, n in checked.items()}, specs) == checked, path
+        assert ps.still_blank({f: ps.note(f, n) for f, n in checked.items()}, specs) == checked, path
         assert set(checked) <= set(ps.fields(record["productType"])), path
         sr.write_specs(str(copy), specs, checked)
         assert copy.read_text(encoding="utf-8") == text, path

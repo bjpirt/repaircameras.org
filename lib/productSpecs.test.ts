@@ -47,7 +47,7 @@ describe("specProblems", () => {
 });
 
 describe("specsChecked", () => {
-  const specsChecked = { mounts: "none: fixed lens" };
+  const specsChecked = { mounts: "fixed" };
 
   it("is only for blank specs the type can have", () => {
     expect(problems({ productType: "film-cameras", specsChecked })).toEqual([]);
