@@ -3522,5 +3522,17 @@
   {
     "from": "/film-cameras/waltz/",
     "to": "/film-cameras/walz/"
+  },
+  {
+    "from": "/products/tayoca/tayocaflex/",
+    "to": "/products/tougodo/toyocaflex/"
+  },
+  {
+    "from": "/products/tayoca/",
+    "to": "/products/tougodo/"
+  },
+  {
+    "from": "/film-cameras/tayoca/",
+    "to": "/film-cameras/tougodo/"
   }
 ]
