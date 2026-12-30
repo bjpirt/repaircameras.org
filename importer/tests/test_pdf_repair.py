@@ -1,11 +1,14 @@
-"""pdf_repair: forms and encryption that break pdfCompress's join or IA's check."""
+"""pdf_repair: forms, layers and encryption that break pdfCompress's join or IA's check."""
+
+import shutil
+import subprocess
 
 import pikepdf
 import pytest
-
-from pipeline import pdf_repair
-import process_library as pl
 from conftest import make_row, write_text_pdf
+
+import process_library as pl
+from pipeline import pdf_repair
 
 
 @pytest.fixture
@@ -75,3 +78,62 @@ def test_tagging_repairs_a_staged_file_with_a_broken_form(plain, tmp_path):
                        lambda pdf: pdf.pages[0].Resources.Font.F1)
     pl.tag_pdf(str(staged), str(staged), make_row("x", "x.pdf", "ready", Title="T"))
     assert not has_form(staged)
+
+
+def with_layers(path, out, d=None, layers=True):
+    """What Word's Acrobat PDFMaker writes: a header/footer layer and no /D."""
+    with pikepdf.open(path) as pdf:
+        ocgs = pikepdf.Array()
+        if layers:
+            ocgs.append(pdf.make_indirect(pikepdf.Dictionary(
+                Type=pikepdf.Name.OCG, Name=pikepdf.String("HeaderFooter"))))
+        props = pikepdf.Dictionary(OCGs=ocgs)
+        if d is not None:
+            props.D = d
+        pdf.Root.OCProperties = props
+        pdf.save(out)
+    return out
+
+
+def test_layers_without_a_default_config_get_one_showing_every_layer(plain, tmp_path):
+    src = with_layers(plain, tmp_path / "l.pdf")
+    with pikepdf.open(src) as pdf:
+        assert pdf_repair.repair_layers(pdf)
+        props = pdf.Root.OCProperties
+        assert list(props.D.ON) == list(props.OCGs)
+        assert list(props.D.Order) == list(props.OCGs)
+
+
+def test_layers_with_a_default_config_are_left_alone(plain, tmp_path):
+    src = with_layers(plain, tmp_path / "l.pdf", d=pikepdf.Dictionary(BaseState=pikepdf.Name.ON))
+    with pikepdf.open(src) as pdf:
+        assert not pdf_repair.repair_layers(pdf)
+        assert pdf.Root.OCProperties.D.BaseState == pikepdf.Name.ON
+
+
+def test_layer_properties_with_no_layers_are_dropped(plain, tmp_path):
+    src = with_layers(plain, tmp_path / "l.pdf", layers=False)
+    with pikepdf.open(src) as pdf:
+        assert pdf_repair.repair_layers(pdf)
+        assert "/OCProperties" not in pdf.Root
+
+
+def test_no_layers_are_left_alone(plain):
+    with pikepdf.open(plain) as pdf:
+        assert not pdf_repair.repair_layers(pdf)
+
+
+def test_prepare_repairs_layers(plain, tmp_path):
+    src = with_layers(plain, tmp_path / "l.pdf")
+    assert pdf_repair.prepare_for_compression(str(src), str(tmp_path / "out.pdf")) == ["repaired layers"]
+
+
+@pytest.mark.skipif(not shutil.which("pdftotext"), reason="needs poppler's pdftotext")
+def test_tagging_repairs_staged_layers_so_poppler_reads_them_cleanly(plain, tmp_path):
+    staged = with_layers(plain, tmp_path / "staged.pdf")
+    def poppler_errors():
+        return subprocess.run(["pdftotext", str(staged), "/dev/null"],
+                              capture_output=True, text=True, check=False).stderr
+    assert "default config" in poppler_errors()
+    pl.tag_pdf(str(staged), str(staged), make_row("x", "x.pdf", "ready", Title="T"))
+    assert poppler_errors() == ""

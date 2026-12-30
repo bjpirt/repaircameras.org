@@ -152,8 +152,10 @@ get through. So:
   without a prompt, which `pdfunite` (inside pdfCompress) refuses to merge ("Could not
   merge encrypted files"). And Acrobat's empty form (`/AcroForm` with no fields) comes out
   of `pdfunite` pointing at the wrong object, which IA rejects as "Syntax error detected
-  in pdf data". Tagging removes a form like that too, so a file already staged with one is
-  fixed by the next run without recompressing. A file that needs a password to *open*
+  in pdf data". IA rejects layers (`/OCProperties`) without their required default
+  settings (`/D`) the same way; Word's Acrobat plug-in writes them for headers and footers,
+  so they're given settings that show every layer. Tagging repairs forms and layers too, so
+  a file already staged with either is fixed by the next run without recompressing. A file that needs a password to *open*
   still fails. To check a file the way IA does, `pdftotext file.pdf /dev/null` should
   print nothing.
 
