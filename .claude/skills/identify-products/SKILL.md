@@ -19,6 +19,9 @@ stays blank, and writes only `data/products/`.
   up: pass `--unsure`. One that stays unsure is listed again, so take the **whole** list once
   (`--list 100000`) and work through its first `N`; don't list again for the next batch.
 
+Either way, a product comes with every detail of it still unsettled, so one with a new blank
+has its unsure ones looked at again too.
+
 ## 1. Get the work and the brief
 
 Run from `importer/` (`cd importer` from the repo root), writing into this session's
@@ -55,4 +58,5 @@ spawn the agents **in a single message**, `general-purpose` type, with this prom
 - Mounts the agents found missing from `taxonomy/mounts.json`, for the user to decide on.
   Once one is added, `/identify-products unsure` picks up the products waiting for it.
 - Products whose type or description looks wrong. Don't change these without being asked.
+  Once a type is changed (which drops the product's notes), the next run picks it up.
 - The changes are uncommitted: leave them for the user to look over.

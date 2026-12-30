@@ -57,8 +57,8 @@ def test_lists_products_with_a_blank_nobody_has_looked_up(checkout):
     assert pd.products_to_find(registry, 1) == ["agfa/isolette"]
     assert find(product_type="lenses") == ["nikon/zoom"] == find(only="Zoom")
     assert find(unsure=True) == ["agfa/memo"]
-    assert pd.to_find(registry.products["agfa/memo"], unsure=True) == ["film"]
-    assert pd.to_find(registry.products["nikon/zoom"]) == ["focalLength", "maxAperture"]
+    assert pd.to_find(registry.products["agfa/memo"]) == {"film": "unsure: its own cassettes"}
+    assert pd.to_find(registry.products["nikon/zoom"]) == {"focalLength": "", "maxAperture": ""}
 
 
 def test_the_list_gives_each_product_and_its_documents(checkout, isolate_paths, capsys):
@@ -79,7 +79,7 @@ def test_the_list_gives_each_product_and_its_documents(checkout, isolate_paths, 
     assert item == {"id": "agfa/isolette", "make": "Agfa", "model": "Isolette",
                     "productType": "film-cameras", "aliases": ["Isolette L"],
                     "description": "A folder.", "has": {"styles": ["folding"]},
-                    "find": ["film", "mounts"]}
+                    "find": ["film", "mounts"], "notes": {}}
     assert [(d["title"], d.get("path"), d.get("url")) for d in documents] == [
         ("Isolette Manual", str(isolate_paths["INCOMING"] / "a.pdf"), None),
         ("Two", None, "https://archive.org/details/repaircameras-two")]
@@ -89,6 +89,16 @@ def test_the_unsure_list_gives_the_notes(checkout, capsys):
     pl.save_library([make_row("a1", "a.pdf")])
     [item] = json.loads(cli(capsys, "--products", "--list", "5", "--unsure")[1])
     assert item["id"] == "agfa/memo" and item["notes"] == {"film": "unsure: its own cassettes"}
+
+
+def test_a_listed_product_comes_with_its_unsure_details_too(checkout):
+    path = checkout / "data/products/agfa/memo.md"
+    path.write_text(path.read_text().replace("  mounts: fixed\n", ""))
+    registry = sr.Registry(str(checkout))
+    assert "agfa/memo" in pd.products_to_find(registry, 10)
+    item = pd.work_item(registry, "agfa/memo", [])
+    assert item["find"] == ["film", "mounts"]
+    assert item["notes"] == {"film": "unsure: its own cassettes"}
 
 
 # -- writing -------------------------------------------------------------------------

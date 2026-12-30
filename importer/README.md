@@ -409,7 +409,8 @@ Other notes start `none:` or `unsure:` and give the reason.
 
 **Edit** shows these notes. Filling in the field removes its note, and changing the
 product's type removes them all. `/identify-products unsure` goes back to the unsure ones,
-for example after adding a mount to `taxonomy/mounts.json`.
+for example after adding a mount to `taxonomy/mounts.json`; a product looked up for a new
+blank has its unsure ones looked at again as well.
 
 **Missing records.** An id with no record would fail the site's build, so the link stage
 leaves the row `archived` and the correct stage leaves it `corrected`, saying which id is

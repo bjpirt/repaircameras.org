@@ -8,7 +8,8 @@ mounts, focal length and aperture. Driven by the `/identify-products` Claude Cod
   identify --products --list N   the next N products with a blank nobody has looked up,
                                  as JSON, with the documents about each. --product-type,
                                  --only (part of an id) narrow it; --unsure lists those
-                                 looked up before and left unsure instead
+                                 looked up before and left unsure instead. Either way a
+                                 product comes with every detail still unsettled
   identify --products --brief    the agents' instructions, from the vocabularies
   identify --products --answers FILE [--dry-run]
                                  write answers: a JSON list of {"id", "set": {field:
@@ -36,23 +37,22 @@ class DetailsError(Exception):
 # Listing work
 # --------------------------------------------------------------------------- #
 
-def to_find(record: dict, unsure: bool = False) -> list:
-    """The details to look up for a product: blank ones with no note, or with
-    `unsure`, those noted as unsure."""
+def to_find(record: dict) -> dict:
+    """The details to look up for a product, {field: its note}: the blank ones nobody has
+    looked up (no note, so "") and those looked up but left unsure."""
     specs, checked = product_specs.read(record), product_specs.read_checked(record)
-    blank = [f for f in product_specs.fields(record.get("productType", "")) if f not in specs]
-    if unsure:
-        return [f for f in blank if checked.get(f, "").startswith("unsure: ")]
-    return [f for f in blank if f not in checked]
+    return {f: checked.get(f, "") for f in product_specs.fields(record.get("productType", ""))
+            if f not in specs and (f not in checked or checked[f].startswith("unsure: "))}
 
 
 def products_to_find(registry, limit: int, product_type: str = None, only: str = None,
                      unsure: bool = False) -> list:
-    """The ids of the next `limit` products with something to look up, in id order."""
+    """The ids of the next `limit` products with a detail nobody has looked up (or with
+    `unsure`, one left unsure), in id order."""
     return [pid for pid, record in sorted(registry.products.items())
             if (not product_type or record.get("productType") == product_type)
             and (not only or only.lower() in pid)
-            and to_find(record, unsure)][:limit]
+            and any(bool(note) == unsure for note in to_find(record).values())][:limit]
 
 
 def documents_by_product(rows) -> dict:
@@ -85,21 +85,19 @@ def body(path: str) -> str:
         return fh.read().split("\n---", 1)[-1].strip()
 
 
-def work_item(registry, pid: str, rows, unsure: bool = False) -> dict:
+def work_item(registry, pid: str, rows) -> dict:
     record = registry.products[pid]
     make, model = registry.names(pid)
-    item = {
+    find = to_find(record)
+    return {
         "id": pid, "make": make, "model": model, "productType": record.get("productType", ""),
         "aliases": record.get("aliases") or [],
         "description": body(site_records.product_path(registry.repo_root, pid)),
         "has": product_specs.read(record),
-        "find": to_find(record, unsure),
+        "find": list(find),
+        "notes": {f: note for f, note in find.items() if note},
         "documents": [document(r) for r in rows[:5]],
     }
-    if unsure:
-        checked = product_specs.read_checked(record)
-        item["notes"] = {f: checked[f] for f in item["find"]}
-    return item
 
 
 # --------------------------------------------------------------------------- #
@@ -191,6 +189,8 @@ def build_brief() -> str:
 
 Each product you're given lacks one or more details. Work out those in its `find` list
 and write your answers with one command. `has` is what it has already: leave that alone.
+`notes` says why an earlier look left some of `find` unsure, often without the web or the
+documents: look again, and answer those too. Your answer, or your better reason, replaces the note.
 
 ## Finding out
 1. Its make, model and `aliases`. If you know the product well, that's enough.
@@ -232,6 +232,13 @@ Keep each to one short line.
 - **maxAperture** (lenses): the widest f-number, `"2.8"` (`"3.5"` for an f/3.5-4.5).
 - A record for a family of lenses gets only what's true of all of them; the rest is
   `none: a family of lenses`.
+- A teleconverter or extender has no focal length or aperture of its own: `none: a
+  converter`, for both.
+- A record whose name covers several versions that differ gets only what's true of every
+  one; the rest is `unsure: versions differ: fixed on the I and II, werra on the III to V`.
+- A product whose type is wrong (a movie camera under film-cameras): give each detail in
+  `find` as `unsure: wrong type: should be cine-cameras`, set nothing, and say so in your
+  reply.
 
 ## Writing your answers
 Every 5 products or so, write a JSON file and apply it, so your progress is saved:
@@ -278,7 +285,7 @@ def run(args) -> int:
         registry = site_records.default_registry()
         documents = documents_by_product(pl.load_library())
         ids = products_to_find(registry, args.list, args.product_type, args.only, args.unsure)
-        print(json.dumps([work_item(registry, pid, documents.get(pid, []), args.unsure)
+        print(json.dumps([work_item(registry, pid, documents.get(pid, []))
                           for pid in ids], indent=1, ensure_ascii=False))
         return 0
     if args.answers:
