@@ -3502,5 +3502,9 @@
   {
     "from": "/products/prontor/synchro-compur-shutter/",
     "to": "/products/compur/synchro-compur-shutter/"
+  },
+  {
+    "from": "/products/alpa/reflex-6/",
+    "to": "/products/alpa/6/"
   }
 ]
