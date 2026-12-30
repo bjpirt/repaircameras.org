@@ -5,6 +5,11 @@
     "note": "Every generation: non-AI, AI, AI-S and AF"
   },
   {
+    "slug": "nikon-z",
+    "label": "Nikon Z",
+    "note": "The mirrorless cameras' mount, FX and DX"
+  },
+  {
     "slug": "canon-fd",
     "label": "Canon FD",
     "note": "Canon FL and R lenses and bodies too"
@@ -114,6 +119,11 @@
     "label": "Mamiya ZE"
   },
   {
+    "slug": "mamiya-cs",
+    "label": "Mamiya CS",
+    "note": "The NC1000 and NC1000S"
+  },
+  {
     "slug": "kowa-se-set",
     "label": "Kowa SE/SET"
   },
@@ -134,6 +144,10 @@
     "slug": "leica-screw",
     "label": "Leica screw (M39)",
     "note": "Also called LTM: Canon and Nikon rangefinder lenses, FED and Zorki"
+  },
+  {
+    "slug": "robot-screw",
+    "label": "Robot screw (M26)"
   },
   {
     "slug": "contax-rangefinder",
@@ -209,8 +223,18 @@
     "label": "Mamiya 7"
   },
   {
+    "slug": "mamiya-6",
+    "label": "Mamiya 6",
+    "note": "The 6x6 rangefinder of 1989, not the folding Mamiya Six"
+  },
+  {
     "slug": "mamiya-press",
     "label": "Mamiya Press"
+  },
+  {
+    "slug": "polaroid-600se",
+    "label": "Polaroid 600SE",
+    "note": "Like the Mamiya Press's, but lenses don't swap"
   },
   {
     "slug": "pentax-67",
@@ -233,6 +257,11 @@
     "slug": "zeiss-ikon-pantar",
     "label": "Zeiss Ikon Pantar",
     "note": "Only the front of the lens is swapped: the Contaflex Alpha, Beta and Prima, and the Contina III"
+  },
+  {
+    "slug": "rolleiflex-sl26",
+    "label": "Rolleiflex SL26",
+    "note": "Only the front of the lens is swapped"
   },
   {
     "slug": "pentacon-six",
@@ -366,6 +395,31 @@
   {
     "slug": "d-mount",
     "label": "D-mount"
+  },
+  {
+    "slug": "arri",
+    "label": "Arri",
+    "note": "Standard and bayonet"
+  },
+  {
+    "slug": "bolex-bayonet",
+    "label": "Bolex bayonet",
+    "note": "The H16 SB, SBM and EBM"
+  },
+  {
+    "slug": "cinema-products-cp",
+    "label": "Cinema Products CP",
+    "note": "The CP-16R and CP-16RA"
+  },
+  {
+    "slug": "sony-b4",
+    "label": "2/3-inch video (B4)",
+    "note": "Broadcast video cameras"
+  },
+  {
+    "slug": "rms",
+    "label": "RMS thread",
+    "note": "The microscope thread, on macro lenses for bellows"
   },
   {
     "slug": "t2",
