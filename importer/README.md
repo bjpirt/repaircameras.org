@@ -220,7 +220,9 @@ for an article about a camera. Journal issues and course lessons keep names buil
 instead of their titles: `publications/spt-journal/1976-05-spt-journal-may-june-1976.pdf`
 for a whole issue, `national-camera-lesson-02-assignment.pdf` for a lesson.
 
-Flags: `--repo`, `--no-scan`, `--no-fingerprint`, `--skip-upload`, `--force-upload`
+Flags: `--repo`, `--no-scan`, `--no-fingerprint`, `--skip-upload`, `--no-upload` (every stage
+but the upload: ready rows stay ready while finished items are still checked and linked —
+for when IA is throttling uploads), `--force-upload`
 (re-upload a row already on IA), `--adopt`, `--rederive`, `--allow-incomplete`, `--dry-run`,
 `--limit N` (uploads only), `--only <substring>` (matched against the raw, published and
 output paths and the ArchiveId, at every stage), `--status-lines` (for the app), plus the
