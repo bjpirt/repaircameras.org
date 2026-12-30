@@ -6,9 +6,9 @@ styles:
 focalLength:
   min: 75
   max: 200
+maxAperture: 4.5
 specsChecked:
-  mounts: "unsure: perhaps olympus-om: the site's note shows an OM one; others likely"
-  maxAperture: "unsure: perhaps 4.5: recalled as f/4.5; not in the name"
+  mounts: "unsure: sold in several mounts, version not known: nikon-f copy seen, olympus-om in the service note; full list not found"
 ---
 
 

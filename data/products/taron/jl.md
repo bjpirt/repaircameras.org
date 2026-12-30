@@ -1,10 +1,12 @@
 ---
 model: JL
 productType: film-cameras
+styles:
+  - compact-and-viewfinder
 film:
   - 35mm
 specsChecked:
-  styles: "unsure: perhaps rangefinder, compact-and-viewfinder: Fixed-lens Taron, but not sure it has a rangefinder"
+  mounts: fixed
 ---
 
 

@@ -6,7 +6,8 @@ focalLength:
   max: 210
 maxAperture: 9
 specsChecked:
-  styles: "unsure: process lens for graphic arts; no fixed format to judge it by"
+  styles: "none: a process lens, made for copying and not for one film format"
+  mounts: "none: a barrel lens, fitted on a board or in a shutter"
 ---
 
 

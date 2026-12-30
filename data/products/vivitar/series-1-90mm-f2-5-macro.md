@@ -9,7 +9,7 @@ focalLength:
   max: 90
 maxAperture: 2.5
 specsChecked:
-  mounts: "unsure: perhaps nikon-f, canon-fd, minolta-sr: sold in several SLR mounts; exact list not certain"
+  mounts: "unsure: sold in several mounts, version not known: canon-fd and pentax-k copies seen; nikon-f, olympus-om, minolta-sr reported"
 ---
 
 

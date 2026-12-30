@@ -8,7 +8,7 @@ focalLength:
   max: 48
 maxAperture: 3.8
 specsChecked:
-  mounts: "unsure: perhaps nikon-f, canon-fd, minolta-sr: sold in several SLR mounts; exact list not certain"
+  mounts: "unsure: sold in several mounts, version not known: nikon-f and olympus-om copies seen; canon-fd, m42, pentax-k, minolta-sr only listed"
 ---
 
 

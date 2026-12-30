@@ -9,7 +9,7 @@ focalLength:
   max: 600
 maxAperture: 8
 specsChecked:
-  mounts: "unsure: perhaps canon-ef: made for both Canon FD and EF; the name doesn't say which"
+  mounts: "unsure: perhaps canon-fd: most were FD, but there was a Canon EOS version too"
 ---
 
 

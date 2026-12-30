@@ -8,7 +8,7 @@ focalLength:
   max: 100
 maxAperture: 2
 specsChecked:
-  mounts: "unsure: perhaps leica-screw: Canon made 100mm f/2 lenses for its rangefinders and for the R SLRs; manual diaphragm suggests the rangefinder one"
+  mounts: "unsure: perhaps leica-screw: that 100mm f/2 has a manual diaphragm and the R (canon-fd) one an automatic one, but no source shows which this is"
 ---
 
 

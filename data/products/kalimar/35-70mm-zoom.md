@@ -7,7 +7,7 @@ focalLength:
   min: 35
   max: 70
 specsChecked:
-  mounts: "unsure: sold in several SLR mounts; not known which"
+  mounts: "unsure: sold in several SLR mounts; no source lists which"
   maxAperture: "unsure: perhaps 3.5: only the site's service note gives f/3.5-4.8"
 ---
 

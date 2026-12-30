@@ -8,7 +8,7 @@ focalLength:
   max: 75
 maxAperture: 4
 specsChecked:
-  mounts: "unsure: no such mount in the list: Contaflex Pantar (interchangeable front components)"
+  mounts: "unsure: no such mount in the list: Zeiss Ikon Pantar front components (Contaflex Alpha, Beta and Prima, Contina III)"
 ---
 
 

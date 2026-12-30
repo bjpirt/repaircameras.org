@@ -1,9 +1,12 @@
 ---
 model: AM
 productType: film-cameras
+styles:
+  - compact-and-viewfinder
+film:
+  - 35mm
 specsChecked:
-  styles: "unsure: perhaps compact-and-viewfinder: I don't know this model; the similar Kalimar A was a simple 35mm viewfinder camera"
-  film: "unsure: perhaps 35mm: As above"
+  mounts: "unsure: perhaps fixed, like the Kalimar A, but no source describes its lens"
 ---
 
 

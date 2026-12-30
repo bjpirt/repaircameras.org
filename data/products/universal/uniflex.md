@@ -3,8 +3,10 @@ model: Uniflex
 productType: film-cameras
 styles:
   - tlr
+film:
+  - "120"
+  - "620"
 specsChecked:
-  film: "unsure: perhaps 120, 620: Believed to take either spool, but not certain of both"
   mounts: fixed
 ---
 

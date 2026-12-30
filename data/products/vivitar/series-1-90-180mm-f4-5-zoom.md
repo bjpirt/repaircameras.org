@@ -9,7 +9,7 @@ focalLength:
   max: 180
 maxAperture: 4.5
 specsChecked:
-  mounts: "unsure: perhaps nikon-f, canon-fd, minolta-sr: sold in several SLR mounts; exact list not certain"
+  mounts: "unsure: sold in several mounts, version not known: nikon-f, canon-fd, minolta-sr and m42 copies seen; others only listed"
 ---
 
 

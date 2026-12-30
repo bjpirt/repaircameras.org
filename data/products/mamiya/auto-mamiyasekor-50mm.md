@@ -8,6 +8,8 @@ mounts:
 focalLength:
   min: 50
   max: 50
+specsChecked:
+  maxAperture: "unsure: versions differ: made as an f/2 and an f/2.8"
 ---
 
 

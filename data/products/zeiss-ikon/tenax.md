@@ -4,7 +4,8 @@ productType: film-cameras
 film:
   - 35mm
 specsChecked:
-  styles: "unsure: perhaps compact-and-viewfinder: True of the Tenax I, but the Tenax II is an interchangeable-lens rangefinder; the name doesn't say which"
+  styles: "unsure: versions differ: the I is a viewfinder camera, the II a rangefinder"
+  mounts: "unsure: versions differ: fixed on the I, the II has its own bayonet, not in the list"
 ---
 
 

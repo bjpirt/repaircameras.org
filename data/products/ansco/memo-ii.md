@@ -1,10 +1,12 @@
 ---
 model: Memo II
 productType: film-cameras
+styles:
+  - half-frame
+  - compact-and-viewfinder
 film:
   - 35mm
 specsChecked:
-  styles: "unsure: perhaps half-frame, compact-and-viewfinder: Believed to be a 1960s half-frame made for Ansco, but not sure of this model"
   mounts: fixed
 ---
 

@@ -6,8 +6,9 @@ styles:
 focalLength:
   min: 28
   max: 70
+maxAperture: 3.5
 specsChecked:
-  mounts: "unsure: perhaps canon-fd, olympus-om: the site's note names these two; others possible"
+  mounts: "unsure: sold in several mounts, version not known: canon-fd and nikon-f copies seen, olympus-om in the service note; full list not found"
 ---
 
 

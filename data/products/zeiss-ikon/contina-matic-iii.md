@@ -6,7 +6,7 @@ styles:
 film:
   - 35mm
 specsChecked:
-  mounts: fixed
+  mounts: "unsure: no such mount in the list: Zeiss Ikon Pantar front components"
 ---
 
 

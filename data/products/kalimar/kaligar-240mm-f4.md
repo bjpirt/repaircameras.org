@@ -8,7 +8,7 @@ focalLength:
   max: 240
 maxAperture: 4
 specsChecked:
-  mounts: "unsure: no such mount in the list: Fujita 66 (Kalimar Reflex)"
+  mounts: "unsure: perhaps fujita-66, but no source lists a 240mm for the Kalimar Reflex"
 ---
 
 

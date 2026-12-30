@@ -8,7 +8,7 @@ focalLength:
   max: 135
 maxAperture: 2.3
 specsChecked:
-  mounts: "unsure: perhaps nikon-f, canon-fd, minolta-sr: sold in several SLR mounts; exact list not certain"
+  mounts: "unsure: sold in several mounts, version not known: reported in nikon-f, konica-ar, minolta-sr, olympus-om, m42 and more; lists differ"
 ---
 
 

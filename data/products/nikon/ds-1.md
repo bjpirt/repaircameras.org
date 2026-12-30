@@ -2,7 +2,7 @@
 model: DS-1
 productType: camera-accessories
 specsChecked:
-  styles: "unsure: EE aperture control unit for the F2, a servo that turns the aperture ring; no style fits"
+  styles: "unsure: no such style in the list: an aperture control unit that turns the lens's aperture ring"
 ---
 
 

@@ -1,9 +1,13 @@
 ---
 model: Electric
 productType: film-cameras
+styles:
+  - rangefinder
+  - compact-and-viewfinder
+film:
+  - 35mm
 specsChecked:
-  styles: "unsure: perhaps compact-and-viewfinder: Don't know this model"
-  film: "unsure: perhaps 35mm: Don't know this model"
+  mounts: fixed
 ---
 
 

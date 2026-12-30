@@ -6,6 +6,9 @@ styles:
 mounts:
   - m42
   - adapt-a-matic
+specsChecked:
+  focalLength: "none: a converter"
+  maxAperture: "none: a converter"
 ---
 
 

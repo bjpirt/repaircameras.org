@@ -1,10 +1,12 @@
 ---
 model: Retina III
 productType: film-cameras
+styles:
+  - rangefinder
 film:
   - 35mm
 specsChecked:
-  styles: "unsure: perhaps folding, rangefinder: No plain Retina III that I know of; probably the folding IIIc/IIIC, but could be the rigid IIIS"
+  mounts: "unsure: versions differ: fixed on the IIIc and IIIC, dkl on the IIIS"
 ---
 
 
