@@ -613,3 +613,80 @@ def test_adding_a_product_and_changing_its_type(page, base, tmp_path):
             break
         page.wait_for_timeout(100)
     assert "productType: film-cameras" in record.read_text()
+
+
+def nikon_checkout(tmp_path):
+    import json
+    from pipeline import config
+    root = tmp_path / "repo"
+    (root / "data/makes").mkdir(parents=True)
+    (root / "data/makes/nikon.md").write_text("---\nname: Nikon\n---\n")
+    (root / "data/products/nikon").mkdir(parents=True)
+    (root / "data/products/nikon/f3.md").write_text(
+        "---\nmodel: F3\nproductType: film-cameras\nstyles:\n  - slr\n---\n")
+    with open(config.CONFIG_PATH, "w") as fh:
+        json.dump({"repo_path": str(root)}, fh)
+    return root / "data/products/nikon"
+
+
+def test_adding_a_lens_with_its_specs(page, base, tmp_path):
+    products = nikon_checkout(tmp_path)
+    open_edit(page, base, "aaa000000003")
+    page.click("#add-product summary")
+    page.fill("#ap-make", "Nikon")
+    page.fill("#ap-model", "Zoom")
+    page.select_option("#ap-type", "film-cameras")
+    specs = page.locator("#ap-specs")
+    expect(specs.get_by_label("Add a film")).to_be_visible()
+    expect(specs.get_by_label("Focal length")).to_have_count(0)
+    page.select_option("#ap-type", "lenses")
+    expect(specs.get_by_label("Add a film")).to_have_count(0)
+    specs.get_by_label("Add a style").select_option("macro")
+    specs.get_by_label("Add a style").select_option("zoom")
+    specs.get_by_role("button", name="Macro").click()                       # and off again
+    specs.get_by_label("Add a lens mount").select_option("nikon-f")
+    specs.get_by_label("Focal length").fill("70-210")
+    specs.get_by_label("Maximum aperture").fill("4")
+    page.click("#ap-related")
+    expect(page.locator("#f-RelatedProducts")).to_have_value("nikon/zoom")
+    assert (products / "zoom.md").read_text() == (
+        "---\nmodel: Zoom\nproductType: lenses\nstyles:\n  - zoom\nmounts:\n  - nikon-f\n"
+        "focalLength:\n  min: 70\n  max: 210\nmaxAperture: 4\n---\n\n\n")
+    expect(page.locator("#preview dd[data-col='RelatedProducts']")).to_contain_text(
+        "Zoom · Nikon F · 70-210mm · f/4")
+    expect(specs.get_by_label("Focal length")).to_have_value("")             # ready for the next
+
+
+def test_editing_a_products_specs(page, base, tmp_path):
+    products = nikon_checkout(tmp_path)
+    open_edit(page, base, "aaa000000003")
+    before = read_library()["aaa000000003"]
+    page.fill("#f-Products", "nikon/f3")
+    shown = page.locator("#preview dd[data-col='Products']")
+    expect(shown).to_contain_text("SLR")
+    shown.get_by_role("button", name="Edit").click()
+    dialog = page.locator("#specs-dialog")
+    expect(dialog).to_contain_text("nikon/f3 (film-cameras)")
+    dialog.get_by_label("Add a film").select_option("35mm")
+    page.keyboard.press("Control+Enter")                 # saves the specs, not the record
+    expect(dialog).to_be_hidden()
+    expect(shown).to_contain_text("SLR · 35mm / 135")
+    assert "styles:\n  - slr\nfilm:\n  - 35mm\n" in (products / "f3.md").read_text()
+    assert read_library()["aaa000000003"] == before
+
+    # Changing its type says what that takes off
+    asked = []
+    page.once("dialog", lambda d: (asked.append(d.message), d.accept()))
+    shown.locator("select.retype").select_option("lenses")
+    expect(shown).to_contain_text("no style, film or mount yet")
+    assert "lose what that type doesn't have: SLR, 35mm / 135." in asked[0]
+    assert (products / "f3.md").read_text() == "---\nmodel: F3\nproductType: lenses\n---\n"
+
+    # A mistake stays in the dialog to be put right
+    shown.get_by_role("button", name="Edit").click()
+    dialog.get_by_label("Focal length").fill("long")
+    dialog.get_by_role("button", name="Save").click()
+    expect(dialog.locator("#specs-error")).to_contain_text("focal length 'long'")
+    dialog.get_by_role("button", name="Cancel").click()
+    expect(dialog).to_be_hidden()
+    assert "focalLength" not in (products / "f3.md").read_text()

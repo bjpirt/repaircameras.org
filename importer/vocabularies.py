@@ -1,5 +1,5 @@
-"""The shared vocabularies in the repo's taxonomy/ folder: product types, doc types
-and topics, plus the rules for identifying a product type and a doc type from a
+"""The shared vocabularies in the repo's taxonomy/ folder: product types, doc types,
+topics, and products' styles, film and lens mounts, plus the rules for identifying a product type and a doc type from a
 filename. And the makes and the series, whose records are in data/makes/ and
 data/series/.
 
@@ -92,3 +92,7 @@ SERIES = load_series()
 DOC_TYPE_IDENTIFICATION = load("doc-type-identification")
 MAKES = load_makes()
 TOPICS = load("topics")
+# What products are beyond their type (pipeline/product_specs.py)
+STYLES = load("styles")
+FILM = load("film")
+MOUNTS = load("mounts")

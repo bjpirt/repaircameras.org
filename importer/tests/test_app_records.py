@@ -469,6 +469,39 @@ def test_adding_finding_and_retyping_products(checkout):
         records.set_product_type({"id": "nikon/f9", "productType": "lenses"})
 
 
+def test_setting_a_products_specs(checkout):
+    specs = {"styles": ["zoom"], "mounts": ["nikon-f"], "focalLength": "70-210", "maxAperture": "4"}
+    records.add_product({"make": "Nikon", "model": "Zoom", "productType": "lenses", "specs": specs})
+    path = checkout / "data/products/nikon/zoom.md"
+    assert "focalLength:\n  min: 70\n  max: 210\nmaxAperture: 4\n" in path.read_text()
+
+    result = records.set_product_specs({"id": "nikon/zoom", "specs": {**specs, "maxAperture": ""}})
+    assert result["specs"] == {**specs, "film": [], "maxAperture": ""}
+    row = guessed()
+    shown = records.preview(row, {"Products": "nikon/zoom, nikon/f9"}, [row])["products"]["Products"]
+    assert shown[0]["summary"] == "Zoom · Nikon F · 70-210mm"
+    assert shown[0]["specs"] == result["specs"] and shown[1]["summary"] == ""
+
+    assert records.set_product_type({"id": "nikon/zoom", "productType": "tools"})["removed"] == \
+        ["Zoom", "Nikon F", "focal length"]
+    with pytest.raises(records.EditError, match="isn't one for tools"):
+        records.set_product_specs({"id": "nikon/zoom", "specs": specs})
+    with pytest.raises(records.EditError, match="no product"):
+        records.set_product_specs({"id": "nikon/f9", "specs": {}})
+
+
+def test_a_product_with_a_bad_spec_isnt_made(checkout):
+    with pytest.raises(records.EditError, match="focal length"):
+        records.add_product({"make": "Leitz", "model": "Elmar", "productType": "lenses",
+                             "specs": {"focalLength": "short"}})
+    assert not (checkout / "data/makes/leitz.md").exists()
+
+
+def test_the_form_is_offered_each_types_specs():
+    offered = records.metadata([])["product_specs"]
+    assert ["slr", "SLR"] in offered["film-cameras"]["styles"] and offered["lenses"]["lens"]
+
+
 def test_preview_without_a_checkout_says_so():
     row = guessed()
     result = records.preview(row, {}, [row])

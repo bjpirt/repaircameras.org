@@ -14,8 +14,9 @@ static pages. No logic about records lives here.
   POST /api/preview/<id>   {fields}          -> derived columns, warnings (no save)
   POST /api/row/<id>       {fields, action}  -> saved record, warnings
   GET  /api/products?q=…   products matching a name (for picking one)
-  POST /api/products       {make, model, productType, aliases} -> the new product's id
+  POST /api/products       {make, model, productType, aliases, specs} -> the new product's id
   POST /api/product-type   {id, productType}  -> reclassify a product
+  POST /api/product-specs  {id, specs}  -> replace its styles, film, mounts, focal length, aperture
   GET  /api/compare/<a>/<b>                  -> both records
   POST /api/compare/<a>/<b> {decision}       -> both records, after deciding
   GET  /api/process?since=N  the Scan or Process Files run: kind, state, status, log lines after N
@@ -66,6 +67,7 @@ class Handler(BaseHTTPRequestHandler):
         (r"/api/process/stop", "api_process_stop"),
         (r"/api/products", "api_add_product"),
         (r"/api/product-type", "api_product_type"),
+        (r"/api/product-specs", "api_product_specs"),
     ]
 
     def do_GET(self):
@@ -155,6 +157,9 @@ class Handler(BaseHTTPRequestHandler):
 
     def api_product_type(self):
         self._json(records.set_product_type(self._body()))
+
+    def api_product_specs(self):
+        self._json(records.set_product_specs(self._body()))
 
     def api_process(self):
         query = parse_qs(urlsplit(self.path).query)

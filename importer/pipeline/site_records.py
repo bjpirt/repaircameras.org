@@ -2,7 +2,8 @@
 The site's records in the repo's `data/`, as the importer reads and adds to them:
 
   data/makes/{make}.md            name, aliases
-  data/products/{make}/{model}.md model, productType, aliases; its id is {make}/{model}
+  data/products/{make}/{model}.md model, productType, aliases, and its specs (styles,
+                                  film…: product_specs.py); its id is {make}/{model}
   data/series/{slug}.md           a periodical or course
 
 The site builds its pages from these and from library.json's published rows
@@ -28,7 +29,7 @@ Names are matched as the product migration matched them (`name_key`: "AE-1" =
 product's model, aliases and id.
 
 The records are markdown with YAML frontmatter. The importer reads only flat
-scalars and lists of strings (no YAML dependency), and writes new records and
+scalars, lists of strings and maps of scalars (no YAML dependency), and writes new records and
 single fields the same way.
 """
 
@@ -41,6 +42,8 @@ import unicodedata
 
 import course_lessons
 import process_library as pl
+
+from . import product_specs
 
 PRODUCTS_DIR = os.path.join("data", "products")
 MAKES_DIR = os.path.join("data", "makes")
@@ -157,8 +160,9 @@ def _unquote(value: str) -> str:
 
 
 def frontmatter(path: str) -> dict:
-    """A record's frontmatter: flat scalars (unquoted, as strings) and lists of
-    strings, in block (`- x`) or empty (`[]`) form. Anything nested is skipped."""
+    """A record's frontmatter: flat scalars (unquoted, as strings), lists of strings,
+    in block (`- x`) or empty (`[]`) form, and maps of scalars (a focalLength's min
+    and max). Anything nested deeper is skipped."""
     with open(path, encoding="utf-8") as fh:
         text = fh.read()
     match = re.match(r"---\n(.*?)\n---", text, re.S)
@@ -169,6 +173,11 @@ def frontmatter(path: str) -> dict:
         item = re.match(r"\s+-\s+(.+?)\s*$", line) or re.match(r"-\s+(.+?)\s*$", line)
         if item and current is not None:
             fields[current].append(_unquote(item.group(1)))
+            continue
+        entry = re.match(r"\s+([A-Za-z][\w-]*):\s+(.+?)\s*$", line)
+        if entry and current is not None and (not fields[current]
+                                              or isinstance(fields[current], dict)):
+            fields[current] = {**(fields[current] or {}), entry[1]: _unquote(entry[2])}
             continue
         m = re.match(r"([A-Za-z][\w-]*):\s*(.*?)\s*$", line)
         if not m:
@@ -197,37 +206,40 @@ def yaml_scalar(value: str) -> str:
     return json.dumps(value, ensure_ascii=False)
 
 
+def field_lines(key: str, value) -> list:
+    """One field as YAML lines, laid out as the site's stringifyFrontmatter does. An
+    empty list has no lines: the schemas default it."""
+    if isinstance(value, list):
+        return [f"{key}:"] + [f"  - {yaml_scalar(v)}" for v in value] if value else []
+    if isinstance(value, dict):
+        return [f"{key}:"] + [f"  {k}: {v}" for k, v in value.items()]
+    return [f"{key}: {yaml_scalar(value) if isinstance(value, str) else value}"]
+
+
 def write_record(path: str, fields: dict):
-    """A new record with no body, laid out as the site's stringifyFrontmatter
-    lays them out. Empty lists are left out (the schemas default them)."""
-    lines = []
-    for key, value in fields.items():
-        if isinstance(value, list):
-            if value:
-                lines.append(f"{key}:")
-                lines += [f"  - {yaml_scalar(v)}" for v in value]
-        else:
-            lines.append(f"{key}: {yaml_scalar(value)}")
+    """A new record with no body."""
+    lines = [line for key, value in fields.items() for line in field_lines(key, value)]
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, "w", encoding="utf-8") as fh:
         fh.write("---\n" + "\n".join(lines) + "\n---\n\n\n")
 
 
 def set_list(path: str, key: str, values: list):
-    """Replace (or add, after the scalar fields) one list field of a record's
+    """Replace (or add, after the scalar fields and specs) one list field of a record's
     frontmatter, leaving the rest of the hand-written file as it is. An empty
     list removes the field."""
     with open(path, encoding="utf-8") as fh:
         text = fh.read()
     end = text.index("\n---", 3)
     lines, rest = text[:end].split("\n"), text[end:]
-    block = [f"{key}:"] + [f"  - {yaml_scalar(v)}" for v in values] if values else []
+    block = field_lines(key, values)
     start = next((i for i, l in enumerate(lines) if re.match(rf"{re.escape(key)}:", l)), None)
     if start is None and not block:
         return
     if start is None:
         at = next((i for i, l in enumerate(lines[1:], 1)
-                   if re.match(r"[A-Za-z][\w-]*:\s*$", l)), len(lines))
+                   if (m := re.match(r"([A-Za-z][\w-]*):\s*$", l))
+                   and m[1] not in product_specs.FIELDS), len(lines))
         lines[at:at] = block
     else:
         stop = start + 1
@@ -250,6 +262,25 @@ def set_field(path: str, key: str, value: str):
     head = pattern.sub(line, head, count=1) if pattern.search(head) else f"{head}\n{line}"
     with open(path, "w", encoding="utf-8") as fh:
         fh.write(head + rest)
+
+
+def write_specs(path: str, specs: dict):
+    """Give a product's record these specs, after its productType, in place of those
+    it has, leaving the rest of the hand-written file exactly as it is."""
+    with open(path, encoding="utf-8") as fh:
+        text = fh.read()
+    end = text.index("\n---", 3)
+    kept, in_spec = [], False
+    for line in text[:end].split("\n"):
+        if m := re.match(r"([A-Za-z][\w-]*):", line):
+            in_spec = m[1] in product_specs.FIELDS
+        if not in_spec:
+            kept.append(line)
+    at = next(i for i, l in enumerate(kept) if l.startswith("productType:")) + 1
+    kept[at:at] = [line for field in product_specs.FIELDS if field in specs
+                   for line in field_lines(field, specs[field])]
+    with open(path, "w", encoding="utf-8") as fh:
+        fh.write("\n".join(kept) + text[end:])
 
 
 # --------------------------------------------------------------------------- #
@@ -442,9 +473,9 @@ def using(registry):
 # --------------------------------------------------------------------------- #
 
 def create_product(repo_root: str, make: str, model: str, ptype: str,
-                   aliases=(), dry_run: bool = False):
+                   aliases=(), specs=None, dry_run: bool = False):
     """The id of the product a make and model name, writing its record (and the
-    make's, for a new make) when there's none. Returns (id, paths written)."""
+    make's, for a new make) when there's none; `specs` are product_specs.parse's. Returns (id, paths written)."""
     registry = Registry(repo_root)
     found = registry.resolve(make, model)
     if found:
@@ -465,7 +496,7 @@ def create_product(repo_root: str, make: str, model: str, ptype: str,
             write_record(written[-1], {"name": make})
     written.append(product_path(repo_root, product_id))
     if not dry_run:
-        write_record(written[-1], {"model": model, "productType": ptype,
+        write_record(written[-1], {"model": model, "productType": ptype, **(specs or {}),
                                    "aliases": [a for a in aliases if a]})
         forget_registry()
     return product_id, [os.path.relpath(p, repo_root) for p in written]
@@ -492,12 +523,29 @@ def realise_proposals(repo_root: str, row: dict, dry_run: bool = False) -> list:
     return written
 
 
-def set_product_type(repo_root: str, product_id: str, ptype: str):
-    """Reclassify a product: every row it heads follows when next derived."""
+def set_product_type(repo_root: str, product_id: str, ptype: str) -> list:
+    """Reclassify a product: every row it heads follows when next derived. The specs
+    its new type can't have would fail the site's build, so they come off; returns
+    their labels."""
     if ptype not in pl.PRODUCT_TYPES:
         raise ValueError(f"{ptype!r} isn't a product type")
-    set_field(product_path(repo_root, product_id), "productType", ptype)
+    path = product_path(repo_root, product_id)
+    specs, removed = product_specs.fit(ptype, product_specs.read(frontmatter(path)))
+    set_field(path, "productType", ptype)
+    if removed:
+        write_specs(path, specs)
     forget_registry()
+    return removed
+
+
+def set_specs(repo_root: str, product_id: str, fields: dict) -> dict:
+    """Replace a product's specs with those typed in the app (product_specs.parse).
+    Returns them; raises ValueError when its type can't have one."""
+    path = product_path(repo_root, product_id)
+    specs = product_specs.parse(str(frontmatter(path).get("productType") or ""), fields)
+    write_specs(path, specs)
+    forget_registry()
+    return specs
 
 
 def add_aliases(repo_root: str, product_id: str, names) -> list:

@@ -1,7 +1,8 @@
 import { PRODUCT_SPECS, type ProductRecord, type ProductSpecs } from "./schemas/records";
 
 // Checks a product's specs (styles, film, mounts, focal length, aperture)
-// against the vocabularies and its product type
+// against the vocabularies and its product type. The importer has a port of these
+// rules (importer/pipeline/product_specs.py): keep the two the same
 
 const MOUNT_TYPES = ["lenses", "film-cameras", "digital-cameras", "cine-cameras"];
 

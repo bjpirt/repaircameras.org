@@ -46,7 +46,8 @@ and the app back up for themselves (`backup_library()`). Backups are gitignored.
   module (as below), and prefer a flag on an existing command to a new subcommand.
 - `pipeline/` — the `process` command, a module per stage: `run.py` (order, `Context`,
   reconcile), `upload.py`, `archive.py` (adopt/correct/check/rederive), `repo.py`
-  (linking the site), `site_records.py` (reading the repo's `data/` records),
+  (linking the site), `site_records.py` (reading and writing the repo's `data/` records),
+  `product_specs.py` (what styles, film, mounts, focal length and aperture a product can have),
   `consistency.py` (the last stage), `pdf_repair.py`
   (cleans a PDF before compressing/tagging), `config.py` (`config.json`: `repo_path`),
   `progress.py` (`@@status` lines). It imports `process_library`; the reverse only
@@ -376,10 +377,15 @@ State says where a row is; the date columns (`ArchiveUploaded`,
 - **New products**: an id is `<make>/<slugify(Model)>` (`slugify` ports `lib/slug.ts`).
   `create_product` resolves first, then writes the record (and a new make's). The app's
   "Add a product" panel calls it straight away (`POST /api/products`).
+- **Specs** (a record's `styles`, `film`, `mounts`, `focalLength`, `maxAperture`):
+  `pipeline/product_specs.py` ports the rules of `lib/productSpecs.ts`, which fails the site's
+  build on a spec its type can't have, so change both together. `set_product_type` therefore takes those off.
+  The app edits them with `POST /api/product-specs` (`static/specs.js` draws the fields);
+  `write_specs` rewrites just those lines. A proposal carries none.
 - Journal issues reach the site through their series: `data/series/<Series>.md` must
   exist and `IssueMonth` be set, or it appears nowhere; both are reported.
 - The importer reads records' frontmatter without a YAML dependency
-  (`site_records.frontmatter`: flat scalars and string lists), writes new ones whole
+  (`site_records.frontmatter`: flat scalars, string lists and maps of scalars), writes new ones whole
   (`write_record`) and changes one line of an existing one (`set_field`), so hand-written
   bodies are never re-dumped. `yaml_scalar` quotes what YAML would otherwise read as a
   number, boolean or syntax (`model: "139"`).

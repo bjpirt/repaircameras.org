@@ -376,10 +376,20 @@ The records are left uncommitted, like process's: write a description in the bod
 commit them.
 
 **Adding and reclassifying products.** The **Add a product** panel under the form takes a
-make (an existing one or new), a model, a type and other names, writes the record straight
-away and adds its id to Products or RelatedProducts. In the preview, each known product has
-a type menu: changing it rewrites the record's `productType`, which reclassifies the
-product on the site and, when next derived, every row it heads.
+make (an existing one or new), a model, a type, other names and its specifications (below),
+writes the record straight away and adds its id to Products or RelatedProducts. In the
+preview, each known product has a type menu: changing it rewrites the record's
+`productType`, which reclassifies the product on the site and, when next derived, every row
+it heads.
+
+**Specifications.** A product's record can say its styles, the film it takes, its lens
+mounts and, for a lens, its focal length and maximum aperture, which the site groups and
+filters by. What's offered depends on the type (a tool has none), from `taxonomy/styles.json`,
+`film.json` and `mounts.json`. The preview shows each known product's beside its type, and
+**Edit** changes them; that saves to the product's record at once, not with the row. Type a
+focal length as `50`, or `70-210` for a zoom. Changing a product's type takes off what the
+new type can't have, and asks first, naming it. A product made by confirming a proposal has
+none until you add them.
 
 **Missing records.** An id with no record would fail the site's build, so the link stage
 leaves the row `archived` and the correct stage leaves it `corrected`, saying which id is

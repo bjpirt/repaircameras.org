@@ -144,3 +144,13 @@ a.dup { margin-right: 0; }
 .add-product-fields { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.4rem; }
 .add-product-fields input { flex: 1 1 8rem; }
 select.retype { font-size: 0.85em; margin-left: 0.3rem; }
+
+/* A product's styles, film, mounts, focal length and aperture (specs.js) */
+.spec-fields { display: flex; flex-wrap: wrap; gap: 0.4rem; flex: 1 1 100%; }
+.spec-list { display: flex; flex-wrap: wrap; gap: 0.3rem; flex: 1 1 100%; }
+.spec-fields input { flex: 1 1 12rem; }
+.chip { border-radius: 1rem; padding: 0.1rem 0.6rem; }
+.edit-specs { font-size: 0.85em; padding: 0 0.4rem; }
+.specs-dialog { width: min(36rem, 90vw); border: 1px solid var(--line); border-radius: 6px; }
+.specs-dialog .spec-fields { margin-bottom: 1rem; }
+.specs-dialog .error:empty { display: none; }

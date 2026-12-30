@@ -215,3 +215,79 @@ def test_set_list_with_nothing_removes_the_field(tmp_path):
     assert path.read_text() == "---\nmodel: X\nproductType: lenses\n---\n\nBody.\n"
     sr.set_list(str(path), "aliases", [])
     assert path.read_text() == "---\nmodel: X\nproductType: lenses\n---\n\nBody.\n"
+
+
+# -- specs ---------------------------------------------------------------------------
+
+LENS = """---
+model: Zoom-Nikkor
+productType: lenses
+styles:
+  - zoom
+mounts:
+  - nikon-f
+focalLength:
+  min: 70
+  max: 210
+maxAperture: 4
+aliases:
+  - E Zoom
+troubleshooting:
+  - symptom: Oil
+    cause: Age
+    solution: Clean it
+---
+
+A zoom.
+"""
+
+
+def test_frontmatter_reads_a_map_of_scalars(tmp_path):
+    write(tmp_path / "r.md", LENS)
+    record = sr.frontmatter(tmp_path / "r.md")
+    assert record["focalLength"] == {"min": "70", "max": "210"}
+    assert record["maxAperture"] == "4" and record["aliases"] == ["E Zoom"]
+
+
+def test_set_specs_replaces_them_all_and_nothing_else(tmp_path):
+    root = str(records(tmp_path))
+    path = tmp_path / "data/products/nikon/zoom.md"
+    write(path, LENS)
+    sr.set_specs(root, "nikon/zoom", {"styles": ["macro"], "focalLength": "55"})
+    head, rest = LENS.split("styles:")[0], LENS[LENS.index("aliases:"):]
+    assert path.read_text() == \
+        f"{head}styles:\n  - macro\nfocalLength:\n  min: 55\n  max: 55\n{rest}"
+    sr.set_specs(root, "nikon/zoom", {})
+    assert path.read_text() == head + rest
+    with pytest.raises(ValueError, match="slr"):
+        sr.set_specs(root, "nikon/zoom", {"styles": ["slr"]})
+    assert path.read_text() == head + rest
+
+
+def test_reclassifying_takes_off_what_the_new_type_cant_have(tmp_path):
+    root = str(records(tmp_path))
+    path = tmp_path / "data/products/nikon/zoom.md"
+    write(path, LENS)
+    assert sr.set_product_type(root, "nikon/zoom", "film-cameras") == \
+        ["Zoom", "focal length", "aperture"]
+    assert path.read_text() == LENS.replace("lenses", "film-cameras").replace(
+        "styles:\n  - zoom\n", "").replace(
+        "focalLength:\n  min: 70\n  max: 210\nmaxAperture: 4\n", "")
+
+
+def test_a_new_product_has_its_specs(tmp_path):
+    root = str(records(tmp_path))
+    sr.create_product(root, "Nikon", "FE", "film-cameras", ["FE Black"],
+                      {"styles": ["slr"], "film": ["120"]})
+    path = tmp_path / "data/products/nikon/fe.md"
+    text = ("---\nmodel: FE\nproductType: film-cameras\nstyles:\n  - slr\nfilm:\n"
+            "  - \"120\"\naliases:\n  - FE Black\n---\n\n\n")
+    assert path.read_text() == text
+
+
+def test_aliases_are_added_after_the_specs(tmp_path):
+    root = str(records(tmp_path))
+    path = tmp_path / "data/products/nikon/zoom.md"
+    write(path, LENS.replace("aliases:\n  - E Zoom\n", ""))
+    sr.add_aliases(root, "nikon/zoom", ["E Zoom"])
+    assert path.read_text() == LENS
