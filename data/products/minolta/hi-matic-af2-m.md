@@ -2,7 +2,7 @@
 model: Hi-Matic AF2-M
 productType: film-cameras
 styles:
-  - compact-and-viewfinder
+  - compact
 film:
   - 35mm
 specsChecked:

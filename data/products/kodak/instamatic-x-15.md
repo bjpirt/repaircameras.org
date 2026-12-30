@@ -2,7 +2,7 @@
 model: Instamatic X-15
 productType: film-cameras
 styles:
-  - compact-and-viewfinder
+  - compact
 film:
   - "126"
 specsChecked:

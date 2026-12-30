@@ -2,7 +2,7 @@
 model: Ikomatic A
 productType: film-cameras
 styles:
-  - compact-and-viewfinder
+  - compact
 film:
   - "126"
 specsChecked:

@@ -2,7 +2,7 @@
 model: EEM
 productType: film-cameras
 styles:
-  - compact-and-viewfinder
+  - compact
 film:
   - "126"
 specsChecked:

@@ -2,7 +2,7 @@
 model: Nikonos V
 productType: film-cameras
 styles:
-  - compact-and-viewfinder
+  - viewfinder
 film:
   - 35mm
 mounts:

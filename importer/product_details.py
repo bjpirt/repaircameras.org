@@ -217,8 +217,11 @@ Keep each to one short line.
 ## Details
 - **styles** (list): every style of its product type that fits; most have one.
   Film cameras: an SLR is any single-lens reflex, whatever its format. A rangefinder
-  has one you look through; scale or zone focus isn't one. A rangefinder compact (Canonet) is
-  both rangefinder and compact. Folding is a lens that folds or collapses on a bellows.
+  has one you look through; scale or zone focus isn't one. Compact is a small camera with
+  a fixed lens that's automatic, takes drop-in film (126, 110) or fits in a pocket; a
+  rangefinder with a fixed lens (Canonet) is both rangefinder and compact. Viewfinder is a plain
+  finder, focused by scale, on a camera that isn't a compact: bigger, all manual, or
+  with interchangeable lenses. Folding is a lens that folds or collapses on a bellows.
   Lenses: a prime is wide-angle, standard or telephoto for the format it was made for
   (35mm film: up to 35mm wide, 40-60 standard, 75 up telephoto); a zoom is zoom and none of
   those three. Macro, fisheye, mirror and tilt-shift are added where true, macro on a zoom only when

@@ -2,7 +2,7 @@
 model: Brownie Auto 27
 productType: film-cameras
 styles:
-  - compact-and-viewfinder
+  - compact
 film:
   - "127"
 specsChecked:

@@ -2,7 +2,7 @@
 model: Gloriette
 productType: film-cameras
 styles:
-  - compact-and-viewfinder
+  - viewfinder
 film:
   - 35mm
 specsChecked:

@@ -2,7 +2,7 @@
 model: Isoflash Rapid
 productType: film-cameras
 styles:
-  - compact-and-viewfinder
+  - compact
 film:
   - 35mm
 specsChecked:

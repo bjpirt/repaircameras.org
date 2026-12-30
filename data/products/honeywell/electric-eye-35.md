@@ -2,7 +2,7 @@
 model: Electric Eye 35
 productType: film-cameras
 styles:
-  - compact-and-viewfinder
+  - compact
 film:
   - 35mm
 specsChecked:

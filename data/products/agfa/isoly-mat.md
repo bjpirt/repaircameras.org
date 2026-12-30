@@ -2,7 +2,7 @@
 model: Isoly-Mat
 productType: film-cameras
 styles:
-  - compact-and-viewfinder
+  - viewfinder
 film:
   - "120"
 specsChecked:

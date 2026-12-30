@@ -2,7 +2,7 @@
 model: Contessa LK
 productType: film-cameras
 styles:
-  - compact-and-viewfinder
+  - viewfinder
 film:
   - 35mm
 specsChecked:

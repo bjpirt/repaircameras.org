@@ -33,10 +33,16 @@
         "description": "The lens folds into the body when it isn't in use"
       },
       {
-        "slug": "compact-and-viewfinder",
-        "label": "Compact and viewfinder",
-        "title": "Compact and viewfinder cameras",
-        "description": "A simple viewfinder, with the focus fixed, set by scale or automatic"
+        "slug": "compact",
+        "label": "Compact",
+        "title": "Compact cameras",
+        "description": "Small, with a fixed lens, and mostly automatic or loaded with drop-in film"
+      },
+      {
+        "slug": "viewfinder",
+        "label": "Viewfinder",
+        "title": "Viewfinder cameras",
+        "description": "A plain viewfinder, with the focus set by scale or guesswork"
       },
       {
         "slug": "instant",

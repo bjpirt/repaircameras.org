@@ -2,7 +2,7 @@
 model: Pen EE
 productType: film-cameras
 styles:
-  - compact-and-viewfinder
+  - compact
   - half-frame
 film:
   - 35mm

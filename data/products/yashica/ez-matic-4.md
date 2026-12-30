@@ -2,7 +2,7 @@
 model: EZ-matic 4
 productType: film-cameras
 styles:
-  - compact-and-viewfinder
+  - compact
 film:
   - "126"
 specsChecked:

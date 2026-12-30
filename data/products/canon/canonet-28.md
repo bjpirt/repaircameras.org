@@ -3,7 +3,7 @@ model: Canonet 28
 productType: film-cameras
 styles:
   - rangefinder
-  - compact-and-viewfinder
+  - compact
 film:
   - 35mm
 specsChecked:

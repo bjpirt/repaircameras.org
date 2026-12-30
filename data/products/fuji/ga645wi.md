@@ -2,7 +2,7 @@
 model: GA645Wi
 productType: film-cameras
 styles:
-  - compact-and-viewfinder
+  - viewfinder
 film:
   - "120"
   - "220"

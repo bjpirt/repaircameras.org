@@ -2,7 +2,7 @@
 model: Periflex 2
 productType: film-cameras
 styles:
-  - compact-and-viewfinder
+  - viewfinder
 film:
   - 35mm
 mounts:

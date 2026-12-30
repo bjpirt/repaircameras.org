@@ -2,7 +2,7 @@
 model: Demi EE 28
 productType: film-cameras
 styles:
-  - compact-and-viewfinder
+  - compact
   - half-frame
 film:
   - 35mm

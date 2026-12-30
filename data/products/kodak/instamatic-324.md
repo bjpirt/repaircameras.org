@@ -2,7 +2,7 @@
 model: Instamatic 324
 productType: film-cameras
 styles:
-  - compact-and-viewfinder
+  - compact
 film:
   - "126"
 specsChecked:
