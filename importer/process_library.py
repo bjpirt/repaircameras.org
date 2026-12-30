@@ -1915,6 +1915,8 @@ def tag_pdf(src: str, dst: str, row: dict):
     with pikepdf.open(src) as pdf:
         if pdf_repair.drop_unusable_form(pdf):
             print("        dropped an empty/broken form (/AcroForm) IA would reject")
+        if pdf_repair.repair_layers(pdf):
+            print("        repaired layers (/OCProperties) IA would reject")
         # set_pikepdf_as_editor=False: otherwise pikepdf stamps itself into
         # xmp:CreatorTool and overwrites what we set below.
         with pdf.open_metadata(set_pikepdf_as_editor=False) as meta:
