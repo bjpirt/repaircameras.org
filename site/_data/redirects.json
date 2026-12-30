@@ -3129,7 +3129,11 @@
   },
   {
     "from": "/lenses/vivitar/series-1-35-85mm-varifocal/",
-    "to": "/products/vivitar/series-1-35-85mm-varifocal/"
+    "to": "/products/vivitar/series-1-35-85mm-f2-8/"
+  },
+  {
+    "from": "/products/vivitar/series-1-35-85mm-varifocal/",
+    "to": "/products/vivitar/series-1-35-85mm-f2-8/"
   },
   {
     "from": "/lenses/vivitar/series-1-70-210mm-f3-5-1-4x-zoom/",
