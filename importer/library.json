@@ -6958,7 +6958,7 @@
  {
   "FileID": "0bbb94a25799",
   "RawPath": "s3-upload/learncamerarepair.com/downloads/pdf/Seikosha-Mamiya-Shutter-Changes.pdf",
-  "State": "corrected",
+  "State": "processed",
   "Recompute": "",
   "DocType": "service-bulletin",
   "Series": "",
@@ -11657,7 +11657,7 @@
  {
   "FileID": "13a9650778b2",
   "RawPath": "s3-upload/learncamerarepair.com/downloads/pdf/Camera-Craftsman-Leica-M5.pdf",
-  "State": "corrected",
+  "State": "processed",
   "Recompute": "",
   "DocType": "article",
   "Series": "camera-craftsman",
@@ -13692,7 +13692,7 @@
  {
   "FileID": "16fd5526c72e",
   "RawPath": "s3-upload/learncamerarepair.com/downloads/pdf/Camera-Craftsman-Minox-B.pdf",
-  "State": "corrected",
+  "State": "processed",
   "Recompute": "",
   "DocType": "article",
   "Series": "camera-craftsman",
@@ -14395,7 +14395,7 @@
  {
   "FileID": "17d9095f16d8",
   "RawPath": "swiss-files/Eiki/Eiki R Series Changeover System - service manual.pdf",
-  "State": "corrected",
+  "State": "processed",
   "Recompute": "",
   "DocType": "installation-guide",
   "Series": "",
@@ -19168,7 +19168,7 @@
  {
   "FileID": "1f9ab81764e6",
   "RawPath": "found-files/zeiss_camera_contax_iia-iiia.pdf",
-  "State": "corrected",
+  "State": "processed",
   "Recompute": "",
   "DocType": "service-manual",
   "Series": "",
@@ -19649,7 +19649,7 @@
  {
   "FileID": "20b087a99585",
   "RawPath": "swiss-files/Knight-kit/Knight-kit KG-275 meter - Construction.pdf",
-  "State": "corrected",
+  "State": "processed",
   "Recompute": "",
   "DocType": "installation-guide",
   "Series": "",
@@ -21758,7 +21758,7 @@
  {
   "FileID": "238c12b5e1a2",
   "RawPath": "found-files/graflex_camera_45.pdf",
-  "State": "corrected",
+  "State": "processed",
   "Recompute": "",
   "DocType": "service-manual",
   "Series": "",
@@ -28566,7 +28566,7 @@
  {
   "FileID": "2e4ba4a40f26",
   "RawPath": "found-files/bolsey_camera-ground_b2.pdf",
-  "State": "corrected",
+  "State": "processed",
   "Recompute": "",
   "DocType": "service-manual",
   "Series": "",
@@ -33302,7 +33302,7 @@
  {
   "FileID": "376a1b2d4c8a",
   "RawPath": "swiss-files/Nikon/Nikon DP-3 - parts list.pdf",
-  "State": "uploaded",
+  "State": "processed",
   "Recompute": "",
   "DocType": "parts-list",
   "Series": "",
@@ -33328,9 +33328,9 @@
   "ArchiveId": "repaircameras-nikon-dp-3-parts-list",
   "ArchiveUploaded": "2026-12-29",
   "ArchiveVerified": "2026-12-29",
-  "ArchiveThumbnail": "",
-  "ArchiveSize": "",
-  "RepoUpdated": "",
+  "ArchiveThumbnail": "2026-12-30",
+  "ArchiveSize": "5468903",
+  "RepoUpdated": "2026-12-30",
   "Pages": "35",
   "Fingerprint": "241322291032054105",
   "DuplicateOf": "",
@@ -35337,7 +35337,7 @@
  {
   "FileID": "3b645972d9da",
   "RawPath": "swiss-files/Kyoritsu/Kyoritsu FL-400 Shutter Tester - user manual.pdf",
-  "State": "corrected",
+  "State": "processed",
   "Recompute": "",
   "DocType": "guide",
   "Series": "",
@@ -36891,7 +36891,7 @@
  {
   "FileID": "3dbc890373f4",
   "RawPath": "s3-upload/learncamerarepair.com/downloads/pdf/SPT-Canon-FTb-service.pdf",
-  "State": "corrected",
+  "State": "processed",
   "Recompute": "",
   "DocType": "article",
   "Series": "spt-journal",
@@ -37002,7 +37002,7 @@
  {
   "FileID": "3dea156f06aa",
   "RawPath": "s3-upload/learncamerarepair.com/downloads/pdf/repair-course-Lesson-9-compur-reflex.pdf",
-  "State": "corrected",
+  "State": "processed",
   "Recompute": "",
   "DocType": "article",
   "Series": "national-camera",
@@ -40628,7 +40628,7 @@
  {
   "FileID": "446b8a472b45",
   "RawPath": "s3-upload/learncamerarepair.com/downloads/pdf/KlaussEckardRiess-EdixaMat-RepairNotes.pdf",
-  "State": "corrected",
+  "State": "processed",
   "Recompute": "",
   "DocType": "repair-manual",
   "Series": "",
@@ -41368,7 +41368,7 @@
  {
   "FileID": "455a7b1fc68e",
   "RawPath": "swiss-files/Bronica/Bronica ETRS - Modern Photography article.pdf",
-  "State": "corrected",
+  "State": "processed",
   "Recompute": "",
   "DocType": "article",
   "Series": "",
@@ -43403,7 +43403,7 @@
  {
   "FileID": "4955ce9d30f9",
   "RawPath": "s3-upload/learncamerarepair.com/downloads/pdf/Mamiya-500TL-1000TL-Repair-spt.pdf",
-  "State": "corrected",
+  "State": "processed",
   "Recompute": "",
   "DocType": "repair-manual",
   "Series": "",
@@ -50248,7 +50248,7 @@
  {
   "FileID": "5523d12c07bd",
   "RawPath": "s3-upload/learncamerarepair.com/downloads/pdf/Clemens-Rolleiflex-Faceplate.pdf",
-  "State": "corrected",
+  "State": "processed",
   "Recompute": "",
   "DocType": "repair-guide",
   "Series": "",
@@ -51173,7 +51173,7 @@
  {
   "FileID": "568323d7fa3f",
   "RawPath": "swiss-files/Kalart/Graflex Graflite flash bracket fitting and Kalart rangefinders - service bulletin.pdf",
-  "State": "corrected",
+  "State": "processed",
   "Recompute": "",
   "DocType": "reference",
   "Series": "",
@@ -55132,7 +55132,7 @@
  {
   "FileID": "5cda48932141",
   "RawPath": "swiss-files/Kodak/Kodak Projector EKTALITEL6-L8 - adjustment guide.pdf",
-  "State": "corrected",
+  "State": "processed",
   "Recompute": "",
   "DocType": "repair-guide",
   "Series": "",
@@ -56982,7 +56982,7 @@
  {
   "FileID": "5fc780b62a7d",
   "RawPath": "s3-upload/learncamerarepair.com/downloads/pdf/SrSite-Minolta-16mm-Fisheye-Disassembly.pdf",
-  "State": "corrected",
+  "State": "processed",
   "Recompute": "",
   "DocType": "repair-guide",
   "Series": "",
@@ -59017,7 +59017,7 @@
  {
   "FileID": "62dd17850c69",
   "RawPath": "s3-upload/learncamerarepair.com/downloads/pdf/SPT-Canon-AE1-Program-Guide.pdf",
-  "State": "corrected",
+  "State": "processed",
   "Recompute": "",
   "DocType": "article",
   "Series": "spt-journal",
@@ -59313,7 +59313,7 @@
  {
   "FileID": "63aa6f4af45a",
   "RawPath": "s3-upload/learncamerarepair.com/downloads/pdf/SPT-Leica-CL-Guide.pdf",
-  "State": "corrected",
+  "State": "processed",
   "Recompute": "",
   "DocType": "article",
   "Series": "spt-journal",
@@ -59572,7 +59572,7 @@
  {
   "FileID": "63f19b6356cc",
   "RawPath": "s3-upload/learncamerarepair.com/downloads/pdf/SrSite-Minolta-50mm-f17-Disassembly.pdf",
-  "State": "corrected",
+  "State": "processed",
   "Recompute": "",
   "DocType": "repair-guide",
   "Series": "",
@@ -60016,7 +60016,7 @@
  {
   "FileID": "648c4d2ffc29",
   "RawPath": "s3-upload/learncamerarepair.com/downloads/pdf/SPT-Minolta-XG7-Guide.pdf",
-  "State": "corrected",
+  "State": "processed",
   "Recompute": "",
   "DocType": "article",
   "Series": "spt-journal",
@@ -62273,7 +62273,7 @@
  {
   "FileID": "67d3218e250f",
   "RawPath": "found-files/canon_camera_t50.pdf",
-  "State": "corrected",
+  "State": "processed",
   "Recompute": "",
   "DocType": "repair-guide",
   "Series": "",
@@ -74039,7 +74039,7 @@
  {
   "FileID": "7b9926c070a3",
   "RawPath": "s3-upload/learncamerarepair.com/downloads/pdf/Camera-Craftsman-Konica-Autoreflex-T3.pdf",
-  "State": "corrected",
+  "State": "processed",
   "Recompute": "",
   "DocType": "article",
   "Series": "camera-craftsman",
@@ -74890,7 +74890,7 @@
  {
   "FileID": "7ce872691d4e",
   "RawPath": "s3-upload/learncamerarepair.com/downloads/pdf/Minolta-MC-Rokkor-58mm-f14-Disasembly.pdf",
-  "State": "corrected",
+  "State": "processed",
   "Recompute": "",
   "DocType": "service-manual",
   "Series": "",
@@ -94574,7 +94574,7 @@
  {
   "FileID": "9ef307e5bddf",
   "RawPath": "s3-upload/learncamerarepair.com/downloads/pdf/Exakta-RTL1000E-cam-craftsman.pdf",
-  "State": "corrected",
+  "State": "processed",
   "Recompute": "",
   "DocType": "article",
   "Series": "camera-craftsman",
@@ -94648,7 +94648,7 @@
  {
   "FileID": "9f105a2a066c",
   "RawPath": "swiss-files/Canon/Canon EF-8000 - user manual.pdf",
-  "State": "corrected",
+  "State": "processed",
   "Recompute": "",
   "DocType": "guide",
   "Series": "",
@@ -98163,7 +98163,7 @@
  {
   "FileID": "a4761e53c4b5",
   "RawPath": "s3-upload/learncamerarepair.com/downloads/pdf/camera-craftsman-pentax-es.pdf",
-  "State": "corrected",
+  "State": "processed",
   "Recompute": "",
   "DocType": "article",
   "Series": "camera-craftsman",
@@ -103121,7 +103121,7 @@
  {
   "FileID": "acb2d55edf01",
   "RawPath": "s3-upload/learncamerarepair.com/downloads/pdf/Graflex-FPS-SeriesD-USN-ServiceNotes1949.pdf",
-  "State": "corrected",
+  "State": "processed",
   "Recompute": "",
   "DocType": "service-manual",
   "Series": "",
@@ -105526,7 +105526,7 @@
  {
   "FileID": "b0ef628e4461",
   "RawPath": "s3-upload/learncamerarepair.com/downloads/pdf/Graflex-GroundCameraC6-Repair.pdf",
-  "State": "corrected",
+  "State": "processed",
   "Recompute": "",
   "DocType": "service-manual",
   "Series": "",
@@ -110077,7 +110077,7 @@
  {
   "FileID": "b8ec09b0bebe",
   "RawPath": "s3-upload/learncamerarepair.com/downloads/pdf/SrSite-Minolta-85mm-f17-Disassembly.pdf",
-  "State": "corrected",
+  "State": "processed",
   "Recompute": "",
   "DocType": "repair-guide",
   "Series": "",
@@ -114961,7 +114961,7 @@
  {
   "FileID": "c0b3642225c4",
   "RawPath": "swiss-files/Kyoritsu/Kyoritsu Arrowin EF-1 - (English) - user manual.pdf",
-  "State": "corrected",
+  "State": "processed",
   "Recompute": "",
   "DocType": "guide",
   "Series": "",
@@ -118365,7 +118365,7 @@
  {
   "FileID": "c6311cfc4f68",
   "RawPath": "swiss-files/Pentax/Pentax Honeywell - parts list.pdf",
-  "State": "corrected",
+  "State": "processed",
   "Recompute": "",
   "DocType": "guide",
   "Series": "",
@@ -120610,7 +120610,7 @@
   "PublishedPath": "",
   "ArchiveId": "repaircameras-honeywell-auto-strobonar-882-service-manual",
   "ArchiveUploaded": "2026-12-30",
-  "ArchiveVerified": "",
+  "ArchiveVerified": "2026-12-30",
   "ArchiveThumbnail": "",
   "ArchiveSize": "",
   "RepoUpdated": "",
@@ -123323,7 +123323,7 @@
  {
   "FileID": "ce0d981cf3a3",
   "RawPath": "s3-upload/learncamerarepair.com/downloads/pdf/CameraCraftsman-olympus-om1.pdf",
-  "State": "corrected",
+  "State": "processed",
   "Recompute": "",
   "DocType": "article",
   "Series": "camera-craftsman",
@@ -134127,7 +134127,7 @@
  {
   "FileID": "e22668615b88",
   "RawPath": "s3-upload/learncamerarepair.com/downloads/pdf/nikon-F-Photomic-FTN-service.pdf",
-  "State": "corrected",
+  "State": "processed",
   "Recompute": "",
   "DocType": "service-manual",
   "Series": "",
@@ -134904,7 +134904,7 @@
  {
   "FileID": "e38f3815bec6",
   "RawPath": "s3-upload/learncamerarepair.com/downloads/pdf/Xinkang-PrakticaIV-Drawings.pdf",
-  "State": "corrected",
+  "State": "processed",
   "Recompute": "",
   "DocType": "exploded-diagram",
   "Series": "",
@@ -137272,7 +137272,7 @@
  {
   "FileID": "e77b6d6e09fa",
   "RawPath": "swiss-files/Kyoritsu/Kyoritsu Model EF-8000 - user manual.pdf",
-  "State": "corrected",
+  "State": "processed",
   "Recompute": "",
   "DocType": "guide",
   "Series": "",
@@ -139418,7 +139418,7 @@
  {
   "FileID": "eae8757b8c4d",
   "RawPath": "swiss-files/Kyoritsu/Kyoritsu EF511NK - user manual.pdf",
-  "State": "corrected",
+  "State": "processed",
   "Recompute": "",
   "DocType": "guide",
   "Series": "",
@@ -147262,7 +147262,7 @@
  {
   "FileID": "f7af7740fd89",
   "RawPath": "s3-upload/learncamerarepair.com/downloads/pdf/spt-fujica-st801-repair.pdf",
-  "State": "corrected",
+  "State": "processed",
   "Recompute": "",
   "DocType": "article",
   "Series": "spt-journal",
@@ -148631,7 +148631,7 @@
  {
   "FileID": "fa229d7b25bf",
   "RawPath": "swiss-files/Nikon/Nikon F3 Technical - user manual.pdf",
-  "State": "corrected",
+  "State": "processed",
   "Recompute": "",
   "DocType": "guide",
   "Series": "",
