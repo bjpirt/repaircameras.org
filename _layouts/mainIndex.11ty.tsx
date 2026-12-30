@@ -25,11 +25,11 @@ export function index({ collections, catalog, page, ia, publications, library }:
   const home = buildHomePage(catalog, catalog.browse, Object.keys(ia).length);
   const banner = (
     <div id="banner">
-      <h2>Helping to keep cameras alive</h2>
-      <h2 class="sub">
+      <h1>Helping to keep cameras alive</h1>
+      <p>
         An open archive of {home.documents.toLocaleString("en")} repair documents for{" "}
         {home.products.toLocaleString("en")} cameras, lenses and more from {String(home.allMakes.count)} makers
-      </h2>
+      </p>
       <SearchBox large />
     </div>
   );

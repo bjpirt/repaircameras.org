@@ -37,7 +37,7 @@ export function start(): void {
     ({ index, searcher }) => showResults(results, index, searcher),
     () =>
       results.replaceChildren(
-        el("h2", {}, "Search"),
+        el("h1", {}, "Search"),
         el(
           "p",
           {},

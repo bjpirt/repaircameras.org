@@ -22,7 +22,7 @@ afterEach(() => vi.unstubAllGlobals());
 describe("the results page", () => {
   it("shows makes, products and documents for the address's query", () => {
     open("?q=nikon");
-    expect(root.querySelector("h2")!.textContent).toBe("Results for “nikon”");
+    expect(root.querySelector("h1")!.textContent).toBe("Results for “nikon”");
     expect(root.querySelector("[role=status]")!.textContent).toBe("8 results");
     expect(links("makes")).toEqual(["/products/nikon/"]);
     expect(links("products")).toContain("/products/nikon/f3/");
@@ -38,8 +38,8 @@ describe("the results page", () => {
 
   it("shows a query as text, never as HTML", () => {
     open(`?q=${encodeURIComponent("<img src=x>")}`);
-    expect(root.querySelector("h2")!.textContent).toBe("Results for “<img src=x>”");
-    expect(root.querySelector("h2 img")).toBeNull();
+    expect(root.querySelector("h1")!.textContent).toBe("Results for “<img src=x>”");
+    expect(root.querySelector("h1 img")).toBeNull();
   });
 
   it("narrows with a filter, keeping it in the address and the focus on it", () => {
@@ -135,14 +135,14 @@ describe("the results page", () => {
     expect(document.activeElement).toBe(select());
 
     open("?type=film-cameras&style=tlr");
-    expect(root.querySelector("h2")!.textContent).toBe("Twin-lens reflex cameras");
+    expect(root.querySelector("h1")!.textContent).toBe("Twin-lens reflex cameras");
     expect(root.textContent).toContain("Two lenses");
     expect(document.title).toBe("Repair Cameras | Twin-lens reflex cameras");
   });
 
   it("offers everything to filter with no query", () => {
     open("");
-    expect(root.querySelector("h2")!.textContent).toBe("Search");
+    expect(root.querySelector("h1")!.textContent).toBe("Search");
     expect(links("products")).toHaveLength(7);
   });
 });

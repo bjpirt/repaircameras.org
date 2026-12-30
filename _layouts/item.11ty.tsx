@@ -38,7 +38,7 @@ type ViewProps = {
 const filesSection = (heading: string, relatedArchives: string[], ia: Record<string, IaFile>) => {
   return (
     <div class="files">
-      <h3>{heading}</h3>
+      <h2>{heading}</h2>
       <div class="fileList">
         {relatedFilesFor(relatedArchives, ia).map((file) => (
           <ResourceLink
@@ -57,7 +57,7 @@ const filesSection = (heading: string, relatedArchives: string[], ia: Record<str
 const linksSection = (relatedLinks: string[], links: Record<string, Link>) => {
   return (
     <div class="files">
-      <h3>Other Resources</h3>
+      <h2>Other Resources</h2>
       <div class="fileList">
         {relatedLinks.map((link) => {
           if (links[link]) {
@@ -78,7 +78,7 @@ const linksSection = (relatedLinks: string[], links: Record<string, Link>) => {
 const troubleshootingSection = (entries: TroubleshootingEntry[]) => {
   return (
     <div class="troubleshooting">
-      <h3>Troubleshooting</h3>
+      <h2>Troubleshooting</h2>
       <table>
         <thead>
           <tr>
@@ -123,7 +123,7 @@ export function item({
     <MainTemplate title={title} page={page} allPages={allPages}>
       <div id="content">
         <div class="page-title-row">
-          <h2>{`${manufacturer} ${model}`}</h2>
+          <h1>{`${manufacturer} ${model}`}</h1>
           <EditPageLink page={page} />
         </div>
         {knownAs ? <p class="also-known-as">{knownAs}</p> : undefined}

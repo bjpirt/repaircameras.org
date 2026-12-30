@@ -78,9 +78,9 @@ export function ManyProducts({ make, layout }: { make: string; layout: MakeLayou
             <section id={id} data-make-section>
               <div class="makeHeading">
                 {url ? (
-                  <h3>
+                  <h2>
                     <a href={url}>{title}</a> <span class="searchCount">{String(count)}</span>
-                  </h3>
+                  </h2>
                 ) : undefined}
                 {lists.length === 1 && !lists[0].style ? allLink(lists[0]) : undefined}
               </div>
@@ -88,9 +88,9 @@ export function ManyProducts({ make, layout }: { make: string; layout: MakeLayou
                 list.style ? (
                   <div id={list.id} data-make-section>
                     <div class="makeHeading">
-                      <h4>
+                      <h3>
                         {list.style} <span class="searchCount">{String(list.products.length)}</span>
-                      </h4>
+                      </h3>
                       {allLink(list)}
                     </div>
                     <ProductList products={list.products} />
@@ -123,19 +123,19 @@ export function FewProducts({ layout, ia, styles, docTypes }: FewProps) {
       {layout.sections.map(({ title, url, count, lists }) => (
         <section>
           {url ? (
-            <h3>
+            <h2>
               <a href={url}>{title}</a> <span class="searchCount">{String(count)}</span>
-            </h3>
+            </h2>
           ) : undefined}
           {lists
             .flatMap((l) => l.products)
             .map(({ product, url, documents: covering, related }) => (
               <div class="makeProduct">
                 <div class="makeHeading">
-                  <h4>
+                  <h3>
                     <a href={url}>{product.model}</a>{" "}
                     <span class="searchDetail">{(product.styles ?? []).map((s) => styles[s]).join(", ")}</span>
-                  </h4>
+                  </h3>
                   <span class="searchCount">
                     {covering.length > 0 || related.length === 0
                       ? documents(covering.length)

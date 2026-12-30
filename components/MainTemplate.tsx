@@ -1,6 +1,6 @@
 import Breadcrumbs from "./Breadcrumbs";
 import { BetaBanner } from "./BetaBanner";
-import { SearchBox } from "./SearchBox";
+import { SiteHeader } from "./SiteHeader";
 import { isBeta } from "../lib/build/siteEnv";
 import { SEARCH_SCRIPT_URL } from "../lib/search/searchIndex";
 import { canonicalUrl } from "../lib/siteUrl";
@@ -37,22 +37,17 @@ export function MainTemplate({
         <title>{title ? `Repair Cameras | ${title}` : "Repair Cameras"}</title>
         {beta ? <meta name="robots" content="noindex" /> : undefined}
         <link rel="canonical" href={canonicalUrl(page.url)} />
+        <link rel="preload" href="/static/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin="" />
         <link rel="stylesheet" href="/static/style.css" />
       </head>
       <body>
         {beta ? <BetaBanner /> : undefined}
-        <header>
-          <a href="/">
-            <h1>🛠️ 📷 Repair Cameras</h1>
-          </a>
-          {/* The home page has a larger one in its banner */}
-          {page.url === "/" ? undefined : <SearchBox />}
-        </header>
-        <div id="breadcrumbs">
-          {page.url !== "/" ? (
+        <SiteHeader url={page.url} />
+        {page.url !== "/" ? (
+          <nav id="breadcrumbs" aria-label="Breadcrumbs">
             <Breadcrumbs page={page} allPages={allPages} />
-          ) : undefined}
-        </div>
+          </nav>
+        ) : undefined}
         {preMain ? preMain : undefined}
         <main>{children}</main>
         <script src={SEARCH_SCRIPT_URL} defer></script>

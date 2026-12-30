@@ -54,6 +54,13 @@ export async function eleventySetup(eleventyConfig) {
 
   eleventyConfig.addPassthroughCopy("site/static/img/*");
   eleventyConfig.addPassthroughCopy("site/static/js/*.js");
+  // Inter, served from here so that visitors' browsers don't ask Google for it
+  const inter = "node_modules/@fontsource-variable/inter";
+  eleventyConfig.addPassthroughCopy({
+    [`${inter}/files/inter-latin-wght-normal.woff2`]: "static/fonts/inter-latin.woff2",
+    [`${inter}/files/inter-latin-ext-wght-normal.woff2`]: "static/fonts/inter-latin-ext.woff2",
+    [`${inter}/LICENSE`]: "static/fonts/LICENSE.txt",
+  });
   // The admin is only on the live site, even if there's a local build of it
   if (!isBeta()) eleventyConfig.addPassthroughCopy("site/admin");
 

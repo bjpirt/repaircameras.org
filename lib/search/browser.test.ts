@@ -38,7 +38,7 @@ describe("the search script", () => {
     page(true);
     await start();
     expect(document.querySelector("input")!.value).toBe("nikon f3");
-    expect(document.querySelector("h2")!.textContent).toBe("Results for “nikon f3”");
+    expect(document.querySelector("h1")!.textContent).toBe("Results for “nikon f3”");
   });
 
   it("says when the index can't be loaded", async () => {

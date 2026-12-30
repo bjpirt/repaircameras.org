@@ -39,7 +39,7 @@ const usedBy = (iaFile: IaFile, catalog: Catalog, list: "documents" | "related")
 
 const productList = (heading: string, products: ProductPage[]) => (
   <div class="iaUsedBy">
-    <h3>{heading}</h3>
+    <h2>{heading}</h2>
     <ul>
       {products.map((product) => (
         <li>
@@ -91,7 +91,7 @@ export function iaFiles({
     >
       <div id="content">
         <div class="page-title-row">
-          <h2>{iaFile.title}</h2>
+          <h1>{iaFile.title}</h1>
           <EditPageLink page={page} />
         </div>
         {iaFile.author ? <p class="iaAuthor">Author: {iaFile.author}</p> : undefined}

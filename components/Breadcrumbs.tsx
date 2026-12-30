@@ -95,9 +95,9 @@ const Breadcrumbs = ({ page, allPages }: Props) => {
 
   return (
     <ul>
-      {breadcrumbs.map(({ title, url }) => (
+      {breadcrumbs.map(({ title, url }, i) => (
         <li>
-          <a href={url}>{title}</a>
+          {i < breadcrumbs.length - 1 ? <a href={url}>{title}</a> : <span aria-current="page">{title}</span>}
         </li>
       ))}
     </ul>

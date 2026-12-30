@@ -15,7 +15,7 @@ type Props = {
 export function HomeSections({ home, publications, libraryUrl }: Props) {
   return (
     <div class="browsePage homePage">
-      <section>
+      <section id="browse">
         <h2>Or browse: what are you repairing?</h2>
         <div class="typeCards">
           {home.types.map(({ label, url, count: products, links }) => (

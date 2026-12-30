@@ -22,7 +22,7 @@ export function render({ library, ia, page, collections: { all: allPages } }: Vi
   return (
     <MainTemplate title="Library" page={page} allPages={allPages}>
       <div id="content">
-        <h2>Library</h2>
+        <h1>Library</h1>
         <p>
           Books, articles and notes on how cameras work and how to look after them, not tied to
           any one camera.
@@ -34,7 +34,7 @@ export function render({ library, ia, page, collections: { all: allPages } }: Vi
       ) : (
         library.groups.map((group) => (
           <div class="files">
-            <h3>{group.docType.display}</h3>
+            <h2>{group.docType.display}</h2>
             <div class="fileList">
               {group.documents
                 .map((id) => ia[id])

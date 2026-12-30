@@ -14,7 +14,7 @@ export function render({ page, collections: { all: allPages } }: ViewProps): JSX
   return (
     <MainTemplate title="Search" page={page} allPages={allPages}>
       <div data-search-results>
-        <h2>Search</h2>
+        <h1>Search</h1>
         <noscript>
           <p>
             Searching needs JavaScript. You can still <a href="/products/">browse all the makes</a>.

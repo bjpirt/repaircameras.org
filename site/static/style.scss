@@ -1,3 +1,35 @@
+/* The site's colours and font. Every colour below comes from here, bar white */
+$ink: #1f1f1e;
+$ink-hover: #45453f;
+$muted: #5c5c57;
+$link: #1d56c2;
+$link-hover: #123e91;
+$page: #f4f4f2;
+$tint: #f0f0ec;
+$cover: #e6e6e1;
+$line: #d2d2cd;
+$line-light: #ecece8;
+$input: #767672;
+$font: "Inter", system-ui, sans-serif;
+
+// Copied from node_modules by eleventy.config.js. The browser only fetches the
+// second for a page with letters the first hasn't
+@font-face {
+  font-family: "Inter";
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/static/fonts/inter-latin.woff2") format("woff2");
+  unicode-range: U+0, U+20-7E, U+A0-AC, U+AE-FF, U+131, U+152-153, U+1D5-1D8, U+1DB-1DC, U+1DE-1DF, U+1FA-1FB, U+22A-22D, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+300-304, U+308-30A, U+323, U+327, U+1E08-1E09, U+1E2E-1E2F, U+1E4C-1E4F, U+1EA0-1EA1, U+1EA4-1EAD, U+1EB8-1EB9, U+1EBE-1EC7, U+1ECC-1ECD, U+1ED0-1ED9, U+2002, U+2009, U+200B, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2032-2033, U+2039-203A, U+2044, U+20AC, U+2122, U+2191, U+2193, U+2212, U+FEFF;
+}
+
+@font-face {
+  font-family: "Inter";
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/static/fonts/inter-latin-ext.woff2") format("woff2");
+  unicode-range: U+0, U+20, U+A0, U+100-130, U+132-148, U+14A-151, U+154-1C3, U+1C5-254, U+256-27B, U+27E-284, U+286-290, U+292-2A4, U+2A6-2BA, U+2BC-2C5, U+2C7-2CC, U+2CE-2D7, U+2DD-301, U+303-304, U+308-309, U+323, U+1D00, U+1D0D, U+1D1B, U+1D43, U+1D47-1D49, U+1D4D, U+1D4F-1D50, U+1D52, U+1D56-1D58, U+1D5B, U+1D62-1D65, U+1D9C, U+1DA0, U+1DBB, U+1DBF, U+1E00-1E9B, U+1E9D-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20AF, U+20B1-20B5, U+20B8-20BA, U+20BC-20BF, U+2113, U+2C7C, U+2C7F, U+A7FF;
+}
+
 /* CSS Reset */
 html {
   box-sizing: border-box;
@@ -23,7 +55,6 @@ ul {
   margin: 0;
   padding: 0;
   font-weight: normal;
-  font-family: Arial, Helvetica, sans-serif;
 }
 
 ol,
@@ -38,14 +69,33 @@ img {
 
 /* base styling */
 body {
-  background: #e5d8ca;
+  background: $page;
+  color: $ink;
+  font-family: $font;
+  line-height: 1.5;
+
+  // The footer stays at the bottom of a short page
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+a {
+  color: $link;
+  text-decoration: none;
+
+  &:hover {
+    color: $link-hover;
+    text-decoration: underline;
+  }
 }
 
 /* Shown on every page of the beta */
 .beta-banner {
   padding: 10px 40px;
-  background: #333;
+  background: $ink;
   color: #fff;
+  font-size: 14px;
 
   strong {
     margin-right: 8px;
@@ -53,6 +103,7 @@ body {
 
   a {
     color: #fff;
+    text-decoration: underline;
   }
 }
 
@@ -61,69 +112,86 @@ header {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
-  gap: 16px 40px;
-  padding: 20px 40px;
-  background: #e5d8ca;
+  gap: 12px 32px;
+  padding: 14px 40px;
+  background: #fff;
+  border-bottom: 1px solid $line;
 
-  a {
-    text-decoration: none;
-    color: #333;
-
-    &:visited {
-      color: #333;
-    }
-    &:hover {
-      color: #000;
-    }
+  .siteName {
+    color: $ink;
+    font-size: 18px;
+    font-weight: 700;
   }
 
-  h1 {
-    font-size: 300%;
-    font-family: "Courier New", Courier, monospace;
-    font-weight: bold;
-  }
-}
+  nav {
+    flex: 1;
+    font-size: 14px;
 
-/* Breadcrumbs styling */
-#breadcrumbs {
-  background: #c6baae;
-
-  ul {
-    padding: 10px 40px;
-    list-style: none;
+    ul {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px 24px;
+    }
 
     li {
-      display: inline;
-      font-size: 18px;
-    }
-
-    li + li:before {
-      padding: 8px;
-      color: black;
-      content: "/\00a0";
+      white-space: nowrap;
     }
 
     a {
-      color: #333;
-      text-decoration: none;
-
-      &:hover {
-        color: #000;
-        text-decoration: underline;
-      }
+      display: block;
+      padding: 4px 0;
     }
+
+    [aria-current] {
+      color: $ink;
+      font-weight: 600;
+    }
+  }
+
+  // A row of their own, all of them in view
+  @media (max-width: 800px) {
+    nav {
+      order: 1;
+      flex-basis: 100%;
+    }
+  }
+}
+
+/* The page's column, under the full width of the header */
+#breadcrumbs,
+main {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+#breadcrumbs {
+  padding: 24px 40px 0;
+  color: $muted;
+  font-size: 14px;
+
+  li {
+    display: inline;
+  }
+
+  li + li:before {
+    padding: 0 6px;
+    content: "›";
   }
 }
 
 /* main body styling */
 main {
-  background: #eee;
-  color: #222;
-  padding: 20px 40px;
+  flex: 1 0 auto;
+  padding: 24px 40px 64px;
 
   p {
     margin: 10px 0;
+  }
+
+  // Text needs more than colour to show what's a link
+  p a {
+    text-decoration: underline;
   }
 
   ul {
@@ -135,23 +203,33 @@ main {
     }
   }
 
-  a {
-    color: #333;
-  }
-
+  h1,
   h2,
   h3 {
-    font-weight: bold;
+    font-weight: 700;
+    line-height: 1.25;
+  }
+
+  h1 {
+    margin: 0 0 10px;
+    font-size: 34px;
+    overflow-wrap: anywhere;
   }
 
   h2 {
-    font-size: 200%;
-    margin: 30px 0 10px;
+    margin: 28px 0 12px;
+    font-size: 22px;
   }
 
   h3 {
-    font-size: 160%;
-    margin: 24px 0 8px;
+    margin: 20px 0 8px;
+    font-size: 16px;
+  }
+
+  @media (max-width: 800px) {
+    h1 {
+      font-size: 28px;
+    }
   }
 
   #content {
@@ -168,30 +246,30 @@ main {
 
 .also-known-as {
   margin-top: -8px;
-  color: #666;
+  color: $muted;
   font-style: italic;
 }
 
 .edit-page-link {
   font-size: 14px;
-  color: #666;
+  color: $muted;
   text-decoration: none;
   white-space: nowrap;
   padding: 4px 10px;
-  border: 1px solid #ccc;
+  border: 1px solid $line;
   border-radius: 4px;
 
   &:hover {
-    color: #333;
-    border-color: #999;
-    background: #f5f5f5;
+    color: $ink;
+    border-color: $input;
+    background: $tint;
   }
 }
 
 .troubleshooting {
   table {
     thead {
-      background: #ddd;
+      background: $line-light;
     }
 
     th,
@@ -207,7 +285,7 @@ main {
     }
 
     tbody tr:nth-child(even) {
-      background: #e8e8e8;
+      background: $tint;
     }
   }
 }
@@ -216,14 +294,19 @@ main {
 
 .fileLink {
   display: flex;
-  margin: 10px 10px 0 0;
+  width: 552px;
+  max-width: 100%;
+  background: #fff;
+  border: 1px solid $line;
+  border-radius: 8px;
 
   // The thumbnail stretches to the card's height, so a card whose text runs
   // longer than the image is still one box
   .thumbnail {
     width: 130px;
     min-height: 130px;
-    background: #ccc;
+    background: $cover;
+    border-radius: 7px 0 0 7px;
     display: flex;
     justify-content: center;
     flex-shrink: 0;
@@ -235,14 +318,14 @@ main {
     img {
       max-height: 110px;
       max-width: 110px;
-      filter: drop-shadow(3px 3px 5px #000000);
+      filter: drop-shadow(1px 2px 3px rgba(0, 0, 0, 0.3));
     }
   }
 
   .details {
-    padding: 10px;
-    background: #ddd;
-    width: 420px;
+    flex: 1;
+    min-width: 0;
+    padding: 12px 16px;
     // A minimum, not a height: a long title grows the card instead of spilling out of it
     min-height: 130px;
 
@@ -256,6 +339,8 @@ main {
     }
 
     .description {
+      color: $muted;
+      font-size: 14px;
       // Long descriptions (an issue listing every camera it covers) stop after three lines
       display: -webkit-box;
       -webkit-box-orient: vertical;
@@ -270,6 +355,7 @@ main {
   .fileList {
     display: flex;
     flex-wrap: wrap;
+    gap: 12px;
   }
 }
 
@@ -277,7 +363,7 @@ main {
 .resourceInfo {
   margin: 4px 0 0;
   font-size: 85%;
-  color: #666;
+  color: $muted;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -292,10 +378,9 @@ main {
 .publicationYear {
   margin-top: 20px;
 
-  h3 {
-    font-size: 130%;
+  h2 {
     max-width: 1000px;
-    border-bottom: 1px solid #ccc;
+    border-bottom: 1px solid $line;
     padding-bottom: 4px;
   }
 }
@@ -310,8 +395,9 @@ main {
     align-items: center;
     gap: 16px;
     padding: 16px;
-    background: #ddd;
-    border: 1px solid #ccc;
+    background: #fff;
+    border: 1px solid $line;
+    border-radius: 8px;
     cursor: pointer;
     font: inherit;
     text-align: left;
@@ -322,11 +408,12 @@ main {
 
     img {
       max-width: 110px;
-      filter: drop-shadow(3px 3px 5px #000000);
+      filter: drop-shadow(1px 2px 3px rgba(0, 0, 0, 0.3));
     }
   }
 
   .iaReader-cta {
+    color: $link;
     font-size: 110%;
   }
 }
@@ -335,7 +422,7 @@ main {
   width: 100%;
   max-width: 720px;
   height: 680px;
-  border: 1px solid #ccc;
+  border: 1px solid $line;
 }
 
 .iaActions {
@@ -344,24 +431,25 @@ main {
   .iaDownload {
     display: inline-block;
     padding: 10px 16px;
-    background: #333;
+    background: $ink;
+    border-radius: 8px;
     color: #fff;
     text-decoration: none;
 
     &:hover {
-      background: #555;
+      background: $ink-hover;
     }
   }
 }
 
 .iaAuthor {
   margin-top: -0.5em;
-  color: #666;
+  color: $muted;
 }
 
 .iaAttribution {
   font-size: 85%;
-  color: #666;
+  color: $muted;
 }
 
 .iaUsedBy {
@@ -369,7 +457,12 @@ main {
 }
 
 .content {
-  width: 720px;
+  max-width: 720px;
+
+  ul {
+    padding-left: 20px;
+    list-style-position: outside;
+  }
 }
 
 /* banner */
@@ -381,17 +474,31 @@ main {
   background-size: cover;
   background-position: center;
 
-  h2 {
-    font-size: 200%;
-    // Each on its own line, its background only as wide as its text
+  // Each on its own line, its background only as wide as its text
+  h1,
+  p {
     width: fit-content;
-    margin: 0 auto 30px;
-    padding: 15px;
-    font-weight: bold;
+    margin: 0 auto 24px;
+    padding: 12px 18px;
     background: #fff;
+    border-radius: 8px;
+  }
 
-    &.sub {
-      font-size: 20px;
+  h1 {
+    font-size: 36px;
+    font-weight: 700;
+    line-height: 1.25;
+  }
+
+  p {
+    font-size: 17px;
+  }
+
+  @media (max-width: 800px) {
+    padding: 40px 20px;
+
+    h1 {
+      font-size: 28px;
     }
   }
 }
@@ -409,28 +516,28 @@ main {
     flex: 1;
     min-width: 0;
     padding: 10px 12px;
-    border: 1px solid #767676;
+    border: 1px solid $input;
     border-right: 0;
-    border-radius: 6px 0 0 6px;
+    border-radius: 8px 0 0 8px;
     background: #fff;
-    color: #222;
-    font: 16px Arial, Helvetica, sans-serif;
+    color: $ink;
+    font: 15px $font;
   }
 
   button {
     padding: 0 16px;
-    border: 1px solid #333;
-    border-radius: 0 6px 6px 0;
-    background: #333;
+    border: 1px solid $ink;
+    border-radius: 0 8px 8px 0;
+    background: $ink;
     color: #fff;
-    font: 16px Arial, Helvetica, sans-serif;
+    font: 16px $font;
     cursor: pointer;
   }
 }
 
 .searchBox-large {
   width: 720px;
-  max-width: calc(100% - 40px);
+  max-width: 100%;
   margin: 0 auto;
 
   input,
@@ -453,8 +560,8 @@ main {
   overflow-y: auto;
   padding: 6px 0;
   background: #fff;
-  border: 1px solid #aaa;
-  border-radius: 6px;
+  border: 1px solid $line;
+  border-radius: 8px;
   box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
 
   a {
@@ -463,12 +570,12 @@ main {
     align-items: baseline;
     gap: 16px;
     padding: 8px 14px;
-    color: #222;
+    color: $ink;
     text-decoration: none;
 
     &:hover,
     &[aria-selected="true"] {
-      background: #e5d8ca;
+      background: $tint;
     }
   }
 
@@ -481,14 +588,14 @@ main {
   padding: 8px 14px 2px;
   font-size: 13px;
   font-weight: bold;
-  color: #595959;
+  color: $muted;
 }
 
 .searchDetail,
 .searchCount {
   font-size: 14px;
   font-weight: normal;
-  color: #595959;
+  color: $muted;
 }
 
 .searchSummary {
@@ -505,11 +612,11 @@ main {
 
   select {
     padding: 7px 8px;
-    border: 1px solid #767676;
-    border-radius: 6px;
+    border: 1px solid $input;
+    border-radius: 8px;
     background: #fff;
-    color: #222;
-    font: 15px Arial, Helvetica, sans-serif;
+    color: $ink;
+    font: 15px $font;
   }
 }
 
@@ -533,7 +640,7 @@ main {
   }
 
   .filterGroup {
-    border-top: 1px solid #ccc;
+    border-top: 1px solid $line;
 
     &[open] {
       padding-bottom: 12px;
@@ -585,7 +692,7 @@ main {
   flex: 999 1 480px;
   min-width: 0;
 
-  h3 {
+  h2 {
     margin-top: 0;
   }
 
@@ -596,8 +703,8 @@ main {
 
 .searchList {
   background: #fff;
-  border: 1px solid #ccc;
-  border-radius: 6px;
+  border: 1px solid $line;
+  border-radius: 8px;
 }
 
 main .searchRow {
@@ -606,11 +713,11 @@ main .searchRow {
   align-items: baseline;
   gap: 16px;
   padding: 12px 16px;
-  color: #222;
+  color: $ink;
   text-decoration: none;
 
   & + .searchRow {
-    border-top: 1px solid #ddd;
+    border-top: 1px solid $line-light;
   }
 
   &:hover b {
@@ -632,7 +739,7 @@ main .searchCard {
   display: flex;
   flex-direction: column;
   gap: 6px;
-  color: #222;
+  color: $ink;
   font-size: 15px;
   text-decoration: none;
   overflow-wrap: anywhere;
@@ -647,28 +754,28 @@ main .searchCard {
   align-items: center;
   justify-content: center;
   height: 170px;
-  background: #ccc;
-  border-radius: 6px;
+  background: $cover;
+  border-radius: 8px;
 
   img {
     max-width: 110px;
     max-height: 150px;
-    filter: drop-shadow(2px 2px 4px rgba(0, 0, 0, 0.6));
+    filter: drop-shadow(1px 2px 3px rgba(0, 0, 0, 0.3));
   }
 }
 
 .searchMore {
   margin-top: 12px;
   padding: 10px 16px;
-  border: 1px solid #767676;
-  border-radius: 6px;
+  border: 1px solid $input;
+  border-radius: 8px;
   background: #fff;
-  color: #222;
-  font: 15px Arial, Helvetica, sans-serif;
+  color: $ink;
+  font: 15px $font;
   cursor: pointer;
 
   &:hover {
-    background: #e5d8ca;
+    background: $tint;
   }
 }
 
@@ -679,7 +786,7 @@ main .searchCard {
 }
 
 main .browseIntro {
-  color: #595959;
+  color: $muted;
 }
 
 .styleTiles {
@@ -693,13 +800,13 @@ main .browseIntro {
     gap: 8px;
     padding: 16px;
     background: #fff;
-    border: 1px solid #ccc;
-    border-radius: 6px;
-    color: #222;
+    border: 1px solid $line;
+    border-radius: 8px;
+    color: $ink;
     text-decoration: none;
 
     &:hover {
-      border-color: #333;
+      border-color: $ink;
 
       b {
         text-decoration: underline;
@@ -722,8 +829,8 @@ main .productGrid {
   column-gap: 32px;
   padding: 6px 20px;
   background: #fff;
-  border: 1px solid #ccc;
-  border-radius: 6px;
+  border: 1px solid $line;
+  border-radius: 8px;
   list-style: none;
 
   li {
@@ -733,13 +840,12 @@ main .productGrid {
     gap: 12px;
     margin: 0;
     // Covered by the box's edge under the last row
-    box-shadow: 0 1px 0 #e4e4e4;
+    box-shadow: 0 1px 0 $line-light;
   }
 
   a {
     flex: 1;
     padding: 8px 0;
-    color: #222;
     text-decoration: none;
     overflow-wrap: anywhere;
 
@@ -762,11 +868,11 @@ main .productGrid {
     width: 360px;
     max-width: 100%;
     padding: 10px 12px;
-    border: 1px solid #767676;
-    border-radius: 6px;
+    border: 1px solid $input;
+    border-radius: 8px;
     background: #fff;
-    color: #222;
-    font: 16px Arial, Helvetica, sans-serif;
+    color: $ink;
+    font: 16px $font;
   }
 }
 
@@ -783,10 +889,8 @@ main .productGrid li[hidden] {
   align-items: baseline;
   gap: 16px;
 
-  h4 {
+  h3 {
     margin: 14px 0 8px;
-    font-size: 18px;
-    font-weight: bold;
   }
 }
 
@@ -856,8 +960,8 @@ main .productGrid li[hidden] {
   margin-bottom: 16px;
   padding: 2px 20px 8px;
   background: #fff;
-  border: 1px solid #ccc;
-  border-radius: 6px;
+  border: 1px solid $line;
+  border-radius: 8px;
 }
 
 main .makeDocument {
@@ -865,8 +969,8 @@ main .makeDocument {
   align-items: center;
   gap: 14px;
   padding: 8px 0;
-  border-top: 1px solid #e4e4e4;
-  color: #222;
+  border-top: 1px solid $line-light;
+  color: $ink;
   text-decoration: none;
 
   &:hover {
@@ -894,7 +998,7 @@ main .makeDocument {
 
   dt {
     font-size: 14px;
-    color: #595959;
+    color: $muted;
   }
 
   dd {
@@ -905,7 +1009,7 @@ main .makeDocument {
 /* Home page, under its banner */
 
 .homePage {
-  margin: 24px auto 0;
+  margin-top: 16px;
 
   section {
     margin-bottom: 40px;
@@ -913,7 +1017,6 @@ main .makeDocument {
 
   h2 {
     margin: 0 0 14px;
-    font-size: 24px;
   }
 }
 
@@ -927,14 +1030,13 @@ main .makeDocument {
 .homeCard {
   padding: 16px;
   background: #fff;
-  border: 1px solid #ccc;
-  border-radius: 6px;
+  border: 1px solid $line;
+  border-radius: 8px;
 }
 
 main .typeCard {
   h3 {
     margin: 0;
-    font-size: 18px;
   }
 
   p {
@@ -946,7 +1048,7 @@ main .homeCard {
   display: flex;
   flex-direction: column;
   gap: 4px;
-  color: #222;
+  color: $ink;
   text-decoration: none;
 
   &:hover b,
@@ -981,9 +1083,9 @@ main .pills {
   a {
     display: block;
     padding: 5px 10px;
-    background: #eee;
+    background: $tint;
     border-radius: 999px;
-    color: #222;
+    color: $ink;
     font-size: 14px;
     text-decoration: none;
 
@@ -997,52 +1099,20 @@ main .pills {
 main .pills-large a {
   padding: 8px 14px;
   background: #fff;
-  border: 1px solid #ccc;
+  border: 1px solid $line;
   font-size: 15px;
-}
-
-/* linkList */
-
-.linkList {
-  ul {
-    display: flex;
-  }
-  li {
-    list-style-type: none;
-    display: inline-flex;
-    margin: 0 20px 20px 0;
-
-    a {
-      background: #333;
-      font-weight: bold;
-      padding: 20px;
-      font-size: 200%;
-      color: #fff;
-      text-decoration: none;
-      border-radius: 5px;
-    }
-  }
 }
 
 /* footer styling */
 footer {
-  background: #e5d8ca;
-  padding: 40px 40px;
+  padding: 24px 40px;
+  background: #fff;
+  border-top: 1px solid $line;
+  font-size: 14px;
 
-  li {
-    padding: 5px 0;
-
-    a {
-      text-decoration: none;
-      color: #333;
-
-      &:visited {
-        color: #333;
-      }
-      &:hover {
-        color: #000;
-        text-decoration: underline;
-      }
-    }
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 24px;
   }
 }

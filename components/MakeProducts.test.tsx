@@ -93,7 +93,7 @@ describe("on a page about one type", () => {
       { id: "film-cameras-slr", style: "SLR", products: slrs },
       { id: "film-cameras-tlr", style: "TLR", products: [product("T")] },
     ]);
-    expect(document.querySelector("h3")).toBeNull();
+    expect(document.querySelector("h2")).toBeNull();
     expect([...document.querySelectorAll("nav a")].map((a) => a.getAttribute("href"))).toEqual([
       "#film-cameras-slr",
       "#film-cameras-tlr",
@@ -128,7 +128,7 @@ describe("FewProducts", () => {
       </div>,
     );
     const [f, s, sp] = document.querySelectorAll(".makeProduct");
-    expect(f.querySelector("h4")!.textContent).toBe("F SLR");
+    expect(f.querySelector("h3")!.textContent).toBe("F SLR");
     expect(f.querySelector(".makeDocument")!.getAttribute("href")).toBe("/files/f-manual/");
     expect(f.querySelector(".makeDocument")!.textContent).toBe("Nikon F ManualRepair Manual");
     expect(s.textContent).toContain("1 related document");

@@ -28,7 +28,7 @@ export function render({ makePage, taxonomy, ia, page, collections }: any) {
     >
       <div class={layout.few ? "browsePage makePage-few" : "browsePage"}>
         <div class="page-title-row">
-          <h2>{make.name}</h2>
+          <h1>{make.name}</h1>
           <EditPageLink page={page} />
         </div>
         <p class="browseIntro">{makeSummary(layout, make.aliases)}</p>

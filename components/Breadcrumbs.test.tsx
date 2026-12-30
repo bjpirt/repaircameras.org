@@ -18,12 +18,18 @@ const pages = [
 
 const trail = async (url: string, allPages = pages) => {
   document.body.innerHTML = await jsxToString(<Breadcrumbs page={{ url }} allPages={allPages} />);
-  return [...document.querySelectorAll("a")].map((a) => a.textContent);
+  return [...document.querySelectorAll("li")].map((li) => li.textContent);
 };
 
 describe("Breadcrumbs", () => {
   it("follows the page's URL up to the home page", async () => {
     expect(await trail("/film-cameras/nikon/")).toEqual(["Home", "Film cameras", "Nikon"]);
+  });
+
+  it("links to every page above, but not to the page itself", async () => {
+    await trail("/film-cameras/nikon/");
+    expect([...document.querySelectorAll("a")].map((a) => a.getAttribute("href"))).toEqual(["/", "/film-cameras/"]);
+    expect(document.querySelector("[aria-current=page]")!.textContent).toBe("Nikon");
   });
 
   it("starts from the home page when there's no page above", async () => {

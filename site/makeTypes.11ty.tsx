@@ -27,9 +27,9 @@ export function render({ makeType, taxonomy, ia, page, collections }: any) {
     >
       <div class={layout.few ? "browsePage makePage-few" : "browsePage"}>
         <div class="page-title-row">
-          <h2>
+          <h1>
             {make.name} {type.label.toLowerCase()}
-          </h2>
+          </h1>
         </div>
         <p class="browseIntro">
           {makeSummary(layout, make.aliases)} · <a href={makeUrl(make.id)}>Everything from {make.name}</a>

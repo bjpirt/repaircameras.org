@@ -14,7 +14,7 @@ export const data = {
 const linkSection = (heading: string, links: BrowseLink[]) =>
   links.length > 0 ? (
     <section>
-      <h3>{heading}</h3>
+      <h2>{heading}</h2>
       <ul class="productGrid">
         {links.map((link) => (
           <li>
@@ -31,11 +31,11 @@ export function render({ typeBrowse, page, collections }: any) {
   return (
     <MainTemplate title={title} page={page} allPages={collections.all}>
       <div class="browsePage">
-        <h2>{title}</h2>
+        <h1>{title}</h1>
         <p class="browseIntro">{countLine(products, title)}</p>
         {styles.length > 0 ? (
           <section>
-            <h3>By style</h3>
+            <h2>By style</h2>
             <div class="styleTiles">
               {styles.map((style) => (
                 <a href={style.url}>
@@ -54,7 +54,7 @@ export function render({ typeBrowse, page, collections }: any) {
         {linkSection("By make", makes)}
         {mostDocumented.length > 0 ? (
           <section>
-            <h3>Most documented</h3>
+            <h2>Most documented</h2>
             <div class="searchList">
               {mostDocumented.map((p) => (
                 <a class="searchRow" href={p.url}>

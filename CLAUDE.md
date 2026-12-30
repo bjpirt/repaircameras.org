@@ -45,7 +45,7 @@ The site's pages are generated from records and the importer's library (phase 3 
   - `/files/{id}/` for each document (`iaFiles.11ty.tsx`)
   - `/library/`: the Library, documents about no product (general books, articles, guides and tables), grouped by doc type (`site/library.11ty.tsx`, from `lib/library.ts` via `site/_data/library.js`). A document is in it when its Products is empty and it isn't an issue or a course lesson, the importer's rule too (`site_records.is_library`); its file page's breadcrumbs go Home › Library
   - `/search/`: the search results (`site/search.11ty.tsx`), found and filtered in the browser
-- Static assets: `site/static/`
+- Static assets: `site/static/`. `style.scss` has the site's colours and font as variables at the top; use those, not new colours. The font is Inter, copied from `@fontsource-variable/inter` to `/static/fonts/` by `eleventy.config.js`
 
 Old URLs (`/cameras/…` and the old lens pages) redirect through `site/_data/redirects.json`, which the product migration wrote.
 
@@ -57,7 +57,8 @@ Old URLs (`/cameras/…` and the old lens pages) redirect through `site/_data/re
   - `content.11ty.tsx` - Generic content pages
 
 - **Components**: `components/` - Reusable TSX components
-  - `MainTemplate.tsx` - Base HTML template with header/footer/breadcrumbs
+  - `MainTemplate.tsx` - Base HTML template with header/footer/breadcrumbs. A page's title is its `<h1>`, its sections `<h2>`
+  - `SiteHeader.tsx` - The top of every page: the site's name, menu and search box
   - `ResourceLink.tsx` - Displays file/link thumbnails
   - `EditPageLink.tsx` - The "Edit this page" link to the matching admin route
   - `Breadcrumbs.tsx` - Navigation breadcrumbs

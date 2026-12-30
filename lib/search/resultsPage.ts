@@ -110,7 +110,7 @@ export function showResults(root: HTMLElement, index: SearchIndex, searcher: Sea
 
   const section = (heading: string, count: number, ...contents: (HTMLElement | false)[]) =>
     count > 0 &&
-    el("section", { "data-kind": heading.toLowerCase() }, el("h3", {}, heading, " ", el("span", { class: "searchCount" }, count.toLocaleString("en"))), ...contents);
+    el("section", { "data-kind": heading.toLowerCase() }, el("h2", {}, heading, " ", el("span", { class: "searchCount" }, count.toLocaleString("en"))), ...contents);
 
   // `folded` folds every filter with nothing chosen
   function render(folded = false) {
@@ -168,7 +168,7 @@ export function showResults(root: HTMLElement, index: SearchIndex, searcher: Sea
     const focused = root.contains(document.activeElement) ? (document.activeElement as HTMLInputElement | HTMLSelectElement) : undefined;
     const scrolled = new Map([...before].map(([key, g]) => [key, g.querySelector(".searchChoices")!.scrollTop]));
     const page = [
-      el("h2", {}, title),
+      el("h1", {}, title),
       description && el("p", {}, description),
       el(
         "div",
