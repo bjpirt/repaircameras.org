@@ -1601,7 +1601,7 @@
   },
   {
     "from": "/cameras/pentax/h3v/",
-    "to": "/products/pentax/h3v/"
+    "to": "/products/pentax/sv/"
   },
   {
     "from": "/cameras/pentax/ist/",
@@ -3538,5 +3538,13 @@
   {
     "from": "/products/alpa/reflex-6/",
     "to": "/products/alpa/6/"
+  },
+  {
+    "from": "/products/pentax/h3/",
+    "to": "/products/pentax/s3/"
+  },
+  {
+    "from": "/products/pentax/h3v/",
+    "to": "/products/pentax/sv/"
   }
 ]
