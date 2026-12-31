@@ -1,8 +1,14 @@
 ---
 model: Mju-II
 productType: film-cameras
+styles:
+  - compact
+film:
+  - 35mm
+specsChecked:
+  mounts: fixed
 aliases:
   - Stylus Epic
 ---
 
-The Olympus Mju-II (known as the Stylus Epic in North America) was a premium compact 35mm camera launched in 1997, renowned for its exceptional image quality and weatherproof construction. Featuring a sharp 35mm f/2.8 Zuiko lens and advanced autofocus system, it delivered professional-grade results in an ultra-compact, clamshell design. The camera's weather-sealed body could withstand rain, snow, and harsh conditions, making it ideal for outdoor photography and travel. With its intelligent multi-zone metering, red-eye reduction flash, and self-timer, the Mju-II became a favorite among both amateur and professional photographers seeking a reliable backup camera. Its legendary build quality and optical performance established it as one of the finest compact cameras ever produced.
+The Olympus Mju-II is a splashproof 35mm autofocus compact introduced in 1997 and sold as the Stylus Epic in North America. It has a fixed 35mm f/2.8 lens that focuses down to 35 cm. Exposure is fully automatic, with shutter speeds from 4 s to 1/1000 s. It runs on one CR123A battery.

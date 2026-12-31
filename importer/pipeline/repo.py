@@ -10,8 +10,9 @@ each archived row it:
     record (site_records.realise_proposals; normally done when it was confirmed)
   * checks every id in Products and RelatedProducts has a record in
     data/products/: one that doesn't would fail the site's build, so the row waits
-  * fetches IA's thumbnail to site/_data/ia/<stem>.jpg
   * sets RepoUpdated and State = processed
+
+Its picture on the site is its cover, which the next stage makes (covers.py).
 
 A correction needs nothing here: the site reads the corrected row itself.
 
@@ -26,22 +27,13 @@ import process_library as pl
 
 from . import site_records
 
-# Where the site keeps each document's thumbnail (lib/documents.ts), keyed by the
-# identifier without its prefix.
-REPO_IA_SUBDIR = os.path.join("site", "_data", "ia")
-IA_THUMB_URL = "https://archive.org/download/{id}/" + pl.IA_THUMB
-
 
 def document_id(row: dict) -> str:
-    """The document's id on the site (its /files/ page and thumbnail): the IA
+    """The document's id on the site (its /files/ page and cover): the IA
     identifier without its prefix, so renaming the PDF never moves it. A row not
     yet on IA falls back to the name build_archive_id would give it."""
     identifier = (row.get("ArchiveId") or "").strip() or pl.build_archive_id(row)
     return identifier.removeprefix(pl.IA_ID_PREFIX)
-
-
-def thumbnail_path(repo_root: str, row: dict) -> str:
-    return os.path.join(repo_root, REPO_IA_SUBDIR, f"{document_id(row)}.jpg")
 
 
 def output_file(row: dict) -> str:
@@ -74,14 +66,11 @@ def remote_pdf(identifier: str, row: dict) -> dict:
 
 
 def link(ctx):
-    from internetarchive import get_session
-
     todo = ctx.select("archived")
     if not todo:
         print("link: nothing archived and waiting to be linked.")
         return
     repo_root = ctx.repo_root
-    session = get_session()
     ctx.progress.stage("link", "Linking on the site", len(todo))
     done = failed = 0
     unlisted, missing_runs, undated = [], {}, []
@@ -102,7 +91,6 @@ def link(ctx):
             size = int(remote.get("size") or 0)
             print(f"  {'would link' if ctx.dry_run else 'link'}  {stem}  "
                   f"({remote['name']}, {size} bytes on IA)")
-            print(f"        + {REPO_IA_SUBDIR}/{stem}.jpg   (IA thumbnail)")
             for path in created:
                 print(f"        + {path}   (new record)")
             products = [e if isinstance(e, str) else site_records.format_entry(e)
@@ -134,16 +122,7 @@ def link(ctx):
                 done += 1
                 continue
 
-            os.makedirs(os.path.join(repo_root, REPO_IA_SUBDIR), exist_ok=True)
-            resp = session.get(IA_THUMB_URL.format(id=identifier), timeout=60)
-            resp.raise_for_status()
-            if not resp.content:
-                raise RuntimeError("IA returned an empty thumbnail")
-            with open(thumbnail_path(repo_root, row), "wb") as fh:
-                fh.write(resp.content)
             site_records.realise_proposals(repo_root, row)
-
-            # Only once the thumbnail is written.
             row["ArchiveSize"] = str(size)
             row["RepoUpdated"] = ctx.today
             row["State"] = "processed"
@@ -171,5 +150,5 @@ def link(ctx):
         for stem in unlisted:
             print(f"           - {stem}")
     if done and not ctx.dry_run:
-        print("         Thumbnails, new records and library.json are left uncommitted: review with "
+        print("         New records and library.json are left uncommitted: review with "
               f"`git -C {repo_root} status` and commit them yourself.")

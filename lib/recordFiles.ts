@@ -1,4 +1,5 @@
 import { parseFrontmatter, stringifyFrontmatter } from "./frontmatter";
+import { pickSpecs } from "./productSpecs";
 import { parseEntry } from "./schemas/parseEntry";
 import {
   MakeRecordSchema,
@@ -52,6 +53,19 @@ export const serializeProductFile = ({
   aliases,
   relatedLinks,
   troubleshooting,
+  specsChecked,
   body,
+  ...specs
 }: ProductFile): string =>
-  stringifyFrontmatter({ model, productType, aliases, relatedLinks, troubleshooting }, body);
+  stringifyFrontmatter(
+    {
+      model,
+      productType,
+      ...pickSpecs(specs),
+      ...(specsChecked ? { specsChecked } : {}),
+      aliases,
+      relatedLinks,
+      troubleshooting,
+    },
+    body,
+  );

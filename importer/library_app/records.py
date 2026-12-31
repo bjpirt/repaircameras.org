@@ -39,7 +39,7 @@ import clashes
 import course_lessons
 import duplicates
 import process_library as pl
-from pipeline import config, site_records
+from pipeline import config, product_specs, site_records
 from pipeline.archive import settled_state
 from pipeline.rename import wanted_file
 from library_store import LibraryStore
@@ -199,6 +199,8 @@ def metadata(rows) -> dict:
         # Never offered in the State dropdown: process (or a correction) sets them.
         "pipeline_states": list(pl.HAS_ARCHIVE_ITEM_STATES),
         "product_types": pl.PRODUCT_TYPES,
+        # The styles, film and mounts each type can have, for the product forms
+        "product_specs": product_specs.vocabulary(pl.PRODUCT_TYPES),
         "doc_types": [[slug, display] for slug, display, *_ in pl.DOC_TYPES],
         "series": [[s, pl.SERIES_DISPLAY[s]] for s in pl.SERIES],
         "sources": pl.SOURCES,
@@ -341,8 +343,12 @@ def products_view(row: dict, draft: dict, records) -> tuple:
                 if record is None:
                     warnings.append(f"{col}: {e} has no record in data/products/ — write it "
                                     "as (Make, Model, type) to make one")
+                ptype = (record or {}).get("productType", "")
+                specs = product_specs.read(record or {})
                 items.append({"id": e, "new": False, "known": record is not None,
-                              "productType": (record or {}).get("productType", "")})
+                              "productType": ptype, "specs": product_specs.form(specs),
+                              "checked": product_specs.read_checked(record or {}),
+                              "summary": product_specs.summary(ptype, specs)})
         shown[col] = items
     if site_records.has_headline(draft) and not shown["Products"]:
         warnings.append("no product yet: add what the document is about to Products, "
@@ -386,11 +392,13 @@ def add_product(fields: dict) -> dict:
     make = str(fields.get("make") or "").strip()
     model = str(fields.get("model") or "").strip()
     ptype = str(fields.get("productType") or "").strip()
+    specs = fields.get("specs") or {}
     aliases = [a.strip() for a in str(fields.get("aliases") or "").split(",") if a.strip()]
     if not make or not model:
         raise EditError("a product needs a make and a model")
     try:
-        pid, made = site_records.create_product(records.repo_root, make, model, ptype, aliases)
+        pid, made = site_records.create_product(records.repo_root, make, model, ptype, aliases,
+                                                product_specs.parse(ptype, specs))
     except ValueError as e:
         raise EditError(str(e))
     return {"id": pid, "made": made}
@@ -398,17 +406,32 @@ def add_product(fields: dict) -> dict:
 
 def set_product_type(fields: dict) -> dict:
     """Reclassify a product: the rows it heads take its new type when next saved
-    or derived."""
-    records = _records()
-    pid = str(fields.get("id") or "").strip()
+    or derived. `removed` names the specs its new type can't have."""
+    records, pid = _known_product(fields)
     ptype = str(fields.get("productType") or "").strip()
-    if pid not in records.products:
-        raise EditError(f"no product {pid!r}", status=404)
     try:
-        site_records.set_product_type(records.repo_root, pid, ptype)
+        removed = site_records.set_product_type(records.repo_root, pid, ptype)
     except ValueError as e:
         raise EditError(str(e))
-    return {"id": pid, "productType": ptype}
+    return {"id": pid, "productType": ptype, "removed": removed}
+
+
+def set_product_specs(fields: dict) -> dict:
+    """Replace a product's styles, film, mounts, focal length and aperture."""
+    records, pid = _known_product(fields)
+    try:
+        specs = site_records.set_specs(records.repo_root, pid, fields.get("specs") or {})
+    except ValueError as e:
+        raise EditError(str(e))
+    return {"id": pid, "specs": product_specs.form(specs)}
+
+
+def _known_product(fields: dict) -> tuple:
+    records = _records()
+    pid = str(fields.get("id") or "").strip()
+    if pid not in records.products:
+        raise EditError(f"no product {pid!r}", status=404)
+    return records, pid
 
 
 def _withdraw_or_restore(row: dict, fields: dict, action: str) -> list:

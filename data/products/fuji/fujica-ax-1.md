@@ -1,6 +1,12 @@
 ---
 model: Fujica AX-1
 productType: film-cameras
+styles:
+  - slr
+film:
+  - 35mm
+mounts:
+  - fujica-x
 ---
 
-The Fujica AX-1 is a 35mm SLR camera introduced in the late 1970s as part of Fuji's AX series, designed to offer amateur photographers accessible SLR functionality with modern features. This camera features aperture-priority automatic exposure with LED viewfinder indicators, manual exposure override, and accepts Fujinon X-mount lenses. The AX-1 includes a built-in light meter with center-weighted metering pattern and offers shutter speeds from 1 second to 1/1000s, plus bulb mode. With its solid construction, reliable meter system, and compatibility with Fuji's excellent lens lineup, the AX-1 provided photography enthusiasts with a capable and affordable entry into the SLR market during the competitive camera boom of the late 1970s.
+The Fujica AX-1 is a 35mm single-lens reflex from 1980, released together with the AX-3 and AX-5 and the simplest of the three. Exposure is aperture-priority automatic, from 2 s to 1/1000 s; the only manual speed is 1/60 s. The shutter is electronic and doesn't work without its 6V battery. It takes Fujica X-mount lenses, which are unrelated to Fujifilm's later digital X mount.

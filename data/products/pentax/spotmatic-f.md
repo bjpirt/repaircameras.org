@@ -1,9 +1,15 @@
 ---
 model: Spotmatic F
 productType: film-cameras
+styles:
+  - slr
+film:
+  - 35mm
+mounts:
+  - m42
 aliases:
   - Spotmatic SP F
   - SP F
 ---
 
-The Pentax Spotmatic F is an advanced 35mm SLR camera from 1973, representing the culmination of the legendary Spotmatic series. Features include through-the-lens spot metering, self-timer, and improved viewfinder brightness compared to earlier models. The camera offers shutter speeds from 1/1000s to 1 second plus bulb mode, with full manual exposure control guided by the precision spot meter. Its robust, all-metal construction and reliable mechanical operation made it popular among professional photographers and serious enthusiasts. Compatible with the extensive range of Super-Multi-Coated Takumar lenses, the SP F provided exceptional image quality and system versatility. The camera's spot metering capability was particularly advanced for its era, allowing precise exposure control in challenging lighting conditions. Today, the SP F remains highly regarded among film photographers for its exceptional build quality, accurate metering, and compatibility with some of the finest vintage lenses ever produced.
+The Pentax Spotmatic F is a 35mm single-lens reflex introduced in 1973, and the first Spotmatic to meter with the lens at full aperture. That needs the later SMC Takumar lenses, which pass their aperture setting to the body. Other M42 screw-mount lenses still have to be stopped down. Exposure is manual, and the mechanical shutter runs from 1 s to 1/1000 s.

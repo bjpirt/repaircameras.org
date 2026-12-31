@@ -1,6 +1,12 @@
 ---
 model: RX
 productType: film-cameras
+styles:
+  - slr
+film:
+  - 35mm
+mounts:
+  - contax-yashica
 ---
 
-The Contax RX, a 35mm SLR introduced in 1994, blends manual focus with advanced features. Its standout is the digital focus indicator in the bright viewfinder, aiding precise manual focusing. It offers various auto-exposure modes (aperture-priority, shutter-priority, program) alongside manual control. The RX boasts a robust build, a fast 1/4000s shutter, and TTL flash control. Its Contax/Yashica mount accepts excellent Carl Zeiss lenses. A unique depth-of-field indicator further assists photographers. Though manual focus, the RX provides modern aids for a refined shooting experience.
+The Contax RX is a manual-focus 35mm single-lens reflex with the Contax/Yashica mount, introduced by Kyocera in 1994. Its Digital Focus Indicator measures focus through the lens and shows it, with depth of field, on a scale in the viewfinder. It has aperture-priority, shutter-priority, program and manual exposure, though shutter priority and program need MM lenses. The electronic shutter reaches 1/4000 s.

@@ -1,6 +1,12 @@
 ---
 model: CP-5
 productType: film-cameras
+styles:
+  - slr
+film:
+  - 35mm
+mounts:
+  - pentax-k
 ---
 
-The Chinon CP-5 is a sophisticated 35mm SLR offering versatile shooting modes. It features Programmed AE (with two variations for fast or slow subjects), Aperture-Priority AE, and full Manual control. A notable feature is its Twin Program mode, optimizing aperture and shutter speed for different action. It has a bright viewfinder with LED indicators for shutter speed and exposure information. The CP-5 uses the Pentax K mount and can accept optional autofocus lenses and a power winder for added functionality. It also includes a self-timer and multiple exposure capability.
+The Chinon CP-5 is a 35mm single-lens reflex with the Pentax K mount and two program modes, one favoring fast shutter speeds and the other small apertures. It also has aperture-priority and manual exposure. The electronic metal shutter runs from 8 s to 1/1000 s, and contacts in the mount work with Chinon's autofocus lenses. The CP-5s is the same camera with spot metering added.

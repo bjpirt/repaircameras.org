@@ -1,6 +1,7 @@
 import { describe, it, expect } from "vitest";
 import { DocTypeSchema, SeriesSchema, taxonomyProblems, type Taxonomy } from "./taxonomy";
 
+const style = (slug: string, label: string) => ({ slug, label, title: label, description: label });
 const minimal = (): Taxonomy => ({
   "product-types": [{ slug: "film-cameras", label: "Film cameras" }],
   "product-type-identification": { rules: [{ productType: "film-cameras", pattern: "camera" }], fallback: "film-cameras" },
@@ -18,6 +19,9 @@ const minimal = (): Taxonomy => ({
   }],
   "doc-type-identification": { rules: [{ docType: "article", keywords: ["article"] }] },
   topics: [],
+  styles: [{ productType: "film-cameras", styles: [style("tlr", "TLR")] }],
+  film: [{ slug: "120", label: "120", productTypes: ["film-cameras"] }],
+  mounts: [{ slug: "m42", label: "M42" }],
 });
 
 describe("DocTypeSchema", () => {
@@ -89,6 +93,27 @@ describe("taxonomyProblems", () => {
 
     expect(taxonomyProblems(taxonomy)).toEqual([
       "document key spt-journal-issue is listed twice",
+    ]);
+  });
+
+  it("keeps the search for products with no style", () => {
+    const taxonomy = minimal();
+    taxonomy.styles[0].styles.push(style("other", "Other"));
+    expect(taxonomyProblems(taxonomy)).toEqual(["a style can't be called other, which finds products without one"]);
+  });
+
+  it("reports styles, film and mounts used twice or for a product type that doesn't exist", () => {
+    const taxonomy = minimal();
+    taxonomy.styles[0].styles.push(style("tlr", "Twin lens"));
+    taxonomy.styles.push({ productType: "cameras", styles: [style("slr", "SLR")] });
+    taxonomy.film.push({ slug: "120", label: "120 roll", productTypes: ["cine"] });
+    taxonomy.mounts.push({ slug: "m42", label: "Pentax screw" });
+    expect(taxonomyProblems(taxonomy)).toEqual([
+      "film 120 is listed twice",
+      "mount m42 is listed twice",
+      "style tlr is listed twice",
+      "styles names unknown product type cameras",
+      "film 120 names unknown product type cine",
     ]);
   });
 

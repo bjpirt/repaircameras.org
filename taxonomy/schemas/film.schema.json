@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "slug": {
+        "type": "string",
+        "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+      },
+      "label": {
+        "type": "string",
+        "minLength": 1
+      },
+      "productTypes": {
+        "minItems": 1,
+        "type": "array",
+        "items": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+        },
+        "description": "The product types whose cameras can take it"
+      }
+    },
+    "required": [
+      "slug",
+      "label",
+      "productTypes"
+    ],
+    "additionalProperties": false
+  }
+}

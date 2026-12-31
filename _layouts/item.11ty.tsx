@@ -1,9 +1,12 @@
 import Link from "../lib/types/Link";
-import IaFile from "../lib/types/IaFile";
+import type IaFile from "../lib/types/IaFile";
 import { MainTemplate } from "@components/MainTemplate";
 import PageMetadata, { Page } from "../lib/types/PageMetadata";
 import { ResourceLink } from "@components/ResourceLink";
-import { relatedFilesFor } from "../lib/relatedFiles";
+import { ProductAside, ProductDocumentGroups } from "@components/ProductSections";
+import type { ProductPage } from "../lib/catalog";
+import type { ProductDocuments } from "../lib/productPage";
+import type { SpecLine } from "../lib/browse";
 import { alsoKnownAs } from "../lib/aliases";
 import { EditPageLink } from "@components/EditPageLink";
 
@@ -16,15 +19,19 @@ type TroubleshootingEntry = {
 type ViewProps = {
   content: string;
   title: string;
-  manufacturer: string;
-  model: string;
+  productPage: ProductPage;
   links: Record<string, Link>;
-  ia: Record<string, IaFile>;
   relatedLinks: string[];
-  relatedArchives?: string[];
+  documents: ProductDocuments;
   // Documents useful for it that don't cover it (a motor drive's manual on a body's page)
-  relatedDocuments?: string[];
+  relatedDocuments: IaFile[];
+  // Doc type labels by slug
+  docTypes: Record<string, string>;
+  similar: ProductPage[];
+  goesWith: ProductPage[];
   aliases?: string[];
+  // Its style, film, mount and so on
+  specs?: SpecLine[];
   troubleshooting?: TroubleshootingEntry[];
   page: Page;
   collections: {
@@ -32,29 +39,10 @@ type ViewProps = {
   };
 };
 
-const filesSection = (heading: string, relatedArchives: string[], ia: Record<string, IaFile>) => {
-  return (
-    <div class="files">
-      <h3>{heading}</h3>
-      <div class="fileList">
-        {relatedFilesFor(relatedArchives, ia).map((file) => (
-          <ResourceLink
-            url={file.url}
-            file={file}
-            pages={file.pages}
-            size={file.size}
-            newTab={false}
-          />
-        ))}
-      </div>
-    </div>
-  );
-};
-
 const linksSection = (relatedLinks: string[], links: Record<string, Link>) => {
   return (
     <div class="files">
-      <h3>Other Resources</h3>
+      <h2>Other Resources</h2>
       <div class="fileList">
         {relatedLinks.map((link) => {
           if (links[link]) {
@@ -75,7 +63,7 @@ const linksSection = (relatedLinks: string[], links: Record<string, Link>) => {
 const troubleshootingSection = (entries: TroubleshootingEntry[]) => {
   return (
     <div class="troubleshooting">
-      <h3>Troubleshooting</h3>
+      <h2>Troubleshooting</h2>
       <table>
         <thead>
           <tr>
@@ -101,14 +89,16 @@ const troubleshootingSection = (entries: TroubleshootingEntry[]) => {
 export function item({
   content,
   title,
-  manufacturer,
-  model,
+  productPage,
   links,
-  ia,
   relatedLinks,
-  relatedArchives,
+  documents,
   relatedDocuments,
+  docTypes,
+  similar,
+  goesWith,
   aliases,
+  specs = [],
   troubleshooting,
   page,
   collections: { all: allPages },
@@ -119,10 +109,27 @@ export function item({
     <MainTemplate title={title} page={page} allPages={allPages}>
       <div id="content">
         <div class="page-title-row">
-          <h2>{`${manufacturer} ${model}`}</h2>
+          <h1>{title}</h1>
           <EditPageLink page={page} />
         </div>
         {knownAs ? <p class="also-known-as">{knownAs}</p> : undefined}
+        {specs.length > 0 ? (
+          <dl class="specs">
+            {specs.map(({ label, values }) => (
+              <div>
+                <dt>{label}</dt>
+                <dd>
+                  {values.map(({ text, url }, i) => (
+                    <>
+                      {i > 0 ? ", " : ""}
+                      {url ? <a href={url}>{text}</a> : text}
+                    </>
+                  ))}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        ) : undefined}
         {content}
 
         {troubleshooting?.length > 0
@@ -130,11 +137,18 @@ export function item({
           : undefined}
       </div>
 
-      {relatedArchives?.length > 0 ? filesSection("Files", relatedArchives, ia) : undefined}
-
-      {relatedDocuments?.length > 0 ? filesSection("Related documents", relatedDocuments, ia) : undefined}
-
-      {relatedLinks?.length > 0 ? linksSection(relatedLinks, links) : undefined}
+      <div class="productLayout">
+        <div class="productMain">
+          <ProductDocumentGroups
+            make={productPage.make.name}
+            documents={documents}
+            related={relatedDocuments}
+            docTypes={docTypes}
+          />
+          {relatedLinks?.length > 0 ? linksSection(relatedLinks, links) : undefined}
+        </div>
+        <ProductAside page={productPage} similar={similar} goesWith={goesWith} />
+      </div>
     </MainTemplate>
   );
 }

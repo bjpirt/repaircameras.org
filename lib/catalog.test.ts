@@ -51,6 +51,16 @@ describe("buildCatalog", () => {
     expect(catalog.products["nikon/nikkor-50mm"].url).toBe("/products/nikon/nikkor-50mm/");
   });
 
+  it("gives each document the products listing it, by title in natural order", () => {
+    const { listedBy } = buildCatalog(records, types, [
+      doc("many", ["nikon/fm", "nikon/139", "canon/f-1", "nikon/35"], ["nikon/f2"]),
+      doc("general", []),
+    ]);
+    expect(listedBy).toEqual({
+      many: { documents: ["canon/f-1", "nikon/35", "nikon/139", "nikon/fm"], related: ["nikon/f2"] },
+    });
+  });
+
   it("lists a type's makes by name, and only types that have products", () => {
     expect(catalog.types.map((t) => [t.url, t.title, t.makes.map((m) => m.title)])).toEqual([
       ["/film-cameras/", "Film cameras", ["Canon", "Nikon"]],

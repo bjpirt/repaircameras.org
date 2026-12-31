@@ -4,6 +4,10 @@ import * as sass from "sass";
 import { resolve } from "path";
 
 export async function eleventySetup(eleventyConfig) {
+  // Imported here, not above: TypeScript only loads once tsx/esm has run
+  const { isBeta } = await import("./lib/build/siteEnv.ts");
+  const { COVERS_DIR, COVERS_URL } = await import("./lib/covers.ts");
+
   eleventyConfig.addExtension(["11ty.jsx", "11ty.ts", "11ty.tsx"], {
     key: "11ty.js",
     compile: function () {
@@ -51,7 +55,17 @@ export async function eleventySetup(eleventyConfig) {
 
   eleventyConfig.addPassthroughCopy("site/static/img/*");
   eleventyConfig.addPassthroughCopy("site/static/js/*.js");
-  eleventyConfig.addPassthroughCopy("site/admin");
+  // Each document's first page, for its own page
+  eleventyConfig.addPassthroughCopy({ [COVERS_DIR]: COVERS_URL });
+  // Inter, served from here so that visitors' browsers don't ask Google for it
+  const inter = "node_modules/@fontsource-variable/inter";
+  eleventyConfig.addPassthroughCopy({
+    [`${inter}/files/inter-latin-wght-normal.woff2`]: "static/fonts/inter-latin.woff2",
+    [`${inter}/files/inter-latin-ext-wght-normal.woff2`]: "static/fonts/inter-latin-ext.woff2",
+    [`${inter}/LICENSE`]: "static/fonts/LICENSE.txt",
+  });
+  // The admin is only on the live site, even if there's a local build of it
+  if (!isBeta()) eleventyConfig.addPassthroughCopy("site/admin");
 
   return {
     dir: {

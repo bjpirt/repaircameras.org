@@ -1,6 +1,13 @@
 ---
 model: Micron 2
 productType: film-cameras
+styles:
+  - rangefinder
+  - compact
+film:
+  - 35mm
+specsChecked:
+  mounts: fixed
 ---
 
-The FED Micron 2 is a compact 35mm rangefinder camera produced by the Ukrainian FED camera factory, representing the Soviet Union's attempt to create an affordable, portable camera for amateur photographers. This diminutive camera features a coupled rangefinder focusing system, built-in light meter, and typically came equipped with an Industar or similar Soviet-made lens. The Micron 2 offered automatic exposure control and manual override, making it accessible to casual users while providing some control for more experienced photographers. Despite its basic construction and sometimes inconsistent quality control typical of Soviet-era cameras, the Micron 2 provided an economical entry point into rangefinder photography for Eastern European markets.
+The FED Micron 2 is a compact 35mm rangefinder camera made in the Soviet Union from 1978 to 1986. It takes full-frame pictures, where the earlier Micron is a half-frame camera without a rangefinder. It has a fixed Industar-81 38mm f/2.8 lens and a CdS meter that needs a battery. Shutter speeds run from 1/30 s to 1/650 s.

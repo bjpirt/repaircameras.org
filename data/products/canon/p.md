@@ -1,6 +1,12 @@
 ---
 model: P
 productType: film-cameras
+styles:
+  - rangefinder
+film:
+  - 35mm
+mounts:
+  - leica-screw
 ---
 
-The Canon P is a compact 35mm rangefinder camera introduced in 1959, designed as an affordable alternative to Leica cameras while maintaining compatibility with Leica screw-mount (LTM) lenses. This camera features a bright-line viewfinder with combined rangefinder and viewfinder window, offering 35mm and 50mm framelines. The P includes a built-in selenium light meter and accepts Canon's extensive range of rangefinder lenses as well as Leica-compatible optics. Notable for its excellent build quality at a reasonable price point, it offers shutter speeds from 1 second to 1/1000s plus bulb mode. Targeted at amateur photographers seeking Leica-like performance without the premium cost, the Canon P became highly regarded for its reliability and value, helping establish Canon's reputation in the rangefinder market.
+The Canon P is a 35mm rangefinder camera for 39mm screw-mount lenses, introduced in March 1959, a simpler version of the VI series. Its viewfinder has a fixed 1x magnification, showing the 35mm lens's view with frames for 50mm and 100mm. The metal-curtain shutter runs from 1 s to 1/1000 s. There is no built-in meter; a selenium meter that couples to the shutter speed dial was sold separately.

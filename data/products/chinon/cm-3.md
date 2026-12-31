@@ -1,6 +1,12 @@
 ---
 model: CM-3
 productType: film-cameras
+styles:
+  - slr
+film:
+  - 35mm
+mounts:
+  - m42
 ---
 
-The Chinon CM-3 is the manual-exposure sibling of the CE-3 Memotron, sharing its body, M42 (Praktica) screw mount and stop-down, centre-weighted TTL metering. In place of the CE-3's electronic shutter it has a fully mechanical, vertically travelling metal focal-plane shutter with speeds from 1 second to 1/1000s plus B and flash sync at 1/100s. Exposure is set by matching LEDs in the viewfinder instead of a meter needle, and there is no automatic mode or exposure memory. Film speeds run from ASA 25 to 1600. The body weighs about 610g, takes two 1.5V button cells for the meter and accepts the PW-510 power winder.
+The Chinon CM-3 is the manual-exposure counterpart of the CE-3 Memotron, a 35mm single-lens reflex with the M42 screw mount. Its metal shutter is mechanical, from 1 s to 1/1000 s, so the two 1.5V batteries are only for the meter. Metering is through the lens, stopped down, with LEDs in the viewfinder in place of a needle. It has no automatic mode or exposure memory.

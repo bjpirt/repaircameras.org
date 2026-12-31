@@ -1,6 +1,13 @@
 ---
 model: Weltini
 productType: film-cameras
+styles:
+  - rangefinder
+  - folding
+film:
+  - 35mm
+specsChecked:
+  mounts: fixed
 ---
 
 

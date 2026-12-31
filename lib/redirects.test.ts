@@ -9,6 +9,11 @@ describe("redirectList", () => {
     ]);
   });
 
+  it("takes a PDF the site used to host, as a folder", () => {
+    const pdf = { from: "/files/canon/canon-t70.pdf/", to: "/files/canon-t70/" };
+    expect(redirectList([pdf])).toEqual([pdf]);
+  });
+
   it("refuses anything that isn't a site path", () => {
     expect(() => redirectList([{ from: "/a/", to: "https://example.com/" }])).toThrow(
       "Redirect /a/ → https://example.com/: https://example.com/ must be a site path like /cameras/nikon/f2/",

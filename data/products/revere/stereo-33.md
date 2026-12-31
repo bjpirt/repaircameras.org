@@ -1,6 +1,13 @@
 ---
 model: Stereo 33
 productType: film-cameras
+styles:
+  - rangefinder
+  - stereo
+film:
+  - 35mm
+specsChecked:
+  mounts: fixed
 ---
 
 

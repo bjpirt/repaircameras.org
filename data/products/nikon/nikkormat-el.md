@@ -1,6 +1,14 @@
 ---
 model: Nikkormat EL
 productType: film-cameras
+styles:
+  - slr
+film:
+  - 35mm
+mounts:
+  - nikon-f
+aliases:
+  - Nikomat EL
 ---
 
-The Nikkormat EL, introduced in 1972, was Nikon's first electronic shutter SLR, representing a significant technological advancement in the Nikkormat line. This 35mm camera featured aperture-priority automatic exposure with an innovative electronic shutter system, offering smooth operation across a wide range of speeds. The EL's robust construction incorporated center-weighted through-the-lens metering, a bright viewfinder with LED exposure indicators, and full compatibility with Nikkor lenses. Key features included stepless shutter speeds for precise exposure control, mechanical backup speeds, and the reliability expected from the Nikkormat series. The camera was designed for serious amateur photographers who wanted advanced automatic exposure capabilities without the cost of professional models. The EL successfully combined Nikkormat's legendary build quality with modern electronic convenience, making sophisticated exposure control accessible to enthusiast photographers and establishing electronic shutters as the future direction for SLR development.
+The Nikkormat EL, introduced in 1972, was Nikon's first camera with aperture-priority automatic exposure. It is a 35mm single-lens reflex, sold as the Nikomat EL in Japan, with a vertical-travel metal shutter timed electronically from 4 s to 1/1000 s. A needle display in the viewfinder shows the exposure. Without its 6V battery, the shutter works only at a mechanical 1/90 s.

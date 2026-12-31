@@ -1,6 +1,7 @@
 import { ProductRecordSchema } from "@shared/schemas/records";
 import type { ProductFile } from "@shared/recordFiles";
-import type { TroubleshootingEntry } from "@shared/schemas/records";
+import { fitListSpecs, isLens, pickChecked, type ListSpec, type SpecVocabularies } from "@shared/productSpecs";
+import type { ProductSpecs, SpecsChecked, TroubleshootingEntry } from "@shared/schemas/records";
 
 // State for editing a product's record (data/products/{make}/{model}.md).
 // Products are created by the importer with the first document about them;
@@ -23,6 +24,17 @@ export interface ProductEditorState {
   relatedLinks: string[];
   troubleshooting: TroubleshootingEntry[];
   body: string;
+  // What it is beyond its type. Those another type has stay here while the type
+  // is being changed, and are left out when it's saved
+  styles: string[];
+  film: string[];
+  mounts: string[];
+  // As typed. A prime has only the first focal length
+  focalLength: string;
+  longestFocalLength: string;
+  maxAperture: string;
+  // Why each blank spec is blank, for the type the product was saved as
+  checked: { productType: string; notes: SpecsChecked | undefined };
   newLinks: NewLinkFormState[];
 
   loading: boolean;
@@ -33,9 +45,14 @@ export interface ProductEditorState {
   saveSuccess: boolean;
 }
 
+export type LensField = "focalLength" | "longestFocalLength" | "maxAperture";
+type TextField = "model" | "productType" | "body" | LensField;
+
 export type ProductEditorAction =
   | { type: "LOAD"; product: ProductFile }
-  | { type: "SET_FIELD"; field: "model" | "productType" | "body"; value: string }
+  | { type: "SET_FIELD"; field: TextField; value: string }
+  | { type: "ADD_SPEC"; field: ListSpec; slug: string }
+  | { type: "REMOVE_SPEC"; field: ListSpec; slug: string }
   | { type: "ADD_ALIAS"; alias: string }
   | { type: "REMOVE_ALIAS"; alias: string }
   | { type: "ADD_RELATED_LINK"; linkId: string }
@@ -61,6 +78,13 @@ export const createInitialState = (): ProductEditorState => ({
   relatedLinks: [],
   troubleshooting: [],
   body: "",
+  styles: [],
+  film: [],
+  mounts: [],
+  focalLength: "",
+  longestFocalLength: "",
+  maxAperture: "",
+  checked: { productType: "", notes: undefined },
   newLinks: [],
   loading: true,
   saving: false,
@@ -68,6 +92,16 @@ export const createInitialState = (): ProductEditorState => ({
   error: null,
   validationErrors: [],
   saveSuccess: false,
+});
+
+const specFields = ({ productType, specsChecked, styles, film, mounts, focalLength, maxAperture }: ProductFile) => ({
+  styles: styles ?? [],
+  film: film ?? [],
+  mounts: mounts ?? [],
+  focalLength: focalLength ? String(focalLength.min) : "",
+  longestFocalLength: focalLength && focalLength.max !== focalLength.min ? String(focalLength.max) : "",
+  maxAperture: maxAperture === undefined ? "" : String(maxAperture),
+  checked: { productType, notes: specsChecked },
 });
 
 const edited = (state: ProductEditorState, changes: Partial<ProductEditorState>): ProductEditorState => ({
@@ -94,12 +128,18 @@ export function productEditorReducer(state: ProductEditorState, action: ProductE
         relatedLinks: product.relatedLinks,
         troubleshooting: product.troubleshooting,
         body: product.body,
+        ...specFields(product),
         loading: false,
         isDirty: false,
       };
     }
     case "SET_FIELD":
       return edited(state, { [action.field]: action.value });
+    case "ADD_SPEC":
+      if (state[action.field].includes(action.slug)) return state;
+      return edited(state, { [action.field]: [...state[action.field], action.slug] });
+    case "REMOVE_SPEC":
+      return edited(state, { [action.field]: without(state[action.field], action.slug) });
     case "ADD_ALIAS": {
       const alias = action.alias.trim();
       if (!alias || state.aliases.includes(alias)) return state;
@@ -156,6 +196,8 @@ export function productEditorReducer(state: ProductEditorState, action: ProductE
         ...state,
         // New links are now part of the record, so later saves keep them
         relatedLinks: action.saved.relatedLinks,
+        // Without any the saved type can't have
+        ...specFields(action.saved),
         newLinks: [],
         saving: false,
         isDirty: false,
@@ -185,18 +227,80 @@ function newLinkErrors(links: NewLinkFormState[], takenLinks: Set<string>): stri
   });
 }
 
+type LensSpec = "focalLength" | "maxAperture";
+
+// A lens's focal length and aperture as typed, and what's wrong with them
+function readLensFields(state: ProductEditorState): Pick<ProductSpecs, LensSpec> & { errors: string[] } {
+  const errors: string[] = [];
+  const read = (typed: string, what: string, example: string) => {
+    const text = typed.trim();
+    if (!text) return undefined;
+    const value = /^\d*\.?\d+$/.test(text) ? Number(text) : 0;
+    if (value > 0) return value;
+    errors.push(`${what} must be a number above 0, such as ${example}`);
+    return undefined;
+  };
+  const min = read(state.focalLength, "Focal length", "50");
+  const max = read(state.longestFocalLength, "Longest focal length", "210");
+  const maxAperture = read(state.maxAperture, "Maximum aperture", "2.8");
+  if (state.longestFocalLength.trim() && !state.focalLength.trim()) {
+    errors.push("Enter the zoom's shortest focal length too");
+  }
+  const backwards = min !== undefined && max !== undefined && min > max;
+  if (backwards) {
+    errors.push("The longest focal length can't be below the shortest");
+  }
+  return {
+    ...(min === undefined || backwards ? {} : { focalLength: { min, max: max ?? min } }),
+    ...(maxAperture === undefined ? {} : { maxAperture }),
+    errors,
+  };
+}
+
+// The notes saving will keep: those for specs still blank, unless the type changes
+function keptNotes(state: ProductEditorState, specs: ProductSpecs): SpecsChecked | undefined {
+  const { productType, notes } = state.checked;
+  return productType === state.productType ? pickChecked(notes, specs) : undefined;
+}
+
+// What saving will take off the product because its type can't have it
+export function removedSpecs(state: ProductEditorState, vocabularies: SpecVocabularies | undefined): string[] {
+  const lists = vocabularies ? fitListSpecs(state.productType, state, vocabularies).removed : [];
+  if (isLens(state.productType)) return lists;
+  return [
+    ...lists,
+    ...(state.focalLength || state.longestFocalLength ? ["focal length"] : []),
+    ...(state.maxAperture ? ["maximum aperture"] : []),
+  ];
+}
+
 export function buildAndValidate(
   state: ProductEditorState,
   productTypes: string[],
   takenLinks: Set<string>,
+  // Without them (the content index didn't load) every style, film and mount is kept
+  vocabularies?: SpecVocabularies,
 ): { product: ProductFile } | { errors: string[] } {
   const relatedLinks = [
     ...state.relatedLinks,
     ...state.newLinks.map((link) => link.id).filter((id) => id && !state.relatedLinks.includes(id)),
   ];
+  const { styles, film, mounts } = vocabularies
+    ? fitListSpecs(state.productType, state, vocabularies).specs
+    : state;
+  const { errors: lensErrors, ...lensSpecs } = isLens(state.productType) ? readLensFields(state) : { errors: [] };
+  const specs: ProductSpecs = {
+    ...(styles.length > 0 ? { styles } : {}),
+    ...(film.length > 0 ? { film } : {}),
+    ...(mounts.length > 0 ? { mounts } : {}),
+    ...lensSpecs,
+  };
+  const specsChecked = keptNotes(state, specs);
   const result = ProductRecordSchema.safeParse({
     model: state.model.trim(),
     productType: state.productType,
+    ...specs,
+    ...(specsChecked ? { specsChecked } : {}),
     aliases: state.aliases,
     relatedLinks,
     troubleshooting: state.troubleshooting,
@@ -206,6 +310,7 @@ export function buildAndValidate(
     ...(productTypes.length > 0 && !productTypes.includes(state.productType)
       ? [`Choose a product type`]
       : []),
+    ...lensErrors,
     ...newLinkErrors(state.newLinks, takenLinks),
   ];
   if (errors.length > 0 || !result.success) return { errors };

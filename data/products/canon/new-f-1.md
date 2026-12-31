@@ -1,6 +1,12 @@
 ---
 model: New F-1
 productType: film-cameras
+styles:
+  - slr
+film:
+  - 35mm
+mounts:
+  - canon-fd
 ---
 
-The Canon New F-1 is a professional 35mm SLR camera introduced in 1981, representing the culmination of Canon's mechanical SLR technology before the transition to autofocus systems. This flagship camera features a sophisticated modular design with interchangeable viewfinders, focusing screens, and motor drives. The New F-1 offers multiple metering patterns including center-weighted and spot metering, along with aperture priority and manual exposure modes. Notable for its exceptional build quality and weather sealing, it includes titanium shutter curtains and precise exposure control. Targeted at professional photographers requiring ultimate reliability and precision, the New F-1 served as Canon's professional standard throughout the 1980s, particularly favored by photojournalists and sports photographers for its durability and performance.
+The Canon New F-1 is a 35mm single-lens reflex for FD lenses, introduced in September 1981 to replace the F-1. Its shutter is mechanical from 1/125 s to 1/2000 s, while speeds from 8 s to 1/90 s are electronic and need the battery. The focusing screen fitted determines whether metering is center-weighted, partial or spot. The body alone is manual; automatic exposure needs an accessory finder or motor drive.

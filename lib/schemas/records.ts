@@ -26,6 +26,55 @@ export const TroubleshootingEntrySchema = z.object({
 });
 export type TroubleshootingEntry = z.infer<typeof TroubleshootingEntrySchema>;
 
+// YAML reads a numeric slug (120 film) as a number
+const vocabularySlug = z.union([z.string(), z.number()]).transform(String).pipe(slug);
+
+// What a product is, beyond its type: how the site groups, filters and sorts it.
+// All optional. lib/productSpecs.ts checks them against the taxonomy and the
+// product's type
+const productSpecs = {
+  styles: z.array(vocabularySlug).optional().describe("Styles of its product type, from taxonomy/styles.json"),
+  film: z.array(vocabularySlug).optional().describe("The film a camera takes, from taxonomy/film.json"),
+  mounts: z
+    .array(vocabularySlug)
+    .optional()
+    .describe("The mounts a lens fits, or an interchangeable-lens body has, from taxonomy/mounts.json"),
+  focalLength: z
+    .strictObject({ min: z.number().positive(), max: z.number().positive() })
+    .refine(({ min, max }) => min <= max, "min can't be above max")
+    .optional()
+    .describe("A lens's focal length in mm; a prime's min and max are the same"),
+  maxAperture: z
+    .number()
+    .positive()
+    .optional()
+    .describe("A lens's widest f-number (3.5 for a zoom that's f/3.5-4.5)"),
+};
+export const PRODUCT_SPECS = ["styles", "film", "mounts", "focalLength", "maxAperture"] as const;
+
+// Why a spec is blank, once someone has looked it up: "none: …" when the product has
+// none, "unsure: …" when it couldn't be settled. A camera with no lens mount just says
+// "fixed" (its lens is) or "board" (its lenses are fitted on boards). Written by the importer's
+// /identify-products, which passes over what has one; pages don't show it
+const checkedNote = z
+  .string()
+  .regex(/^(none|unsure): \S.*$/, 'Must be "none: " or "unsure: " and the reason')
+  .optional();
+const mountNote = z
+  .string()
+  .regex(/^(fixed|board|(none|unsure): \S.*)$/, 'Must be "fixed", "board", or "none: " or "unsure: " and the reason')
+  .optional();
+const specsChecked = z
+  .strictObject({
+    styles: checkedNote,
+    film: checkedNote,
+    mounts: mountNote,
+    focalLength: checkedNote,
+    maxAperture: checkedNote,
+  } satisfies Record<(typeof PRODUCT_SPECS)[number], typeof checkedNote>)
+  .optional()
+  .describe("Why each spec that was looked up is still blank");
+
 // data/products/{make}/{model}.md — one product, of one product type. Its id is
 // "{make}/{model}", and its make's name comes from the make record.
 export const ProductRecordSchema = z.strictObject({
@@ -35,6 +84,8 @@ export const ProductRecordSchema = z.strictObject({
     .transform(String)
     .pipe(z.string().min(1, "Model is required")),
   productType: slug.describe("A product type from taxonomy/product-types.json"),
+  ...productSpecs,
+  specsChecked,
   aliases: z
     .array(z.string().min(1))
     .default([])
@@ -58,6 +109,8 @@ export const SeriesRecordSchema = z.discriminatedUnion("kind", [
 
 export type MakeRecord = z.infer<typeof MakeRecordSchema>;
 export type ProductRecord = z.infer<typeof ProductRecordSchema>;
+export type ProductSpecs = Pick<ProductRecord, (typeof PRODUCT_SPECS)[number]>;
+export type SpecsChecked = NonNullable<ProductRecord["specsChecked"]>;
 export type SeriesRecord = z.infer<typeof SeriesRecordSchema>;
 
 // A record as read: its id (its path under its folder, without .md) and its

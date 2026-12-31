@@ -1,6 +1,12 @@
 ---
 model: FE
 productType: film-cameras
+styles:
+  - slr
+film:
+  - 35mm
+mounts:
+  - nikon-f
 relatedLinks:
   - nikon-fe-richard-haw
 troubleshooting:
@@ -9,4 +15,4 @@ troubleshooting:
     solution: If possible you might be able to glue it from the outside, otherwise you need to disassemble, remove and glue or replace.
 ---
 
-The Nikon FE is a compact and lightweight 35mm SLR offering both aperture-priority automatic and manual exposure modes. It features a bright viewfinder displaying the selected shutter speed. The camera has a reliable electronically controlled vertical-travel metal blade shutter with speeds from 8 seconds to 1/1000th of a second, plus Bulb. It includes a built-in center-weighted light meter. The Nikon FE uses the Nikon F mount, accepting a vast array of lenses, making it a versatile choice for both beginners and experienced photographers.
+The Nikon FE is a manual-focus 35mm single-lens reflex introduced in 1978, the aperture-priority counterpart of the mechanical FM. Two needles in the viewfinder show the metered and set shutter speeds. The electronic shutter runs from 8 s to 1/1000 s; without batteries only the mechanical 1/90 s (M90) and bulb work. Its meter coupling tab folds away to accept pre-AI lenses, which the later FE2 cannot take.

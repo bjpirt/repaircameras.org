@@ -1,6 +1,13 @@
 ---
 model: Canonet
 productType: film-cameras
+styles:
+  - rangefinder
+  - compact
+film:
+  - 35mm
+specsChecked:
+  mounts: fixed
 ---
 
-The Canon Canonet is a 35mm rangefinder camera introduced in 1961, marking Canon's entry into the compact automatic camera market. This camera features a coupled rangefinder viewfinder with built-in selenium light meter providing automatic exposure control. The Canonet is equipped with a 45mm f/1.9 Canon lens and offers both automatic and manual exposure settings. Notable for its sleek design and user-friendly operation, it was designed to appeal to amateur photographers seeking the convenience of automatic exposure without sacrificing image quality. The Canonet established the foundation for Canon's successful line of compact rangefinder cameras throughout the 1960s.
+The Canonet is a 35mm rangefinder camera introduced in January 1961, Canon's first with a leaf shutter. It has a fixed 45mm f/1.9 lens and shutter-priority automatic exposure from a selenium cell, which needs no battery; exposure can also be set by hand. Speeds run from 1 s to 1/500 s. The film advance trigger and rewind crank are on the bottom of the camera.

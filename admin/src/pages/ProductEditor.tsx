@@ -8,12 +8,14 @@ import AliasesEditor from "../components/AliasesEditor";
 import EditorMessages from "../components/EditorMessages";
 import LeaveConfirmation from "../components/LeaveConfirmation";
 import LinkCreator from "../components/LinkCreator";
+import ProductSpecsEditor from "../components/ProductSpecsEditor";
 import ResourcePicker from "../components/ResourcePicker";
 import TroubleshootingEditor from "../components/TroubleshootingEditor";
 import {
   buildAndValidate,
   createInitialState,
   productEditorReducer,
+  removedSpecs,
   type ProductEditorState,
 } from "./productEditorReducer";
 import { useRecordLoader } from "./useRecordLoader";
@@ -50,6 +52,7 @@ export default function ProductEditor() {
       state,
       productTypes.map((t) => t.slug),
       new Set(index?.links.map((link) => link.id) ?? []),
+      index?.specs,
     );
     if ("errors" in result) {
       dispatch({ type: "SET_VALIDATION_ERRORS", errors: result.errors });
@@ -151,6 +154,16 @@ export default function ProductEditor() {
           onRemove={(alias) => dispatch({ type: "REMOVE_ALIAS", alias })}
         />
       </section>
+
+      <ProductSpecsEditor
+        product={state}
+        vocabularies={index?.specs}
+        removed={removedSpecs(state, index?.specs)}
+        notes={state.checked.productType === state.productType ? state.checked.notes : undefined}
+        onAdd={(field, slug) => dispatch({ type: "ADD_SPEC", field, slug })}
+        onRemove={(field, slug) => dispatch({ type: "REMOVE_SPEC", field, slug })}
+        onType={(field, value) => dispatch({ type: "SET_FIELD", field, value })}
+      />
 
       <section className="editor-section">
         <h3>Description</h3>

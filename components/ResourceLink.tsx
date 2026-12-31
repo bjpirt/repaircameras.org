@@ -5,6 +5,8 @@ import { thumbnailUrl } from "../lib/thumbnails";
 type Props = {
   url: string;
   file: Resource;
+  // What kind of document it is, e.g. "Parts List"
+  kind?: string;
   pages?: number;
   size?: number;
   // PDFs and external resources open in a new tab; on-site pages don't
@@ -14,11 +16,12 @@ type Props = {
 export function ResourceLink({
   url,
   file,
+  kind,
   pages,
   size,
   newTab = true,
 }: Props) {
-  const info = resourceInfo({ author: file.author, pages, size });
+  const info = resourceInfo({ kind, author: file.author, pages, size });
   const target = newTab ? "_blank" : undefined;
 
   return (

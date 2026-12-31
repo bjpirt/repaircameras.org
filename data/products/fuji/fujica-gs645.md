@@ -1,6 +1,14 @@
 ---
 model: Fujica GS645
 productType: film-cameras
+styles:
+  - rangefinder
+  - folding
+film:
+  - "120"
+  - "220"
+specsChecked:
+  mounts: fixed
 ---
 
-The Fujica GS645 is a compact, folding medium format rangefinder camera capturing 6x4.5cm negatives. It features a sharp, fixed 75mm f/3.4 EBC Fujinon lens. It offers aperture-priority automatic exposure and manual control, with a built-in coupled light meter. The bright viewfinder includes a coupled rangefinder for focusing and parallax-corrected frame lines. Its folding design makes it remarkably portable for a medium format camera. It's known for its excellent lens and convenient operation for travel and general photography.
+The Fujica GS645 Professional is a folding 6x4.5 rangefinder camera for 120 and 220 film, introduced in 1983. A bellows carries its fixed 75mm f/3.4 lens, which has a leaf shutter with speeds from 1 s to 1/500 s. Exposure is set by hand with a built-in meter that reads out on three LEDs. The later GS645S and GS645W have rigid bodies instead of a bellows.

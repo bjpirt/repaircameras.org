@@ -46,13 +46,15 @@ and the app back up for themselves (`backup_library()`). Backups are gitignored.
   module (as below), and prefer a flag on an existing command to a new subcommand.
 - `pipeline/` — the `process` command, a module per stage: `run.py` (order, `Context`,
   reconcile), `upload.py`, `archive.py` (adopt/correct/check/rederive), `repo.py`
-  (linking the site), `site_records.py` (reading the repo's `data/` records),
+  (linking the site), `covers.py` (first-page pictures), `site_records.py` (reading and writing the repo's `data/` records),
+  `product_specs.py` (what styles, film, mounts, focal length and aperture a product can have),
   `consistency.py` (the last stage), `pdf_repair.py`
   (cleans a PDF before compressing/tagging), `config.py` (`config.json`: `repo_path`),
   `progress.py` (`@@status` lines). It imports `process_library`; the reverse only
   lazily, inside functions (`cmd_process`, compression and tagging use `pdf_repair`).
 - `library_store.py` — format and merge-on-save. `identify.py` — the `identify`
-  command (the repo-root `.claude/skills/identify/` drives it). `duplicates.py` — `DuplicateOf`.
+  command (the repo-root `.claude/skills/identify/` drives it). `product_details.py` — `identify
+  --products` (`/identify-products`), on product records rather than rows. `duplicates.py` — `DuplicateOf`.
   `clashes.py` — two rows
   sharing an OutputPath or IA identifier (see process). `course_lessons.py` — the
   National Camera repair course's identifying and naming. `find_duplicates.py` —
@@ -249,7 +251,7 @@ State says where a row is; the date columns (`ArchiveUploaded`,
   sends the staged file itself), so its size is `ArchiveSize`. `process` ends with
   `pipeline/consistency.py`, which reports any processed row whose PDF isn't named
   after its item, whose staged copy is missing or another size, whose OutputPath
-  another published row shares, whose thumbnail is missing, whose Products name a
+  another published row shares, whose cover is missing, whose Products name a
   product with no record, or still hold a proposal. It only reports.
 - **`ArchiveSize`** (bytes of that PDF, as IA lists it) is set when a row is linked or
   renamed. **`IssueMonth`/`IssueLabel`** (`1972-05`, `May-June`) are derived from
@@ -364,10 +366,15 @@ State says where a row is; the date columns (`ArchiveUploaded`,
   `site/_data/ia/*.json` descriptors and the camera/lens pages are gone).
 - Runs on `archived` rows: checks the item holds the row's PDF (`remote_pdf`, recording
   `ArchiveSize`), makes any proposal left on the row a record, checks every id in
-  `Products` and `RelatedProducts` has a record in `data/products/` (`site_records.py`), fetches IA's thumbnail to `site/_data/ia/<stem>.jpg` (the stem is
-  `document_id`, the identifier without its prefix, so a rename never moves it), then
-  sets `RepoUpdated` and `State = processed`. Thumbnails are left uncommitted for you to
-  commit with library.json.
+  `Products` and `RelatedProducts` has a record in `data/products/` (`site_records.py`), then
+  sets `RepoUpdated` and `State = processed`. IA's own thumbnail is only waited for (it shows
+  IA has finished with the file), never fetched: the site's pictures are the covers.
+- **Covers** (`pipeline/covers.py`, the stage after link): page 1 of each published row's
+  staged copy as `site/_data/covers/<stem>.jpg` (the stem is `document_id`, the identifier
+  without its prefix, so a rename never moves it), 600px wide at JPEG quality 65 (agreed: about
+  33 KB each, and they stay in git's history for good). Only missing ones are made, so it
+  catches up by itself; delete one to remake it. `process --covers [--pdfs DIR]` runs it alone
+  and never writes library.json; `--pdfs` reads another checkout's `processed-files/`.
 - **`Products` and `RelatedProducts`** (`", "`-separated) decide which product pages
   list a document: Products what it covers, headline first; RelatedProducts what it's
   useful for without documenting (a motor drive's bodies), shown under "Related
@@ -389,10 +396,21 @@ State says where a row is; the date columns (`ArchiveUploaded`,
 - **New products**: an id is `<make>/<slugify(Model)>` (`slugify` ports `lib/slug.ts`).
   `create_product` resolves first, then writes the record (and a new make's). The app's
   "Add a product" panel calls it straight away (`POST /api/products`).
+- **Specs** (a record's `styles`, `film`, `mounts`, `focalLength`, `maxAperture`):
+  `pipeline/product_specs.py` ports the rules of `lib/productSpecs.ts`, which fails the site's
+  build on a spec its type can't have, so change both together. `set_product_type` therefore takes those off.
+  The app edits them with `POST /api/product-specs` (`static/specs.js` draws the fields);
+  `write_specs` rewrites just those lines. A proposal carries none (agreed: `/identify`
+  doesn't propose them); `/identify-products` finds products missing one and fills it in,
+  never overwriting.
+- **`specsChecked`** in a record says why a spec that was looked up is still blank: `none: …`
+  or `unsure: …`, by field, or for a camera's mounts just `fixed` or `board` (agreed). `/identify-products` passes over a blank with a note (`--unsure`
+  goes back to the unsure ones). Filling the field drops its note and reclassifying the product
+  drops them all, here and in the admin alike; the site's build fails on one for a filled field.
 - Journal issues reach the site through their series: `data/series/<Series>.md` must
   exist and `IssueMonth` be set, or it appears nowhere; both are reported.
 - The importer reads records' frontmatter without a YAML dependency
-  (`site_records.frontmatter`: flat scalars and string lists), writes new ones whole
+  (`site_records.frontmatter`: flat scalars, string lists and maps of scalars), writes new ones whole
   (`write_record`) and changes one line of an existing one (`set_field`), so hand-written
   bodies are never re-dumped. `yaml_scalar` quotes what YAML would otherwise read as a
   number, boolean or syntax (`model: "139"`).

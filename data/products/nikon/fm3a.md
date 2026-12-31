@@ -1,6 +1,12 @@
 ---
 model: FM3A
 productType: film-cameras
+styles:
+  - slr
+film:
+  - 35mm
+mounts:
+  - nikon-f
 ---
 
-The Nikon FM3A, introduced in 2001, represents the ultimate expression of mechanical SLR design, combining traditional manual operation with modern aperture-priority automation. This exceptional 35mm camera featured both full manual control and sophisticated aperture-priority automatic exposure, housed in a beautifully crafted mechanical body with legendary build quality. The FM3A's hybrid design incorporated center-weighted metering, a bright viewfinder with analog needle display, and full compatibility with virtually all Nikkor lenses from AI to modern AF. Key features included purely mechanical operation in manual mode (functioning without batteries), precise shutter speeds from 1 to 1/4000 second, and titanium shutter curtains for durability. As Nikon's final mechanical SLR, the FM3A was cherished by traditional photographers, professionals, and enthusiasts who valued tactile control and mechanical precision. This camera became highly sought after, representing the pinnacle of manual-focus SLR engineering and craftsmanship.
+The Nikon FM3A, introduced in 2001, is a manual-focus 35mm single-lens reflex that succeeded both the FM2 and the FE2. Its hybrid shutter is timed electronically in aperture-priority, from 8 s to 1/4000 s, and mechanically in manual, from 1 s. In manual it needs batteries only for the meter. Exposure is shown by two needles in the viewfinder, as on the FE2.

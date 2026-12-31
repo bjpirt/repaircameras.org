@@ -28,7 +28,7 @@ export function publicationIndex({
   return (
     <MainTemplate title={title} page={page} allPages={allPages}>
       <div id="content">
-        <h2>Publications</h2>
+        <h1>Publications</h1>
         <p>
           Journals and periodicals written for camera repair technicians,
           archived issue by issue.

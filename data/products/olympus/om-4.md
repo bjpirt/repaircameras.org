@@ -1,6 +1,12 @@
 ---
 model: OM-4
 productType: film-cameras
+styles:
+  - slr
+film:
+  - 35mm
+mounts:
+  - olympus-om
 ---
 
-The Olympus OM-4 was a professional 35mm SLR camera introduced in 1983, representing the pinnacle of Olympus's mechanical camera design. This advanced camera featured revolutionary multi-spot metering capabilities, allowing photographers to take up to eight separate meter readings and average them for precise exposure control in challenging lighting conditions. The OM-4's innovative highlight and shadow control buttons enabled users to bias exposure for specific tonal ranges, making it exceptionally well-suited for professional work requiring metering accuracy. Built with the same compact dimensions as other OM cameras, it maintained the system's renowned portability while offering sophisticated exposure controls. The camera's dual-mode operation provided both spot and center-weighted metering, establishing it as a favorite among discerning photographers who demanded precision and reliability.
+The Olympus OM-4 is a 35mm single-lens reflex introduced in 1983, with aperture-priority automatic and manual exposure. Besides center-weighted metering it has a multi-spot meter that averages up to eight readings, and buttons that set exposure from the brightest or darkest part of the scene. The electronic cloth shutter reaches 1/2000 s, with flash sync at 1/60 s.

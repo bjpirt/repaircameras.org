@@ -1,6 +1,12 @@
 ---
 model: 8X10 View Camera
 productType: film-cameras
+styles:
+  - large-format-and-press
+film:
+  - 8x10
+specsChecked:
+  mounts: board
 ---
 
-The Calumet 8x10 view camera is a large format camera designed for maximum image quality and control. Its key features include extensive movements: front and rear rise/fall, shift, tilt, and swing, allowing precise perspective correction and selective focus. It accepts 8x10 inch sheet film. The modular design allows for interchangeable bellows, lens boards, and other accessories. Focusing is done via geared movements on the front and rear standards. It's a sturdy, tripod-mounted camera ideal for studio and landscape work demanding high resolution and creative control.
+The Calumet 8x10 view camera, also known as the C-1, is an all-metal, flatbed large-format camera that takes 8x10 sheet film. The bed folds, and the front and rear standards slide along it, with an extension frame for longer bellows draw. Lenses mount on interchangeable boards. It was made in aluminum and in a lighter magnesium version.

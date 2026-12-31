@@ -1,5 +1,6 @@
 import type { Catalog } from "./catalog";
 import type { Library } from "./library";
+import type { SpecChoice, SpecVocabularies } from "./productSpecs";
 import type { ProductType } from "./schemas/taxonomy";
 import type IaFile from "./types/IaFile";
 import type Link from "./types/Link";
@@ -62,6 +63,8 @@ export type IndexedPublication = {
 
 export type ContentIndex = {
   productTypes: Pick<ProductType, "slug" | "label">[];
+  // The styles, film and mounts a product can be given
+  specs: SpecVocabularies;
   makes: IndexedMake[];
   products: IndexedProduct[];
   files: IndexedFile[];
@@ -72,6 +75,7 @@ export type ContentIndex = {
 export type ContentSources = {
   catalog: Catalog;
   productTypes: ProductType[];
+  specs: SpecVocabularies;
   ia: Record<string, IaFile>;
   links: Record<string, Link>;
   publications: Record<string, Publication>;
@@ -81,6 +85,8 @@ export type ContentSources = {
 
 const byName = (a: string, b: string) =>
   a.localeCompare(b, undefined, { numeric: true, sensitivity: "base" });
+
+const choice = ({ slug, label, note }: SpecChoice): SpecChoice => ({ slug, label, ...(note ? { note } : {}) });
 
 const indexFile = (file: IaFile, inLibrary: Set<string>): IndexedFile => ({
   id: file.id,
@@ -100,6 +106,7 @@ const indexFile = (file: IaFile, inLibrary: Set<string>): IndexedFile => ({
 export function buildContentIndex({
   catalog,
   productTypes,
+  specs,
   ia,
   links,
   publications,
@@ -110,6 +117,11 @@ export function buildContentIndex({
 
   return {
     productTypes: productTypes.map(({ slug, label }) => ({ slug, label })),
+    specs: {
+      styles: specs.styles.map(({ productType, styles }) => ({ productType, styles: styles.map(choice) })),
+      film: specs.film.map((f) => ({ ...choice(f), productTypes: f.productTypes })),
+      mounts: specs.mounts.map(choice),
+    },
     makes: catalog.makes
       .map(({ make }) => ({ id: make.id, name: make.name, aliases: make.aliases }))
       .sort((a, b) => byName(a.name, b.name)),

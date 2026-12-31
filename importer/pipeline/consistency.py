@@ -11,7 +11,7 @@ For a processed row it expects:
   * the staged copy at OutputPath under processed-files/, the same size as the
     item's (ArchiveSize): the upload sends the staged file itself
   * no other published row with the same OutputPath
-  * its thumbnail, site/_data/ia/<stem>.jpg (the site shows a placeholder
+  * its cover, site/_data/covers/<stem>.jpg (the site shows a placeholder
     without one)
   * a record in data/products/ for every id in Products and RelatedProducts
     (the site's build fails without one), and no proposal left unmade
@@ -22,7 +22,7 @@ from collections import defaultdict
 
 import process_library as pl
 
-from . import rename, repo, site_records
+from . import covers, rename, repo, site_records
 
 
 def problems(ctx) -> list:
@@ -53,8 +53,8 @@ def _row_problems(ctx, row, identifier, by_path):
     elif row.get("ArchiveSize") and str(os.path.getsize(staged)) != str(row["ArchiveSize"]):
         yield (f"staged copy is {os.path.getsize(staged)} bytes, the item's "
                f"{row['ArchiveSize']}: not the copy that was uploaded")
-    if not os.path.isfile(repo.thumbnail_path(ctx.repo_root, row)):
-        yield f"no thumbnail {repo.REPO_IA_SUBDIR}/{repo.document_id(row)}.jpg"
+    if not os.path.isfile(covers.cover_path(ctx.repo_root, row)):
+        yield f"no cover {covers.COVERS_SUBDIR}/{repo.document_id(row)}.jpg"
     for product in site_records.missing_products(ctx.repo_root, row):
         yield f"lists {product}, which has no record in {site_records.PRODUCTS_DIR}/"
     for proposal in site_records.proposals(row):
@@ -66,7 +66,7 @@ def report(ctx) -> int:
     """Print what problems() finds; returns how many."""
     found = problems(ctx)
     if not found:
-        print("consistency: every published row, staged copy, thumbnail and product agree.")
+        print("consistency: every published row, staged copy, picture and product agree.")
         return 0
     print(f"consistency: {len(found)} problem(s) with published rows:")
     for identifier, why in sorted(found):

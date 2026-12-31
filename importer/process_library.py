@@ -2503,6 +2503,12 @@ def main(argv=None):
     pp.add_argument("--skip-upload", action="store_true",
                     help="stop after copy+tag: nothing sent to or read from the "
                          "Internet Archive, and nothing linked")
+    pp.add_argument("--covers", action="store_true",
+                    help="only make the covers (first-page pictures) published "
+                         "documents lack: no scan, nothing sent, library.json untouched")
+    pp.add_argument("--pdfs", metavar="DIR",
+                    help="with --covers: read the staged PDFs from this processed-files/ "
+                         "folder, such as another checkout's (it isn't changed)")
     pp.add_argument("--no-upload", action="store_true",
                     help="skip the upload stage: ready rows stay ready, while corrections, "
                          "the check, linking and --rederive run as usual (for when IA is "

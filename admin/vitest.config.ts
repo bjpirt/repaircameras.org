@@ -3,13 +3,16 @@ import react from "@vitejs/plugin-react";
 import { resolve } from "path";
 
 export default defineConfig({
-  plugins: [react()],
+  // The site's own components are not React: their JSX is compiled as the root
+  // tsconfig.json says, for jsx-async-runtime
+  plugins: [react({ include: /\/admin\/src\/.*\.[jt]sx?$/ })],
   test: {
     environment: "jsdom",
     globals: true,
     setupFiles: ["./src/test-setup.ts"],
-    // lib/ is shared with the site and tested here, as this is the only runner
-    include: ["src/**/*.{test,spec}.{ts,tsx}", "../lib/**/*.test.ts"],
+    // lib/ is shared with the site, and components/ is the site's, but both are
+    // tested here, as this is the only runner
+    include: ["src/**/*.{test,spec}.{ts,tsx}", "../lib/**/*.test.ts", "../components/**/*.test.tsx"],
     exclude: ["e2e/**", "**/node_modules/**"],
   },
   server: {

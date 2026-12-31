@@ -23,6 +23,8 @@ export const data = {
     data: "publications",
     size: 1,
     alias: "publication",
+    // Every publication in collections.all, for breadcrumbs and the sitemap
+    addAllPagesToCollections: true,
     resolve: "values",
   },
   eleventyComputed: {
@@ -54,7 +56,7 @@ export function publications({
     <MainTemplate title={publication.title} page={page} allPages={allPages}>
       <div id="content">
         <div class="page-title-row">
-          <h2>{publication.title}</h2>
+          <h1>{publication.title}</h1>
           <EditPageLink page={page} />
         </div>
         <p>{publication.description}</p>
@@ -65,7 +67,7 @@ export function publications({
       ) : (
         years.map((year) => (
           <div class="files publicationYear">
-            <h3>{year.year}</h3>
+            <h2>{year.year}</h2>
             <div class="fileList">{year.issues.map(issueLink)}</div>
           </div>
         ))

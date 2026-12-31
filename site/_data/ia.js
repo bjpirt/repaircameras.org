@@ -1,22 +1,24 @@
+import fs from "fs";
+import { COVERS_DIR, coverUrl } from "../../lib/covers.ts";
 import { readLibrary } from "../../lib/build/library.ts";
 import { generateThumbnail } from "../../lib/build/thumbnail.ts";
 import { publishedDocuments } from "../../lib/documents.ts";
 import { toIaFile } from "../../lib/iaFile.ts";
 
-// Each document's thumbnail, keyed by its id
-const THUMBNAIL_DIR = "site/_data/ia";
-
 // Files hosted on the Internet Archive, keyed by id: the published rows of
-// importer/library.json, read as the importer stored them
+// importer/library.json, read as the importer stored them. A document with no
+// cover yet gets the placeholder
 const ia = async () => {
   const output = {};
 
-  for (const { id, entry, products, related } of publishedDocuments(readLibrary())) {
-    const thumbnail = await generateThumbnail(`${THUMBNAIL_DIR}/${id}.jpg`, {
+  for (const { id, entry, products, related, docType } of publishedDocuments(readLibrary())) {
+    const coverPath = `${COVERS_DIR}/${id}.jpg`;
+    const thumbnail = await generateThumbnail(coverPath, {
       outputDir: "_site/img/ia",
       urlPath: "/img/ia/",
     });
-    output[id] = { ...toIaFile(id, entry, thumbnail), products, related };
+    const cover = fs.existsSync(coverPath) ? coverUrl(id) : undefined;
+    output[id] = { ...toIaFile(id, entry, thumbnail), cover, products, related, docType };
   }
 
   return output;

@@ -95,6 +95,8 @@ function buildForm(row) {
 
 // -- adding a product while reviewing ------------------------------------------
 
+let addSpecs;                 // the panel's styles, film… (specs.js)
+
 function buildAddProduct() {
   const types = meta.product_types.map((t) => `<option value="${escapeHtml(t)}">${escapeHtml(t)}</option>`).join("");
   document.getElementById("add-product").innerHTML = `
@@ -104,24 +106,31 @@ function buildAddProduct() {
       <input id="ap-model" placeholder="Model">
       <select id="ap-type">${types}</select>
       <input id="ap-aliases" placeholder="Other names, comma-separated">
+      <div id="ap-specs" class="spec-fields"></div>
       <button type="button" id="ap-covered">Add to Products</button>
       <button type="button" id="ap-related">Add to Related</button>
     </div>`;
   // Start from the row's make, and the type its filename suggests
   document.getElementById("ap-make").value = view.product.Manufacturer || "";
   document.getElementById("ap-type").value = view.product.ProductType || view.identified_type || "film-cameras";
+  addSpecs = specEditor(document.getElementById("ap-specs"), meta.product_specs);
+  const type = document.getElementById("ap-type");
+  addSpecs.show(type.value);
+  type.addEventListener("change", () => addSpecs.show(type.value, addSpecs.values()));
   document.getElementById("ap-covered").addEventListener("click", () => addProduct("Products"));
   document.getElementById("ap-related").addEventListener("click", () => addProduct("RelatedProducts"));
 }
 
 // Make the product now (or find the one the name means) and list it.
 async function addProduct(column) {
+  const specs = addSpecs.values();
   try {
     const result = await api("/api/products", {
       make: document.getElementById("ap-make").value,
       model: document.getElementById("ap-model").value,
       productType: document.getElementById("ap-type").value,
       aliases: document.getElementById("ap-aliases").value,
+      specs,
     });
     const field = document.getElementById(`f-${column}`);
     const ids = field.value.split(",").map((v) => v.trim()).filter(Boolean);
@@ -130,8 +139,10 @@ async function addProduct(column) {
     dirty = true;
     document.getElementById("ap-model").value = "";
     document.getElementById("ap-aliases").value = "";
-    schedulePreview();
-    showMessages(result.made.map((p) => `made ${p}`));
+    addSpecs.show(document.getElementById("ap-type").value);
+    await refreshPreview();
+    showMessages(result.made.length ? result.made.map((p) => `made ${p}`)
+      : [`${result.id} already has a record, so it was listed as it is`]);
   } catch (e) {
     showMessages([], { kind: "error", text: e.message });
   }
@@ -139,7 +150,9 @@ async function addProduct(column) {
 
 // Reclassify a product (every row it heads follows).
 async function retypeProduct(id, productType) {
-  if (!confirm(`Make ${id} a ${productType} product? Every document it heads moves with it.`)) {
+  const lost = lostSpecs(meta.product_specs, productType, shownProduct(id));
+  if (!confirm(`Make ${id} a ${productType} product? Every document it heads moves with it.` +
+      (lost.length ? ` It will lose what that type doesn't have: ${lost.join(", ")}.` : ""))) {
     schedulePreview();
     return;
   }
@@ -149,6 +162,36 @@ async function retypeProduct(id, productType) {
   } catch (e) {
     showMessages([], { kind: "error", text: e.message });
   }
+}
+
+// Change a product's styles, film, mounts, focal length and aperture, in a dialog.
+let shownProducts = {};       // the lists last previewed
+function shownProduct(id) {
+  return Object.values(shownProducts).flat().find((p) => p.id === id);
+}
+
+let dialogSpecs, dialogId;
+function editSpecs(id) {
+  const product = shownProduct(id);
+  dialogId = id;
+  dialogSpecs = specEditor(document.getElementById("specs-fields"), meta.product_specs);
+  dialogSpecs.show(product.productType, product.specs);
+  document.getElementById("specs-title").textContent = `${id} (${product.productType})`;
+  document.getElementById("specs-notes").innerHTML = checkedNotes(product.checked)
+    .map((line) => `<p>${escapeHtml(line)}</p>`).join("");
+  document.getElementById("specs-error").textContent = "";
+  document.getElementById("specs-dialog").showModal();
+}
+
+async function saveSpecs() {
+  try {
+    await api("/api/product-specs", { id: dialogId, specs: dialogSpecs.values() });
+  } catch (e) {
+    document.getElementById("specs-error").textContent = "Not saved: " + e.message;
+    return;
+  }
+  document.getElementById("specs-dialog").close();
+  await refreshPreview();
 }
 
 // Fields that only mean something for one kind of document (a journal issue's
@@ -295,6 +338,7 @@ function showNav() {
 }
 
 function showPreview(result) {
+  shownProducts = result.products || {};
   if (result.generated) generated = result.generated;
   showCurrent(result.derived);
   document.getElementById("preview").innerHTML = productHtml(result.product, result.library) +
@@ -303,6 +347,9 @@ function showPreview(result) {
     ).join("") + (result.products ? productsHtml(result.products) : "");
   for (const select of document.querySelectorAll("#preview select.retype")) {
     select.addEventListener("change", () => retypeProduct(select.dataset.id, select.value));
+  }
+  for (const button of document.querySelectorAll("#preview button.edit-specs")) {
+    button.addEventListener("click", () => editSpecs(button.dataset.id));
   }
   showMessages(result.warnings);
 }
@@ -319,7 +366,7 @@ function productHtml(product, library) {
 }
 
 // The products the row lists: a known product's type can be changed here,
-// which reclassifies it.
+// which reclassifies it, and so can its specs, when its type has any.
 function productsHtml(lists) {
   const types = meta.product_types;
   return [["Products", "Products"], ["RelatedProducts", "Related"]].map(([col, label]) => {
@@ -328,13 +375,19 @@ function productsHtml(lists) {
         const options = types.map((t) =>
           `<option${t === p.productType ? " selected" : ""}>${escapeHtml(t)}</option>`).join("");
         return `<div>${escapeHtml(p.id)} <select class="retype" data-id="${escapeHtml(p.id)}"` +
-          ` title="Change this product's type">${options}</select></div>`;
+          ` title="Change this product's type">${options}</select>${specsHtml(p)}</div>`;
       }
       const note = p.new ? " (new: made when you confirm)" : " (no record)";
       return `<div>${escapeHtml(p.id)}<span class="muted">${escapeHtml(note)}</span></div>`;
     });
     return `<dt>${label}</dt><dd data-col="${col}">${items.join("") || "—"}</dd>`;
   }).join("");
+}
+
+function specsHtml(p) {
+  if (!p.specs || !hasSpecs(meta.product_specs, p.productType)) return "";
+  return ` <span class="muted">${escapeHtml(p.summary || "no style, film or mount yet")}</span>` +
+    ` <button type="button" class="edit-specs" data-id="${escapeHtml(p.id)}">Edit</button>`;
 }
 
 function showMessages(warnings, extra) {
@@ -487,6 +540,17 @@ function bindControls() {
   document.getElementById("cancel-correction").addEventListener("click", cancelCorrection);
   document.getElementById("prev").addEventListener("click", () => step(-1));
   document.getElementById("next").addEventListener("click", () => step(1));
+  document.getElementById("specs-save").addEventListener("click", saveSpecs);
+  const dialog = document.getElementById("specs-dialog");
+  document.getElementById("specs-cancel").addEventListener("click", () => dialog.close());
+  // The page's shortcuts would save the record behind the dialog
+  dialog.addEventListener("keydown", (e) => {
+    e.stopPropagation();
+    if ((e.ctrlKey || e.metaKey) && (e.key === "Enter" || e.key.toLowerCase() === "s")) {
+      e.preventDefault();
+      saveSpecs();
+    }
+  });
   document.addEventListener("keydown", (e) => {
     const mod = e.ctrlKey || e.metaKey;
     if (mod && e.key === "Enter") { e.preventDefault(); save("confirm"); }

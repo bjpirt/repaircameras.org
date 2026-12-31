@@ -1,6 +1,12 @@
 ---
 model: ME
 productType: film-cameras
+styles:
+  - slr
+film:
+  - 35mm
+mounts:
+  - pentax-k
 ---
 
-The Pentax ME is a compact and user-friendly 35mm SLR primarily designed for aperture-priority automatic exposure. It offers a simplified interface with limited manual controls (only Bulb and a single mechanical shutter speed). The camera features a bright viewfinder with an LED display indicating the selected shutter speed. It has a vertical-travel metal blade shutter with speeds from 1/1000s to 8s. The Pentax ME utilizes the K mount, accepting a wide variety of lenses, making it a lightweight and easy-to-use option for those prioritizing automatic shooting.
+The Pentax ME is a compact 35mm single-lens reflex introduced in 1976, with aperture-priority automatic exposure and no manual mode. The electronic metal shutter runs from 8 s to 1/1000 s, and lights in the viewfinder show the speed the camera has chosen. The only other settings are bulb and a mechanical 1/100 s, which work without batteries. It takes K-mount lenses.

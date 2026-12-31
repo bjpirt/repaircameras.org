@@ -1,0 +1,132 @@
+[
+  {
+    "slug": "35mm",
+    "label": "35mm / 135",
+    "productTypes": ["film-cameras"]
+  },
+  {
+    "slug": "120",
+    "label": "120",
+    "productTypes": ["film-cameras"]
+  },
+  {
+    "slug": "220",
+    "label": "220",
+    "productTypes": ["film-cameras"]
+  },
+  {
+    "slug": "620",
+    "label": "620",
+    "productTypes": ["film-cameras"]
+  },
+  {
+    "slug": "127",
+    "label": "127",
+    "productTypes": ["film-cameras"]
+  },
+  {
+    "slug": "116-616",
+    "label": "116/616",
+    "productTypes": ["film-cameras"]
+  },
+  {
+    "slug": "122",
+    "label": "122",
+    "productTypes": ["film-cameras"]
+  },
+  {
+    "slug": "828",
+    "label": "828",
+    "productTypes": ["film-cameras"]
+  },
+  {
+    "slug": "110",
+    "label": "110",
+    "productTypes": ["film-cameras"]
+  },
+  {
+    "slug": "126",
+    "label": "126",
+    "productTypes": ["film-cameras"]
+  },
+  {
+    "slug": "aps",
+    "label": "APS",
+    "productTypes": ["film-cameras"]
+  },
+  {
+    "slug": "minox",
+    "label": "Minox",
+    "productTypes": ["film-cameras"]
+  },
+  {
+    "slug": "16mm",
+    "label": "16mm",
+    "productTypes": ["film-cameras", "cine-cameras"]
+  },
+  {
+    "slug": "70mm",
+    "label": "70mm",
+    "productTypes": ["film-cameras"]
+  },
+  {
+    "slug": "2x3",
+    "label": "2x3 sheet film",
+    "productTypes": ["film-cameras"]
+  },
+  {
+    "slug": "3x4",
+    "label": "3x4 sheet film",
+    "productTypes": ["film-cameras"]
+  },
+  {
+    "slug": "4x5",
+    "label": "4x5 (5x4) sheet film",
+    "productTypes": ["film-cameras"]
+  },
+  {
+    "slug": "5x7",
+    "label": "5x7 sheet film",
+    "productTypes": ["film-cameras"]
+  },
+  {
+    "slug": "8x10",
+    "label": "8x10 (10x8) sheet film",
+    "productTypes": ["film-cameras"]
+  },
+  {
+    "slug": "9x12",
+    "label": "9x12 cm plates and sheet film",
+    "productTypes": ["film-cameras"]
+  },
+  {
+    "slug": "instant-pack",
+    "label": "Instant pack film",
+    "productTypes": ["film-cameras"]
+  },
+  {
+    "slug": "instant-roll",
+    "label": "Instant roll film",
+    "productTypes": ["film-cameras"]
+  },
+  {
+    "slug": "instant-integral",
+    "label": "Instant integral film",
+    "productTypes": ["film-cameras"]
+  },
+  {
+    "slug": "standard-8",
+    "label": "Standard 8",
+    "productTypes": ["cine-cameras"]
+  },
+  {
+    "slug": "super-8",
+    "label": "Super 8",
+    "productTypes": ["cine-cameras"]
+  },
+  {
+    "slug": "single-8",
+    "label": "Single-8",
+    "productTypes": ["cine-cameras"]
+  }
+]

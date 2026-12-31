@@ -23,7 +23,8 @@ describe("the records in data/", () => {
     expect(records.makes.nikon.name).toBe("Nikon");
     expect(records.products["nikon/f2"]).toMatchObject({ model: "F2", make: "nikon" });
     expect(records.series["spt-journal"].title).toBe("SPT Journal");
-  });
+    // Reads all of them, which is slow on a busy computer
+  }, 30_000);
 });
 
 describe("readRecords", () => {
@@ -66,6 +67,13 @@ describe("readRecords", () => {
       "products/nikon/f2.md": "---\nmodel: F2\nproductType: spaceships\n---\n" });
     await expect(async () => readRecords(dir, await readTaxonomy(TAXONOMY)))
       .rejects.toThrow("productType spaceships isn't in taxonomy/product-types.json");
+  });
+
+  it("refuses a style its product type doesn't have", async () => {
+    const dir = data({ "makes/nikon.md": nikon,
+      "products/nikon/f2.md": "---\nmodel: F2\nproductType: film-cameras\nstyles:\n  - zoom\n---\n" });
+    await expect(async () => readRecords(dir, await readTaxonomy(TAXONOMY)))
+      .rejects.toThrow("products/nikon/f2.md: styles: zoom isn't one for film-cameras");
   });
 
   it("refuses a make name or alias another make has, whatever its case", async () => {

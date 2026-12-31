@@ -1,6 +1,12 @@
 ---
 model: C
 productType: film-cameras
+styles:
+  - slr
+film:
+  - "120"
+mounts:
+  - bronica-s2
 ---
 
-The Bronica C is a professional medium format SLR camera introduced in 1965 as an evolution of the original Bronica S series. This 6x6cm format camera features interchangeable lenses, viewfinders, and film backs, making it highly versatile for studio and field photography. The focal plane shutter offers speeds from 1s to 1/1000s plus Bulb mode, with flash synchronization at all speeds. The camera accepts Nikkor lenses through its proprietary mount and includes a waist-level viewfinder as standard. Built for professional use, the Bronica C provided an affordable alternative to Hasselblad and Rollei systems while maintaining excellent image quality.
+The Bronica C is a 6x6 single-lens reflex introduced in December 1964, the first of the line without interchangeable film backs. The back is fixed and takes removable film inserts; otherwise the camera is close to the Bronica S and S2, with a mechanical focal-plane shutter and interchangeable lenses. The C2 that followed in 1965 also has a fixed back.

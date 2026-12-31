@@ -1,6 +1,10 @@
 ---
 model: Fujica ZM800
-productType: film-cameras
+productType: cine-cameras
+film:
+  - single-8
+specsChecked:
+  mounts: fixed
 ---
 
 

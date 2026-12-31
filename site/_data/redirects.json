@@ -1601,7 +1601,7 @@
   },
   {
     "from": "/cameras/pentax/h3v/",
-    "to": "/products/pentax/h3v/"
+    "to": "/products/pentax/sv/"
   },
   {
     "from": "/cameras/pentax/ist/",
@@ -3129,7 +3129,11 @@
   },
   {
     "from": "/lenses/vivitar/series-1-35-85mm-varifocal/",
-    "to": "/products/vivitar/series-1-35-85mm-varifocal/"
+    "to": "/products/vivitar/series-1-35-85mm-f2-8/"
+  },
+  {
+    "from": "/products/vivitar/series-1-35-85mm-varifocal/",
+    "to": "/products/vivitar/series-1-35-85mm-f2-8/"
   },
   {
     "from": "/lenses/vivitar/series-1-70-210mm-f3-5-1-4x-zoom/",
@@ -3504,7 +3508,4167 @@
     "to": "/products/compur/synchro-compur-shutter/"
   },
   {
+    "from": "/film-cameras/sankyo/",
+    "to": "/products/sankyo/"
+  },
+  {
+    "from": "/products/waltz/electric/",
+    "to": "/products/walz/electric/"
+  },
+  {
+    "from": "/products/waltz/",
+    "to": "/products/walz/"
+  },
+  {
+    "from": "/film-cameras/waltz/",
+    "to": "/film-cameras/walz/"
+  },
+  {
+    "from": "/products/tayoca/tayocaflex/",
+    "to": "/products/tougodo/toyocaflex/"
+  },
+  {
+    "from": "/products/tayoca/",
+    "to": "/products/tougodo/"
+  },
+  {
+    "from": "/film-cameras/tayoca/",
+    "to": "/film-cameras/tougodo/"
+  },
+  {
     "from": "/products/alpa/reflex-6/",
     "to": "/products/alpa/6/"
+  },
+  {
+    "from": "/products/pentax/h3/",
+    "to": "/products/pentax/s3/"
+  },
+  {
+    "from": "/products/pentax/h3v/",
+    "to": "/products/pentax/sv/"
+  },
+  {
+    "from": "/products/pentax/h1a/",
+    "to": "/products/pentax/s1a/"
+  },
+  {
+    "from": "/products/pentax/h2/",
+    "to": "/products/pentax/s2/"
+  },
+  {
+    "from": "/products/pentax/s3v/",
+    "to": "/products/pentax/sv/"
+  },
+  {
+    "from": "/products/kmz/mir/",
+    "to": "/products/zorki/mir/"
+  },
+  {
+    "from": "/files/canon/canon-t70-spt-article.pdf/",
+    "to": "/files/canon-t70-spt-article/"
+  },
+  {
+    "from": "/cameras/copal/square-s shutter/",
+    "to": "/products/copal/square-s-shutter/"
+  },
+  {
+    "from": "/cameras/exa/",
+    "to": "/products/ihagee/"
+  },
+  {
+    "from": "/cameras/exa/1/",
+    "to": "/products/ihagee/exa-1/"
+  },
+  {
+    "from": "/cameras/fujica/",
+    "to": "/products/fuji/"
+  },
+  {
+    "from": "/cameras/fujica/ax-3/",
+    "to": "/products/fuji/fujica-ax-3/"
+  },
+  {
+    "from": "/cameras/fujica/dl-100/",
+    "to": "/products/fuji/fujica-dl-100/"
+  },
+  {
+    "from": "/cameras/fujica/gs645/",
+    "to": "/products/fuji/fujica-gs645/"
+  },
+  {
+    "from": "/cameras/fujica/stx-1/",
+    "to": "/products/fuji/fujica-stx-1/"
+  },
+  {
+    "from": "/cameras/graflex/pacemaker-crown/",
+    "to": "/products/graflex/pacemaker-crown-graphic/"
+  },
+  {
+    "from": "/cameras/kodak/retina/",
+    "to": "/products/kodak/retina-iiis/"
+  },
+  {
+    "from": "/cameras/koni-omega/",
+    "to": "/products/konica/koni-omega/"
+  },
+  {
+    "from": "/cameras/koni-omega/rapid/",
+    "to": "/products/konica/koni-omega/"
+  },
+  {
+    "from": "/cameras/minolta/sr-t-303/",
+    "to": "/products/minolta/sr-t-102/"
+  },
+  {
+    "from": "/cameras/minolta/sr-t-super/",
+    "to": "/products/minolta/sr-t-102/"
+  },
+  {
+    "from": "/cameras/minolta/srt101/",
+    "to": "/products/minolta/sr-t-101/"
+  },
+  {
+    "from": "/cameras/minolta/x300/",
+    "to": "/products/minolta/x-300/"
+  },
+  {
+    "from": "/cameras/minolta/x500/",
+    "to": "/products/minolta/x-500/"
+  },
+  {
+    "from": "/cameras/minolta/xm/",
+    "to": "/products/minolta/x-1/"
+  },
+  {
+    "from": "/cameras/nikon/dp-11/",
+    "to": "/products/nikon/dp-11/"
+  },
+  {
+    "from": "/cameras/nikon/dp11/",
+    "to": "/products/nikon/dp-11/"
+  },
+  {
+    "from": "/cameras/pentax/spotmatic-sp f/",
+    "to": "/products/pentax/spotmatic-f/"
+  },
+  {
+    "from": "/files/Nikon-N8008s-F801s-Part-List.pdf/",
+    "to": "/products/nikon/f801/"
+  },
+  {
+    "from": "/files/agfa-ambiflex-parts-list.pdf/",
+    "to": "/files/agfa-ambiflex-parts-list/"
+  },
+  {
+    "from": "/files/agfa-colorflex-parts-list.pdf/",
+    "to": "/files/agfa-colorflex-parts-list/"
+  },
+  {
+    "from": "/files/agfa-optima-1-repair-manual-german.pdf/",
+    "to": "/files/agfa-optima-1-repair-manual-german/"
+  },
+  {
+    "from": "/files/agfa-silette-pronto-cla-instructions.pdf/",
+    "to": "/files/agfa-silette-pronto-cla-instructions/"
+  },
+  {
+    "from": "/files/agfa/agfa-ambiflex-parts-list.pdf/",
+    "to": "/files/agfa-ambiflex-parts-list/"
+  },
+  {
+    "from": "/files/agfa/agfa-colorflex-parts-list.pdf/",
+    "to": "/files/agfa-colorflex-parts-list/"
+  },
+  {
+    "from": "/files/agfa/agfa-karat-repair-guide.pdf/",
+    "to": "/files/agfa-karat-repair-guide/"
+  },
+  {
+    "from": "/files/agfa/agfa-optima-1-repair-manual-german.pdf/",
+    "to": "/files/agfa-optima-1-repair-manual-german/"
+  },
+  {
+    "from": "/files/agfa/agfa-silette-pronto-cla-instructions.pdf/",
+    "to": "/files/agfa-silette-pronto-cla-instructions/"
+  },
+  {
+    "from": "/files/argus/argus-c3-repair-guide.pdf/",
+    "to": "/files/argus-c3-repair-guide/"
+  },
+  {
+    "from": "/files/articles/argus-c3-c4-shutter-service.pdf/",
+    "to": "/files/argus-c3-c4-shutter-service/"
+  },
+  {
+    "from": "/files/articles/converting-minolta-srt-battery.pdf/",
+    "to": "/files/converting-minolta-srt-battery/"
+  },
+  {
+    "from": "/files/articles/fuji-fujica-st-topcoverremoval.pdf/",
+    "to": "/files/fuji-fujica-st-topcoverremoval/"
+  },
+  {
+    "from": "/files/articles/leica-barnack-shutter-curtains.pdf/",
+    "to": "/files/leica-barnack-shutter-curtains/"
+  },
+  {
+    "from": "/files/articles/leica-m-factory-tips.pdf/",
+    "to": "/files/leica-m-factory-tips/"
+  },
+  {
+    "from": "/files/articles/minolta16-kiev30-article.pdf/",
+    "to": "/files/minolta16-kiev30-article/"
+  },
+  {
+    "from": "/files/articles/nikon-broken-back-latch.pdf/",
+    "to": "/files/nikon-broken-back-latch/"
+  },
+  {
+    "from": "/files/bolsey-b-2-ground-camera-service-manual.pdf/",
+    "to": "/files/bolsey-b-2-ground-camera-service-manual/"
+  },
+  {
+    "from": "/files/bolsey/bolsey-b-2-ground-camera-service-manual.pdf/",
+    "to": "/files/bolsey-b-2-ground-camera-service-manual/"
+  },
+  {
+    "from": "/files/bronica-etr-accessories-parts-list.pdf/",
+    "to": "/files/bronica-etr-accessories-parts-list/"
+  },
+  {
+    "from": "/files/bronica-etr-ae-finder-e-repair-manual.pdf/",
+    "to": "/files/bronica-etr-ae-finder-e-repair-manual/"
+  },
+  {
+    "from": "/files/bronica-etr-c-service-manual.pdf/",
+    "to": "/files/bronica-etr-c-service-manual/"
+  },
+  {
+    "from": "/files/bronica-etr-repair-manual.pdf/",
+    "to": "/files/bronica-etr-repair-manual/"
+  },
+  {
+    "from": "/files/bronica-etrs-repair-manual.pdf/",
+    "to": "/files/bronica-etrs-repair-manual/"
+  },
+  {
+    "from": "/files/bronica-etrsi-film-back-repair-manual.pdf/",
+    "to": "/files/bronica-etrsi-film-back-repair-manual/"
+  },
+  {
+    "from": "/files/bronica-etrsi-repair-manual.pdf/",
+    "to": "/files/bronica-etrsi-repair-manual/"
+  },
+  {
+    "from": "/files/bronica-s2-c-repair-manual.pdf/",
+    "to": "/files/bronica-s2-c-repair-manual/"
+  },
+  {
+    "from": "/files/bronica/bronica-etr-accessories-parts-list.pdf/",
+    "to": "/files/bronica-etr-accessories-parts-list/"
+  },
+  {
+    "from": "/files/bronica/bronica-etr-ae-finder-e-repair-manual.pdf/",
+    "to": "/files/bronica-etr-ae-finder-e-repair-manual/"
+  },
+  {
+    "from": "/files/bronica/bronica-etr-c-service-manual.pdf/",
+    "to": "/files/bronica-etr-c-service-manual/"
+  },
+  {
+    "from": "/files/bronica/bronica-etr-repair-manual.pdf/",
+    "to": "/files/bronica-etr-repair-manual/"
+  },
+  {
+    "from": "/files/bronica/bronica-etrs-aeii-finder-e-repair-manual.pdf/",
+    "to": "/files/bronica-etrs-aeii-finder-e-repair-manual/"
+  },
+  {
+    "from": "/files/bronica/bronica-etrs-repair-manual.pdf/",
+    "to": "/files/bronica-etrs-repair-manual/"
+  },
+  {
+    "from": "/files/bronica/bronica-etrsi-film-back-repair-manual.pdf/",
+    "to": "/files/bronica-etrsi-film-back-repair-manual/"
+  },
+  {
+    "from": "/files/bronica/bronica-etrsi-repair-manual.pdf/",
+    "to": "/files/bronica-etrsi-repair-manual/"
+  },
+  {
+    "from": "/files/bronica/bronica-s2-c-repair-manual.pdf/",
+    "to": "/files/bronica-s2-c-repair-manual/"
+  },
+  {
+    "from": "/files/calumet-8x10-parts-drawings.pdf/",
+    "to": "/files/calumet-8x10-parts-drawings/"
+  },
+  {
+    "from": "/files/calumet/calumet-8x10-parts-drawings.pdf/",
+    "to": "/files/calumet-8x10-parts-drawings/"
+  },
+  {
+    "from": "/files/canon-7-exploded-view.pdf/",
+    "to": "/files/canon-7-exploded-view/"
+  },
+  {
+    "from": "/files/canon-7s-repair-manual.pdf/",
+    "to": "/files/canon-7s-repair-manual/"
+  },
+  {
+    "from": "/files/canon-a-1-article.pdf/",
+    "to": "/files/canon-a-1-article/"
+  },
+  {
+    "from": "/files/canon-a-1-repair-guide.pdf/",
+    "to": "/files/canon-a-1-repair-guide/"
+  },
+  {
+    "from": "/files/canon-ae-1-article.pdf/",
+    "to": "/files/canon-ae-1-article/"
+  },
+  {
+    "from": "/files/canon-ae-1-ccm-article.pdf/",
+    "to": "/files/canon-ae-1-ccm-article/"
+  },
+  {
+    "from": "/files/canon-ae-1-program-national-camera-service-manual.pdf/",
+    "to": "/files/canon-ae-1-program-national-camera-service-manual/"
+  },
+  {
+    "from": "/files/canon-ae-1-program-service-manual.pdf/",
+    "to": "/files/canon-ae-1-program-service-manual/"
+  },
+  {
+    "from": "/files/canon-al-1-service-manual.pdf/",
+    "to": "/files/canon-al-1-service-manual/"
+  },
+  {
+    "from": "/files/canon-at-1-service-manual.pdf/",
+    "to": "/files/canon-at-1-service-manual/"
+  },
+  {
+    "from": "/files/canon-canonet-full-service-manual.pdf/",
+    "to": "/files/canon-canonet-full-service-manual/"
+  },
+  {
+    "from": "/files/canon-canonet-giii-repair-manual.pdf/",
+    "to": "/files/canon-canonet-giii-repair-manual/"
+  },
+  {
+    "from": "/files/canon-canonet-ql17-g-iii-spt-article/",
+    "to": "/files/canon-canonet-giii-spt-article/"
+  },
+  {
+    "from": "/files/canon-canonet-service-manual.pdf/",
+    "to": "/files/canon-canonet-service-manual/"
+  },
+  {
+    "from": "/files/canon-demi-ee-28-repair-manual.pdf/",
+    "to": "/files/canon-demi-ee-28-repair-manual/"
+  },
+  {
+    "from": "/files/canon-demi-service-manual.pdf/",
+    "to": "/files/canon-demi-service-manual/"
+  },
+  {
+    "from": "/files/canon-e-f-repair-manual.pdf/",
+    "to": "/products/canon/e-f/"
+  },
+  {
+    "from": "/files/canon-eos-1n-rs-service-manual.pdf/",
+    "to": "/files/canon-eos-1n-rs-service-manual/"
+  },
+  {
+    "from": "/files/canon-eos-50-service-manual.pdf/",
+    "to": "/files/canon-eos-50-service-manual/"
+  },
+  {
+    "from": "/files/canon-eos-500n-service-manual.pdf/",
+    "to": "/files/canon-eos-500n-service-manual/"
+  },
+  {
+    "from": "/files/canon-eos-650-620-service-manual.pdf/",
+    "to": "/files/canon-eos-650-620-service-manual/"
+  },
+  {
+    "from": "/files/canon-f-1-repair-guide.pdf/",
+    "to": "/files/canon-f-1-repair-guide/"
+  },
+  {
+    "from": "/files/canon-f-1-repair-manual.pdf/",
+    "to": "/files/canon-f-1-repair-manual/"
+  },
+  {
+    "from": "/files/canon-ftb-service-manual.pdf/",
+    "to": "/files/canon-ftb-service-manual/"
+  },
+  {
+    "from": "/files/canon-fx-repair-manual.pdf/",
+    "to": "/files/canon-fx-repair-manual/"
+  },
+  {
+    "from": "/files/canon-new-f1-parts-catalog.pdf/",
+    "to": "/files/canon-new-f1-parts-catalog/"
+  },
+  {
+    "from": "/files/canon-sureshot-supreme-service-manual.pdf/",
+    "to": "/files/canon-sureshot-supreme-service-manual/"
+  },
+  {
+    "from": "/files/canon-t50-repair-guide.pdf/",
+    "to": "/files/canon-t50-repair-guide/"
+  },
+  {
+    "from": "/files/canon-t50-service-manual.pdf/",
+    "to": "/files/canon-t50-service-manual/"
+  },
+  {
+    "from": "/files/canon-t70-repair-guide.pdf/",
+    "to": "/files/canon-t70-repair-guide/"
+  },
+  {
+    "from": "/files/canon-t90-service-manual.pdf/",
+    "to": "/files/canon-t90-service-manual/"
+  },
+  {
+    "from": "/files/canon-t90-troubleshooting-guide.pdf/",
+    "to": "/files/canon-t90-troubleshooting-guide/"
+  },
+  {
+    "from": "/files/canon-vi-p-service-manual.pdf/",
+    "to": "/files/canon-vi-p-service-manual/"
+  },
+  {
+    "from": "/files/canon/canon-7-exploded-view.pdf/",
+    "to": "/files/canon-7-exploded-view/"
+  },
+  {
+    "from": "/files/canon/canon-7s-repair-manual.pdf/",
+    "to": "/files/canon-7s-repair-manual/"
+  },
+  {
+    "from": "/files/canon/canon-a-1-article.pdf/",
+    "to": "/files/canon-a-1-article/"
+  },
+  {
+    "from": "/files/canon/canon-a-1-repair-guide.pdf/",
+    "to": "/files/canon-a-1-repair-guide/"
+  },
+  {
+    "from": "/files/canon/canon-a-1-spt-article.pdf/",
+    "to": "/files/canon-a-1-spt-article/"
+  },
+  {
+    "from": "/files/canon/canon-ae-1-article.pdf/",
+    "to": "/files/canon-ae-1-article/"
+  },
+  {
+    "from": "/files/canon/canon-ae-1-ccm-article.pdf/",
+    "to": "/files/canon-ae-1-ccm-article/"
+  },
+  {
+    "from": "/files/canon/canon-ae-1-national-camera-article.pdf/",
+    "to": "/files/canon-ae-1-national-camera-article/"
+  },
+  {
+    "from": "/files/canon/canon-ae-1-program-article.pdf/",
+    "to": "/files/canon-ae-1-program-article/"
+  },
+  {
+    "from": "/files/canon/canon-ae-1-program-national-camera-service-manual.pdf/",
+    "to": "/files/canon-ae-1-program-national-camera-service-manual/"
+  },
+  {
+    "from": "/files/canon/canon-ae-1-program-service-manual.pdf/",
+    "to": "/files/canon-ae-1-program-service-manual/"
+  },
+  {
+    "from": "/files/canon/canon-ae-1-program-spt-article.pdf/",
+    "to": "/files/canon-ae-1-program-spt-article/"
+  },
+  {
+    "from": "/files/canon/canon-ae-1-spt-article.pdf/",
+    "to": "/files/canon-ae-1-spt-article/"
+  },
+  {
+    "from": "/files/canon/canon-ae-finder-fn-spt-article.pdf/",
+    "to": "/files/canon-ae-finder-fn-spt-article/"
+  },
+  {
+    "from": "/files/canon/canon-al-1-service-manual.pdf/",
+    "to": "/files/canon-al-1-service-manual/"
+  },
+  {
+    "from": "/files/canon/canon-at-1-service-manual.pdf/",
+    "to": "/files/canon-at-1-service-manual/"
+  },
+  {
+    "from": "/files/canon/canon-canonet-article.pdf/",
+    "to": "/files/canon-canonet-article/"
+  },
+  {
+    "from": "/files/canon/canon-canonet-full-service-manual.pdf/",
+    "to": "/files/canon-canonet-full-service-manual/"
+  },
+  {
+    "from": "/files/canon/canon-canonet-giii-repair-manual.pdf/",
+    "to": "/files/canon-canonet-giii-repair-manual/"
+  },
+  {
+    "from": "/files/canon/canon-canonet-giii-spt-article.pdf/",
+    "to": "/files/canon-canonet-giii-spt-article/"
+  },
+  {
+    "from": "/files/canon/canon-canonet-service-manual.pdf/",
+    "to": "/files/canon-canonet-service-manual/"
+  },
+  {
+    "from": "/files/canon/canon-demi-ee-28-repair-manual.pdf/",
+    "to": "/files/canon-demi-ee-28-repair-manual/"
+  },
+  {
+    "from": "/files/canon/canon-demi-service-manual.pdf/",
+    "to": "/files/canon-demi-service-manual/"
+  },
+  {
+    "from": "/files/canon/canon-dial-35-repair-manual.pdf/",
+    "to": "/files/canon-dial-35-repair-manual/"
+  },
+  {
+    "from": "/files/canon/canon-e-f-national-camera-service-manual.pdf/",
+    "to": "/files/canon-e-f-national-camera-service-manual/"
+  },
+  {
+    "from": "/files/canon/canon-e-f-repair-manual.pdf/",
+    "to": "/products/canon/e-f/"
+  },
+  {
+    "from": "/files/canon/canon-eos-1n-rs-service-manual.pdf/",
+    "to": "/files/canon-eos-1n-rs-service-manual/"
+  },
+  {
+    "from": "/files/canon/canon-eos-1v-service-manual.pdf/",
+    "to": "/files/canon-eos-1v-service-manual/"
+  },
+  {
+    "from": "/files/canon/canon-eos-3-parts-list.pdf/",
+    "to": "/files/canon-eos-3-parts-list/"
+  },
+  {
+    "from": "/files/canon/canon-eos-50-service-manual.pdf/",
+    "to": "/files/canon-eos-50-service-manual/"
+  },
+  {
+    "from": "/files/canon/canon-eos-500n-service-manual.pdf/",
+    "to": "/files/canon-eos-500n-service-manual/"
+  },
+  {
+    "from": "/files/canon/canon-eos-650-620-service-manual.pdf/",
+    "to": "/files/canon-eos-650-620-service-manual/"
+  },
+  {
+    "from": "/files/canon/canon-eos-7-parts-list.pdf/",
+    "to": "/files/canon-eos-7-parts-list/"
+  },
+  {
+    "from": "/files/canon/canon-eos-850-service-manual.pdf/",
+    "to": "/files/canon-eos-850-service-manual/"
+  },
+  {
+    "from": "/files/canon/canon-eos-a2-parts-list.pdf/",
+    "to": "/files/canon-eos-a2-parts-list/"
+  },
+  {
+    "from": "/files/canon/canon-f-1-repair-guide.pdf/",
+    "to": "/files/canon-f-1-repair-guide/"
+  },
+  {
+    "from": "/files/canon/canon-f-1-repair-manual.pdf/",
+    "to": "/files/canon-f-1-repair-manual/"
+  },
+  {
+    "from": "/files/canon/canon-f-1-spt-article-2.pdf/",
+    "to": "/files/canon-f-1-spt-article-2/"
+  },
+  {
+    "from": "/files/canon/canon-f-1-spt-article.pdf/",
+    "to": "/files/canon-f-1-spt-article/"
+  },
+  {
+    "from": "/files/canon/canon-ftb-national-camera-repair-guide.pdf/",
+    "to": "/files/canon-ftb-national-camera-repair-guide/"
+  },
+  {
+    "from": "/files/canon/canon-ftb-service-manual.pdf/",
+    "to": "/files/canon-ftb-service-manual/"
+  },
+  {
+    "from": "/files/canon/canon-ftb-spt-article.pdf/",
+    "to": "/files/canon-ftb-spt-article/"
+  },
+  {
+    "from": "/files/canon/canon-fx-repair-manual.pdf/",
+    "to": "/files/canon-fx-repair-manual/"
+  },
+  {
+    "from": "/files/canon/canon-ivs2-service-manual.pdf/",
+    "to": "/files/canon-ivs2-service-manual/"
+  },
+  {
+    "from": "/files/canon/canon-new-f1-parts-catalog.pdf/",
+    "to": "/files/canon-new-f1-parts-catalog/"
+  },
+  {
+    "from": "/files/canon/canon-new-f1-service-manual.pdf/",
+    "to": "/files/canon-new-f1-service-manual/"
+  },
+  {
+    "from": "/files/canon/canon-sureshot-supreme-service-manual.pdf/",
+    "to": "/files/canon-sureshot-supreme-service-manual/"
+  },
+  {
+    "from": "/files/canon/canon-t50-repair-guide.pdf/",
+    "to": "/files/canon-t50-repair-guide/"
+  },
+  {
+    "from": "/files/canon/canon-t50-service-manual.pdf/",
+    "to": "/files/canon-t50-service-manual/"
+  },
+  {
+    "from": "/files/canon/canon-t70-repair-guide.pdf/",
+    "to": "/files/canon-t70-repair-guide/"
+  },
+  {
+    "from": "/files/canon/canon-t90-service-manual.pdf/",
+    "to": "/files/canon-t90-service-manual/"
+  },
+  {
+    "from": "/files/canon/canon-t90-spt-article.pdf/",
+    "to": "/files/canon-t90-spt-article/"
+  },
+  {
+    "from": "/files/canon/canon-t90-troubleshooting-guide.pdf/",
+    "to": "/files/canon-t90-troubleshooting-guide/"
+  },
+  {
+    "from": "/files/canon/canon-vi-p-service-manual.pdf/",
+    "to": "/files/canon-vi-p-service-manual/"
+  },
+  {
+    "from": "/files/chinon-cp-5-twin-program-service-manual.pdf/",
+    "to": "/files/chinon-cp-5-twin-program-service-manual/"
+  },
+  {
+    "from": "/files/chinon-cp-7m-service-manual.pdf/",
+    "to": "/files/chinon-cp-7m-service-manual/"
+  },
+  {
+    "from": "/files/chinon-cp5-twin-program-service-manual.pdf/",
+    "to": "/files/chinon-cp-5-twin-program-service-manual/"
+  },
+  {
+    "from": "/files/chinon/chinon-cp-5-twin-program-service-manual.pdf/",
+    "to": "/files/chinon-cp-5-twin-program-service-manual/"
+  },
+  {
+    "from": "/files/chinon/chinon-cp-7m-service-manual.pdf/",
+    "to": "/files/chinon-cp-7m-service-manual/"
+  },
+  {
+    "from": "/files/contax-139-exploded-diagrams.pdf/",
+    "to": "/files/contax-139-exploded-diagrams/"
+  },
+  {
+    "from": "/files/contax-139-repair-manual.pdf/",
+    "to": "/files/contax-139-repair-manual/"
+  },
+  {
+    "from": "/files/contax-159-mm-exploded-diagrams.pdf/",
+    "to": "/files/contax-159-mm-exploded-diagrams/"
+  },
+  {
+    "from": "/files/contax-159-mm-repair-manual.pdf/",
+    "to": "/files/contax-159-mm-repair-manual/"
+  },
+  {
+    "from": "/files/contax-167mt-exploded-diagrams.pdf/",
+    "to": "/files/contax-167mt-exploded-diagram/"
+  },
+  {
+    "from": "/files/contax-167mt-exploded-diagrams/",
+    "to": "/files/contax-167mt-exploded-diagram/"
+  },
+  {
+    "from": "/files/contax-167mt-repair-manual.pdf/",
+    "to": "/files/contax-167mt-repair-manual/"
+  },
+  {
+    "from": "/files/contax-645-repair-manual.pdf/",
+    "to": "/files/contax-645-repair-manual/"
+  },
+  {
+    "from": "/files/contax-aria-exploded-diagrams.pdf/",
+    "to": "/files/contax-aria-exploded-diagrams/"
+  },
+  {
+    "from": "/files/contax-aria-repair-manual.pdf/",
+    "to": "/files/contax-aria-repair-manual/"
+  },
+  {
+    "from": "/files/contax-ax-repair-manual.pdf/",
+    "to": "/files/contax-ax-repair-manual/"
+  },
+  {
+    "from": "/files/contax-g1-repair-manual.pdf/",
+    "to": "/files/contax-g1-repair-manual/"
+  },
+  {
+    "from": "/files/contax-g2-repair-manual.pdf/",
+    "to": "/files/contax-g2-repair-manual/"
+  },
+  {
+    "from": "/files/contax-rangefinder-exploded-diagrams.pdf/",
+    "to": "/files/contax-rangefinder-exploded-diagrams/"
+  },
+  {
+    "from": "/files/contax-rts-ii-exploded-diagrams.pdf/",
+    "to": "/files/contax-rts-ii-exploded-diagrams/"
+  },
+  {
+    "from": "/files/contax-rts-ii-repair-manual.pdf/",
+    "to": "/files/contax-rts-ii-repair-manual/"
+  },
+  {
+    "from": "/files/contax-rts-iii-exploded-diagrams.pdf/",
+    "to": "/files/contax-rts-iii-exploded-diagrams/"
+  },
+  {
+    "from": "/files/contax-rts-iii-repair-manual.pdf/",
+    "to": "/files/contax-rts-iii-repair-manual/"
+  },
+  {
+    "from": "/files/contax-rx-exploded-diagrams.pdf/",
+    "to": "/files/contax-rx-exploded-diagrams/"
+  },
+  {
+    "from": "/files/contax-rx-service-manual.pdf/",
+    "to": "/files/contax-rx-service-manual/"
+  },
+  {
+    "from": "/files/contax-s2-repair-manual.pdf/",
+    "to": "/files/contax-s2-repair-manual/"
+  },
+  {
+    "from": "/files/contax-t2-repair-manual.pdf/",
+    "to": "/files/contax-t2-repair-manual/"
+  },
+  {
+    "from": "/files/contax-tvs-iii-repair-manual.pdf/",
+    "to": "/files/contax-tvs-iii-repair-manual/"
+  },
+  {
+    "from": "/files/contax-tvs-repair-manual.pdf/",
+    "to": "/files/contax-tvs-repair-manual/"
+  },
+  {
+    "from": "/files/contax/contax-139-exploded-diagrams.pdf/",
+    "to": "/files/contax-139-exploded-diagrams/"
+  },
+  {
+    "from": "/files/contax/contax-139-repair-manual.pdf/",
+    "to": "/files/contax-139-repair-manual/"
+  },
+  {
+    "from": "/files/contax/contax-159-mm-exploded-diagrams.pdf/",
+    "to": "/files/contax-159-mm-exploded-diagrams/"
+  },
+  {
+    "from": "/files/contax/contax-159-mm-repair-manual.pdf/",
+    "to": "/files/contax-159-mm-repair-manual/"
+  },
+  {
+    "from": "/files/contax/contax-167mt-exploded-diagrams.pdf/",
+    "to": "/files/contax-167mt-exploded-diagram/"
+  },
+  {
+    "from": "/files/contax/contax-167mt-repair-manual.pdf/",
+    "to": "/files/contax-167mt-repair-manual/"
+  },
+  {
+    "from": "/files/contax/contax-645-repair-manual.pdf/",
+    "to": "/files/contax-645-repair-manual/"
+  },
+  {
+    "from": "/files/contax/contax-aria-exploded-diagrams.pdf/",
+    "to": "/files/contax-aria-exploded-diagrams/"
+  },
+  {
+    "from": "/files/contax/contax-aria-repair-manual.pdf/",
+    "to": "/files/contax-aria-repair-manual/"
+  },
+  {
+    "from": "/files/contax/contax-ax-repair-manual.pdf/",
+    "to": "/files/contax-ax-repair-manual/"
+  },
+  {
+    "from": "/files/contax/contax-g1-repair-manual.pdf/",
+    "to": "/files/contax-g1-repair-manual/"
+  },
+  {
+    "from": "/files/contax/contax-g2-repair-manual.pdf/",
+    "to": "/files/contax-g2-repair-manual/"
+  },
+  {
+    "from": "/files/contax/contax-rangefinder-exploded-diagrams.pdf/",
+    "to": "/files/contax-rangefinder-exploded-diagrams/"
+  },
+  {
+    "from": "/files/contax/contax-rts-ii-exploded-diagrams.pdf/",
+    "to": "/files/contax-rts-ii-exploded-diagrams/"
+  },
+  {
+    "from": "/files/contax/contax-rts-ii-repair-manual.pdf/",
+    "to": "/files/contax-rts-ii-repair-manual/"
+  },
+  {
+    "from": "/files/contax/contax-rts-iii-exploded-diagrams.pdf/",
+    "to": "/files/contax-rts-iii-exploded-diagrams/"
+  },
+  {
+    "from": "/files/contax/contax-rts-iii-repair-manual.pdf/",
+    "to": "/files/contax-rts-iii-repair-manual/"
+  },
+  {
+    "from": "/files/contax/contax-rts-spt-article.pdf/",
+    "to": "/files/contax-rts-spt-article/"
+  },
+  {
+    "from": "/files/contax/contax-rx-exploded-diagrams.pdf/",
+    "to": "/files/contax-rx-exploded-diagrams/"
+  },
+  {
+    "from": "/files/contax/contax-rx-service-manual.pdf/",
+    "to": "/files/contax-rx-service-manual/"
+  },
+  {
+    "from": "/files/contax/contax-s2-repair-manual.pdf/",
+    "to": "/files/contax-s2-repair-manual/"
+  },
+  {
+    "from": "/files/contax/contax-t2-repair-manual.pdf/",
+    "to": "/files/contax-t2-repair-manual/"
+  },
+  {
+    "from": "/files/contax/contax-tvs-iii-repair-manual.pdf/",
+    "to": "/files/contax-tvs-iii-repair-manual/"
+  },
+  {
+    "from": "/files/contax/contax-tvs-repair-manual.pdf/",
+    "to": "/files/contax-tvs-repair-manual/"
+  },
+  {
+    "from": "/files/copal-no-0-parts-list.pdf/",
+    "to": "/files/copal-no-0-parts-list/"
+  },
+  {
+    "from": "/files/copal-no-1-parts-list.pdf/",
+    "to": "/files/copal-no-1-parts-list/"
+  },
+  {
+    "from": "/files/copal-no-1-shutter-service-manual.pdf/",
+    "to": "/files/copal-no-1-shutter-service-manual/"
+  },
+  {
+    "from": "/files/copal-no-3-parts-list.pdf/",
+    "to": "/files/copal-no-3-parts-list/"
+  },
+  {
+    "from": "/files/copal-square-s-shutter-repair-manual.pdf/",
+    "to": "/files/copal-square-s-shutter-repair-manual/"
+  },
+  {
+    "from": "/files/copal/copal-no-0-parts-list.pdf/",
+    "to": "/files/copal-no-0-parts-list/"
+  },
+  {
+    "from": "/files/copal/copal-no-0-shutter-cycle-of-operations.pdf/",
+    "to": "/files/copal-no-0-shutter-cycle-of-operations/"
+  },
+  {
+    "from": "/files/copal/copal-no-0-shutter-national-camera-service-manual.pdf/",
+    "to": "/files/copal-no-0-shutter-national-camera-service-manual/"
+  },
+  {
+    "from": "/files/copal/copal-no-1-parts-list.pdf/",
+    "to": "/files/copal-no-1-parts-list/"
+  },
+  {
+    "from": "/files/copal/copal-no-1-shutter-service-manual.pdf/",
+    "to": "/files/copal-no-1-shutter-service-manual/"
+  },
+  {
+    "from": "/files/copal/copal-no-3-parts-list.pdf/",
+    "to": "/files/copal-no-3-parts-list/"
+  },
+  {
+    "from": "/files/copal/copal-square-s-shutter-national-camera-repair-guide.pdf/",
+    "to": "/files/copal-square-s-shutter-national-camera-repair-guide/"
+  },
+  {
+    "from": "/files/copal/copal-square-s-shutter-repair-manual.pdf/",
+    "to": "/files/copal-square-s-shutter-repair-manual/"
+  },
+  {
+    "from": "/files/copal/copal-sve-shutter-spt-article.pdf/",
+    "to": "/files/copal-sve-shutter-spt-article/"
+  },
+  {
+    "from": "/files/edixa/edixa-reflex-repair-manual-german.pdf/",
+    "to": "/files/edixa-reflex-repair-manual-german/"
+  },
+  {
+    "from": "/files/edixa/edixa-reflex-repair-manual.pdf/",
+    "to": "/files/edixa-reflex-repair-manual/"
+  },
+  {
+    "from": "/files/edixa/edixa-reflex-repair-notes.pdf/",
+    "to": "/files/edixa-reflex-repair-notes/"
+  },
+  {
+    "from": "/files/exa-1-repair-manual.pdf/",
+    "to": "/files/ihagee-exa-1-repair-manual/"
+  },
+  {
+    "from": "/files/fed-micron-2-parts-list.pdf/",
+    "to": "/files/fed-micron-2-parts-list/"
+  },
+  {
+    "from": "/files/fed/fed-micron-2-parts-list.pdf/",
+    "to": "/files/fed-micron-2-parts-list/"
+  },
+  {
+    "from": "/files/fuji-fujica-ax-1-repair-manual.pdf/",
+    "to": "/files/fuji-fujica-ax-1-repair-manual/"
+  },
+  {
+    "from": "/files/fuji-fujica-ax-3-repair-manual.pdf/",
+    "to": "/files/fuji-fujica-ax-3-repair-manual/"
+  },
+  {
+    "from": "/files/fuji-fujica-dl-100-repair-manual.pdf/",
+    "to": "/files/fuji-fujica-dl-100-repair-manual/"
+  },
+  {
+    "from": "/files/fuji-fujica-g690-repair-manual.pdf/",
+    "to": "/files/fuji-fujica-g690-repair-manual/"
+  },
+  {
+    "from": "/files/fuji-fujica-gs645-service-manual.pdf/",
+    "to": "/files/fuji-fujica-gs645-service-manual/"
+  },
+  {
+    "from": "/files/fuji-fujica-gw690-repair-manual.pdf/",
+    "to": "/files/fuji-fujica-gw690-repair-manual/"
+  },
+  {
+    "from": "/files/fuji-fujica-st-705-repair-manual.pdf/",
+    "to": "/files/fuji-fujica-st-705-repair-manual/"
+  },
+  {
+    "from": "/files/fuji-fujica-stx-1-exposure-meter-service-manual.pdf/",
+    "to": "/files/fuji-fujica-stx-1-exposure-meter-service-manual/"
+  },
+  {
+    "from": "/files/fuji-gw690-iii-service-manual.pdf/",
+    "to": "/files/fuji-gw690-iii-service-manual/"
+  },
+  {
+    "from": "/files/fuji-gw690ii-repair-manual.pdf/",
+    "to": "/files/fuji-gw690ii-repair-manual/"
+  },
+  {
+    "from": "/files/fuji-gx680-repair-manual.pdf/",
+    "to": "/files/fuji-gx680-repair-manual/"
+  },
+  {
+    "from": "/files/fuji/fuji-fujica-ax-1-repair-manual.pdf/",
+    "to": "/files/fuji-fujica-ax-1-repair-manual/"
+  },
+  {
+    "from": "/files/fuji/fuji-fujica-ax-3-repair-manual.pdf/",
+    "to": "/files/fuji-fujica-ax-3-repair-manual/"
+  },
+  {
+    "from": "/files/fuji/fuji-fujica-az-1-repair-manual.pdf/",
+    "to": "/files/fuji-fujica-az-1-repair-manual/"
+  },
+  {
+    "from": "/files/fuji/fuji-fujica-dl-100-repair-manual.pdf/",
+    "to": "/files/fuji-fujica-dl-100-repair-manual/"
+  },
+  {
+    "from": "/files/fuji/fuji-fujica-g690-repair-manual.pdf/",
+    "to": "/files/fuji-fujica-g690-repair-manual/"
+  },
+  {
+    "from": "/files/fuji/fuji-fujica-gs645-service-manual.pdf/",
+    "to": "/files/fuji-fujica-gs645-service-manual/"
+  },
+  {
+    "from": "/files/fuji/fuji-fujica-gw690-repair-manual.pdf/",
+    "to": "/files/fuji-fujica-gw690-repair-manual/"
+  },
+  {
+    "from": "/files/fuji/fuji-fujica-st-705-repair-manual.pdf/",
+    "to": "/files/fuji-fujica-st-705-repair-manual/"
+  },
+  {
+    "from": "/files/fuji/fuji-fujica-st605-repair-manual.pdf/",
+    "to": "/files/fuji-fujica-st605-repair-manual/"
+  },
+  {
+    "from": "/files/fuji/fuji-fujica-st701-repair-manual.pdf/",
+    "to": "/files/fuji-fujica-st701-repair-manual/"
+  },
+  {
+    "from": "/files/fuji/fuji-fujica-st801-service-manual.pdf/",
+    "to": "/files/fuji-fujica-st801-service-manual/"
+  },
+  {
+    "from": "/files/fuji/fuji-fujica-st801-spt-article.pdf/",
+    "to": "/files/fuji-fujica-st801-spt-article/"
+  },
+  {
+    "from": "/files/fuji/fuji-fujica-stx-1-exposure-meter-service-manual.pdf/",
+    "to": "/files/fuji-fujica-stx-1-exposure-meter-service-manual/"
+  },
+  {
+    "from": "/files/fuji/fuji-gw690-iii-service-manual.pdf/",
+    "to": "/files/fuji-gw690-iii-service-manual/"
+  },
+  {
+    "from": "/files/fuji/fuji-gw690ii-repair-manual.pdf/",
+    "to": "/files/fuji-gw690ii-repair-manual/"
+  },
+  {
+    "from": "/files/fuji/fuji-gx680-repair-manual.pdf/",
+    "to": "/files/fuji-gx680-repair-manual/"
+  },
+  {
+    "from": "/files/fujica-ax-3-repair-manual.pdf/",
+    "to": "/files/fuji-fujica-ax-3-repair-manual/"
+  },
+  {
+    "from": "/files/fujica-dl-100-repair-manual.pdf/",
+    "to": "/files/fuji-fujica-dl-100-repair-manual/"
+  },
+  {
+    "from": "/files/fujica-dl-100-repair-manual/",
+    "to": "/files/fuji-fujica-dl-100-repair-manual/"
+  },
+  {
+    "from": "/files/fujica-dl100-repair-manual/",
+    "to": "/files/fuji-fujica-dl-100-repair-manual/"
+  },
+  {
+    "from": "/files/fujica-gs645-service-manual.pdf/",
+    "to": "/files/fuji-fujica-gs645-service-manual/"
+  },
+  {
+    "from": "/files/fujica-gs645-service-manual/",
+    "to": "/files/fuji-fujica-gs645-service-manual/"
+  },
+  {
+    "from": "/files/fujica-stx-1-exposure-meter-service-manual.pdf/",
+    "to": "/files/fuji-fujica-stx-1-exposure-meter-service-manual/"
+  },
+  {
+    "from": "/files/fujica-stx-1-exposure-meter-service-manual/",
+    "to": "/files/fuji-fujica-stx-1-exposure-meter-service-manual/"
+  },
+  {
+    "from": "/files/graflex-1-2-3-shutters-service-manual.pdf/",
+    "to": "/files/graflex-1-2-3-shutters-service-manual/"
+  },
+  {
+    "from": "/files/graflex-1000-shutter-service-manual.pdf/",
+    "to": "/files/graflex-1000-shutter-service-manual/"
+  },
+  {
+    "from": "/files/graflex-anniversary-speed-graphic-service-manual.pdf/",
+    "to": "/files/graflex-anniversary-speed-graphic-service-manual/"
+  },
+  {
+    "from": "/files/graflex-century-graphic-service-manual.pdf/",
+    "to": "/files/graflex-century-graphic-service-manual/"
+  },
+  {
+    "from": "/files/graflex-grafmatic-23-sheet-film-holder-service-manual.pdf/",
+    "to": "/files/graflex-grafmatic-23-sheet-film-holder-service-manual/"
+  },
+  {
+    "from": "/files/graflex-grafmatic-45-sheet-film-holder-service-manual.pdf/",
+    "to": "/files/graflex-grafmatic-45-sheet-film-holder-service-manual/"
+  },
+  {
+    "from": "/files/graflex-graphic-35-service-manual.pdf/",
+    "to": "/files/graflex-graphic-35-service-manual/"
+  },
+  {
+    "from": "/files/graflex-graphic-view-service-manual.pdf/",
+    "to": "/files/graflex-graphic-view-service-manual/"
+  },
+  {
+    "from": "/files/graflex-leaf-shutter-service-manual.pdf/",
+    "to": "/files/graflex-leaf-shutter-service-manual/"
+  },
+  {
+    "from": "/files/graflex-pacemaker-crown-service-manual.pdf/",
+    "to": "/files/graflex-pacemaker-crown-service-manual/"
+  },
+  {
+    "from": "/files/graflex-pacemaker-speed-crown-graphic-23-parts-list.pdf/",
+    "to": "/files/graflex-pacemaker-speed-crown-graphic-23-parts-list/"
+  },
+  {
+    "from": "/files/graflex-pacemaker-speed-crown-graphic-34-parts-list.pdf/",
+    "to": "/files/graflex-pacemaker-speed-crown-graphic-34-parts-list/"
+  },
+  {
+    "from": "/files/graflex-speed-graphic-45-service-instructions.pdf/",
+    "to": "/files/graflex-speed-graphic-45-service-instructions/"
+  },
+  {
+    "from": "/files/graflex-speed-graphic-45-service-manual.pdf/",
+    "to": "/files/graflex-speed-graphic-45-service-manual/"
+  },
+  {
+    "from": "/files/graflex-super-graphic-parts-list.pdf/",
+    "to": "/files/graflex-super-graphic-parts-list/"
+  },
+  {
+    "from": "/files/graflex-super-graphic-service-manual.pdf/",
+    "to": "/files/graflex-super-graphic-service-manual/"
+  },
+  {
+    "from": "/files/graflex-xl-service-manual.pdf/",
+    "to": "/files/graflex-xl-service-manual/"
+  },
+  {
+    "from": "/files/graflex/graflex-1-2-3-shutters-service-manual.pdf/",
+    "to": "/files/graflex-1-2-3-shutters-service-manual/"
+  },
+  {
+    "from": "/files/graflex/graflex-1-2-and-3-shutters-service-manual.pdf/",
+    "to": "/files/graflex-1-2-and-3-shutters-service-manual/"
+  },
+  {
+    "from": "/files/graflex/graflex-1000-shutter-service-manual.pdf/",
+    "to": "/files/graflex-1000-shutter-service-manual/"
+  },
+  {
+    "from": "/files/graflex/graflex-22-service-manual.pdf/",
+    "to": "/files/graflex-22-service-manual/"
+  },
+  {
+    "from": "/files/graflex/graflex-3a-guide.pdf/",
+    "to": "/files/graflex-3a-guide/"
+  },
+  {
+    "from": "/files/graflex/graflex-3a-service-manual.pdf/",
+    "to": "/files/graflex-3a-service-manual/"
+  },
+  {
+    "from": "/files/graflex/graflex-3x4-anniversary-speed-graphic-service-manual.pdf/",
+    "to": "/files/graflex-3x4-anniversary-speed-graphic-service-manual/"
+  },
+  {
+    "from": "/files/graflex/graflex-anniversary-speed-graphic-service-manual.pdf/",
+    "to": "/files/graflex-anniversary-speed-graphic-service-manual/"
+  },
+  {
+    "from": "/files/graflex/graflex-century-graphic-service-manual.pdf/",
+    "to": "/files/graflex-century-graphic-service-manual/"
+  },
+  {
+    "from": "/files/graflex/graflex-grafmatic-23-sheet-film-holder-service-manual.pdf/",
+    "to": "/files/graflex-grafmatic-23-sheet-film-holder-service-manual/"
+  },
+  {
+    "from": "/files/graflex/graflex-grafmatic-45-sheet-film-holder-service-manual.pdf/",
+    "to": "/files/graflex-grafmatic-45-sheet-film-holder-service-manual/"
+  },
+  {
+    "from": "/files/graflex/graflex-graphic-35-service-manual.pdf/",
+    "to": "/files/graflex-graphic-35-service-manual/"
+  },
+  {
+    "from": "/files/graflex/graflex-graphic-view-service-manual.pdf/",
+    "to": "/files/graflex-graphic-view-service-manual/"
+  },
+  {
+    "from": "/files/graflex/graflex-leaf-shutter-service-manual.pdf/",
+    "to": "/files/graflex-leaf-shutter-service-manual/"
+  },
+  {
+    "from": "/files/graflex/graflex-miniature-speed-graphic-service-manual.pdf/",
+    "to": "/files/graflex-miniature-speed-graphic-service-manual/"
+  },
+  {
+    "from": "/files/graflex/graflex-pacemaker-crown-service-manual.pdf/",
+    "to": "/files/graflex-pacemaker-crown-service-manual/"
+  },
+  {
+    "from": "/files/graflex/graflex-pacemaker-speed-crown-graphic-23-parts-list.pdf/",
+    "to": "/files/graflex-pacemaker-speed-crown-graphic-23-parts-list/"
+  },
+  {
+    "from": "/files/graflex/graflex-pacemaker-speed-crown-graphic-34-parts-list.pdf/",
+    "to": "/files/graflex-pacemaker-speed-crown-graphic-34-parts-list/"
+  },
+  {
+    "from": "/files/graflex/graflex-rangefinder-service-manual.pdf/",
+    "to": "/files/graflex-rangefinder-service-manual/"
+  },
+  {
+    "from": "/files/graflex/graflex-rb-series-b-service-manual.pdf/",
+    "to": "/files/graflex-rb-series-b-service-manual/"
+  },
+  {
+    "from": "/files/graflex/graflex-roll-film-holder-service-manual.pdf/",
+    "to": "/files/graflex-roll-film-holder-service-manual/"
+  },
+  {
+    "from": "/files/graflex/graflex-speed-graphic-45-service-instructions.pdf/",
+    "to": "/files/graflex-speed-graphic-45-service-instructions/"
+  },
+  {
+    "from": "/files/graflex/graflex-speed-graphic-45-service-manual.pdf/",
+    "to": "/files/graflex-speed-graphic-45-service-manual/"
+  },
+  {
+    "from": "/files/graflex/graflex-super-graphic-parts-list.pdf/",
+    "to": "/files/graflex-super-graphic-parts-list/"
+  },
+  {
+    "from": "/files/graflex/graflex-super-graphic-service-manual.pdf/",
+    "to": "/files/graflex-super-graphic-service-manual/"
+  },
+  {
+    "from": "/files/graflex/graflex-super-graphic-version-1-service-manual.pdf/",
+    "to": "/files/graflex-super-graphic-version-1-service-manual/"
+  },
+  {
+    "from": "/files/graflex/graflex-xl-service-manual.pdf/",
+    "to": "/files/graflex-xl-service-manual/"
+  },
+  {
+    "from": "/files/hasselblad-1600f-repair-manual.pdf/",
+    "to": "/files/hasselblad-1600f-repair-manual/"
+  },
+  {
+    "from": "/files/hasselblad-201-202-service-manual.pdf/",
+    "to": "/files/hasselblad-201-202-service-manual/"
+  },
+  {
+    "from": "/files/hasselblad-203-205-service-manual.pdf/",
+    "to": "/files/hasselblad-203-205-service-manual/"
+  },
+  {
+    "from": "/files/hasselblad-500c-repair-manual.pdf/",
+    "to": "/files/hasselblad-500c-repair-manual/"
+  },
+  {
+    "from": "/files/hasselblad-503cw-service-manual.pdf/",
+    "to": "/files/hasselblad-503cw-service-manual/"
+  },
+  {
+    "from": "/files/hasselblad-555eld-service-manual.pdf/",
+    "to": "/files/hasselblad-555eld-service-manual/"
+  },
+  {
+    "from": "/files/hasselblad-903swc-service-manual.pdf/",
+    "to": "/files/hasselblad-903swc-service-manual/"
+  },
+  {
+    "from": "/files/hasselblad-backs-service-manual.pdf/",
+    "to": "/files/hasselblad-backs-service-manual/"
+  },
+  {
+    "from": "/files/hasselblad/hasselblad-1600f-repair-manual.pdf/",
+    "to": "/files/hasselblad-1600f-repair-manual/"
+  },
+  {
+    "from": "/files/hasselblad/hasselblad-201-202-service-manual.pdf/",
+    "to": "/files/hasselblad-201-202-service-manual/"
+  },
+  {
+    "from": "/files/hasselblad/hasselblad-203-205-service-manual.pdf/",
+    "to": "/files/hasselblad-203-205-service-manual/"
+  },
+  {
+    "from": "/files/hasselblad/hasselblad-500c-repair-manual.pdf/",
+    "to": "/files/hasselblad-500c-repair-manual/"
+  },
+  {
+    "from": "/files/hasselblad/hasselblad-500cm-repair-manual.pdf/",
+    "to": "/files/hasselblad-500cm-repair-manual/"
+  },
+  {
+    "from": "/files/hasselblad/hasselblad-500cm-spt-article.pdf/",
+    "to": "/files/hasselblad-500cm-spt-article/"
+  },
+  {
+    "from": "/files/hasselblad/hasselblad-503cw-service-manual.pdf/",
+    "to": "/files/hasselblad-503cw-service-manual/"
+  },
+  {
+    "from": "/files/hasselblad/hasselblad-555eld-service-manual.pdf/",
+    "to": "/files/hasselblad-555eld-service-manual/"
+  },
+  {
+    "from": "/files/hasselblad/hasselblad-903swc-service-manual.pdf/",
+    "to": "/files/hasselblad-903swc-service-manual/"
+  },
+  {
+    "from": "/files/hasselblad/hasselblad-backs-service-manual.pdf/",
+    "to": "/files/hasselblad-backs-service-manual/"
+  },
+  {
+    "from": "/files/hasselblad/hasselblad-service-manual.pdf/",
+    "to": "/files/hasselblad-service-manual/"
+  },
+  {
+    "from": "/files/ihagee-exa-1-repair-manual.pdf/",
+    "to": "/files/ihagee-exa-1-repair-manual/"
+  },
+  {
+    "from": "/files/ihagee/ihagee-exa-1-repair-manual.pdf/",
+    "to": "/files/ihagee-exa-1-repair-manual/"
+  },
+  {
+    "from": "/files/ihagee/ihagee-exakta-repair-guide.pdf/",
+    "to": "/files/ihagee-exakta-repair-guide/"
+  },
+  {
+    "from": "/files/ilex-universal-leaf-shutter-diagram.pdf/",
+    "to": "/files/ilex-universal-leaf-shutter-diagram/"
+  },
+  {
+    "from": "/files/ilex/ilex-universal-leaf-shutter-diagram.pdf/",
+    "to": "/files/ilex-universal-leaf-shutter-diagram/"
+  },
+  {
+    "from": "/files/kiev-88-parts-diagram.pdf/",
+    "to": "/files/kiev-88-parts-diagram/"
+  },
+  {
+    "from": "/files/kiev-88-repair-manual-russian.pdf/",
+    "to": "/files/kiev-88-repair-manual-russian/"
+  },
+  {
+    "from": "/files/kiev-88-repair-manual.pdf/",
+    "to": "/files/kiev-88-repair-manual/"
+  },
+  {
+    "from": "/files/kiev/kiev-15-repair-manual-russian.pdf/",
+    "to": "/files/kiev-15-repair-manual-russian/"
+  },
+  {
+    "from": "/files/kiev/kiev-17-repair-manual-russian.pdf/",
+    "to": "/files/kiev-17-repair-manual-russian/"
+  },
+  {
+    "from": "/files/kiev/kiev-19-repair-manual-russian.pdf/",
+    "to": "/files/kiev-19-repair-manual-russian/"
+  },
+  {
+    "from": "/files/kiev/kiev-20-repair-manual-russian.pdf/",
+    "to": "/files/kiev-20-repair-manual-russian/"
+  },
+  {
+    "from": "/files/kiev/kiev-4-4a-service-manual-russian.pdf/",
+    "to": "/files/kiev-4-4a-service-manual-russian/"
+  },
+  {
+    "from": "/files/kiev/kiev-60-ttl-repair-manual-russian.pdf/",
+    "to": "/files/kiev-60-ttl-repair-manual-russian/"
+  },
+  {
+    "from": "/files/kiev/kiev-6c-repair-manual-russian.pdf/",
+    "to": "/files/kiev-6c-repair-manual-russian/"
+  },
+  {
+    "from": "/files/kiev/kiev-6c-ttl-repair-manual-russian.pdf/",
+    "to": "/files/kiev-6c-ttl-repair-manual-russian/"
+  },
+  {
+    "from": "/files/kiev/kiev-88-parts-diagram.pdf/",
+    "to": "/files/kiev-88-parts-diagram/"
+  },
+  {
+    "from": "/files/kiev/kiev-88-repair-guide.pdf/",
+    "to": "/files/kiev-88-repair-guide/"
+  },
+  {
+    "from": "/files/kiev/kiev-88-repair-manual-russian.pdf/",
+    "to": "/files/kiev-88-repair-manual-russian/"
+  },
+  {
+    "from": "/files/kiev/kiev-88-repair-manual.pdf/",
+    "to": "/files/kiev-88-repair-manual/"
+  },
+  {
+    "from": "/files/kmz/kmz-horizon-article.pdf/",
+    "to": "/files/kmz-horizon-article/"
+  },
+  {
+    "from": "/files/kodak-35-service-manual.pdf/",
+    "to": "/files/kodak-35-service-manual/"
+  },
+  {
+    "from": "/files/kodak-ektra-repair-manual.pdf/",
+    "to": "/files/kodak-ektra-repair-manual/"
+  },
+  {
+    "from": "/files/kodak-medalist-ii-service-manual.pdf/",
+    "to": "/files/kodak-medalist-ii-service-manual/"
+  },
+  {
+    "from": "/files/kodak-retina-iiis-parts-list-2/",
+    "to": "/files/kodak-retina-iiis-parts-list/"
+  },
+  {
+    "from": "/files/kodak-retina-iiis-parts-list.pdf/",
+    "to": "/files/kodak-retina-iiis-parts-list/"
+  },
+  {
+    "from": "/files/kodak-retina-iiis-repair-manual.pdf/",
+    "to": "/files/kodak-retina-iiis-repair-manual/"
+  },
+  {
+    "from": "/files/kodak-retina-reflex-iii-parts-list.pdf/",
+    "to": "/files/kodak-retina-reflex-iii-parts-list/"
+  },
+  {
+    "from": "/files/kodak-retina-reflex-iii-service-manual.pdf/",
+    "to": "/files/kodak-retina-reflex-iii-service-manual/"
+  },
+  {
+    "from": "/files/kodak-retina-reflex-iv-parts-list.pdf/",
+    "to": "/files/kodak-retina-reflex-iv-parts-list/"
+  },
+  {
+    "from": "/files/kodak-retina-reflex-iv-service-manual.pdf/",
+    "to": "/files/kodak-retina-reflex-iv-service-manual/"
+  },
+  {
+    "from": "/files/kodak-retina-reflex-parts-list.pdf/",
+    "to": "/files/kodak-retina-reflex-parts-list/"
+  },
+  {
+    "from": "/files/kodak-retina-reflex-s-parts-list.pdf/",
+    "to": "/files/kodak-retina-reflex-s-parts-list/"
+  },
+  {
+    "from": "/files/kodak-retina-reflex-s-service-manual.pdf/",
+    "to": "/files/kodak-retina-reflex-s-service-manual/"
+  },
+  {
+    "from": "/files/kodak-retina-reflex-service-manual.pdf/",
+    "to": "/files/kodak-retina-reflex-service-manual/"
+  },
+  {
+    "from": "/files/kodak/kodak-35-service-manual.pdf/",
+    "to": "/files/kodak-35-service-manual/"
+  },
+  {
+    "from": "/files/kodak/kodak-chevron-parts-list.pdf/",
+    "to": "/files/kodak-chevron-parts-list/"
+  },
+  {
+    "from": "/files/kodak/kodak-chevron-service-manual.pdf/",
+    "to": "/files/kodak-chevron-service-manual/"
+  },
+  {
+    "from": "/files/kodak/kodak-ektra-repair-manual.pdf/",
+    "to": "/files/kodak-ektra-repair-manual/"
+  },
+  {
+    "from": "/files/kodak/kodak-flash-supermatic-shutter-repair-manual.pdf/",
+    "to": "/files/kodak-flash-supermatic-shutter-repair-manual/"
+  },
+  {
+    "from": "/files/kodak/kodak-instamatic-100-national-camera-guide.pdf/",
+    "to": "/files/kodak-instamatic-100-national-camera-guide/"
+  },
+  {
+    "from": "/files/kodak/kodak-instamatic-100-parts-list.pdf/",
+    "to": "/files/kodak-instamatic-100-parts-list/"
+  },
+  {
+    "from": "/files/kodak/kodak-medalist-ii-service-manual.pdf/",
+    "to": "/files/kodak-medalist-ii-service-manual/"
+  },
+  {
+    "from": "/files/kodak/kodak-medalist-parts-list.pdf/",
+    "to": "/files/kodak-medalist-parts-list/"
+  },
+  {
+    "from": "/files/kodak/kodak-medalist-service-manual.pdf/",
+    "to": "/files/kodak-medalist-service-manual/"
+  },
+  {
+    "from": "/files/kodak/kodak-retina-iic-iiic-iiic-parts-list.pdf/",
+    "to": "/files/kodak-retina-iic-iiic-iiic-parts-list/"
+  },
+  {
+    "from": "/files/kodak/kodak-retina-iiis-parts-list-2.pdf/",
+    "to": "/files/kodak-retina-iiis-parts-list/"
+  },
+  {
+    "from": "/files/kodak/kodak-retina-iiis-parts-list.pdf/",
+    "to": "/files/kodak-retina-iiis-parts-list/"
+  },
+  {
+    "from": "/files/kodak/kodak-retina-iiis-repair-manual.pdf/",
+    "to": "/files/kodak-retina-iiis-repair-manual/"
+  },
+  {
+    "from": "/files/kodak/kodak-retina-reflex-iii-parts-list.pdf/",
+    "to": "/files/kodak-retina-reflex-iii-parts-list/"
+  },
+  {
+    "from": "/files/kodak/kodak-retina-reflex-iii-service-manual.pdf/",
+    "to": "/files/kodak-retina-reflex-iii-service-manual/"
+  },
+  {
+    "from": "/files/kodak/kodak-retina-reflex-iv-parts-list.pdf/",
+    "to": "/files/kodak-retina-reflex-iv-parts-list/"
+  },
+  {
+    "from": "/files/kodak/kodak-retina-reflex-iv-service-manual.pdf/",
+    "to": "/files/kodak-retina-reflex-iv-service-manual/"
+  },
+  {
+    "from": "/files/kodak/kodak-retina-reflex-parts-list.pdf/",
+    "to": "/files/kodak-retina-reflex-parts-list/"
+  },
+  {
+    "from": "/files/kodak/kodak-retina-reflex-s-parts-list.pdf/",
+    "to": "/files/kodak-retina-reflex-s-parts-list/"
+  },
+  {
+    "from": "/files/kodak/kodak-retina-reflex-s-service-manual.pdf/",
+    "to": "/files/kodak-retina-reflex-s-service-manual/"
+  },
+  {
+    "from": "/files/kodak/kodak-retina-reflex-service-manual.pdf/",
+    "to": "/files/kodak-retina-reflex-service-manual/"
+  },
+  {
+    "from": "/files/kodak/kodak-retinette-1b-repair-guide.pdf/",
+    "to": "/files/kodak-retinette-1b-repair-guide/"
+  },
+  {
+    "from": "/files/kodak/kodak-signet-80-repair-guide.pdf/",
+    "to": "/files/kodak-signet-80-repair-guide/"
+  },
+  {
+    "from": "/files/kodak/kodak-stereo-camera-parts-list.pdf/",
+    "to": "/files/kodak-stereo-camera-parts-list/"
+  },
+  {
+    "from": "/files/kodak/kodak-supermatic-and-kodamatic-shutters-service-manual.pdf/",
+    "to": "/files/kodak-supermatic-and-kodamatic-shutters-service-manual/"
+  },
+  {
+    "from": "/files/kodak/kodak-supermatic-shutters-repair-guide.pdf/",
+    "to": "/files/kodak-supermatic-shutters-repair-guide/"
+  },
+  {
+    "from": "/files/kodak/kodak-synchro-300-shutter-service-manual.pdf/",
+    "to": "/files/kodak-synchro-300-shutter-service-manual/"
+  },
+  {
+    "from": "/files/kodak/kodak-synchro-rapid-800-shutter-parts-list.pdf/",
+    "to": "/files/kodak-synchro-rapid-800-shutter-parts-list/"
+  },
+  {
+    "from": "/files/koni-omega/koni-omega-rapid-repair-manual.pdf/",
+    "to": "/files/konica-koni-omega-repair-manual/"
+  },
+  {
+    "from": "/files/konica-auto-s3-service-manual.pdf/",
+    "to": "/files/konica-auto-s3-service-manual/"
+  },
+  {
+    "from": "/files/konica-ft-1-exploded-diagram.pdf/",
+    "to": "/files/konica-ft-1-exploded-diagram/"
+  },
+  {
+    "from": "/files/konica-ft-1-service-manual.pdf/",
+    "to": "/files/konica-ft-1-service-manual/"
+  },
+  {
+    "from": "/files/konica-koni-omega-repair-manual.pdf/",
+    "to": "/files/konica-koni-omega-repair-manual/"
+  },
+  {
+    "from": "/files/konica/konica-auto-s3-service-manual.pdf/",
+    "to": "/files/konica-auto-s3-service-manual/"
+  },
+  {
+    "from": "/files/konica/konica-autoreflex-t-service-manual.pdf/",
+    "to": "/files/konica-autoreflex-t-service-manual/"
+  },
+  {
+    "from": "/files/konica/konica-autoreflex-t3-ccm-article.pdf/",
+    "to": "/files/konica-autoreflex-t3-ccm-article/"
+  },
+  {
+    "from": "/files/konica/konica-autoreflex-t3-repair-manual.pdf/",
+    "to": "/files/konica-autoreflex-t3-repair-manual/"
+  },
+  {
+    "from": "/files/konica/konica-c35-spt-article.pdf/",
+    "to": "/files/konica-c35-spt-article/"
+  },
+  {
+    "from": "/files/konica/konica-fs-1-spt-article.pdf/",
+    "to": "/files/konica-fs-1-spt-article/"
+  },
+  {
+    "from": "/files/konica/konica-ft-1-exploded-diagram.pdf/",
+    "to": "/files/konica-ft-1-exploded-diagram/"
+  },
+  {
+    "from": "/files/konica/konica-ft-1-service-manual.pdf/",
+    "to": "/files/konica-ft-1-service-manual/"
+  },
+  {
+    "from": "/files/konica/konica-ft-1-spt-article.pdf/",
+    "to": "/files/konica-ft-1-spt-article/"
+  },
+  {
+    "from": "/files/konica/konica-koni-omega-repair-manual.pdf/",
+    "to": "/files/konica-koni-omega-repair-manual/"
+  },
+  {
+    "from": "/files/konica/konica-t3-exploded-diagram-french.pdf/",
+    "to": "/files/konica-t3-exploded-diagram-french/"
+  },
+  {
+    "from": "/files/leica-cl-service-manual.pdf/",
+    "to": "/files/leica-cl-service-manual/"
+  },
+  {
+    "from": "/files/leica-iiif-national-camera-manual.pdf/",
+    "to": "/files/leica-iiif-national-camera-manual/"
+  },
+  {
+    "from": "/files/leica-iiif-service-manual.pdf/",
+    "to": "/files/leica-iiif-service-manual/"
+  },
+  {
+    "from": "/files/leica-iiig-rangefinder-adjustments.pdf/",
+    "to": "/files/leica-iiig-rangefinder-adjustments/"
+  },
+  {
+    "from": "/files/leica-iiig-service-manual.pdf/",
+    "to": "/files/leica-iiig-service-manual/"
+  },
+  {
+    "from": "/files/leica-leicaflex-service-manual.pdf/",
+    "to": "/files/leica-leicaflex-service-manual/"
+  },
+  {
+    "from": "/files/leica-m2-service-manual.pdf/",
+    "to": "/files/leica-m2-service-manual/"
+  },
+  {
+    "from": "/files/leica-m3-service-manual.pdf/",
+    "to": "/files/leica-m3-service-manual/"
+  },
+  {
+    "from": "/files/leica-m7-service-manual.pdf/",
+    "to": "/files/leica-m7-service-manual/"
+  },
+  {
+    "from": "/files/leica-shutter-national-camera-manual.pdf/",
+    "to": "/files/leica-shutter-national-camera-manual/"
+  },
+  {
+    "from": "/files/leica/leica-cl-service-manual.pdf/",
+    "to": "/files/leica-cl-service-manual/"
+  },
+  {
+    "from": "/files/leica/leica-cl-spt-article.pdf/",
+    "to": "/files/leica-cl-spt-article/"
+  },
+  {
+    "from": "/files/leica/leica-iiif-national-camera-manual.pdf/",
+    "to": "/files/leica-iiif-national-camera-manual/"
+  },
+  {
+    "from": "/files/leica/leica-iiif-service-manual.pdf/",
+    "to": "/files/leica-iiif-service-manual/"
+  },
+  {
+    "from": "/files/leica/leica-iiig-rangefinder-adjustments.pdf/",
+    "to": "/files/leica-iiig-rangefinder-adjustments/"
+  },
+  {
+    "from": "/files/leica/leica-iiig-service-manual.pdf/",
+    "to": "/files/leica-iiig-service-manual/"
+  },
+  {
+    "from": "/files/leica/leica-leicaflex-service-manual.pdf/",
+    "to": "/files/leica-leicaflex-service-manual/"
+  },
+  {
+    "from": "/files/leica/leica-m2-repair-manual.pdf/",
+    "to": "/files/leica-m2-repair-manual/"
+  },
+  {
+    "from": "/files/leica/leica-m2-service-manual.pdf/",
+    "to": "/files/leica-m2-service-manual/"
+  },
+  {
+    "from": "/files/leica/leica-m3-service-manual.pdf/",
+    "to": "/files/leica-m3-service-manual/"
+  },
+  {
+    "from": "/files/leica/leica-m5-ccm-article.pdf/",
+    "to": "/files/leica-m5-ccm-article/"
+  },
+  {
+    "from": "/files/leica/leica-m7-service-manual.pdf/",
+    "to": "/files/leica-m7-service-manual/"
+  },
+  {
+    "from": "/files/leica/leica-shutter-national-camera-manual.pdf/",
+    "to": "/files/leica-shutter-national-camera-manual/"
+  },
+  {
+    "from": "/files/linhof-technika-v-parts-list.pdf/",
+    "to": "/files/linhof-technika-v-parts-list/"
+  },
+  {
+    "from": "/files/linhof/linhof-super-technika-exploded-diagram.pdf/",
+    "to": "/files/linhof-super-technika-exploded-diagram/"
+  },
+  {
+    "from": "/files/linhof/linhof-technika-v-parts-list.pdf/",
+    "to": "/files/linhof-technika-v-parts-list/"
+  },
+  {
+    "from": "/files/mamiya-500dtl-1000dtl-service-manual.pdf/",
+    "to": "/files/mamiya-500dtl-1000dtl-service-manual/"
+  },
+  {
+    "from": "/files/mamiya-645-pro-service-manual.pdf/",
+    "to": "/files/mamiya-645-pro-service-manual/"
+  },
+  {
+    "from": "/files/mamiya-c220-exploded-diagrams.pdf/",
+    "to": "/files/mamiya-c220-exploded-diagrams/"
+  },
+  {
+    "from": "/files/mamiya-c220-repair-manual.pdf/",
+    "to": "/files/mamiya-c220-repair-manual/"
+  },
+  {
+    "from": "/files/mamiya-m645-service-manual.pdf/",
+    "to": "/files/mamiya-m645-service-manual/"
+  },
+  {
+    "from": "/files/mamiya-m645-super-repair-manual.pdf/",
+    "to": "/files/mamiya-m645-super-repair-manual/"
+  },
+  {
+    "from": "/files/mamiya-msx-dsx-service-manual.pdf/",
+    "to": "/files/mamiya-msx-dsx-service-manual/"
+  },
+  {
+    "from": "/files/mamiya-press-super-23-service-manual.pdf/",
+    "to": "/files/mamiya-press-super-23-service-manual/"
+  },
+  {
+    "from": "/files/mamiya-rb67-parts-list.pdf/",
+    "to": "/files/mamiya-rb67-parts-list/"
+  },
+  {
+    "from": "/files/mamiya-rb67-repair-manual.pdf/",
+    "to": "/files/mamiya-rb67-repair-manual/"
+  },
+  {
+    "from": "/files/mamiya-rz67-parts-list.pdf/",
+    "to": "/files/mamiya-rz67-parts-list/"
+  },
+  {
+    "from": "/files/mamiya-rz67-repair-manual.pdf/",
+    "to": "/files/mamiya-rz67-repair-manual/"
+  },
+  {
+    "from": "/files/mamiya-seiko-shutter-service-manual.pdf/",
+    "to": "/files/mamiya-seiko-shutter-service-manual/"
+  },
+  {
+    "from": "/files/mamiya-ze-service-manual.pdf/",
+    "to": "/files/mamiya-ze-service-manual/"
+  },
+  {
+    "from": "/files/mamiya-zm-quartz-repair-manual.pdf/",
+    "to": "/files/mamiya-zm-quartz-repair-manual/"
+  },
+  {
+    "from": "/files/mamiya/mamiya-500dtl-1000dtl-service-manual.pdf/",
+    "to": "/files/mamiya-500dtl-1000dtl-service-manual/"
+  },
+  {
+    "from": "/files/mamiya/mamiya-500tl-spt-article.pdf/",
+    "to": "/files/mamiya-500tl-1000tl-repair-spt/"
+  },
+  {
+    "from": "/files/mamiya/mamiya-645-pro-service-manual.pdf/",
+    "to": "/files/mamiya-645-pro-service-manual/"
+  },
+  {
+    "from": "/files/mamiya/mamiya-7-parts-list.pdf/",
+    "to": "/files/mamiya-7-parts-list/"
+  },
+  {
+    "from": "/files/mamiya/mamiya-7-repair-manual.pdf/",
+    "to": "/files/mamiya-7-repair-manual/"
+  },
+  {
+    "from": "/files/mamiya/mamiya-7-shutter-parts-list.pdf/",
+    "to": "/files/mamiya-7-shutter-parts-list/"
+  },
+  {
+    "from": "/files/mamiya/mamiya-c220-exploded-diagrams.pdf/",
+    "to": "/files/mamiya-c220-exploded-diagrams/"
+  },
+  {
+    "from": "/files/mamiya/mamiya-c220-repair-manual.pdf/",
+    "to": "/files/mamiya-c220-repair-manual/"
+  },
+  {
+    "from": "/files/mamiya/mamiya-c330-exploded-diagram.pdf/",
+    "to": "/files/mamiya-c330-exploded-diagram/"
+  },
+  {
+    "from": "/files/mamiya/mamiya-c330-service-manual.pdf/",
+    "to": "/files/mamiya-c330-service-manual/"
+  },
+  {
+    "from": "/files/mamiya/mamiya-m645-parts-list.pdf/",
+    "to": "/files/mamiya-m645-parts-list/"
+  },
+  {
+    "from": "/files/mamiya/mamiya-m645-service-analysis-manual.pdf/",
+    "to": "/files/mamiya-m645-service-analysis-manual/"
+  },
+  {
+    "from": "/files/mamiya/mamiya-m645-service-manual.pdf/",
+    "to": "/files/mamiya-m645-service-manual/"
+  },
+  {
+    "from": "/files/mamiya/mamiya-m645-super-120-220-magazine-parts-list.pdf/",
+    "to": "/files/mamiya-m645-super-120-220-magazine-parts-list/"
+  },
+  {
+    "from": "/files/mamiya/mamiya-m645-super-accessory-technical-bulletin.pdf/",
+    "to": "/files/mamiya-m645-super-accessory-technical-bulletin/"
+  },
+  {
+    "from": "/files/mamiya/mamiya-m645-super-ae-prism-finder-technical-bulletin.pdf/",
+    "to": "/files/mamiya-m645-super-ae-prism-finder-technical-bulletin/"
+  },
+  {
+    "from": "/files/mamiya/mamiya-m645-super-lens-technical-bulletin.pdf/",
+    "to": "/files/mamiya-m645-super-lens-technical-bulletin/"
+  },
+  {
+    "from": "/files/mamiya/mamiya-m645-super-parts-list.pdf/",
+    "to": "/files/mamiya-m645-super-parts-list/"
+  },
+  {
+    "from": "/files/mamiya/mamiya-m645-super-repair-manual.pdf/",
+    "to": "/files/mamiya-m645-super-repair-manual/"
+  },
+  {
+    "from": "/files/mamiya/mamiya-m645-super-roll-film-holder-technical-bulletin.pdf/",
+    "to": "/files/mamiya-m645-super-roll-film-holder-technical-bulletin/"
+  },
+  {
+    "from": "/files/mamiya/mamiya-m645-super-technical-bulletin.pdf/",
+    "to": "/files/mamiya-m645-super-technical-bulletin/"
+  },
+  {
+    "from": "/files/mamiya/mamiya-m645-super-viewfinders-parts-list.pdf/",
+    "to": "/files/mamiya-m645-super-viewfinders-parts-list/"
+  },
+  {
+    "from": "/files/mamiya/mamiya-msx-dsx-service-manual.pdf/",
+    "to": "/files/mamiya-msx-dsx-service-manual/"
+  },
+  {
+    "from": "/files/mamiya/mamiya-press-super-23-service-manual.pdf/",
+    "to": "/files/mamiya-press-super-23-service-manual/"
+  },
+  {
+    "from": "/files/mamiya/mamiya-rb67-parts-list.pdf/",
+    "to": "/files/mamiya-rb67-parts-list/"
+  },
+  {
+    "from": "/files/mamiya/mamiya-rb67-repair-manual.pdf/",
+    "to": "/files/mamiya-rb67-repair-manual/"
+  },
+  {
+    "from": "/files/mamiya/mamiya-rb67-service-manual.pdf/",
+    "to": "/files/mamiya-rb67-service-manual/"
+  },
+  {
+    "from": "/files/mamiya/mamiya-rz67-parts-list.pdf/",
+    "to": "/files/mamiya-rz67-parts-list/"
+  },
+  {
+    "from": "/files/mamiya/mamiya-rz67-repair-manual.pdf/",
+    "to": "/files/mamiya-rz67-repair-manual/"
+  },
+  {
+    "from": "/files/mamiya/mamiya-seiko-791-870-871-shutters-parts-list.pdf/",
+    "to": "/files/mamiya-seiko-791-870-871-shutters-parts-list/"
+  },
+  {
+    "from": "/files/mamiya/mamiya-seiko-shutter-service-manual.pdf/",
+    "to": "/files/mamiya-seiko-shutter-service-manual/"
+  },
+  {
+    "from": "/files/mamiya/mamiya-seikosha-shutter-design-changes.pdf/",
+    "to": "/files/mamiya-seikosha-shutter-design-changes/"
+  },
+  {
+    "from": "/files/mamiya/mamiya-ze-service-manual.pdf/",
+    "to": "/files/mamiya-ze-service-manual/"
+  },
+  {
+    "from": "/files/mamiya/mamiya-zm-quartz-repair-manual.pdf/",
+    "to": "/files/mamiya-zm-quartz-repair-manual/"
+  },
+  {
+    "from": "/files/minolta-5000-service-manual.pdf/",
+    "to": "/files/minolta-5000-service-manual/"
+  },
+  {
+    "from": "/files/minolta-7000-service-manual.pdf/",
+    "to": "/files/minolta-7000-service-manual/"
+  },
+  {
+    "from": "/files/minolta-9000-service-manual.pdf/",
+    "to": "/files/minolta-9000-service-manual/"
+  },
+  {
+    "from": "/files/minolta-a-exploded-diagram.pdf/",
+    "to": "/files/minolta-a-exploded-diagram/"
+  },
+  {
+    "from": "/files/minolta-a2-exploded-diagram.pdf/",
+    "to": "/files/minolta-a2-exploded-diagram/"
+  },
+  {
+    "from": "/files/minolta-autocord-service-manual.pdf/",
+    "to": "/files/minolta-autocord-service-manual/"
+  },
+  {
+    "from": "/files/minolta-dynax-303si-service-manual.pdf/",
+    "to": "/files/minolta-dynax-303si-service-manual/"
+  },
+  {
+    "from": "/files/minolta-dynax-5-service-manual.pdf/",
+    "to": "/files/minolta-dynax-5-service-manual/"
+  },
+  {
+    "from": "/files/minolta-dynax-500si-service-manual.pdf/",
+    "to": "/files/minolta-dynax-500si-service-manual/"
+  },
+  {
+    "from": "/files/minolta-himatic-9-service-manual.pdf/",
+    "to": "/files/minolta-himatic-9-service-manual/"
+  },
+  {
+    "from": "/files/minolta-himatic-g-service-manual.pdf/",
+    "to": "/files/minolta-himatic-g-service-manual/"
+  },
+  {
+    "from": "/files/minolta-sr-t-303-102-super-service-manual.pdf/",
+    "to": "/files/minolta-sr-t-303-102-super-service-manual/"
+  },
+  {
+    "from": "/files/minolta-srt101-service-manual.pdf/",
+    "to": "/files/minolta-sr-t-101-service-manual/"
+  },
+  {
+    "from": "/files/minolta-x-1-service-manual.pdf/",
+    "to": "/files/minolta-x-1-service-manual/"
+  },
+  {
+    "from": "/files/minolta-x-300-service-manual.pdf/",
+    "to": "/files/minolta-x-300-service-manual/"
+  },
+  {
+    "from": "/files/minolta-x-500-service-manual.pdf/",
+    "to": "/files/minolta-x-500-service-manual/"
+  },
+  {
+    "from": "/files/minolta-x-700-service-manual.pdf/",
+    "to": "/files/minolta-x-700-service-manual/"
+  },
+  {
+    "from": "/files/minolta-x500-service-manual.pdf/",
+    "to": "/files/minolta-x-500-service-manual/"
+  },
+  {
+    "from": "/files/minolta-xd7-xd11-service-manual.pdf/",
+    "to": "/files/minolta-xd7-xd11-service-manual/"
+  },
+  {
+    "from": "/files/minolta-xe-service-manual.pdf/",
+    "to": "/files/minolta-xe-service-manual/"
+  },
+  {
+    "from": "/files/minolta-xg-a-service-manual.pdf/",
+    "to": "/files/minolta-xg-a-service-manual/"
+  },
+  {
+    "from": "/files/minolta-xg-e-service-manual.pdf/",
+    "to": "/files/minolta-xg-e-service-manual/"
+  },
+  {
+    "from": "/files/minolta-xg-m-service-manual.pdf/",
+    "to": "/files/minolta-xg-m-service-manual/"
+  },
+  {
+    "from": "/files/minolta-xm-ae-finder-service-manual.pdf/",
+    "to": "/files/minolta-x-1-ae-finder-service-manual/"
+  },
+  {
+    "from": "/files/minolta/minolta-110-zoom-spt-article.pdf/",
+    "to": "/files/minolta-110-zoom-spt-article/"
+  },
+  {
+    "from": "/files/minolta/minolta-5000-service-manual.pdf/",
+    "to": "/files/minolta-5000-service-manual/"
+  },
+  {
+    "from": "/files/minolta/minolta-7000-service-manual.pdf/",
+    "to": "/files/minolta-7000-service-manual/"
+  },
+  {
+    "from": "/files/minolta/minolta-9000-service-manual.pdf/",
+    "to": "/files/minolta-9000-service-manual/"
+  },
+  {
+    "from": "/files/minolta/minolta-a-exploded-diagram.pdf/",
+    "to": "/files/minolta-a-exploded-diagram/"
+  },
+  {
+    "from": "/files/minolta/minolta-a2-exploded-diagram.pdf/",
+    "to": "/files/minolta-a2-exploded-diagram/"
+  },
+  {
+    "from": "/files/minolta/minolta-autocord-service-manual.pdf/",
+    "to": "/files/minolta-autocord-service-manual/"
+  },
+  {
+    "from": "/files/minolta/minolta-dynax-303si-service-manual.pdf/",
+    "to": "/files/minolta-dynax-303si-service-manual/"
+  },
+  {
+    "from": "/files/minolta/minolta-dynax-5-service-manual.pdf/",
+    "to": "/files/minolta-dynax-5-service-manual/"
+  },
+  {
+    "from": "/files/minolta/minolta-dynax-500si-service-manual.pdf/",
+    "to": "/files/minolta-dynax-500si-service-manual/"
+  },
+  {
+    "from": "/files/minolta/minolta-hi-matic-af2-m-spt-article.pdf/",
+    "to": "/files/minolta-hi-matic-af2-m-spt-article/"
+  },
+  {
+    "from": "/files/minolta/minolta-hi-matic-e-national-camera-guide.pdf/",
+    "to": "/files/minolta-hi-matic-e-national-camera-guide/"
+  },
+  {
+    "from": "/files/minolta/minolta-hi-matic-f-service-manual.pdf/",
+    "to": "/files/minolta-hi-matic-f-service-manual/"
+  },
+  {
+    "from": "/files/minolta/minolta-himatic-9-service-manual.pdf/",
+    "to": "/files/minolta-himatic-9-service-manual/"
+  },
+  {
+    "from": "/files/minolta/minolta-himatic-g-service-manual.pdf/",
+    "to": "/files/minolta-himatic-g-service-manual/"
+  },
+  {
+    "from": "/files/minolta/minolta-maxxum-7-parts-list.pdf/",
+    "to": "/files/minolta-maxxum-7-parts-list/"
+  },
+  {
+    "from": "/files/minolta/minolta-sr-1-sr-7-parts-list.pdf/",
+    "to": "/files/minolta-sr-1-sr-7-parts-list/"
+  },
+  {
+    "from": "/files/minolta/minolta-sr-t-101-service-manual.pdf/",
+    "to": "/files/minolta-sr-t-101-service-manual/"
+  },
+  {
+    "from": "/files/minolta/minolta-sr-t-303-102-super-service-manual.pdf/",
+    "to": "/files/minolta-sr-t-303-102-super-service-manual/"
+  },
+  {
+    "from": "/files/minolta/minolta-srt101-service-manual.pdf/",
+    "to": "/files/minolta-sr-t-101-service-manual/"
+  },
+  {
+    "from": "/files/minolta/minolta-x-1-ae-finder-service-manual.pdf/",
+    "to": "/files/minolta-x-1-ae-finder-service-manual/"
+  },
+  {
+    "from": "/files/minolta/minolta-x-1-service-manual.pdf/",
+    "to": "/files/minolta-x-1-service-manual/"
+  },
+  {
+    "from": "/files/minolta/minolta-x-300-service-manual.pdf/",
+    "to": "/files/minolta-x-300-service-manual/"
+  },
+  {
+    "from": "/files/minolta/minolta-x-500-service-manual.pdf/",
+    "to": "/files/minolta-x-500-service-manual/"
+  },
+  {
+    "from": "/files/minolta/minolta-x-700-service-manual.pdf/",
+    "to": "/files/minolta-x-700-service-manual/"
+  },
+  {
+    "from": "/files/minolta/minolta-x-700-spt-article.pdf/",
+    "to": "/products/minolta/x-700/"
+  },
+  {
+    "from": "/files/minolta/minolta-xd11-repair-guide.pdf/",
+    "to": "/files/minolta-xd11-repair-guide/"
+  },
+  {
+    "from": "/files/minolta/minolta-xd7-xd11-service-manual.pdf/",
+    "to": "/files/minolta-xd7-xd11-service-manual/"
+  },
+  {
+    "from": "/files/minolta/minolta-xe-service-manual.pdf/",
+    "to": "/files/minolta-xe-service-manual/"
+  },
+  {
+    "from": "/files/minolta/minolta-xg-a-service-manual.pdf/",
+    "to": "/files/minolta-xg-a-service-manual/"
+  },
+  {
+    "from": "/files/minolta/minolta-xg-e-national-camera-guide.pdf/",
+    "to": "/files/minolta-xg-e-national-camera-guide/"
+  },
+  {
+    "from": "/files/minolta/minolta-xg-e-service-manual.pdf/",
+    "to": "/files/minolta-xg-e-service-manual/"
+  },
+  {
+    "from": "/files/minolta/minolta-xg-e-spt-article.pdf/",
+    "to": "/files/minolta-xg-e-spt-article/"
+  },
+  {
+    "from": "/files/minolta/minolta-xg-m-service-manual.pdf/",
+    "to": "/files/minolta-xg-m-service-manual/"
+  },
+  {
+    "from": "/files/minolta/minolta-xg-m-spt-article.pdf/",
+    "to": "/files/minolta-xg-m-spt-article/"
+  },
+  {
+    "from": "/files/minolta/minolta-xm-ae-finder-service-manual.pdf/",
+    "to": "/files/minolta-x-1-ae-finder-service-manual/"
+  },
+  {
+    "from": "/files/minox-110-s-repair-manual.pdf/",
+    "to": "/files/minox-110-s-repair-manual/"
+  },
+  {
+    "from": "/files/minox-35-el-repair-manual.pdf/",
+    "to": "/files/minox-35-el-repair-manual/"
+  },
+  {
+    "from": "/files/minox-35-gl-repair-manual.pdf/",
+    "to": "/files/minox-35-gl-repair-manual/"
+  },
+  {
+    "from": "/files/minox-35-gt-repair-manual.pdf/",
+    "to": "/files/minox-35-gt-repair-manual/"
+  },
+  {
+    "from": "/files/minox-35-ml-repair-manual.pdf/",
+    "to": "/files/minox-35-ml-repair-manual/"
+  },
+  {
+    "from": "/files/minox-35-pe-repair-manual.pdf/",
+    "to": "/files/minox-35-pe-repair-manual/"
+  },
+  {
+    "from": "/files/minox-35-pl-repair-manual.pdf/",
+    "to": "/files/minox-35-pl-repair-manual/"
+  },
+  {
+    "from": "/files/minox-ec-repair-manual.pdf/",
+    "to": "/files/minox-ec-repair-manual/"
+  },
+  {
+    "from": "/files/minox-fc-35-repair-manual.pdf/",
+    "to": "/files/minox-fc-35-repair-manual/"
+  },
+  {
+    "from": "/files/minox-lx-service-manual.pdf/",
+    "to": "/files/minox-lx-service-manual/"
+  },
+  {
+    "from": "/files/minox-tc35-repair-manual.pdf/",
+    "to": "/files/minox-tc35-repair-manual/"
+  },
+  {
+    "from": "/files/minox/minox-110-s-repair-manual.pdf/",
+    "to": "/files/minox-110-s-repair-manual/"
+  },
+  {
+    "from": "/files/minox/minox-35-el-repair-manual.pdf/",
+    "to": "/files/minox-35-el-repair-manual/"
+  },
+  {
+    "from": "/files/minox/minox-35-gl-repair-manual.pdf/",
+    "to": "/files/minox-35-gl-repair-manual/"
+  },
+  {
+    "from": "/files/minox/minox-35-gt-repair-manual.pdf/",
+    "to": "/files/minox-35-gt-repair-manual/"
+  },
+  {
+    "from": "/files/minox/minox-35-ml-repair-manual.pdf/",
+    "to": "/files/minox-35-ml-repair-manual/"
+  },
+  {
+    "from": "/files/minox/minox-35-pe-repair-manual.pdf/",
+    "to": "/files/minox-35-pe-repair-manual/"
+  },
+  {
+    "from": "/files/minox/minox-35-pl-repair-manual.pdf/",
+    "to": "/files/minox-35-pl-repair-manual/"
+  },
+  {
+    "from": "/files/minox/minox-b-ccm-article.pdf/",
+    "to": "/files/minox-b-ccm-article/"
+  },
+  {
+    "from": "/files/minox/minox-ec-repair-manual.pdf/",
+    "to": "/files/minox-ec-repair-manual/"
+  },
+  {
+    "from": "/files/minox/minox-fc-35-repair-manual.pdf/",
+    "to": "/files/minox-fc-35-repair-manual/"
+  },
+  {
+    "from": "/files/minox/minox-lx-service-manual.pdf/",
+    "to": "/files/minox-lx-service-manual/"
+  },
+  {
+    "from": "/files/minox/minox-tc35-repair-manual.pdf/",
+    "to": "/files/minox-tc35-repair-manual/"
+  },
+  {
+    "from": "/files/miranda-auto-sensorex-ee-service-manual.pdf/",
+    "to": "/files/miranda-auto-sensorex-ee-service-manual/"
+  },
+  {
+    "from": "/files/miranda/miranda-auto-sensorex-ee-service-manual.pdf/",
+    "to": "/files/miranda-auto-sensorex-ee-service-manual/"
+  },
+  {
+    "from": "/files/miranda/miranda-sensorex-service-manual.pdf/",
+    "to": "/files/miranda-sensorex-service-manual/"
+  },
+  {
+    "from": "/files/nikon-28ti-service-manual.pdf/",
+    "to": "/files/nikon-28ti-service-manual/"
+  },
+  {
+    "from": "/files/nikon-35ti-service-manual.pdf/",
+    "to": "/files/nikon-35ti-service-manual/"
+  },
+  {
+    "from": "/files/nikon-dp-11-repair-manual/",
+    "to": "/files/nikon-f2-dp-11-repair-manual/"
+  },
+  {
+    "from": "/files/nikon-dp11-repair-manual.pdf/",
+    "to": "/files/nikon-f2-dp-11-repair-manual/"
+  },
+  {
+    "from": "/files/nikon-f-photomic-ftn-finder-repair-manual.pdf/",
+    "to": "/files/nikon-f-photomic-ftn-finder-repair-manual/"
+  },
+  {
+    "from": "/files/nikon-f-photomic-ftn-meter-adjustmment.pdf/",
+    "to": "/files/nikon-f-photomic-ftn-meter-adjustmment/"
+  },
+  {
+    "from": "/files/nikon-f-photomic-t-finder-repair-manual.pdf/",
+    "to": "/files/nikon-f-photomic-t-finder-repair-manual/"
+  },
+  {
+    "from": "/files/nikon-f-photomic-tn-finder-repair-manual.pdf/",
+    "to": "/files/nikon-f-photomic-tn-finder-repair-manual/"
+  },
+  {
+    "from": "/files/nikon-f-service-manual.pdf/",
+    "to": "/files/nikon-f-service-manual/"
+  },
+  {
+    "from": "/files/nikon-f100-parts-list.pdf/",
+    "to": "/files/nikon-f100-parts-list/"
+  },
+  {
+    "from": "/files/nikon-f100-repair-manual.pdf/",
+    "to": "/files/nikon-f100-repair-manual/"
+  },
+  {
+    "from": "/files/nikon-f2-dp-1-adjustment.pdf/",
+    "to": "/files/nikon-f2-dp-1-adjustment/"
+  },
+  {
+    "from": "/files/nikon-f2-dp-1-service-manual.pdf/",
+    "to": "/files/nikon-f2-dp-1-service-manual/"
+  },
+  {
+    "from": "/files/nikon-f2-dp-11-repair-manual.pdf/",
+    "to": "/files/nikon-f2-dp-11-repair-manual/"
+  },
+  {
+    "from": "/files/nikon-f2-dp-12-parts-list.pdf/",
+    "to": "/files/nikon-f2-dp-12-parts-list/"
+  },
+  {
+    "from": "/files/nikon-f2-dp-12-repair-manual.pdf/",
+    "to": "/files/nikon-f2-dp-12-repair-manual/"
+  },
+  {
+    "from": "/files/nikon-f2-dp-2-repair-manual.pdf/",
+    "to": "/files/nikon-f2-dp-2-repair-manual/"
+  },
+  {
+    "from": "/files/nikon-f2-dp-3-repair-manual.pdf/",
+    "to": "/files/nikon-f2-dp-3-repair-manual/"
+  },
+  {
+    "from": "/files/nikon-f2-dp11-repair-manual/",
+    "to": "/files/nikon-f2-dp-11-repair-manual/"
+  },
+  {
+    "from": "/files/nikon-f2-parts-list.pdf/",
+    "to": "/files/nikon-f2-parts-list/"
+  },
+  {
+    "from": "/files/nikon-f2-repair-manual.pdf/",
+    "to": "/files/nikon-f2-repair-manual/"
+  },
+  {
+    "from": "/files/nikon-f3-af-finder-dx-1-service-manual.pdf/",
+    "to": "/files/nikon-f3-af-finder-dx-1-service-manual/"
+  },
+  {
+    "from": "/files/nikon-f3-da-2-finder-exploded-diagram.pdf/",
+    "to": "/files/nikon-f3-da-2-finder-exploded-diagram/"
+  },
+  {
+    "from": "/files/nikon-f3-de-2-finder-exploded-diagram.pdf/",
+    "to": "/files/nikon-f3-de-2-finder-exploded-diagram/"
+  },
+  {
+    "from": "/files/nikon-f3-de-3-finder-exploded-diagram.pdf/",
+    "to": "/files/nikon-f3-de-3-finder-exploded-diagram/"
+  },
+  {
+    "from": "/files/nikon-f3-de-4-finder-exploded-diagram.pdf/",
+    "to": "/files/nikon-f3-de-4-finder-exploded-diagram/"
+  },
+  {
+    "from": "/files/nikon-f3-de-5-finder-exploded-diagram.pdf/",
+    "to": "/files/nikon-f3-de-5-finder-exploded-diagram/"
+  },
+  {
+    "from": "/files/nikon-f3-dw-3-finder-exploded-diagram.pdf/",
+    "to": "/files/nikon-f3-dw-3-finder-exploded-diagram/"
+  },
+  {
+    "from": "/files/nikon-f3-dw-4-finder-exploded-diagram.pdf/",
+    "to": "/files/nikon-f3-dw-4-finder-exploded-diagram/"
+  },
+  {
+    "from": "/files/nikon-f3-parts-list.pdf/",
+    "to": "/files/nikon-f3-parts-list/"
+  },
+  {
+    "from": "/files/nikon-f3-service-manual.pdf/",
+    "to": "/files/nikon-f3-service-manual/"
+  },
+  {
+    "from": "/files/nikon-f3t-f3p-f3-limited-parts-list.pdf/",
+    "to": "/files/nikon-f3t-f3p-f3-limited-parts-list/"
+  },
+  {
+    "from": "/files/nikon-f4-diagnostic-repair-manual.pdf/",
+    "to": "/files/nikon-f4-diagnostic-repair-manual/"
+  },
+  {
+    "from": "/files/nikon-f4-dp-20-service-manual.pdf/",
+    "to": "/files/nikon-f4-dp-20-service-manual/"
+  },
+  {
+    "from": "/files/nikon-f4-parts-list.pdf/",
+    "to": "/files/nikon-f4-parts-list/"
+  },
+  {
+    "from": "/files/nikon-f4-repair-manual.pdf/",
+    "to": "/files/nikon-f4-repair-manual/"
+  },
+  {
+    "from": "/files/nikon-f401-service-manual.pdf/",
+    "to": "/files/nikon-f401-service-manual/"
+  },
+  {
+    "from": "/files/nikon-f401s-n4004s-parts-list.pdf/",
+    "to": "/files/nikon-f401s-n4004s-parts-list/"
+  },
+  {
+    "from": "/files/nikon-f5-parts-list.pdf/",
+    "to": "/files/nikon-f5-parts-list/"
+  },
+  {
+    "from": "/files/nikon-f5-repair-manual.pdf/",
+    "to": "/files/nikon-f5-repair-manual/"
+  },
+  {
+    "from": "/files/nikon-f50-service-manual.pdf/",
+    "to": "/files/nikon-f50-service-manual/"
+  },
+  {
+    "from": "/files/nikon-f501-repair-manual.pdf/",
+    "to": "/files/nikon-f501-repair-manual/"
+  },
+  {
+    "from": "/files/nikon-f55-service-manual.pdf/",
+    "to": "/files/nikon-f55-service-manual/"
+  },
+  {
+    "from": "/files/nikon-f6.pdf/",
+    "to": "/files/nikon-f6/"
+  },
+  {
+    "from": "/files/nikon-f60-service-manual.pdf/",
+    "to": "/files/nikon-f60-service-manual/"
+  },
+  {
+    "from": "/files/nikon-f601-n6006-parts-list.pdf/",
+    "to": "/files/nikon-f601-n6006-parts-list/"
+  },
+  {
+    "from": "/files/nikon-f65-service-manual.pdf/",
+    "to": "/files/nikon-f65-service-manual/"
+  },
+  {
+    "from": "/files/nikon-f70-service-manual.pdf/",
+    "to": "/files/nikon-f70-service-manual/"
+  },
+  {
+    "from": "/files/nikon-f80-service-manual.pdf/",
+    "to": "/files/nikon-f80-service-manual/"
+  },
+  {
+    "from": "/files/nikon-f801-n8008-parts-list.pdf/",
+    "to": "/files/nikon-f801-n8008-parts-list/"
+  },
+  {
+    "from": "/files/nikon-f801s-n8008s-service-manual.pdf/",
+    "to": "/files/nikon-f801s-n8008s-service-manual/"
+  },
+  {
+    "from": "/files/nikon-f90-service-manual.pdf/",
+    "to": "/files/nikon-f90-service-manual/"
+  },
+  {
+    "from": "/files/nikon-f90x-n90s-repair-manual.pdf/",
+    "to": "/files/nikon-f90x-n90s-repair-manual/"
+  },
+  {
+    "from": "/files/nikon-fa-service-manual.pdf/",
+    "to": "/files/nikon-fa-service-manual/"
+  },
+  {
+    "from": "/files/nikon-fe-exploded-diagrams.pdf/",
+    "to": "/files/nikon-fe-exploded-diagrams/"
+  },
+  {
+    "from": "/files/nikon-fe-fe2-service-manual.pdf/",
+    "to": "/files/nikon-fe-fe2-service-manual/"
+  },
+  {
+    "from": "/files/nikon-fe-wiring-diagram.pdf/",
+    "to": "/files/nikon-fe-wiring-diagram/"
+  },
+  {
+    "from": "/files/nikon-fe10-service-manual.pdf/",
+    "to": "/files/nikon-fe10-service-manual/"
+  },
+  {
+    "from": "/files/nikon-fe2-repair-manual.pdf/",
+    "to": "/files/nikon-fe2-repair-manual/"
+  },
+  {
+    "from": "/files/nikon-fg-20-service-manual.pdf/",
+    "to": "/files/nikon-fg-20-service-manual/"
+  },
+  {
+    "from": "/files/nikon-fm-repair-manual.pdf/",
+    "to": "/files/nikon-fm-repair-manual/"
+  },
+  {
+    "from": "/files/nikon-fm-revised-service-manual.pdf/",
+    "to": "/files/nikon-fm-revised-service-manual/"
+  },
+  {
+    "from": "/files/nikon-fm-top-exploded-diagram.pdf/",
+    "to": "/files/nikon-fm-top-exploded-diagram/"
+  },
+  {
+    "from": "/files/nikon-fm-wiring-diagram.pdf/",
+    "to": "/files/nikon-fm-wiring-diagram/"
+  },
+  {
+    "from": "/files/nikon-fm10-service-manual.pdf/",
+    "to": "/files/nikon-fm10-service-manual/"
+  },
+  {
+    "from": "/files/nikon-fm2-repair-manual.pdf/",
+    "to": "/files/nikon-fm2-repair-manual/"
+  },
+  {
+    "from": "/files/nikon-fm2-shutter-bulletin.pdf/",
+    "to": "/files/nikon-fm2-shutter-bulletin/"
+  },
+  {
+    "from": "/files/nikon-fm2n-repair-manual.pdf/",
+    "to": "/files/nikon-fm2n-repair-manual/"
+  },
+  {
+    "from": "/files/nikon-fm3a-parts-list.pdf/",
+    "to": "/files/nikon-fm3a-parts-list/"
+  },
+  {
+    "from": "/files/nikon-fm3a-service-manual.pdf/",
+    "to": "/files/nikon-fm3a-service-manual/"
+  },
+  {
+    "from": "/files/nikon-nikkorex-f-repair-manual.pdf/",
+    "to": "/files/nikon-nikkorex-f-repair-manual/"
+  },
+  {
+    "from": "/files/nikon-nikkormat-el-repair-manual.pdf/",
+    "to": "/files/nikon-nikkormat-el-repair-manual/"
+  },
+  {
+    "from": "/files/nikon-nikkormat-fs-ft-service-manual.pdf/",
+    "to": "/files/nikon-nikkormat-fs-ft-service-manual/"
+  },
+  {
+    "from": "/files/nikon-nikkormat-ft2-service.pdf/",
+    "to": "/files/nikon-nikkormat-ft2-service/"
+  },
+  {
+    "from": "/files/nikon-nikkormat-ftn-repair-manual.pdf/",
+    "to": "/files/nikon-nikkormat-ftn-repair-manual/"
+  },
+  {
+    "from": "/files/nikon-nikonos-ii-service-manual.pdf/",
+    "to": "/files/nikon-nikonos-ii-service-manual/"
+  },
+  {
+    "from": "/files/nikon-nikonos-iii-service-manual.pdf/",
+    "to": "/files/nikon-nikonos-iii-service-manual/"
+  },
+  {
+    "from": "/files/nikon-nikonos-iv-a-service-manual.pdf/",
+    "to": "/files/nikon-nikonos-iv-a-service-manual/"
+  },
+  {
+    "from": "/files/nikon-nikonos-v-service-manual.pdf/",
+    "to": "/files/nikon-nikonos-v-service-manual/"
+  },
+  {
+    "from": "/files/nikon-pronea-s-parts-list.pdf/",
+    "to": "/files/nikon-pronea-s-parts-list/"
+  },
+  {
+    "from": "/files/nikon/nikon-28ti-service-manual.pdf/",
+    "to": "/files/nikon-28ti-service-manual/"
+  },
+  {
+    "from": "/files/nikon/nikon-35ti-service-manual.pdf/",
+    "to": "/files/nikon-35ti-service-manual/"
+  },
+  {
+    "from": "/files/nikon/nikon-em-spt-article.pdf/",
+    "to": "/files/nikon-em-spt-article/"
+  },
+  {
+    "from": "/files/nikon/nikon-f-national-camera-guide.pdf/",
+    "to": "/files/nikon-f-national-camera-guide/"
+  },
+  {
+    "from": "/files/nikon/nikon-f-photomic-ftn-finder-repair-manual.pdf/",
+    "to": "/files/nikon-f-photomic-ftn-finder-repair-manual/"
+  },
+  {
+    "from": "/files/nikon/nikon-f-photomic-ftn-meter-adjustmment.pdf/",
+    "to": "/files/nikon-f-photomic-ftn-meter-adjustmment/"
+  },
+  {
+    "from": "/files/nikon/nikon-f-photomic-t-finder-repair-manual.pdf/",
+    "to": "/files/nikon-f-photomic-t-finder-repair-manual/"
+  },
+  {
+    "from": "/files/nikon/nikon-f-photomic-tn-finder-repair-manual.pdf/",
+    "to": "/files/nikon-f-photomic-tn-finder-repair-manual/"
+  },
+  {
+    "from": "/files/nikon/nikon-f-service-manual.pdf/",
+    "to": "/files/nikon-f-service-manual/"
+  },
+  {
+    "from": "/files/nikon/nikon-f100-parts-list.pdf/",
+    "to": "/files/nikon-f100-parts-list/"
+  },
+  {
+    "from": "/files/nikon/nikon-f100-repair-manual.pdf/",
+    "to": "/files/nikon-f100-repair-manual/"
+  },
+  {
+    "from": "/files/nikon/nikon-f2-dp-1-adjustment.pdf/",
+    "to": "/files/nikon-f2-dp-1-adjustment/"
+  },
+  {
+    "from": "/files/nikon/nikon-f2-dp-1-dp-11-speed-alignment-guide.pdf/",
+    "to": "/files/nikon-f2-dp-1-dp-11-speed-alignment-guide/"
+  },
+  {
+    "from": "/files/nikon/nikon-f2-dp-1-service-manual.pdf/",
+    "to": "/files/nikon-f2-dp-1-service-manual/"
+  },
+  {
+    "from": "/files/nikon/nikon-f2-dp-11-repair-manual.pdf/",
+    "to": "/files/nikon-f2-dp-11-repair-manual/"
+  },
+  {
+    "from": "/files/nikon/nikon-f2-dp-12-parts-list.pdf/",
+    "to": "/files/nikon-f2-dp-12-parts-list/"
+  },
+  {
+    "from": "/files/nikon/nikon-f2-dp-12-repair-manual.pdf/",
+    "to": "/files/nikon-f2-dp-12-repair-manual/"
+  },
+  {
+    "from": "/files/nikon/nikon-f2-dp-2-repair-manual.pdf/",
+    "to": "/files/nikon-f2-dp-2-repair-manual/"
+  },
+  {
+    "from": "/files/nikon/nikon-f2-dp-3-repair-manual.pdf/",
+    "to": "/files/nikon-f2-dp-3-repair-manual/"
+  },
+  {
+    "from": "/files/nikon/nikon-f2-parts-list.pdf/",
+    "to": "/files/nikon-f2-parts-list/"
+  },
+  {
+    "from": "/files/nikon/nikon-f2-repair-manual.pdf/",
+    "to": "/files/nikon-f2-repair-manual/"
+  },
+  {
+    "from": "/files/nikon/nikon-f3-af-finder-dx-1-service-manual.pdf/",
+    "to": "/files/nikon-f3-af-finder-dx-1-service-manual/"
+  },
+  {
+    "from": "/files/nikon/nikon-f3-da-2-finder-exploded-diagram.pdf/",
+    "to": "/files/nikon-f3-da-2-finder-exploded-diagram/"
+  },
+  {
+    "from": "/files/nikon/nikon-f3-de-2-finder-exploded-diagram.pdf/",
+    "to": "/files/nikon-f3-de-2-finder-exploded-diagram/"
+  },
+  {
+    "from": "/files/nikon/nikon-f3-de-3-finder-exploded-diagram.pdf/",
+    "to": "/files/nikon-f3-de-3-finder-exploded-diagram/"
+  },
+  {
+    "from": "/files/nikon/nikon-f3-de-4-finder-exploded-diagram.pdf/",
+    "to": "/files/nikon-f3-de-4-finder-exploded-diagram/"
+  },
+  {
+    "from": "/files/nikon/nikon-f3-de-5-finder-exploded-diagram.pdf/",
+    "to": "/files/nikon-f3-de-5-finder-exploded-diagram/"
+  },
+  {
+    "from": "/files/nikon/nikon-f3-dw-3-finder-exploded-diagram.pdf/",
+    "to": "/files/nikon-f3-dw-3-finder-exploded-diagram/"
+  },
+  {
+    "from": "/files/nikon/nikon-f3-dw-4-finder-exploded-diagram.pdf/",
+    "to": "/files/nikon-f3-dw-4-finder-exploded-diagram/"
+  },
+  {
+    "from": "/files/nikon/nikon-f3-parts-list.pdf/",
+    "to": "/files/nikon-f3-parts-list/"
+  },
+  {
+    "from": "/files/nikon/nikon-f3-service-manual.pdf/",
+    "to": "/files/nikon-f3-service-manual/"
+  },
+  {
+    "from": "/files/nikon/nikon-f3t-f3p-f3-limited-parts-list.pdf/",
+    "to": "/files/nikon-f3t-f3p-f3-limited-parts-list/"
+  },
+  {
+    "from": "/files/nikon/nikon-f4-diagnostic-repair-manual.pdf/",
+    "to": "/files/nikon-f4-diagnostic-repair-manual/"
+  },
+  {
+    "from": "/files/nikon/nikon-f4-dp-20-service-manual.pdf/",
+    "to": "/files/nikon-f4-dp-20-service-manual/"
+  },
+  {
+    "from": "/files/nikon/nikon-f4-parts-list.pdf/",
+    "to": "/files/nikon-f4-parts-list/"
+  },
+  {
+    "from": "/files/nikon/nikon-f4-repair-manual.pdf/",
+    "to": "/files/nikon-f4-repair-manual/"
+  },
+  {
+    "from": "/files/nikon/nikon-f401-service-manual.pdf/",
+    "to": "/files/nikon-f401-service-manual/"
+  },
+  {
+    "from": "/files/nikon/nikon-f401s-n4004s-parts-list.pdf/",
+    "to": "/files/nikon-f401s-n4004s-parts-list/"
+  },
+  {
+    "from": "/files/nikon/nikon-f5-parts-list.pdf/",
+    "to": "/files/nikon-f5-parts-list/"
+  },
+  {
+    "from": "/files/nikon/nikon-f5-repair-manual.pdf/",
+    "to": "/files/nikon-f5-repair-manual/"
+  },
+  {
+    "from": "/files/nikon/nikon-f50-service-manual.pdf/",
+    "to": "/files/nikon-f50-service-manual/"
+  },
+  {
+    "from": "/files/nikon/nikon-f501-repair-manual.pdf/",
+    "to": "/files/nikon-f501-repair-manual/"
+  },
+  {
+    "from": "/files/nikon/nikon-f55-service-manual.pdf/",
+    "to": "/files/nikon-f55-service-manual/"
+  },
+  {
+    "from": "/files/nikon/nikon-f6.pdf/",
+    "to": "/files/nikon-f6/"
+  },
+  {
+    "from": "/files/nikon/nikon-f60-service-manual.pdf/",
+    "to": "/files/nikon-f60-service-manual/"
+  },
+  {
+    "from": "/files/nikon/nikon-f601-n6006-parts-list.pdf/",
+    "to": "/files/nikon-f601-n6006-parts-list/"
+  },
+  {
+    "from": "/files/nikon/nikon-f65-service-manual.pdf/",
+    "to": "/files/nikon-f65-service-manual/"
+  },
+  {
+    "from": "/files/nikon/nikon-f70-service-manual.pdf/",
+    "to": "/files/nikon-f70-service-manual/"
+  },
+  {
+    "from": "/files/nikon/nikon-f80-service-manual.pdf/",
+    "to": "/files/nikon-f80-service-manual/"
+  },
+  {
+    "from": "/files/nikon/nikon-f801-n8008-parts-list.pdf/",
+    "to": "/files/nikon-f801-n8008-parts-list/"
+  },
+  {
+    "from": "/files/nikon/nikon-f801s-n8008s-service-manual.pdf/",
+    "to": "/files/nikon-f801s-n8008s-service-manual/"
+  },
+  {
+    "from": "/files/nikon/nikon-f90-service-manual.pdf/",
+    "to": "/files/nikon-f90-service-manual/"
+  },
+  {
+    "from": "/files/nikon/nikon-f90x-n90s-repair-manual.pdf/",
+    "to": "/files/nikon-f90x-n90s-repair-manual/"
+  },
+  {
+    "from": "/files/nikon/nikon-fa-service-manual.pdf/",
+    "to": "/files/nikon-fa-service-manual/"
+  },
+  {
+    "from": "/files/nikon/nikon-fe-exploded-diagrams.pdf/",
+    "to": "/files/nikon-fe-exploded-diagrams/"
+  },
+  {
+    "from": "/files/nikon/nikon-fe-fe2-service-manual.pdf/",
+    "to": "/files/nikon-fe-fe2-service-manual/"
+  },
+  {
+    "from": "/files/nikon/nikon-fe-wiring-diagram.pdf/",
+    "to": "/files/nikon-fe-wiring-diagram/"
+  },
+  {
+    "from": "/files/nikon/nikon-fe10-service-manual.pdf/",
+    "to": "/files/nikon-fe10-service-manual/"
+  },
+  {
+    "from": "/files/nikon/nikon-fe2-repair-manual.pdf/",
+    "to": "/files/nikon-fe2-repair-manual/"
+  },
+  {
+    "from": "/files/nikon/nikon-fg-20-service-manual.pdf/",
+    "to": "/files/nikon-fg-20-service-manual/"
+  },
+  {
+    "from": "/files/nikon/nikon-fg-spt-article.pdf/",
+    "to": "/files/nikon-fg-spt-article/"
+  },
+  {
+    "from": "/files/nikon/nikon-fm-repair-manual.pdf/",
+    "to": "/files/nikon-fm-repair-manual/"
+  },
+  {
+    "from": "/files/nikon/nikon-fm-revised-service-manual.pdf/",
+    "to": "/files/nikon-fm-revised-service-manual/"
+  },
+  {
+    "from": "/files/nikon/nikon-fm-top-exploded-diagram.pdf/",
+    "to": "/files/nikon-fm-top-exploded-diagram/"
+  },
+  {
+    "from": "/files/nikon/nikon-fm-wiring-diagram.pdf/",
+    "to": "/files/nikon-fm-wiring-diagram/"
+  },
+  {
+    "from": "/files/nikon/nikon-fm10-service-manual.pdf/",
+    "to": "/files/nikon-fm10-service-manual/"
+  },
+  {
+    "from": "/files/nikon/nikon-fm2-repair-manual.pdf/",
+    "to": "/files/nikon-fm2-repair-manual/"
+  },
+  {
+    "from": "/files/nikon/nikon-fm2-shutter-bulletin.pdf/",
+    "to": "/files/nikon-fm2-shutter-bulletin/"
+  },
+  {
+    "from": "/files/nikon/nikon-fm2n-repair-manual.pdf/",
+    "to": "/files/nikon-fm2n-repair-manual/"
+  },
+  {
+    "from": "/files/nikon/nikon-fm3a-parts-list.pdf/",
+    "to": "/files/nikon-fm3a-parts-list/"
+  },
+  {
+    "from": "/files/nikon/nikon-fm3a-service-manual.pdf/",
+    "to": "/files/nikon-fm3a-service-manual/"
+  },
+  {
+    "from": "/files/nikon/nikon-nikkorex-f-repair-manual.pdf/",
+    "to": "/files/nikon-nikkorex-f-repair-manual/"
+  },
+  {
+    "from": "/files/nikon/nikon-nikkormat-el-repair-manual.pdf/",
+    "to": "/files/nikon-nikkormat-el-repair-manual/"
+  },
+  {
+    "from": "/files/nikon/nikon-nikkormat-fs-ft-service-manual.pdf/",
+    "to": "/files/nikon-nikkormat-fs-ft-service-manual/"
+  },
+  {
+    "from": "/files/nikon/nikon-nikkormat-ft2-service.pdf/",
+    "to": "/files/nikon-nikkormat-ft2-service/"
+  },
+  {
+    "from": "/files/nikon/nikon-nikkormat-ftn-repair-manual.pdf/",
+    "to": "/files/nikon-nikkormat-ftn-repair-manual/"
+  },
+  {
+    "from": "/files/nikon/nikon-nikonos-ii-service-manual.pdf/",
+    "to": "/files/nikon-nikonos-ii-service-manual/"
+  },
+  {
+    "from": "/files/nikon/nikon-nikonos-iii-service-manual.pdf/",
+    "to": "/files/nikon-nikonos-iii-service-manual/"
+  },
+  {
+    "from": "/files/nikon/nikon-nikonos-iv-a-service-manual.pdf/",
+    "to": "/files/nikon-nikonos-iv-a-service-manual/"
+  },
+  {
+    "from": "/files/nikon/nikon-nikonos-v-service-manual.pdf/",
+    "to": "/files/nikon-nikonos-v-service-manual/"
+  },
+  {
+    "from": "/files/nikon/nikon-pronea-s-parts-list.pdf/",
+    "to": "/files/nikon-pronea-s-parts-list/"
+  },
+  {
+    "from": "/files/nikon/nikon-sp-service-manual.pdf/",
+    "to": "/files/nikon-sp-service-manual/"
+  },
+  {
+    "from": "/files/nord-automatic-slr-service-manual.pdf/",
+    "to": "/files/nord-automatic-slr-service-manual/"
+  },
+  {
+    "from": "/files/nord/nord-automatic-slr-service-manual.pdf/",
+    "to": "/files/nord-automatic-slr-service-manual/"
+  },
+  {
+    "from": "/files/norita/norita-66-national-camera-guide.pdf/",
+    "to": "/files/norita-66-national-camera-guide/"
+  },
+  {
+    "from": "/files/olympus-35-dc-repair-manual.pdf/",
+    "to": "/files/olympus-35-dc-repair-manual/"
+  },
+  {
+    "from": "/files/olympus-35ed-repair-manual.pdf/",
+    "to": "/files/olympus-35ed-repair-manual/"
+  },
+  {
+    "from": "/files/olympus-is-3-repair-manual.pdf/",
+    "to": "/files/olympus-is-3-repair-manual/"
+  },
+  {
+    "from": "/files/olympus-mju-ii-exploded-diagram.pdf/",
+    "to": "/files/olympus-mju-ii-exploded-diagram/"
+  },
+  {
+    "from": "/files/olympus-om-1-repair-manual.pdf/",
+    "to": "/files/olympus-om-1-repair-manual/"
+  },
+  {
+    "from": "/files/olympus-om-1-service-manual.pdf/",
+    "to": "/files/olympus-om-1-repair-manual/"
+  },
+  {
+    "from": "/files/olympus-om-1-service-manual/",
+    "to": "/files/olympus-om-1-repair-manual/"
+  },
+  {
+    "from": "/files/olympus-om-10-service-manual.pdf/",
+    "to": "/files/olympus-om-10-service-manual/"
+  },
+  {
+    "from": "/files/olympus-om-2-exploded-diagram.pdf/",
+    "to": "/files/olympus-om-2-exploded-diagram/"
+  },
+  {
+    "from": "/files/olympus-om-2-om-2n-repair-manual.pdf/",
+    "to": "/files/olympus-om-2-om-2n-repair-manual/"
+  },
+  {
+    "from": "/files/olympus-om-2-service-manual.pdf/",
+    "to": "/files/olympus-om-2-service-manual/"
+  },
+  {
+    "from": "/files/olympus-om-20-exploded-diagram.pdf/",
+    "to": "/files/olympus-om-20-exploded-diagram/"
+  },
+  {
+    "from": "/files/olympus-om-20-repair-manual.pdf/",
+    "to": "/files/olympus-om-20-repair-manual/"
+  },
+  {
+    "from": "/files/olympus-om-2n-exploded-diagram.pdf/",
+    "to": "/files/olympus-om-2n-exploded-diagram/"
+  },
+  {
+    "from": "/files/olympus-om-4-service-manual.pdf/",
+    "to": "/files/olympus-om-4-service-manual/"
+  },
+  {
+    "from": "/files/olympus-om-4ti-service-manual.pdf/",
+    "to": "/files/olympus-om-4ti-service-manual/"
+  },
+  {
+    "from": "/files/olympus-om-pc-service-manual.pdf/",
+    "to": "/files/olympus-om-pc-service-manual/"
+  },
+  {
+    "from": "/files/olympus-om2000-service-manual.pdf/",
+    "to": "/files/olympus-om2000-service-manual/"
+  },
+  {
+    "from": "/files/olympus-om707-service-manual.pdf/",
+    "to": "/files/olympus-om707-service-manual/"
+  },
+  {
+    "from": "/files/olympus-pen-ft-exploded-diagram.pdf/",
+    "to": "/files/olympus-pen-ft-exploded-diagram/"
+  },
+  {
+    "from": "/files/olympus-xa-exploded-diagram.pdf/",
+    "to": "/files/olympus-xa-exploded-diagram/"
+  },
+  {
+    "from": "/files/olympus-xa-service-manual.pdf/",
+    "to": "/files/olympus-xa-service-manual/"
+  },
+  {
+    "from": "/files/olympus/olympus-35-dc-repair-manual.pdf/",
+    "to": "/files/olympus-35-dc-repair-manual/"
+  },
+  {
+    "from": "/files/olympus/olympus-35ed-repair-manual.pdf/",
+    "to": "/files/olympus-35ed-repair-manual/"
+  },
+  {
+    "from": "/files/olympus/olympus-is-3-repair-manual.pdf/",
+    "to": "/files/olympus-is-3-repair-manual/"
+  },
+  {
+    "from": "/files/olympus/olympus-mju-ii-exploded-diagram.pdf/",
+    "to": "/files/olympus-mju-ii-exploded-diagram/"
+  },
+  {
+    "from": "/files/olympus/olympus-om-1-ccm-article.pdf/",
+    "to": "/files/olympus-om-1-ccm-article/"
+  },
+  {
+    "from": "/files/olympus/olympus-om-1-repair-manual.pdf/",
+    "to": "/files/olympus-om-1-repair-manual/"
+  },
+  {
+    "from": "/files/olympus/olympus-om-10-service-manual.pdf/",
+    "to": "/files/olympus-om-10-service-manual/"
+  },
+  {
+    "from": "/files/olympus/olympus-om-2-exploded-diagram.pdf/",
+    "to": "/files/olympus-om-2-exploded-diagram/"
+  },
+  {
+    "from": "/files/olympus/olympus-om-2-om-2n-repair-manual.pdf/",
+    "to": "/files/olympus-om-2-om-2n-repair-manual/"
+  },
+  {
+    "from": "/files/olympus/olympus-om-2-service-manual.pdf/",
+    "to": "/files/olympus-om-2-service-manual/"
+  },
+  {
+    "from": "/files/olympus/olympus-om-2-spot-program-spt-article.pdf/",
+    "to": "/files/olympus-om-2-spot-program-spt-article/"
+  },
+  {
+    "from": "/files/olympus/olympus-om-2-spt-article.pdf/",
+    "to": "/files/olympus-om-2-spt-article/"
+  },
+  {
+    "from": "/files/olympus/olympus-om-20-exploded-diagram.pdf/",
+    "to": "/files/olympus-om-20-exploded-diagram/"
+  },
+  {
+    "from": "/files/olympus/olympus-om-20-repair-manual.pdf/",
+    "to": "/files/olympus-om-20-repair-manual/"
+  },
+  {
+    "from": "/files/olympus/olympus-om-20-spt-article.pdf/",
+    "to": "/files/olympus-om-20-spt-article/"
+  },
+  {
+    "from": "/files/olympus/olympus-om-2n-electronic-troubleshooting-guide.pdf/",
+    "to": "/files/olympus-om-2n-electronic-troubleshooting-guide/"
+  },
+  {
+    "from": "/files/olympus/olympus-om-2n-exploded-diagram.pdf/",
+    "to": "/files/olympus-om-2n-exploded-diagram/"
+  },
+  {
+    "from": "/files/olympus/olympus-om-4-article.pdf/",
+    "to": "/files/olympus-om-4-article/"
+  },
+  {
+    "from": "/files/olympus/olympus-om-4-service-manual.pdf/",
+    "to": "/files/olympus-om-4-service-manual/"
+  },
+  {
+    "from": "/files/olympus/olympus-om-4ti-service-manual.pdf/",
+    "to": "/files/olympus-om-4ti-service-manual/"
+  },
+  {
+    "from": "/files/olympus/olympus-om-pc-service-manual.pdf/",
+    "to": "/files/olympus-om-pc-service-manual/"
+  },
+  {
+    "from": "/files/olympus/olympus-om2000-service-manual.pdf/",
+    "to": "/files/olympus-om2000-service-manual/"
+  },
+  {
+    "from": "/files/olympus/olympus-om707-service-manual.pdf/",
+    "to": "/files/olympus-om707-service-manual/"
+  },
+  {
+    "from": "/files/olympus/olympus-pen-ft-exploded-diagram.pdf/",
+    "to": "/files/olympus-pen-ft-exploded-diagram/"
+  },
+  {
+    "from": "/files/olympus/olympus-xa-exploded-diagram.pdf/",
+    "to": "/files/olympus-xa-exploded-diagram/"
+  },
+  {
+    "from": "/files/olympus/olympus-xa-service-manual.pdf/",
+    "to": "/files/olympus-xa-service-manual/"
+  },
+  {
+    "from": "/files/pentacon-six-service-manual.pdf/",
+    "to": "/files/pentacon-six-service-manual/"
+  },
+  {
+    "from": "/files/pentacon/pentacon-exakta-rtl-1000-ccm-article.pdf/",
+    "to": "/files/pentacon-exakta-rtl-1000-ccm-article/"
+  },
+  {
+    "from": "/files/pentacon/pentacon-six-service-manual.pdf/",
+    "to": "/files/pentacon-six-service-manual/"
+  },
+  {
+    "from": "/files/pentax-645-service-manual.pdf/",
+    "to": "/files/pentax-645-service-manual/"
+  },
+  {
+    "from": "/files/pentax-645n-service-manual.pdf/",
+    "to": "/files/pentax-645n-service-manual/"
+  },
+  {
+    "from": "/files/pentax-67-service-manual.pdf/",
+    "to": "/files/pentax-67-service-manual/"
+  },
+  {
+    "from": "/files/pentax-67ii-service-manual.pdf/",
+    "to": "/files/pentax-67ii-service-manual/"
+  },
+  {
+    "from": "/files/pentax-6x7-service-manual.pdf/",
+    "to": "/files/pentax-6x7-service-manual/"
+  },
+  {
+    "from": "/files/pentax-auto-110-service-manual.pdf/",
+    "to": "/files/pentax-auto-110-service-manual/"
+  },
+  {
+    "from": "/files/pentax-k1000-national-camera-guide.pdf/",
+    "to": "/files/pentax-k1000-national-camera-guide/"
+  },
+  {
+    "from": "/files/pentax-k1000-service-manual.pdf/",
+    "to": "/files/pentax-k1000-service-manual/"
+  },
+  {
+    "from": "/files/pentax-k2-service-manual.pdf/",
+    "to": "/files/pentax-k2-service-manual/"
+  },
+  {
+    "from": "/files/pentax-km-kx-service-manual.pdf/",
+    "to": "/files/pentax-km-kx-service-manual/"
+  },
+  {
+    "from": "/files/pentax-kx-parts-diagram.pdf/",
+    "to": "/files/pentax-kx-parts-diagram/"
+  },
+  {
+    "from": "/files/pentax-lx-service-manual.pdf/",
+    "to": "/files/pentax-lx-service-manual/"
+  },
+  {
+    "from": "/files/pentax-me-service-manual.pdf/",
+    "to": "/files/pentax-me-service-manual/"
+  },
+  {
+    "from": "/files/pentax-me-super-service-manual.pdf/",
+    "to": "/files/pentax-me-super-service-manual/"
+  },
+  {
+    "from": "/files/pentax-mx-service-manual.pdf/",
+    "to": "/files/pentax-mx-service-manual/"
+  },
+  {
+    "from": "/files/pentax-mz-10-parts-list.pdf/",
+    "to": "/files/pentax-mz-10-parts-list/"
+  },
+  {
+    "from": "/files/pentax-mz-10-service-manual.pdf/",
+    "to": "/files/pentax-mz-10-service-manual/"
+  },
+  {
+    "from": "/files/pentax-mz-5-service-manual.pdf/",
+    "to": "/files/pentax-mz-5-service-manual/"
+  },
+  {
+    "from": "/files/pentax-mz-50-parts-list.pdf/",
+    "to": "/files/pentax-mz-50-parts-list/"
+  },
+  {
+    "from": "/files/pentax-mz-50-service-manual.pdf/",
+    "to": "/files/pentax-mz-50-service-manual/"
+  },
+  {
+    "from": "/files/pentax-mz-m-parts-list.pdf/",
+    "to": "/files/pentax-mz-m-parts-list/"
+  },
+  {
+    "from": "/files/pentax-mz-m-service-manual.pdf/",
+    "to": "/files/pentax-mz-m-service-manual/"
+  },
+  {
+    "from": "/files/pentax-s3-service-manual.pdf/",
+    "to": "/files/pentax-s3-service-manual/"
+  },
+  {
+    "from": "/files/pentax-spotmatic-exploded-diagram.pdf/",
+    "to": "/products/pentax/spotmatic-sp/"
+  },
+  {
+    "from": "/files/pentax-spotmatic-exploded-diagram/",
+    "to": "/products/pentax/spotmatic-sp/"
+  },
+  {
+    "from": "/files/pentax-spotmatic-k1000-meter-substitution.pdf/",
+    "to": "/files/pentax-spotmatic-k1000-meter-substitution/"
+  },
+  {
+    "from": "/files/pentax-spotmatic-meter.pdf/",
+    "to": "/files/pentax-spotmatic-meter/"
+  },
+  {
+    "from": "/files/pentax-spotmatic-service-manual.pdf/",
+    "to": "/files/pentax-spotmatic-service-manual/"
+  },
+  {
+    "from": "/files/pentax-super-program-service-manual.pdf/",
+    "to": "/files/pentax-super-program-service-manual/"
+  },
+  {
+    "from": "/files/pentax-sv-exploded-diagram.pdf/",
+    "to": "/files/pentax-sv-exploded-diagram/"
+  },
+  {
+    "from": "/files/pentax-z-70p-parts-list.pdf/",
+    "to": "/files/pentax-z-70p-parts-list/"
+  },
+  {
+    "from": "/files/pentax-z-70p-service-manual.pdf/",
+    "to": "/files/pentax-z-70p-service-manual/"
+  },
+  {
+    "from": "/files/pentax/pentax-645-service-manual.pdf/",
+    "to": "/files/pentax-645-service-manual/"
+  },
+  {
+    "from": "/files/pentax/pentax-645n-service-manual.pdf/",
+    "to": "/files/pentax-645n-service-manual/"
+  },
+  {
+    "from": "/files/pentax/pentax-67-service-manual.pdf/",
+    "to": "/files/pentax-67-service-manual/"
+  },
+  {
+    "from": "/files/pentax/pentax-67-ttl-prism-finder-service-manual.pdf/",
+    "to": "/files/pentax-67-ttl-prism-finder-service-manual/"
+  },
+  {
+    "from": "/files/pentax/pentax-67ii-service-manual.pdf/",
+    "to": "/files/pentax-67ii-service-manual/"
+  },
+  {
+    "from": "/files/pentax/pentax-6x7-service-manual.pdf/",
+    "to": "/files/pentax-6x7-service-manual/"
+  },
+  {
+    "from": "/files/pentax/pentax-6x7-spt-article.pdf/",
+    "to": "/files/pentax-6x7-spt-article/"
+  },
+  {
+    "from": "/files/pentax/pentax-auto-110-service-manual.pdf/",
+    "to": "/files/pentax-auto-110-service-manual/"
+  },
+  {
+    "from": "/files/pentax/pentax-auto-110-spt-article.pdf/",
+    "to": "/files/pentax-auto-110-spt-article/"
+  },
+  {
+    "from": "/files/pentax/pentax-es-ccm-article.pdf/",
+    "to": "/files/pentax-es-ccm-article/"
+  },
+  {
+    "from": "/files/pentax/pentax-es-parts-list.pdf/",
+    "to": "/files/pentax-es-parts-list/"
+  },
+  {
+    "from": "/files/pentax/pentax-es-service-manual.pdf/",
+    "to": "/files/pentax-es-service-manual/"
+  },
+  {
+    "from": "/files/pentax/pentax-esii-parts-list.pdf/",
+    "to": "/files/pentax-esii-parts-list/"
+  },
+  {
+    "from": "/files/pentax/pentax-esii-service-manual.pdf/",
+    "to": "/files/pentax-esii-service-manual/"
+  },
+  {
+    "from": "/files/pentax/pentax-h3v-national-camera-guide.pdf/",
+    "to": "/files/pentax-h3v-national-camera-guide/"
+  },
+  {
+    "from": "/files/pentax/pentax-k1000-natcam-photos.pdf/",
+    "to": "/files/pentax-k1000-natcam-photos/"
+  },
+  {
+    "from": "/files/pentax/pentax-k1000-national-camera-guide.pdf/",
+    "to": "/files/pentax-k1000-national-camera-guide/"
+  },
+  {
+    "from": "/files/pentax/pentax-k1000-service-manual.pdf/",
+    "to": "/files/pentax-k1000-service-manual/"
+  },
+  {
+    "from": "/files/pentax/pentax-k2-service-manual.pdf/",
+    "to": "/files/pentax-k2-service-manual/"
+  },
+  {
+    "from": "/files/pentax/pentax-km-kx-service-manual.pdf/",
+    "to": "/files/pentax-km-kx-service-manual/"
+  },
+  {
+    "from": "/files/pentax/pentax-km-parts-list.pdf/",
+    "to": "/files/pentax-km-parts-list/"
+  },
+  {
+    "from": "/files/pentax/pentax-kx-parts-diagram.pdf/",
+    "to": "/files/pentax-kx-parts-diagram/"
+  },
+  {
+    "from": "/files/pentax/pentax-lx-service-manual.pdf/",
+    "to": "/files/pentax-lx-service-manual/"
+  },
+  {
+    "from": "/files/pentax/pentax-me-service-manual.pdf/",
+    "to": "/files/pentax-me-service-manual/"
+  },
+  {
+    "from": "/files/pentax/pentax-me-super-guide.pdf/",
+    "to": "/files/pentax-me-super-guide/"
+  },
+  {
+    "from": "/files/pentax/pentax-me-super-service-manual.pdf/",
+    "to": "/files/pentax-me-super-service-manual/"
+  },
+  {
+    "from": "/files/pentax/pentax-mx-service-manual.pdf/",
+    "to": "/files/pentax-mx-service-manual/"
+  },
+  {
+    "from": "/files/pentax/pentax-mz-10-parts-list.pdf/",
+    "to": "/files/pentax-mz-10-parts-list/"
+  },
+  {
+    "from": "/files/pentax/pentax-mz-10-service-manual.pdf/",
+    "to": "/files/pentax-mz-10-service-manual/"
+  },
+  {
+    "from": "/files/pentax/pentax-mz-5-service-manual.pdf/",
+    "to": "/files/pentax-mz-5-service-manual/"
+  },
+  {
+    "from": "/files/pentax/pentax-mz-50-parts-list.pdf/",
+    "to": "/files/pentax-mz-50-parts-list/"
+  },
+  {
+    "from": "/files/pentax/pentax-mz-50-service-manual.pdf/",
+    "to": "/files/pentax-mz-50-service-manual/"
+  },
+  {
+    "from": "/files/pentax/pentax-mz-m-parts-list.pdf/",
+    "to": "/files/pentax-mz-m-parts-list/"
+  },
+  {
+    "from": "/files/pentax/pentax-mz-m-service-manual.pdf/",
+    "to": "/files/pentax-mz-m-service-manual/"
+  },
+  {
+    "from": "/files/pentax/pentax-mz-s-parts-list.pdf/",
+    "to": "/files/pentax-mz-s-parts-list/"
+  },
+  {
+    "from": "/files/pentax/pentax-mz-s-service-manual.pdf/",
+    "to": "/files/pentax-mz-s-service-manual/"
+  },
+  {
+    "from": "/files/pentax/pentax-program-plus-spt-article.pdf/",
+    "to": "/files/pentax-program-plus-spt-article/"
+  },
+  {
+    "from": "/files/pentax/pentax-s3-service-manual.pdf/",
+    "to": "/files/pentax-s3-service-manual/"
+  },
+  {
+    "from": "/files/pentax/pentax-spotmatic-exploded-diagram.pdf/",
+    "to": "/products/pentax/spotmatic-sp/"
+  },
+  {
+    "from": "/files/pentax/pentax-spotmatic-k1000-meter-substitution.pdf/",
+    "to": "/files/pentax-spotmatic-k1000-meter-substitution/"
+  },
+  {
+    "from": "/files/pentax/pentax-spotmatic-meter.pdf/",
+    "to": "/files/pentax-spotmatic-meter/"
+  },
+  {
+    "from": "/files/pentax/pentax-spotmatic-national-camera-service-manual.pdf/",
+    "to": "/files/pentax-spotmatic-national-camera-service-manual/"
+  },
+  {
+    "from": "/files/pentax/pentax-spotmatic-service-manual.pdf/",
+    "to": "/files/pentax-spotmatic-service-manual/"
+  },
+  {
+    "from": "/files/pentax/pentax-spotmatic-sp-exploded-diagram-2.pdf/",
+    "to": "/files/pentax-spotmatic-sp-exploded-diagram-2/"
+  },
+  {
+    "from": "/files/pentax/pentax-spotmatic-sp-f-parts-list.pdf/",
+    "to": "/files/pentax-spotmatic-sp-f-parts-list/"
+  },
+  {
+    "from": "/files/pentax/pentax-spotmatic-sp-ii-parts-list.pdf/",
+    "to": "/files/pentax-spotmatic-sp-ii-parts-list/"
+  },
+  {
+    "from": "/files/pentax/pentax-spotmatic-sp-parts-list.pdf/",
+    "to": "/files/pentax-spotmatic-sp-parts-list/"
+  },
+  {
+    "from": "/files/pentax/pentax-spotmatic-sp1000-parts-list.pdf/",
+    "to": "/files/pentax-spotmatic-sp1000-parts-list/"
+  },
+  {
+    "from": "/files/pentax/pentax-spotmatic-sp500-parts-list.pdf/",
+    "to": "/files/pentax-spotmatic-sp500-parts-list/"
+  },
+  {
+    "from": "/files/pentax/pentax-super-program-service-manual.pdf/",
+    "to": "/files/pentax-super-program-service-manual/"
+  },
+  {
+    "from": "/files/pentax/pentax-sv-exploded-diagram.pdf/",
+    "to": "/files/pentax-sv-exploded-diagram/"
+  },
+  {
+    "from": "/files/pentax/pentax-z-70p-parts-list.pdf/",
+    "to": "/files/pentax-z-70p-parts-list/"
+  },
+  {
+    "from": "/files/pentax/pentax-z-70p-service-manual.pdf/",
+    "to": "/files/pentax-z-70p-service-manual/"
+  },
+  {
+    "from": "/files/petri-7s-repair-manual.pdf/",
+    "to": "/files/petri-7s-repair-manual/"
+  },
+  {
+    "from": "/files/petri-color-35-service-manual.pdf/",
+    "to": "/files/petri-color-35-service-manual/"
+  },
+  {
+    "from": "/files/petri-racer-repair-manual.pdf/",
+    "to": "/files/petri-racer-repair-manual/"
+  },
+  {
+    "from": "/files/petri/petri-7s-repair-manual.pdf/",
+    "to": "/files/petri-7s-repair-manual/"
+  },
+  {
+    "from": "/files/petri/petri-color-35-service-manual.pdf/",
+    "to": "/files/petri-color-35-service-manual/"
+  },
+  {
+    "from": "/files/petri/petri-racer-repair-manual.pdf/",
+    "to": "/files/petri-racer-repair-manual/"
+  },
+  {
+    "from": "/files/polaroid-100-200-300-repair-manual.pdf/",
+    "to": "/files/polaroid-100-200-300-repair-manual/"
+  },
+  {
+    "from": "/files/polaroid-636-service-manual.pdf/",
+    "to": "/files/polaroid-636-service-manual/"
+  },
+  {
+    "from": "/files/polaroid-sx70-repair-manual.pdf/",
+    "to": "/files/polaroid-sx70-repair-manual/"
+  },
+  {
+    "from": "/files/polaroid-sx70-service-manual.pdf/",
+    "to": "/files/polaroid-sx70-service-manual/"
+  },
+  {
+    "from": "/files/polaroid/polaroid-100-200-300-repair-manual.pdf/",
+    "to": "/files/polaroid-100-200-300-repair-manual/"
+  },
+  {
+    "from": "/files/polaroid/polaroid-636-service-manual.pdf/",
+    "to": "/files/polaroid-636-service-manual/"
+  },
+  {
+    "from": "/files/polaroid/polaroid-mp4-shutter-exploded-diagram.pdf/",
+    "to": "/files/polaroid-mp4-shutter-exploded-diagram/"
+  },
+  {
+    "from": "/files/polaroid/polaroid-sx70-repair-manual.pdf/",
+    "to": "/files/polaroid-sx70-repair-manual/"
+  },
+  {
+    "from": "/files/polaroid/polaroid-sx70-service-manual.pdf/",
+    "to": "/files/polaroid-sx70-service-manual/"
+  },
+  {
+    "from": "/files/praktica-ee2-article-german.pdf/",
+    "to": "/files/praktica-ee2-article-german/"
+  },
+  {
+    "from": "/files/praktica-l-german-service-manual.pdf/",
+    "to": "/files/praktica-l-service-manual-german/"
+  },
+  {
+    "from": "/files/praktica/praktica-b100-wiring-diagram.pdf/",
+    "to": "/files/praktica-b100-wiring-diagram/"
+  },
+  {
+    "from": "/files/praktica/praktica-ee2-article-german.pdf/",
+    "to": "/files/praktica-ee2-article-german/"
+  },
+  {
+    "from": "/files/praktica/praktica-iv-exploded-diagram.pdf/",
+    "to": "/files/praktica-iv-exploded-diagram/"
+  },
+  {
+    "from": "/files/praktica/praktica-l-german-service-manual.pdf/",
+    "to": "/files/praktica-l-service-manual-german/"
+  },
+  {
+    "from": "/files/praktica/praktica-l-service-manual-german.pdf/",
+    "to": "/files/praktica-l-service-manual-german/"
+  },
+  {
+    "from": "/files/prontor-press-shutter-repair-manual.pdf/",
+    "to": "/files/prontor-press-shutter-repair-manual/"
+  },
+  {
+    "from": "/files/prontor-s-sv-svs1-repair-manual-part2.pdf/",
+    "to": "/files/prontor-s-sv-svs1-repair-manual-part2/"
+  },
+  {
+    "from": "/files/prontor-s-sv-svs1-repair-manual.pdf/",
+    "to": "/files/prontor-s-sv-svs1-repair-manual/"
+  },
+  {
+    "from": "/files/prontor/prontor-compur-no-0-shutter-parts-list.pdf/",
+    "to": "/files/prontor-compur-no-0-shutter-parts-list/"
+  },
+  {
+    "from": "/files/prontor/prontor-compur-no-1-shutter-parts-list.pdf/",
+    "to": "/files/prontor-compur-no-1-shutter-parts-list/"
+  },
+  {
+    "from": "/files/prontor/prontor-compur-no-3-shutter-parts-list.pdf/",
+    "to": "/files/prontor-compur-no-3-shutter-parts-list/"
+  },
+  {
+    "from": "/files/prontor/prontor-compur-rapid-shutter-repair-manual.pdf/",
+    "to": "/files/prontor-compur-rapid-shutter-service-manual/"
+  },
+  {
+    "from": "/files/prontor/prontor-compur-rapid-shutter-service-manual.pdf/",
+    "to": "/files/prontor-compur-rapid-shutter-service-manual/"
+  },
+  {
+    "from": "/files/prontor/prontor-press-shutter-repair-manual.pdf/",
+    "to": "/files/prontor-press-shutter-repair-manual/"
+  },
+  {
+    "from": "/files/prontor/prontor-s-sv-svs1-repair-manual-part2.pdf/",
+    "to": "/files/prontor-s-sv-svs1-repair-manual-part2/"
+  },
+  {
+    "from": "/files/prontor/prontor-s-sv-svs1-repair-manual.pdf/",
+    "to": "/files/prontor-s-sv-svs1-repair-manual/"
+  },
+  {
+    "from": "/files/prontor/prontor-synchro-compur-shutter-national-camera-guide.pdf/",
+    "to": "/files/prontor-synchro-compur-shutter-national-camera-guide/"
+  },
+  {
+    "from": "/files/prontor/prontor-synchro-compur-shutter-service-manual.pdf/",
+    "to": "/files/prontor-synchro-compur-shutter-service-manual/"
+  },
+  {
+    "from": "/files/rick-oleson-rollei-rolleicord-focusing-screen-installation-guide/",
+    "to": "/files/rick-oleson-rollei-rolleicord-i-iva-focusing-screen-installation-guide/"
+  },
+  {
+    "from": "/files/rick-oleson-rollei-rolleiflex-6008-af-focusing-screen-installation-guide/",
+    "to": "/products/rollei/rolleiflex-6008-af/"
+  },
+  {
+    "from": "/files/rick-oleson-rollei-rolleiflex-focusing-screen-installation-guide/",
+    "to": "/products/rollei/rolleiflex-fx/"
+  },
+  {
+    "from": "/files/rick-oleson-rollei-rolleiflex-sl-66-focusing-screen-installation-guide/",
+    "to": "/products/rollei/rolleiflex-sl-66/"
+  },
+  {
+    "from": "/files/ricoh-kr-10-repair-manual.pdf/",
+    "to": "/files/ricoh-kr-10-repair-manual/"
+  },
+  {
+    "from": "/files/ricoh-xf-30-repair-manual.pdf/",
+    "to": "/files/ricoh-xf-30-repair-manual/"
+  },
+  {
+    "from": "/files/ricoh-xr-1-repair-manual.pdf/",
+    "to": "/files/ricoh-xr-1-repair-manual/"
+  },
+  {
+    "from": "/files/ricoh-xr-6-repair-manual.pdf/",
+    "to": "/files/ricoh-xr-6-repair-manual/"
+  },
+  {
+    "from": "/files/ricoh-xr-7-repair-manual.pdf/",
+    "to": "/files/ricoh-xr-7-repair-manual/"
+  },
+  {
+    "from": "/files/ricoh/ricoh-kr-10-repair-manual.pdf/",
+    "to": "/files/ricoh-kr-10-repair-manual/"
+  },
+  {
+    "from": "/files/ricoh/ricoh-kr-10m-repair-manual.pdf/",
+    "to": "/files/ricoh-kr-10m-repair-manual/"
+  },
+  {
+    "from": "/files/ricoh/ricoh-xf-30-repair-manual.pdf/",
+    "to": "/files/ricoh-xf-30-repair-manual/"
+  },
+  {
+    "from": "/files/ricoh/ricoh-xr-1-repair-manual.pdf/",
+    "to": "/files/ricoh-xr-1-repair-manual/"
+  },
+  {
+    "from": "/files/ricoh/ricoh-xr-6-repair-manual.pdf/",
+    "to": "/files/ricoh-xr-6-repair-manual/"
+  },
+  {
+    "from": "/files/ricoh/ricoh-xr-7-repair-manual.pdf/",
+    "to": "/files/ricoh-xr-7-repair-manual/"
+  },
+  {
+    "from": "/files/rollei-35-led-repair-manual.pdf/",
+    "to": "/files/rollei-35-led-repair-manual/"
+  },
+  {
+    "from": "/files/rollei-35-repair-manual.pdf/",
+    "to": "/files/rollei-35-repair-manual/"
+  },
+  {
+    "from": "/files/rollei-35s-repair-manual.pdf/",
+    "to": "/files/rollei-35s-repair-manual/"
+  },
+  {
+    "from": "/files/rollei-camera-35-repair-manual.pdf/",
+    "to": "/files/rollei-camera-35-repair-manual/"
+  },
+  {
+    "from": "/files/rollei-rolleiflex-sl-66-service-manual.pdf/",
+    "to": "/files/rollei-rolleiflex-sl-66-service-manual/"
+  },
+  {
+    "from": "/files/rollei-rolleiflex-tlr-parts-list.pdf/",
+    "to": "/files/rollei-rolleiflex-tlr-parts-list/"
+  },
+  {
+    "from": "/files/rollei-sl35-e-service-manual.pdf/",
+    "to": "/files/rollei-sl35-e-service-manual/"
+  },
+  {
+    "from": "/files/rollei/rollei-35-led-repair-manual.pdf/",
+    "to": "/files/rollei-35-led-repair-manual/"
+  },
+  {
+    "from": "/files/rollei/rollei-35-repair-manual.pdf/",
+    "to": "/files/rollei-35-repair-manual/"
+  },
+  {
+    "from": "/files/rollei/rollei-35s-repair-manual.pdf/",
+    "to": "/files/rollei-35s-repair-manual/"
+  },
+  {
+    "from": "/files/rollei/rollei-b35-repair-manual.pdf/",
+    "to": "/files/rollei-b35-repair-manual/"
+  },
+  {
+    "from": "/files/rollei/rollei-camera-35-repair-manual.pdf/",
+    "to": "/files/rollei-camera-35-repair-manual/"
+  },
+  {
+    "from": "/files/rollei/rollei-rolleiflex-sl-66-service-manual.pdf/",
+    "to": "/files/rollei-rolleiflex-sl-66-service-manual/"
+  },
+  {
+    "from": "/files/rollei/rollei-rolleiflex-tlr-national-camera-guide.pdf/",
+    "to": "/files/rollei-rolleiflex-tlr-national-camera-guide/"
+  },
+  {
+    "from": "/files/rollei/rollei-rolleiflex-tlr-parts-list.pdf/",
+    "to": "/files/rollei-rolleiflex-tlr-parts-list/"
+  },
+  {
+    "from": "/files/rollei/rollei-sl35-e-service-manual.pdf/",
+    "to": "/files/rollei-sl35-e-service-manual/"
+  },
+  {
+    "from": "/files/rollei/rollei-sl35-repair-guide.pdf/",
+    "to": "/files/rollei-sl35-repair-guide/"
+  },
+  {
+    "from": "/files/rollei/rollei-sl35-service-manual.pdf/",
+    "to": "/files/rollei-sl35-service-manual/"
+  },
+  {
+    "from": "/files/rollei/rollei-xf35-repair-manual.pdf/",
+    "to": "/files/rollei-xf35-repair-manual/"
+  },
+  {
+    "from": "/files/seagull/seagull-4a-repair-guide.pdf/",
+    "to": "/files/seagull-4a-repair-guide/"
+  },
+  {
+    "from": "/files/seiko/seiko-0-shutter-article.pdf/",
+    "to": "/files/seiko-0-shutter-article/"
+  },
+  {
+    "from": "/files/spt-journal/mamiya-500tl-1000tl-repair-spt.pdf/",
+    "to": "/files/mamiya-500tl-1000tl-repair-spt/"
+  },
+  {
+    "from": "/files/spt-journal/pentax-p30-p3-spt-journal.pdf/",
+    "to": "/files/pentax-p30-p3-spt-journal/"
+  },
+  {
+    "from": "/files/spt-journal/spt-journal-spt-dialog-hasselblad-500.pdf/",
+    "to": "/files/spt-journal-spt-dialog-hasselblad-500/"
+  },
+  {
+    "from": "/files/spt-journal/spt-journal-spt-fujica-ax5.pdf/",
+    "to": "/files/spt-journal-spt-fujica-ax5/"
+  },
+  {
+    "from": "/files/spt-journal/spt-minolta-xg-update-spt-journal.pdf/",
+    "to": "/files/spt-minolta-xg-update-spt-journal/"
+  },
+  {
+    "from": "/files/spt-journal/yashica-fr1-fr2-spt-journal.pdf/",
+    "to": "/files/yashica-fr1-fr2-spt-journal/"
+  },
+  {
+    "from": "/files/topcon-ic-1-auto-repair-manual.pdf/",
+    "to": "/files/topcon-ic-1-auto-repair-manual/"
+  },
+  {
+    "from": "/files/topcon-super-d-repair-manual.pdf/",
+    "to": "/files/topcon-super-d-repair-manual/"
+  },
+  {
+    "from": "/files/topcon-super-dm-repair-manual.pdf/",
+    "to": "/files/topcon-super-dm-repair-manual/"
+  },
+  {
+    "from": "/files/topcon/topcon-ic-1-auto-repair-manual.pdf/",
+    "to": "/files/topcon-ic-1-auto-repair-manual/"
+  },
+  {
+    "from": "/files/topcon/topcon-super-d-repair-manual.pdf/",
+    "to": "/files/topcon-super-d-repair-manual/"
+  },
+  {
+    "from": "/files/topcon/topcon-super-dm-repair-manual.pdf/",
+    "to": "/files/topcon-super-dm-repair-manual/"
+  },
+  {
+    "from": "/files/viewmaster/viewmaster-personal-stereo-camera-repair-manual.pdf/",
+    "to": "/files/viewmaster-personal-stereo-camera-repair-manual/"
+  },
+  {
+    "from": "/files/voigtlander-vito-c-repair-manual.pdf/",
+    "to": "/files/voigtlander-vito-c-repair-manual/"
+  },
+  {
+    "from": "/files/voigtlander/voigtlander-bessamatic-repair-manual.pdf/",
+    "to": "/files/voigtlander-bessamatic-repair-manual/"
+  },
+  {
+    "from": "/files/voigtlander/voigtlander-vito-c-repair-manual.pdf/",
+    "to": "/files/voigtlander-vito-c-repair-manual/"
+  },
+  {
+    "from": "/files/wollensak/wollensak-alphax-shutter-diagram.pdf/",
+    "to": "/files/wollensak-alphax-shutter-diagram/"
+  },
+  {
+    "from": "/files/wollensak/wollensak-rapax-shutters-disassembly-charts.pdf/",
+    "to": "/files/wollensak-rapax-shutters-disassembly-charts/"
+  },
+  {
+    "from": "/files/yashica-107-repair-manual.pdf/",
+    "to": "/files/yashica-107-repair-manual/"
+  },
+  {
+    "from": "/files/yashica-270-auto-focus-repair-manual.pdf/",
+    "to": "/files/yashica-270-auto-focus-repair-manual/"
+  },
+  {
+    "from": "/files/yashica-300-auto-focus-repair-manual.pdf/",
+    "to": "/files/yashica-300-auto-focus-repair-manual/"
+  },
+  {
+    "from": "/files/yashica-d-tlr-exploded-diagram.pdf/",
+    "to": "/files/yashica-d-tlr-exploded-diagram/"
+  },
+  {
+    "from": "/files/yashica-dental-eye-3-repair-manual.pdf/",
+    "to": "/files/yashica-dental-eye-3-repair-manual/"
+  },
+  {
+    "from": "/files/yashica-electro-35-repair-manual.pdf/",
+    "to": "/products/yashica/electro-35/"
+  },
+  {
+    "from": "/files/yashica-electro-35-repair-manual/",
+    "to": "/products/yashica/electro-35/"
+  },
+  {
+    "from": "/files/yashica-fr-i-exploded-diagram.pdf/",
+    "to": "/files/yashica-fr-i-exploded-diagram/"
+  },
+  {
+    "from": "/files/yashica-fr-i-fr-ii-repair-manual.pdf/",
+    "to": "/files/yashica-fr-i-fr-ii-repair-manual/"
+  },
+  {
+    "from": "/files/yashica-fr-ii-exploded-diagram.pdf/",
+    "to": "/files/yashica-fr-ii-exploded-diagram/"
+  },
+  {
+    "from": "/files/yashica-fx-1-exploded-diagram.pdf/",
+    "to": "/files/yashica-fx-1-exploded-diagram/"
+  },
+  {
+    "from": "/files/yashica-fx-103-exploded-diagram.pdf/",
+    "to": "/files/yashica-fx-103-exploded-diagram/"
+  },
+  {
+    "from": "/files/yashica-fx-103-repair-manual.pdf/",
+    "to": "/files/yashica-fx-103-repair-manual/"
+  },
+  {
+    "from": "/files/yashica-fx-2-exploded-diagram.pdf/",
+    "to": "/files/yashica-fx-2-exploded-diagram/"
+  },
+  {
+    "from": "/files/yashica-fx-3-fx-7-exploded-diagram.pdf/",
+    "to": "/files/yashica-fx-3-fx-7-exploded-diagram/"
+  },
+  {
+    "from": "/files/yashica-fx-3-fx-7-repair-manual.pdf/",
+    "to": "/files/yashica-fx-3-fx-7-repair-manual/"
+  },
+  {
+    "from": "/files/yashica-fx-3-super-exploded-diagram.pdf/",
+    "to": "/files/yashica-fx-3-super-exploded-diagram/"
+  },
+  {
+    "from": "/files/yashica-fx-d-quartz-exploded-diagram.pdf/",
+    "to": "/files/yashica-fx-d-quartz-exploded-diagram/"
+  },
+  {
+    "from": "/files/yashica-fx-d-quartz-repair-manual.pdf/",
+    "to": "/files/yashica-fx-d-quartz-repair-manual/"
+  },
+  {
+    "from": "/files/yashica-mat-124g-tlr-exploded-diagram.pdf/",
+    "to": "/files/yashica-mat-124g-tlr-exploded-diagram/"
+  },
+  {
+    "from": "/files/yashica-mat-em-tlr-parts-list.pdf/",
+    "to": "/files/yashica-mat-em-tlr-parts-list/"
+  },
+  {
+    "from": "/files/yashica-t2-repair-manual.pdf/",
+    "to": "/files/yashica-t2-repair-manual/"
+  },
+  {
+    "from": "/files/yashica-t4-repair-manual.pdf/",
+    "to": "/files/yashica-t4-repair-manual/"
+  },
+  {
+    "from": "/files/yashica-t4-super-repair-manual.pdf/",
+    "to": "/files/yashica-t4-super-repair-manual/"
+  },
+  {
+    "from": "/files/yashica-tl-electro-x-exploded-diagram.pdf/",
+    "to": "/files/yashica-tl-electro-x-exploded-diagram/"
+  },
+  {
+    "from": "/files/yashica-tl-electro-x-service-manual.pdf/",
+    "to": "/files/yashica-tl-electro-x-service-manual/"
+  },
+  {
+    "from": "/files/yashica-tl-super-exploded-diagram.pdf/",
+    "to": "/files/yashica-tl-super-exploded-diagram/"
+  },
+  {
+    "from": "/files/yashica/yashica-107-repair-manual.pdf/",
+    "to": "/files/yashica-107-repair-manual/"
+  },
+  {
+    "from": "/files/yashica/yashica-270-auto-focus-repair-manual.pdf/",
+    "to": "/files/yashica-270-auto-focus-repair-manual/"
+  },
+  {
+    "from": "/files/yashica/yashica-300-auto-focus-repair-manual.pdf/",
+    "to": "/files/yashica-300-auto-focus-repair-manual/"
+  },
+  {
+    "from": "/files/yashica/yashica-d-tlr-exploded-diagram.pdf/",
+    "to": "/files/yashica-d-tlr-exploded-diagram/"
+  },
+  {
+    "from": "/files/yashica/yashica-dental-eye-3-repair-manual.pdf/",
+    "to": "/files/yashica-dental-eye-3-repair-manual/"
+  },
+  {
+    "from": "/files/yashica/yashica-dental-eye-ii-exploded-diagram.pdf/",
+    "to": "/files/yashica-dental-eye-ii-exploded-diagram/"
+  },
+  {
+    "from": "/files/yashica/yashica-electro-35-national-camera-guide.pdf/",
+    "to": "/files/yashica-electro-35-national-camera-guide/"
+  },
+  {
+    "from": "/files/yashica/yashica-electro-35-repair-manual.pdf/",
+    "to": "/products/yashica/electro-35/"
+  },
+  {
+    "from": "/files/yashica/yashica-fr-i-exploded-diagram.pdf/",
+    "to": "/files/yashica-fr-i-exploded-diagram/"
+  },
+  {
+    "from": "/files/yashica/yashica-fr-i-fr-ii-repair-manual.pdf/",
+    "to": "/files/yashica-fr-i-fr-ii-repair-manual/"
+  },
+  {
+    "from": "/files/yashica/yashica-fr-ii-exploded-diagram.pdf/",
+    "to": "/files/yashica-fr-ii-exploded-diagram/"
+  },
+  {
+    "from": "/files/yashica/yashica-fx-1-exploded-diagram.pdf/",
+    "to": "/files/yashica-fx-1-exploded-diagram/"
+  },
+  {
+    "from": "/files/yashica/yashica-fx-103-exploded-diagram.pdf/",
+    "to": "/files/yashica-fx-103-exploded-diagram/"
+  },
+  {
+    "from": "/files/yashica/yashica-fx-103-repair-manual.pdf/",
+    "to": "/files/yashica-fx-103-repair-manual/"
+  },
+  {
+    "from": "/files/yashica/yashica-fx-2-exploded-diagram.pdf/",
+    "to": "/files/yashica-fx-2-exploded-diagram/"
+  },
+  {
+    "from": "/files/yashica/yashica-fx-3-fx-7-exploded-diagram.pdf/",
+    "to": "/files/yashica-fx-3-fx-7-exploded-diagram/"
+  },
+  {
+    "from": "/files/yashica/yashica-fx-3-fx-7-repair-manual.pdf/",
+    "to": "/files/yashica-fx-3-fx-7-repair-manual/"
+  },
+  {
+    "from": "/files/yashica/yashica-fx-3-super-exploded-diagram.pdf/",
+    "to": "/files/yashica-fx-3-super-exploded-diagram/"
+  },
+  {
+    "from": "/files/yashica/yashica-fx-d-quartz-exploded-diagram.pdf/",
+    "to": "/files/yashica-fx-d-quartz-exploded-diagram/"
+  },
+  {
+    "from": "/files/yashica/yashica-fx-d-quartz-repair-manual.pdf/",
+    "to": "/files/yashica-fx-d-quartz-repair-manual/"
+  },
+  {
+    "from": "/files/yashica/yashica-mat-124g-tlr-exploded-diagram.pdf/",
+    "to": "/files/yashica-mat-124g-tlr-exploded-diagram/"
+  },
+  {
+    "from": "/files/yashica/yashica-mat-em-tlr-parts-list.pdf/",
+    "to": "/files/yashica-mat-em-tlr-parts-list/"
+  },
+  {
+    "from": "/files/yashica/yashica-t2-repair-manual.pdf/",
+    "to": "/files/yashica-t2-repair-manual/"
+  },
+  {
+    "from": "/files/yashica/yashica-t4-repair-manual.pdf/",
+    "to": "/files/yashica-t4-repair-manual/"
+  },
+  {
+    "from": "/files/yashica/yashica-t4-super-repair-manual.pdf/",
+    "to": "/files/yashica-t4-super-repair-manual/"
+  },
+  {
+    "from": "/files/yashica/yashica-tl-electro-x-exploded-diagram.pdf/",
+    "to": "/files/yashica-tl-electro-x-exploded-diagram/"
+  },
+  {
+    "from": "/files/yashica/yashica-tl-electro-x-service-manual.pdf/",
+    "to": "/files/yashica-tl-electro-x-service-manual/"
+  },
+  {
+    "from": "/files/yashica/yashica-tl-super-exploded-diagram.pdf/",
+    "to": "/files/yashica-tl-super-exploded-diagram/"
+  },
+  {
+    "from": "/files/zeiss-ikon-contaflex-service-manual.pdf/",
+    "to": "/files/zeiss-ikon-contaflex-service-manual/"
+  },
+  {
+    "from": "/files/zeiss-ikon-contaflex-super-b-service-manual.pdf/",
+    "to": "/files/zeiss-ikon-contaflex-super-b-service-manual/"
+  },
+  {
+    "from": "/files/zeiss-ikon-contaflex-super-rapid-prima-service-manual.pdf/",
+    "to": "/files/zeiss-ikon-contaflex-super-rapid-prima-service-manual/"
+  },
+  {
+    "from": "/files/zeiss-ikon-contax-iia-iiia-service-manual-german.pdf/",
+    "to": "/files/zeiss-ikon-contax-iia-iiia-service-manual-german/"
+  },
+  {
+    "from": "/files/zeiss-ikon-contessa-matic-e-service-manual.pdf/",
+    "to": "/files/zeiss-ikon-contessa-matic-e-service-manual/"
+  },
+  {
+    "from": "/files/zeiss-ikon-contessa-matic-service-manual.pdf/",
+    "to": "/files/zeiss-ikon-contessa-matic-service-manual/"
+  },
+  {
+    "from": "/files/zeiss-ikon-ikoflex-ib-ic-favorit-service-manual.pdf/",
+    "to": "/files/zeiss-ikon-ikoflex-ib-ic-favorit-service-manual/"
+  },
+  {
+    "from": "/files/zeiss-ikon/zeiss-ikon-contaflex-rapid-super-prima-parts-list.pdf/",
+    "to": "/files/zeiss-ikon-contaflex-rapid-super-prima-parts-list/"
+  },
+  {
+    "from": "/files/zeiss-ikon/zeiss-ikon-contaflex-service-manual.pdf/",
+    "to": "/files/zeiss-ikon-contaflex-service-manual/"
+  },
+  {
+    "from": "/files/zeiss-ikon/zeiss-ikon-contaflex-super-b-parts-list.pdf/",
+    "to": "/files/zeiss-ikon-contaflex-super-b-parts-list/"
+  },
+  {
+    "from": "/files/zeiss-ikon/zeiss-ikon-contaflex-super-b-repair-supplement.pdf/",
+    "to": "/files/zeiss-ikon-contaflex-super-b-repair-supplement/"
+  },
+  {
+    "from": "/files/zeiss-ikon/zeiss-ikon-contaflex-super-b-service-manual.pdf/",
+    "to": "/files/zeiss-ikon-contaflex-super-b-service-manual/"
+  },
+  {
+    "from": "/files/zeiss-ikon/zeiss-ikon-contaflex-super-rapid-prima-service-manual.pdf/",
+    "to": "/files/zeiss-ikon-contaflex-super-rapid-prima-service-manual/"
+  },
+  {
+    "from": "/files/zeiss-ikon/zeiss-ikon-contaflex-super-repair-manual-german.pdf/",
+    "to": "/files/zeiss-ikon-contaflex-super-repair-manual-german/"
+  },
+  {
+    "from": "/files/zeiss-ikon/zeiss-ikon-contax-iia-iiia-service-manual-german.pdf/",
+    "to": "/files/zeiss-ikon-contax-iia-iiia-service-manual-german/"
+  },
+  {
+    "from": "/files/zeiss-ikon/zeiss-ikon-contessa-matic-e-service-manual.pdf/",
+    "to": "/files/zeiss-ikon-contessa-matic-e-service-manual/"
+  },
+  {
+    "from": "/files/zeiss-ikon/zeiss-ikon-contessa-matic-service-manual.pdf/",
+    "to": "/files/zeiss-ikon-contessa-matic-service-manual/"
+  },
+  {
+    "from": "/files/zeiss-ikon/zeiss-ikon-ikoflex-ib-ic-favorit-service-manual.pdf/",
+    "to": "/files/zeiss-ikon-ikoflex-ib-ic-favorit-service-manual/"
+  },
+  {
+    "from": "/files/zenit/zenit-e-service-manual.pdf/",
+    "to": "/files/zenit-e-service-manual/"
+  },
+  {
+    "from": "/files/zorki/zorki-4-cla-article.pdf/",
+    "to": "/files/zorki-4-cla-article/"
+  },
+  {
+    "from": "/files/zorki/zorki-4-repair-guide.pdf/",
+    "to": "/files/zorki-4-repair-guide/"
+  },
+  {
+    "from": "/files/zorki/zorki-4-repair-manual.pdf/",
+    "to": "/products/zorki/4/"
   }
 ]

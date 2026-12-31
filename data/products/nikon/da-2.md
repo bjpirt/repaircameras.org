@@ -1,6 +1,8 @@
 ---
 model: DA-2
 productType: camera-accessories
+styles:
+  - finders-and-focusing-units
 ---
 
 

@@ -1,0 +1,453 @@
+[
+  {
+    "slug": "nikon-f",
+    "label": "Nikon F",
+    "note": "Every generation: non-AI, AI, AI-S and AF"
+  },
+  {
+    "slug": "nikon-z",
+    "label": "Nikon Z",
+    "note": "The mirrorless cameras' mount, FX and DX"
+  },
+  {
+    "slug": "canon-fd",
+    "label": "Canon FD",
+    "note": "Canon FL and R lenses and bodies too"
+  },
+  {
+    "slug": "canon-ef",
+    "label": "Canon EF",
+    "note": "EF-S too"
+  },
+  {
+    "slug": "canon-ex",
+    "label": "Canon EX",
+    "note": "Only the front of the lens is swapped"
+  },
+  {
+    "slug": "minolta-sr",
+    "label": "Minolta SR",
+    "note": "MC and MD lenses"
+  },
+  {
+    "slug": "minolta-sony-a",
+    "label": "Minolta/Sony A",
+    "note": "Minolta AF (Dynax, Maxxum) and Sony Alpha"
+  },
+  {
+    "slug": "pentax-k",
+    "label": "Pentax K",
+    "note": "Every generation: K, KA and KAF"
+  },
+  {
+    "slug": "m42",
+    "label": "M42"
+  },
+  {
+    "slug": "olympus-om",
+    "label": "Olympus OM"
+  },
+  {
+    "slug": "contax-yashica",
+    "label": "Contax/Yashica"
+  },
+  {
+    "slug": "konica-ar",
+    "label": "Konica AR"
+  },
+  {
+    "slug": "konica-f",
+    "label": "Konica F"
+  },
+  {
+    "slug": "exakta",
+    "label": "Exakta",
+    "note": "Topcon's RE lenses and bodies too"
+  },
+  {
+    "slug": "topcon-uv",
+    "label": "Topcon UV"
+  },
+  {
+    "slug": "praktina",
+    "label": "Praktina"
+  },
+  {
+    "slug": "praktica-b",
+    "label": "Praktica B"
+  },
+  {
+    "slug": "leica-r",
+    "label": "Leica R"
+  },
+  {
+    "slug": "rollei-qbm",
+    "label": "Rollei QBM",
+    "note": "Rolleiflex SL35 and later Voigtländer SLRs"
+  },
+  {
+    "slug": "icarex-bm",
+    "label": "Icarex BM"
+  },
+  {
+    "slug": "dkl",
+    "label": "DKL",
+    "note": "Retina Reflex, Bessamatic and Vitessa T; not every DKL lens fits every body"
+  },
+  {
+    "slug": "fujica-x",
+    "label": "Fujica X"
+  },
+  {
+    "slug": "sigma-sa",
+    "label": "Sigma SA"
+  },
+  {
+    "slug": "miranda",
+    "label": "Miranda"
+  },
+  {
+    "slug": "petri",
+    "label": "Petri"
+  },
+  {
+    "slug": "alpa",
+    "label": "Alpa"
+  },
+  {
+    "slug": "mamiya-ze",
+    "label": "Mamiya ZE"
+  },
+  {
+    "slug": "mamiya-cs",
+    "label": "Mamiya CS",
+    "note": "The NC1000 and NC1000S"
+  },
+  {
+    "slug": "kowa-se-set",
+    "label": "Kowa SE/SET"
+  },
+  {
+    "slug": "kiev-15",
+    "label": "Kiev 15"
+  },
+  {
+    "slug": "kmz-start",
+    "label": "KMZ Start",
+    "note": "The Start SLR's own bayonet, not the M39 of KMZ's Zenits"
+  },
+  {
+    "slug": "zenit-m39",
+    "label": "Zenit M39",
+    "note": "The same thread as Leica screw, but set for an SLR's longer register, so lenses don't swap"
+  },
+  {
+    "slug": "leica-m",
+    "label": "Leica M"
+  },
+  {
+    "slug": "leica-screw",
+    "label": "Leica screw (M39)",
+    "note": "Also called LTM: Canon and Nikon rangefinder lenses, FED and Zorki"
+  },
+  {
+    "slug": "robot-screw",
+    "label": "Robot screw (M26)"
+  },
+  {
+    "slug": "contax-rangefinder",
+    "label": "Contax rangefinder",
+    "note": "Kiev rangefinders too"
+  },
+  {
+    "slug": "nikon-s",
+    "label": "Nikon S"
+  },
+  {
+    "slug": "contax-g",
+    "label": "Contax G"
+  },
+  {
+    "slug": "argus-c3",
+    "label": "Argus C3"
+  },
+  {
+    "slug": "argus-c44",
+    "label": "Argus C44"
+  },
+  {
+    "slug": "voigtlander-prominent",
+    "label": "Voigtländer Prominent"
+  },
+  {
+    "slug": "kodak-ektra",
+    "label": "Kodak Ektra"
+  },
+  {
+    "slug": "hasselblad-v",
+    "label": "Hasselblad V"
+  },
+  {
+    "slug": "hasselblad-1000f-1600f",
+    "label": "Hasselblad 1000F/1600F"
+  },
+  {
+    "slug": "bronica-s2",
+    "label": "Bronica S2"
+  },
+  {
+    "slug": "bronica-etr",
+    "label": "Bronica ETR"
+  },
+  {
+    "slug": "bronica-sq",
+    "label": "Bronica SQ"
+  },
+  {
+    "slug": "bronica-gs-1",
+    "label": "Bronica GS-1"
+  },
+  {
+    "slug": "mamiya-645",
+    "label": "Mamiya 645"
+  },
+  {
+    "slug": "mamiya-rb67",
+    "label": "Mamiya RB67"
+  },
+  {
+    "slug": "mamiya-rz67",
+    "label": "Mamiya RZ67"
+  },
+  {
+    "slug": "mamiya-tlr",
+    "label": "Mamiya TLR"
+  },
+  {
+    "slug": "mamiya-7",
+    "label": "Mamiya 7"
+  },
+  {
+    "slug": "mamiya-6",
+    "label": "Mamiya 6",
+    "note": "The 6x6 rangefinder of 1989, not the folding Mamiya Six"
+  },
+  {
+    "slug": "mamiya-press",
+    "label": "Mamiya Press"
+  },
+  {
+    "slug": "polaroid-600se",
+    "label": "Polaroid 600SE",
+    "note": "Like the Mamiya Press's, but lenses don't swap"
+  },
+  {
+    "slug": "pentax-67",
+    "label": "Pentax 67"
+  },
+  {
+    "slug": "pentax-645",
+    "label": "Pentax 645"
+  },
+  {
+    "slug": "contax-645",
+    "label": "Contax 645"
+  },
+  {
+    "slug": "contaflex-pro-tessar",
+    "label": "Contaflex Pro-Tessar",
+    "note": "Only the front of the lens is swapped: the Contaflex III, IV, Rapid and Super models"
+  },
+  {
+    "slug": "zeiss-ikon-pantar",
+    "label": "Zeiss Ikon Pantar",
+    "note": "Only the front of the lens is swapped: the Contaflex Alpha, Beta and Prima, and the Contina III"
+  },
+  {
+    "slug": "rolleiflex-sl26",
+    "label": "Rolleiflex SL26",
+    "note": "Only the front of the lens is swapped"
+  },
+  {
+    "slug": "pentacon-six",
+    "label": "Pentacon Six",
+    "note": "Praktisix and Kiev 60 too"
+  },
+  {
+    "slug": "kiev-88",
+    "label": "Kiev 88",
+    "note": "Salyut and Zenith 80 too"
+  },
+  {
+    "slug": "rollei-sl66",
+    "label": "Rollei SL66"
+  },
+  {
+    "slug": "rollei-6000",
+    "label": "Rollei 6000"
+  },
+  {
+    "slug": "kowa-six",
+    "label": "Kowa Six"
+  },
+  {
+    "slug": "norita-66",
+    "label": "Norita 66"
+  },
+  {
+    "slug": "fuji-gx680",
+    "label": "Fuji GX680"
+  },
+  {
+    "slug": "koni-omega",
+    "label": "Koni-Omega"
+  },
+  {
+    "slug": "olympus-pen-f",
+    "label": "Olympus Pen F"
+  },
+  {
+    "slug": "pentax-110",
+    "label": "Pentax 110"
+  },
+  {
+    "slug": "nikonos",
+    "label": "Nikonos"
+  },
+  {
+    "slug": "fujita-66",
+    "label": "Fujita 66",
+    "note": "Kalimar Reflex and Kalimar 660 too"
+  },
+  {
+    "slug": "exakta-6x6",
+    "label": "Exakta 6x6",
+    "note": "Ihagee's own 6x6 cameras; the 1980s Exakta 66 takes Pentacon Six lenses"
+  },
+  {
+    "slug": "clarus",
+    "label": "Clarus"
+  },
+  {
+    "slug": "ducati-sogno",
+    "label": "Ducati Sogno"
+  },
+  {
+    "slug": "fujica-g690",
+    "label": "Fujica G690"
+  },
+  {
+    "slug": "graflex-ke-4",
+    "label": "Graflex KE-4"
+  },
+  {
+    "slug": "graflex-xl",
+    "label": "Graflex XL"
+  },
+  {
+    "slug": "kodak-signet-80",
+    "label": "Kodak Signet 80"
+  },
+  {
+    "slug": "koni-omegaflex",
+    "label": "Koni-Omegaflex"
+  },
+  {
+    "slug": "kw-pilot-super",
+    "label": "KW Pilot Super"
+  },
+  {
+    "slug": "nord",
+    "label": "Nord"
+  },
+  {
+    "slug": "perfex",
+    "label": "Perfex"
+  },
+  {
+    "slug": "universal-mercury",
+    "label": "Universal Mercury"
+  },
+  {
+    "slug": "yashica-af",
+    "label": "Yashica AF"
+  },
+  {
+    "slug": "werra",
+    "label": "Werra"
+  },
+  {
+    "slug": "agfa-ambi-silette",
+    "label": "Agfa Ambi Silette"
+  },
+  {
+    "slug": "agfa-ambiflex",
+    "label": "Agfa Ambiflex",
+    "note": "Agfaflex too"
+  },
+  {
+    "slug": "sony-e",
+    "label": "Sony E"
+  },
+  {
+    "slug": "fuji-x",
+    "label": "Fuji X"
+  },
+  {
+    "slug": "c-mount",
+    "label": "C-mount"
+  },
+  {
+    "slug": "d-mount",
+    "label": "D-mount"
+  },
+  {
+    "slug": "arri",
+    "label": "Arri",
+    "note": "Standard and bayonet"
+  },
+  {
+    "slug": "bolex-bayonet",
+    "label": "Bolex bayonet",
+    "note": "The H16 SB, SBM and EBM"
+  },
+  {
+    "slug": "cinema-products-cp",
+    "label": "Cinema Products CP",
+    "note": "The CP-16R and CP-16RA"
+  },
+  {
+    "slug": "sony-b4",
+    "label": "2/3-inch video (B4)",
+    "note": "Broadcast video cameras"
+  },
+  {
+    "slug": "rms",
+    "label": "RMS thread",
+    "note": "The microscope thread, on macro lenses for bellows"
+  },
+  {
+    "slug": "t2",
+    "label": "T2"
+  },
+  {
+    "slug": "t4",
+    "label": "T4"
+  },
+  {
+    "slug": "ys",
+    "label": "YS"
+  },
+  {
+    "slug": "adaptall",
+    "label": "Adaptall"
+  },
+  {
+    "slug": "adapt-a-matic",
+    "label": "Adapt-a-matic"
+  },
+  {
+    "slug": "enna-sockel",
+    "label": "Enna Sockel"
+  }
+]

@@ -1,6 +1,14 @@
 ---
 model: Nikkormat
 productType: film-cameras
+styles:
+  - slr
+film:
+  - 35mm
+mounts:
+  - nikon-f
+aliases:
+  - Nikomat
 ---
 
-The Nikkormat, Nikon's lower-priced 35mm SLR of 1965 to 1978, taking the same F-mount lenses as the Nikon F: the FS, FT, FTN, FT2, FT3, EL and EL2. The documents here are written for the family rather than one model.
+The Nikkormat is a family of 35mm single-lens reflexes that Nikon introduced in 1965, called Nikomat in Japan. They take Nikon F-mount lenses but have a fixed prism and a vertical-travel metal shutter. The FT, FTn, FT2 and FT3 are mechanical with a built-in meter, and the FS has none. The EL and ELW have an electronic shutter and aperture-priority exposure.

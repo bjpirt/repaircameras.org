@@ -1,6 +1,14 @@
 ---
 model: Auto Chinon 55mm f/1.7
 productType: lenses
+styles:
+  - standard
+mounts:
+  - m42
+focalLength:
+  min: 55
+  max: 55
+maxAperture: 1.7
 ---
 
-The Auto Chinon 55mm f/1.7 is the smaller and lighter of the two standard lenses supplied with the Chinon CE-3 Memotron and CM-3. It is an M42 (Praktica) screw-mount lens with 6 elements in 5 groups, an automatic diaphragm with an auto/manual switch and apertures from f/1.7 to f/16. It focuses down to 0.5m and weighs about 230g. Part II of the service manual covers focus adjustment, diaphragm blade replacement and aperture size adjustment, with an exploded view and parts list.
+The Auto Chinon 55mm f/1.7 is a standard lens in the M42 screw mount, the slower of the two sold with the Chinon CE-3 Memotron and CM-3. It has 6 elements in 5 groups and focuses to 0.5 m. It takes 52mm filters, where the f/1.4 lens takes 55mm.

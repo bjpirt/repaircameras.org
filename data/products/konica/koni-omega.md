@@ -1,6 +1,13 @@
 ---
 model: Koni-Omega
 productType: film-cameras
+styles:
+  - rangefinder
+  - large-format-and-press
+film:
+  - "120"
+mounts:
+  - koni-omega
 ---
 
-The Konica Koni-Omega, produced from 1968 to 1978, was a professional medium format rangefinder camera system designed primarily for press and commercial photography. This modular 6x7cm camera featured interchangeable lenses, viewfinders, and film backs, making it highly versatile for various photographic applications. The Koni-Omega utilized a unique leaf shutter system built into each lens, providing sync speeds up to 1/500 second for flash photography. With its bright coupled rangefinder, reliable mechanical construction, and excellent Hexanon lenses ranging from 58mm to 180mm, the system became popular among wedding photographers, photojournalists, and portrait studios. The camera's relatively compact size for a medium format system and its quiet operation made it an attractive alternative to bulkier SLR systems.
+The Koni-Omega Rapid is a 6x7 rangefinder camera for roll film, designed by Simmon Brothers in the United States and built by Konica from 1964. A handle on the side is pulled out and pushed in to advance the film and cock the shutter. The interchangeable Hexanon lenses have their own leaf shutters, with a top speed of 1/500 s. The later Rapid M added magazines that can be changed partway through a roll.

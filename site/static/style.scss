@@ -1,3 +1,40 @@
+@use "sass:color";
+
+/* The site's colours and font. Every colour below comes from here, bar white */
+$ink: #1f1f1e;
+$muted: #5c5c57;
+// Links and buttons. The darker shade, for the mouse over one, follows from it
+$accent: #9a3b12;
+$accent-hover: color.scale($accent, $lightness: -30%);
+$page: #eee;
+$band: #e5d8ca;
+$band-dark: #c6baae;
+$tint: #f0f0ec;
+$cover: #e6e6e1;
+$line: #d2d2cd;
+$line-light: #ecece8;
+$input: #767672;
+$font: "Inter", system-ui, sans-serif;
+$font-name: "Courier New", Courier, monospace;
+
+// Copied from node_modules by eleventy.config.js. The browser only fetches the
+// second for a page with letters the first hasn't
+@font-face {
+  font-family: "Inter";
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/static/fonts/inter-latin.woff2") format("woff2");
+  unicode-range: U+0, U+20-7E, U+A0-AC, U+AE-FF, U+131, U+152-153, U+1D5-1D8, U+1DB-1DC, U+1DE-1DF, U+1FA-1FB, U+22A-22D, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+300-304, U+308-30A, U+323, U+327, U+1E08-1E09, U+1E2E-1E2F, U+1E4C-1E4F, U+1EA0-1EA1, U+1EA4-1EAD, U+1EB8-1EB9, U+1EBE-1EC7, U+1ECC-1ECD, U+1ED0-1ED9, U+2002, U+2009, U+200B, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2032-2033, U+2039-203A, U+2044, U+20AC, U+2122, U+2191, U+2193, U+2212, U+FEFF;
+}
+
+@font-face {
+  font-family: "Inter";
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/static/fonts/inter-latin-ext.woff2") format("woff2");
+  unicode-range: U+0, U+20, U+A0, U+100-130, U+132-148, U+14A-151, U+154-1C3, U+1C5-254, U+256-27B, U+27E-284, U+286-290, U+292-2A4, U+2A6-2BA, U+2BC-2C5, U+2C7-2CC, U+2CE-2D7, U+2DD-301, U+303-304, U+308-309, U+323, U+1D00, U+1D0D, U+1D1B, U+1D43, U+1D47-1D49, U+1D4D, U+1D4F-1D50, U+1D52, U+1D56-1D58, U+1D5B, U+1D62-1D65, U+1D9C, U+1DA0, U+1DBB, U+1DBF, U+1E00-1E9B, U+1E9D-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20AF, U+20B1-20B5, U+20B8-20BA, U+20BC-20BF, U+2113, U+2C7C, U+2C7F, U+A7FF;
+}
+
 /* CSS Reset */
 html {
   box-sizing: border-box;
@@ -23,7 +60,6 @@ ul {
   margin: 0;
   padding: 0;
   font-weight: normal;
-  font-family: Arial, Helvetica, sans-serif;
 }
 
 ol,
@@ -38,72 +74,154 @@ img {
 
 /* base styling */
 body {
-  background: #e5d8ca;
+  background: $page;
+  color: $ink;
+  // Radio buttons and tick boxes
+  accent-color: $accent;
+  font-family: $font;
+  line-height: 1.5;
+
+  // The footer stays at the bottom of a short page
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+a {
+  color: $accent;
+  text-decoration: none;
+
+  &:hover {
+    color: $accent-hover;
+    text-decoration: underline;
+  }
+}
+
+/* Shown on every page of the beta */
+.beta-banner {
+  padding: 10px 40px;
+  background: $ink;
+  color: #fff;
+  font-size: 14px;
+
+  strong {
+    margin-right: 8px;
+  }
+
+  a {
+    color: #fff;
+    text-decoration: underline;
+  }
 }
 
 /* Header styling */
 header {
-  padding: 20px 40px;
-  background: #e5d8ca;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 32px;
+  padding: 16px 40px;
+  background: $band;
 
-  a {
-    text-decoration: none;
-    color: #333;
-
-    &:visited {
-      color: #333;
-    }
-    &:hover {
-      color: #000;
-    }
+  .siteName {
+    color: $ink;
+    font-family: $font-name;
+    // On one line, even on a small phone
+    font-size: clamp(19px, 6.4vw, 28px);
+    font-weight: 700;
+    line-height: 1.2;
+    white-space: nowrap;
   }
 
-  h1 {
-    font-size: 300%;
-    font-family: "Courier New", Courier, monospace;
-    font-weight: bold;
-  }
-}
+  nav {
+    flex: 1;
+    font-size: 14px;
 
-/* Breadcrumbs styling */
-#breadcrumbs {
-  background: #c6baae;
-
-  ul {
-    padding: 10px 40px;
-    list-style: none;
+    ul {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px 20px;
+    }
 
     li {
-      display: inline;
-      font-size: 18px;
-    }
-
-    li + li:before {
-      padding: 8px;
-      color: black;
-      content: "/\00a0";
+      white-space: nowrap;
     }
 
     a {
-      color: #333;
-      text-decoration: none;
-
-      &:hover {
-        color: #000;
-        text-decoration: underline;
-      }
+      display: block;
+      padding: 4px 0;
+      color: $ink;
     }
+
+    [aria-current] {
+      font-weight: 600;
+    }
+  }
+
+  // Black, like the rest of the header
+  .searchBox button,
+  .searchBox button:hover {
+    border-color: $ink;
+    background: $ink;
+  }
+
+  // A row of their own, all of them in view
+  @media (max-width: 860px) {
+    nav {
+      order: 1;
+      flex-basis: 100%;
+    }
+  }
+
+  // Sooner with a search box, which every page but the home page has
+  @media (max-width: 1240px) {
+    &:has(.searchBox) nav {
+      order: 1;
+      flex-basis: 100%;
+    }
+  }
+}
+
+/* The page's column, under the full width of the header */
+main {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+// A band across the page, its text in line with the column's
+#breadcrumbs {
+  padding: 10px max(40px, calc(50% - 600px));
+  background: $band-dark;
+  color: $ink;
+  font-size: 14px;
+
+  a {
+    color: $ink;
+  }
+
+  li {
+    display: inline;
+  }
+
+  li + li:before {
+    padding: 0 6px;
+    content: "›";
   }
 }
 
 /* main body styling */
 main {
-  background: #eee;
-  color: #222;
-  padding: 20px 40px;
+  flex: 1 0 auto;
+  padding: 24px 40px 64px;
 
   p {
     margin: 10px 0;
+  }
+
+  // Text needs more than colour to show what's a link
+  p a {
+    text-decoration: underline;
   }
 
   ul {
@@ -115,23 +233,33 @@ main {
     }
   }
 
-  a {
-    color: #333;
-  }
-
+  h1,
   h2,
   h3 {
-    font-weight: bold;
+    font-weight: 700;
+    line-height: 1.25;
+  }
+
+  h1 {
+    margin: 0 0 10px;
+    font-size: 34px;
+    overflow-wrap: anywhere;
   }
 
   h2 {
-    font-size: 200%;
-    margin: 30px 0 10px;
+    margin: 28px 0 12px;
+    font-size: 22px;
   }
 
   h3 {
-    font-size: 160%;
-    margin: 24px 0 8px;
+    margin: 20px 0 8px;
+    font-size: 16px;
+  }
+
+  @media (max-width: 800px) {
+    h1 {
+      font-size: 28px;
+    }
   }
 
   #content {
@@ -148,30 +276,30 @@ main {
 
 .also-known-as {
   margin-top: -8px;
-  color: #666;
+  color: $muted;
   font-style: italic;
 }
 
 .edit-page-link {
   font-size: 14px;
-  color: #666;
+  color: $muted;
   text-decoration: none;
   white-space: nowrap;
   padding: 4px 10px;
-  border: 1px solid #ccc;
+  border: 1px solid $line;
   border-radius: 4px;
 
   &:hover {
-    color: #333;
-    border-color: #999;
-    background: #f5f5f5;
+    color: $ink;
+    border-color: $input;
+    background: $tint;
   }
 }
 
 .troubleshooting {
   table {
     thead {
-      background: #ddd;
+      background: $line-light;
     }
 
     th,
@@ -187,7 +315,7 @@ main {
     }
 
     tbody tr:nth-child(even) {
-      background: #e8e8e8;
+      background: $tint;
     }
   }
 }
@@ -196,14 +324,19 @@ main {
 
 .fileLink {
   display: flex;
-  margin: 10px 10px 0 0;
+  width: 552px;
+  max-width: 100%;
+  background: #fff;
+  border: 1px solid $line;
+  border-radius: 8px;
 
   // The thumbnail stretches to the card's height, so a card whose text runs
   // longer than the image is still one box
   .thumbnail {
     width: 130px;
     min-height: 130px;
-    background: #ccc;
+    background: $cover;
+    border-radius: 7px 0 0 7px;
     display: flex;
     justify-content: center;
     flex-shrink: 0;
@@ -215,14 +348,14 @@ main {
     img {
       max-height: 110px;
       max-width: 110px;
-      filter: drop-shadow(3px 3px 5px #000000);
+      filter: drop-shadow(1px 2px 3px rgba(0, 0, 0, 0.3));
     }
   }
 
   .details {
-    padding: 10px;
-    background: #ddd;
-    width: 420px;
+    flex: 1;
+    min-width: 0;
+    padding: 12px 16px;
     // A minimum, not a height: a long title grows the card instead of spilling out of it
     min-height: 130px;
 
@@ -236,6 +369,8 @@ main {
     }
 
     .description {
+      color: $muted;
+      font-size: 14px;
       // Long descriptions (an issue listing every camera it covers) stop after three lines
       display: -webkit-box;
       -webkit-box-orient: vertical;
@@ -250,6 +385,7 @@ main {
   .fileList {
     display: flex;
     flex-wrap: wrap;
+    gap: 12px;
   }
 }
 
@@ -257,7 +393,7 @@ main {
 .resourceInfo {
   margin: 4px 0 0;
   font-size: 85%;
-  color: #666;
+  color: $muted;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -272,151 +408,991 @@ main {
 .publicationYear {
   margin-top: 20px;
 
-  h3 {
-    font-size: 130%;
+  h2 {
     max-width: 1000px;
-    border-bottom: 1px solid #ccc;
+    border-bottom: 1px solid $line;
     padding-bottom: 4px;
   }
 }
 
-/* Internet Archive hosted files */
+/* A document's page: its first page beside its details */
 
-.iaReader {
-  margin: 20px 0;
+.filePage {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 24px 48px;
+  max-width: 1200px;
+  margin-top: 16px;
+}
 
-  .iaReader-facade {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    padding: 16px;
-    background: #ddd;
-    border: 1px solid #ccc;
-    cursor: pointer;
-    font: inherit;
-    text-align: left;
+.fileCover {
+  flex: 0 1 360px;
+  max-width: 100%;
 
-    &:hover .iaReader-cta {
-      text-decoration: underline;
-    }
+  // Smaller on a phone, so the title isn't pushed off the screen
+  @media (max-width: 800px) {
+    flex-basis: 220px;
+  }
+}
 
-    img {
-      max-width: 110px;
-      filter: drop-shadow(3px 3px 5px #000000);
-    }
+.fileCover-link {
+  position: relative;
+  display: block;
+
+  img {
+    display: block;
+    width: 100%;
+    // A web page saved as one long page is cut off, not shown whole
+    max-height: 620px;
+    object-fit: cover;
+    object-position: top;
+    background: #fff;
+    border-radius: 6px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08), 0 8px 24px rgba(0, 0, 0, 0.14);
   }
 
-  .iaReader-cta {
-    font-size: 110%;
+  &:hover .fileCover-cta {
+    background: $accent-hover;
   }
+}
+
+.fileCover-cta {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 8px 18px;
+  background: $accent;
+  border-radius: 999px;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+// The reader needs the page's width, so the details move under it
+.fileCover-reading {
+  flex: 1 0 100%;
 }
 
 .iaReader-embed {
+  display: block;
   width: 100%;
-  max-width: 720px;
-  height: 680px;
-  border: 1px solid #ccc;
+  height: 80vh;
+  min-height: 480px;
+  border: 1px solid $line;
 }
 
-.iaActions {
-  margin: 20px 0 10px;
+.fileAbout {
+  flex: 1 1 400px;
+  min-width: 0;
 
-  .iaDownload {
-    display: inline-block;
-    padding: 10px 16px;
-    background: #333;
-    color: #fff;
+  h1 {
+    margin-top: 0;
+  }
+}
+
+.fileButtons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 20px 0;
+
+  a {
+    padding: 11px 20px;
+    border: 1px solid $accent;
+    border-radius: 8px;
+    font-weight: 600;
     text-decoration: none;
+  }
+
+  .fileDownload {
+    background: $accent;
+    color: #fff;
 
     &:hover {
-      background: #555;
+      border-color: $accent-hover;
+      background: $accent-hover;
+    }
+  }
+
+  .fileRead {
+    background: #fff;
+    color: $accent;
+
+    &:hover {
+      background: $tint;
     }
   }
 }
 
-.iaAuthor {
-  margin-top: -0.5em;
-  color: #666;
+.fileDetails {
+  width: 100%;
+  border: 1px solid $line;
+  border-radius: 8px;
+  border-spacing: 0;
+  background: #fff;
+  font-size: 15px;
+
+  th,
+  td {
+    padding: 10px 16px;
+    border-bottom: 1px solid $line-light;
+    text-align: left;
+    vertical-align: top;
+  }
+
+  th {
+    width: 34%;
+    color: $muted;
+    font-weight: 400;
+  }
+
+  tr:last-child > * {
+    border-bottom: 0;
+  }
+
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    margin: 0;
+  }
 }
 
-.iaAttribution {
-  font-size: 85%;
-  color: #666;
-}
+.moreDocuments {
+  max-width: 1200px;
+  margin-top: 40px;
 
-.iaUsedBy {
-  margin-top: 30px;
+  ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+    gap: 18px;
+    margin: 0;
+    list-style: none;
+  }
+
+  li {
+    margin: 0;
+    font-size: 14px;
+  }
+
+  a {
+    display: block;
+  }
+
+  // Every picture has the same space, so the titles line up
+  img {
+    display: block;
+    width: 110px;
+    height: 146px;
+    margin-bottom: 8px;
+    object-fit: contain;
+    object-position: left bottom;
+    filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.25));
+  }
 }
 
 .content {
-  width: 720px;
+  max-width: 720px;
+
+  ul {
+    padding-left: 20px;
+    list-style-position: outside;
+  }
+}
+
+/* The 404 page */
+.notFound {
+  max-width: 720px;
+
+  .searchBox {
+    margin: 24px 0;
+  }
 }
 
 /* banner */
 
 #banner {
   text-align: center;
-  padding: 100px 0;
+  padding: 70px 0;
   background-image: url("/static/img/home-bg.jpg");
   background-size: cover;
   background-position: center;
 
-  h2 {
-    font-size: 200%;
-    margin-bottom: 30px;
-    padding: 15px;
-    font-weight: bold;
+  // Each on its own line, its background only as wide as its text
+  h1,
+  p {
+    width: fit-content;
+    margin: 0 auto 24px;
+    padding: 12px 18px;
     background: #fff;
-    display: inline-block;
+    border-radius: 8px;
+  }
 
-    &.sub {
-      font-size: 180%;
+  h1 {
+    font-size: 36px;
+    font-weight: 700;
+    line-height: 1.25;
+  }
+
+  p {
+    font-size: 17px;
+  }
+
+  @media (max-width: 800px) {
+    padding: 40px 20px;
+
+    h1 {
+      font-size: 28px;
     }
   }
 }
 
-/* linkList */
+/* Search (lib/search/) */
 
-.linkList {
-  ul {
-    display: flex;
+.searchBox {
+  position: relative;
+  display: flex;
+  width: 400px;
+  max-width: 100%;
+  text-align: left;
+
+  input {
+    flex: 1;
+    min-width: 0;
+    padding: 10px 12px;
+    border: 1px solid $input;
+    border-right: 0;
+    border-radius: 8px 0 0 8px;
+    background: #fff;
+    color: $ink;
+    font: 15px $font;
   }
-  li {
-    list-style-type: none;
-    display: inline-flex;
-    margin: 0 20px 20px 0;
 
-    a {
-      background: #333;
-      font-weight: bold;
-      padding: 20px;
-      font-size: 200%;
-      color: #fff;
-      text-decoration: none;
-      border-radius: 5px;
+  button {
+    padding: 0 16px;
+    border: 1px solid $accent;
+    border-radius: 0 8px 8px 0;
+    background: $accent;
+    color: #fff;
+    font: 16px $font;
+    cursor: pointer;
+
+    &:hover {
+      border-color: $accent-hover;
+      background: $accent-hover;
     }
+  }
+}
+
+.searchBox-large {
+  width: 720px;
+  max-width: 100%;
+  margin: 0 auto;
+
+  input,
+  button {
+    font-size: 18px;
+  }
+
+  input {
+    padding: 16px;
+  }
+}
+
+.searchSuggestions {
+  position: absolute;
+  z-index: 10;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  max-height: 70vh;
+  overflow-y: auto;
+  padding: 6px 0;
+  background: #fff;
+  border: 1px solid $line;
+  border-radius: 8px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+
+  a {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 16px;
+    padding: 8px 14px;
+    color: $ink;
+    text-decoration: none;
+
+    &:hover,
+    &[aria-selected="true"] {
+      background: $tint;
+    }
+  }
+
+  .searchDetail {
+    flex-shrink: 0;
+  }
+}
+
+.searchHeading {
+  padding: 8px 14px 2px;
+  font-size: 13px;
+  font-weight: bold;
+  color: $muted;
+}
+
+.searchDetail,
+.searchCount {
+  font-size: 14px;
+  font-weight: normal;
+  color: $muted;
+}
+
+.searchSummary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  max-width: 1200px;
+}
+
+.searchSort {
+  font-size: 15px;
+
+  select {
+    padding: 7px 8px;
+    border: 1px solid $input;
+    border-radius: 8px;
+    background: #fff;
+    color: $ink;
+    font: 15px $font;
+  }
+}
+
+.searchLayout {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 32px;
+  max-width: 1200px;
+  margin-top: 20px;
+}
+
+.searchFilters {
+  flex: 1 0 240px;
+  max-width: 100%;
+
+  summary {
+    padding: 10px 0;
+    font-weight: bold;
+    cursor: pointer;
+  }
+
+  .filterGroup {
+    border-top: 1px solid $line;
+
+    &[open] {
+      padding-bottom: 12px;
+    }
+  }
+
+  // Beside the results there's no need to fold them away
+  @media (min-width: 801px) {
+    flex-grow: 0;
+
+    &[open] > summary {
+      display: none;
+    }
+  }
+
+  fieldset {
+    margin: 0 0 12px;
+    padding: 0;
+    border: 0;
+  }
+
+  legend {
+    margin-bottom: 6px;
+    padding: 0;
+    font-weight: bold;
+  }
+
+  label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 0;
+    font-size: 15px;
+    cursor: pointer;
+
+    .searchCount {
+      margin-left: auto;
+      padding-right: 8px;
+    }
+  }
+}
+
+.searchChoices {
+  max-height: 270px;
+  overflow-y: auto;
+}
+
+.searchResults {
+  flex: 999 1 480px;
+  min-width: 0;
+
+  h2 {
+    margin-top: 0;
+  }
+
+  section {
+    margin-bottom: 32px;
+  }
+}
+
+.searchList {
+  background: #fff;
+  border: 1px solid $line;
+  border-radius: 8px;
+}
+
+main .searchRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  padding: 12px 16px;
+  color: $accent;
+  text-decoration: none;
+
+  & + .searchRow {
+    border-top: 1px solid $line-light;
+  }
+
+  &:hover b {
+    text-decoration: underline;
+  }
+
+  .searchCount {
+    flex-shrink: 0;
+  }
+}
+
+.searchCards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  gap: 20px 16px;
+}
+
+main .searchCard {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  color: $accent;
+  font-size: 15px;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+.searchCover {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 170px;
+  background: $cover;
+  border-radius: 8px;
+
+  img {
+    max-width: 110px;
+    max-height: 150px;
+    filter: drop-shadow(1px 2px 3px rgba(0, 0, 0, 0.3));
+  }
+}
+
+.searchMore {
+  margin-top: 12px;
+  padding: 10px 16px;
+  border: 1px solid $accent;
+  border-radius: 8px;
+  background: #fff;
+  color: $accent;
+  font: 15px $font;
+  cursor: pointer;
+
+  &:hover {
+    background: $tint;
+  }
+}
+
+/* Product type pages, and products' specs */
+
+.browsePage {
+  max-width: 1200px;
+}
+
+main .browseIntro {
+  color: $muted;
+}
+
+.styleTiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 16px;
+
+  a {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 16px;
+    background: #fff;
+    border: 1px solid $line;
+    border-radius: 8px;
+    color: $ink;
+    text-decoration: none;
+
+    &:hover {
+      border-color: $ink;
+
+      b {
+        text-decoration: underline;
+      }
+    }
+  }
+}
+
+.styleTileName {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 18px;
+}
+
+// Columns of names, each with a number
+main .productGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  column-gap: 32px;
+  padding: 6px 20px;
+  background: #fff;
+  border: 1px solid $line;
+  border-radius: 8px;
+  list-style: none;
+
+  li {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    margin: 0;
+    // Covered by the box's edge under the last row
+    box-shadow: 0 1px 0 $line-light;
+  }
+
+  a {
+    flex: 1;
+    padding: 8px 0;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}
+
+/* A make's page */
+
+.makeFilter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  margin-top: 16px;
+
+  input {
+    width: 360px;
+    max-width: 100%;
+    padding: 10px 12px;
+    border: 1px solid $input;
+    border-radius: 8px;
+    background: #fff;
+    color: $ink;
+    font: 16px $font;
+  }
+}
+
+.makeAll[hidden],
+.makeFilter[hidden],
+.makeNav[hidden],
+main .productGrid li[hidden] {
+  display: none;
+}
+
+.makeHeading {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+
+  h3 {
+    margin: 14px 0 8px;
+  }
+}
+
+.makeAll {
+  flex-shrink: 0;
+  font-size: 15px;
+}
+
+// The page's sections, beside them as it scrolls. A phone has the types alone
+.makeNav {
+  flex: 1 0 220px;
+
+  ul {
+    margin: 0;
+    list-style: none;
+  }
+
+  li {
+    margin: 0;
+  }
+
+  a {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+    padding: 6px 0;
+    font-size: 15px;
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+
+  ul ul {
+    padding-left: 14px;
+  }
+
+  @media (max-width: 800px) {
+    > ul {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0 20px;
+    }
+
+    ul ul {
+      display: none;
+    }
+  }
+
+  @media (min-width: 801px) {
+    flex: 0 0 220px;
+    position: sticky;
+    top: 0;
+    max-height: 100vh;
+    padding: 16px 8px 16px 0;
+    overflow-y: auto;
+  }
+}
+
+.makePage-few {
+  max-width: 1000px;
+}
+
+.makeProduct {
+  margin-bottom: 16px;
+  padding: 2px 20px 8px;
+  background: #fff;
+  border: 1px solid $line;
+  border-radius: 8px;
+}
+
+main .makeDocument {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 8px 0;
+  border-top: 1px solid $line-light;
+  color: $ink;
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+  }
+
+  img {
+    flex-shrink: 0;
+    width: 36px;
+    height: 48px;
+    object-fit: contain;
+  }
+
+  .searchDetail {
+    flex-shrink: 0;
+    margin-left: auto;
+  }
+}
+
+.specs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 40px;
+  margin: 16px 0;
+
+  dt {
+    font-size: 14px;
+    color: $muted;
+  }
+
+  dd {
+    margin: 2px 0 0;
+  }
+}
+
+/* Product pages: the documents, and beside them the products like it */
+
+.productLayout {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 0 32px;
+  max-width: 1200px;
+}
+
+.productMain {
+  flex: 999 1 560px;
+  min-width: 0;
+
+  .fileList {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 380px), 1fr));
+    gap: 12px;
+  }
+
+  .fileLink {
+    width: auto;
+
+    .thumbnail {
+      width: 100px;
+
+      img {
+        max-width: 80px;
+      }
+    }
+  }
+
+  // The kind, author and size don't fit on one line of a card this narrow
+  .resourceInfo {
+    white-space: normal;
+  }
+}
+
+.productDocuments .browseIntro {
+  margin: -4px 0 12px;
+  font-size: 14px;
+}
+
+.productAside {
+  flex: 1 1 260px;
+  margin-top: 24px;
+
+  section {
+    margin-bottom: 20px;
+    padding: 14px 20px;
+    background: #fff;
+    border: 1px solid $line;
+    border-radius: 8px;
+  }
+
+  h2 {
+    margin: 0 0 6px;
+    font-size: 16px;
+  }
+
+  ul {
+    margin: 0;
+    list-style: none;
+  }
+
+  li {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    margin: 0;
+    padding: 6px 0;
+    border-bottom: 1px solid $line-light;
+    font-size: 15px;
+  }
+
+  section > ul:last-child li:last-child {
+    border-bottom: 0;
+  }
+}
+
+.productAsideAll {
+  display: block;
+  padding-top: 10px;
+  font-size: 15px;
+}
+
+/* Home page, under its banner */
+
+.homePage {
+  margin-top: 16px;
+
+  section {
+    margin-bottom: 40px;
+  }
+
+  h2 {
+    margin: 0 0 14px;
+  }
+}
+
+.typeCards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 16px;
+}
+
+.typeCard,
+.homeCard {
+  padding: 16px;
+  background: #fff;
+  border: 1px solid $line;
+  border-radius: 8px;
+}
+
+main .typeCard {
+  h3 {
+    margin: 0;
+  }
+
+  p {
+    margin: 2px 0 12px;
+  }
+}
+
+main .homeCard {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  color: $ink;
+  text-decoration: none;
+
+  &:hover b,
+  &:focus-visible b {
+    text-decoration: underline;
+  }
+}
+
+.makeCards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(180px, 45%), 1fr));
+  gap: 12px;
+}
+
+.homeMore {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+
+  main & .homeCard {
+    flex-direction: row;
+    align-items: center;
+    gap: 16px;
+  }
+
+  img {
+    flex-shrink: 0;
+    width: 72px;
+    filter: drop-shadow(1px 2px 3px rgba(0, 0, 0, 0.3));
+  }
+
+  .searchDetail {
+    display: block;
+  }
+}
+
+main .pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  list-style: none;
+
+  li {
+    margin: 0;
+  }
+
+  a {
+    display: block;
+    padding: 5px 10px;
+    background: $tint;
+    border-radius: 999px;
+    color: $ink;
+    font-size: 14px;
+    text-decoration: none;
+
+    &:hover,
+    &:focus-visible {
+      text-decoration: underline;
+    }
+  }
+}
+
+// Four lines of links in the first row of cards and one in the rest, cutting
+// off what doesn't fit: the type's own page has them all. The first row is four
+// cards, or as many as .typeCards has room for
+$pill: 31px;
+
+main .typeCard .pills {
+  max-height: $pill;
+  overflow: hidden;
+}
+
+main .typeCard:nth-child(-n + 4) .pills {
+  max-height: 4 * $pill + 3 * 6px;
+}
+
+@media (max-width: 1167px) {
+  main .typeCard:nth-child(4) .pills {
+    max-height: $pill;
+  }
+}
+
+@media (max-width: 891px) {
+  main .typeCard:nth-child(3) .pills {
+    max-height: $pill;
   }
 }
 
 /* footer styling */
 footer {
-  background: #e5d8ca;
-  padding: 40px 40px;
+  padding: 24px 40px;
+  background: $band;
+  font-size: 14px;
 
-  li {
-    padding: 5px 0;
+  a {
+    color: $ink;
+  }
 
-    a {
-      text-decoration: none;
-      color: #333;
-
-      &:visited {
-        color: #333;
-      }
-      &:hover {
-        color: #000;
-        text-decoration: underline;
-      }
-    }
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 24px;
   }
 }

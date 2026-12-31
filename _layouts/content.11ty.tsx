@@ -21,7 +21,7 @@ export function index({
   return (
     <MainTemplate title={""} page={page} allPages={collections.all}>
       <div class="content">
-        <h2>{title}</h2>
+        <h1>{title}</h1>
         {content}
       </div>
     </MainTemplate>

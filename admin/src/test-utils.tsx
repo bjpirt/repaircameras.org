@@ -60,6 +60,20 @@ export const testIndex = (overrides: Partial<ContentIndex> = {}): ContentIndex =
     { slug: "lenses", label: "Lenses" },
     { slug: "camera-accessories", label: "Camera accessories" },
   ],
+  specs: {
+    styles: [
+      { productType: "film-cameras", styles: [{ slug: "slr", label: "SLR" }, { slug: "folding", label: "Folding" }] },
+      { productType: "lenses", styles: [{ slug: "zoom", label: "Zoom" }] },
+    ],
+    film: [
+      { slug: "35mm", label: "35mm / 135", productTypes: ["film-cameras"] },
+      { slug: "120", label: "120", productTypes: ["film-cameras"] },
+    ],
+    mounts: [
+      { slug: "nikon-f", label: "Nikon F" },
+      { slug: "canon-fd", label: "Canon FD", note: "Canon FL and R lenses and bodies too" },
+    ],
+  },
   makes: [
     { id: "canon", name: "Canon", aliases: [] },
     { id: "nikon", name: "Nikon", aliases: ["Nikkormat"] },

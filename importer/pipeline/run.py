@@ -15,7 +15,7 @@ from dataclasses import dataclass, field
 
 import process_library as pl
 
-from . import archive, config, consistency, repo, site_records, upload
+from . import archive, config, consistency, covers, repo, site_records, upload
 from .progress import Progress
 
 # The columns --only searches, so one needle finds a row at any stage.
@@ -63,11 +63,22 @@ def run(args) -> int:
         print("process: where is the repaircameras.org checkout? Set repo_path in "
               f"{config.CONFIG_PATH} or pass --repo.")
         return 1
-    for needed in (repo.REPO_IA_SUBDIR, site_records.PRODUCTS_DIR):
+    for needed in (covers.COVERS_SUBDIR, site_records.PRODUCTS_DIR):
         if not os.path.isdir(os.path.join(repo_root, needed)):
             print(f"process: {repo_root} doesn't look like the repaircameras.org checkout "
                   f"(no {needed}/)")
             return 1
+
+    if args.pdfs and not args.covers:
+        print("process: --pdfs goes with --covers")
+        return 1
+    if args.covers:
+        # Alone, it reads the library and writes only pictures: no scan, no
+        # backup, nothing sent to IA.
+        if args.pdfs and not os.path.isdir(args.pdfs):
+            print(f"process: no folder {args.pdfs}")
+            return 1
+        return 1 if covers.run(Context(args, pl.load_library(), repo_root, progress)) else 0
 
     if args.skip_upload and getattr(args, "no_upload", False):
         print("process: --skip-upload and --no-upload don't go together: --skip-upload "
@@ -116,7 +127,10 @@ def run(args) -> int:
         section("link — archived → processed")
         repo.link(ctx)
 
-    section("consistency — published rows, staged copies, thumbnails and products")
+    section("covers — published documents without one")
+    covers.run(ctx)
+
+    section("consistency — published rows, staged copies, pictures and products")
     consistency.report(ctx)
 
     progress.stage("done", "Finished")

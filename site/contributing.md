@@ -9,7 +9,7 @@ All contributions are welcome! Whether you've found a service manual, want to ad
 
 We have an online editor that makes it easy to add or edit content without any coding knowledge.
 
-- Click the **Edit this page** button on any camera page (or go straight to the [editor](/admin/))
+- Click the **Edit this page** button on any camera page (or go straight to the [editor](https://repaircameras.org/admin/))
 - Sign in with a free [GitHub](https://github.com/) account
 - Make your edits using the online editor
 - Submit your changes for review

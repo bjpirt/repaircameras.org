@@ -1,6 +1,12 @@
 ---
 model: Nikonos III
 productType: film-cameras
+styles:
+  - viewfinder
+film:
+  - 35mm
+mounts:
+  - nikonos
 ---
 
-The Nikonos III, launched in 1975, was an enhanced underwater camera that added through-the-lens metering to the proven Nikonos design for more accurate underwater exposures. This specialized 35mm camera featured waterproof construction rated to 50 meters (160 feet), incorporating center-weighted TTL metering that dramatically improved exposure accuracy in challenging underwater lighting conditions. The Nikonos III maintained the bright optical viewfinder, manual exposure control, and compatibility with UW-Nikkor underwater lenses while adding modern metering capabilities. Key improvements included reliable TTL metering, enhanced sealing systems, and refined controls for easier underwater operation. The camera was designed for serious underwater photographers, marine biologists, and diving professionals who needed precise exposure control in the variable lighting conditions found underwater. The Nikonos III became extremely popular among underwater photographers for its combination of mechanical reliability, accurate metering, and professional image quality, solidifying Nikon's dominance in underwater photography equipment.
+The Nikonos III, introduced in 1975, is a mechanical 35mm underwater camera usable to 50 m without a housing. It has no light meter. Unlike the Nikonos II, it advances the film with a sprocket, which spaces the frames evenly, and its viewfinder has bright frames for 35mm and 80mm lenses. Shutter speeds run from 1/30 s to 1/500 s, plus bulb.

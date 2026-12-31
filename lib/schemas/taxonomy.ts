@@ -159,6 +159,32 @@ export const TopicSchema = z.strictObject({
 });
 export const TopicsSchema = z.array(TopicSchema);
 
+const namedEntry = { slug, label: z.string().min(1) };
+
+// taxonomy/styles.json: the kinds of product within a product type (a film
+// camera can be a TLR). A type that isn't listed has no styles
+export const StyleSchema = z.strictObject({
+  ...namedEntry,
+  title: z.string().min(1).describe("The heading of a search for it (Twin-lens reflex cameras)"),
+});
+export type Style = z.infer<typeof StyleSchema>;
+export const TypeStylesSchema = z.strictObject({
+  productType: slug,
+  styles: z.array(StyleSchema).min(1).describe("In the order the site lists them"),
+});
+export const StylesSchema = z.array(TypeStylesSchema);
+
+// taxonomy/film.json: the film a camera takes
+export const FilmSchema = z.strictObject({
+  ...namedEntry,
+  productTypes: z.array(slug).min(1).describe("The product types whose cameras can take it"),
+});
+export const FilmsSchema = z.array(FilmSchema);
+
+// taxonomy/mounts.json: lens mounts, one per physical mount whatever its generation
+export const MountSchema = z.strictObject({ ...namedEntry, note });
+export const MountsSchema = z.array(MountSchema);
+
 // Each taxonomy file and the schema it is checked against
 export const TAXONOMY_FILES = {
   "product-types": ProductTypesSchema,
@@ -166,6 +192,9 @@ export const TAXONOMY_FILES = {
   "doc-types": DocTypesSchema,
   "doc-type-identification": DocTypeIdentificationSchema,
   topics: TopicsSchema,
+  styles: StylesSchema,
+  film: FilmsSchema,
+  mounts: MountsSchema,
 } as const;
 
 export type Series = z.infer<typeof SeriesSchema>;
@@ -195,6 +224,22 @@ export function taxonomyProblems(taxonomy: Taxonomy): string[] {
   duplicates("doc type", taxonomy["doc-types"].map((d) => d.slug));
   duplicates("series", taxonomy.series.map((s) => s.slug));
   duplicates("topic", taxonomy.topics.map((t) => t.slug));
+  duplicates("film", taxonomy.film.map((f) => f.slug));
+  if (taxonomy.styles.some(({ styles }) => styles.some((s) => s.slug === "other"))) {
+    problems.push("a style can't be called other, which finds products without one");
+  }
+  duplicates("mount", taxonomy.mounts.map((m) => m.slug));
+  duplicates("styles for product type", taxonomy.styles.map((s) => s.productType));
+  // Across every type, as a search names one alone: /search/?style=tlr
+  duplicates("style", taxonomy.styles.flatMap((t) => t.styles.map((s) => s.slug)));
+  for (const { productType } of taxonomy.styles) {
+    if (!productTypes.has(productType)) problems.push(`styles names unknown product type ${productType}`);
+  }
+  for (const film of taxonomy.film) {
+    for (const productType of film.productTypes) {
+      if (!productTypes.has(productType)) problems.push(`film ${film.slug} names unknown product type ${productType}`);
+    }
+  }
   // The importer names a series' kind of document {series}-{docType}
   duplicates(
     "document key",

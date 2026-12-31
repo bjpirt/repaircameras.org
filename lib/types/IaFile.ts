@@ -23,11 +23,15 @@ type IaFile = {
   products?: string[];
   // The products it's useful for without covering them (the library's RelatedProducts)
   related?: string[];
+  // What kind of document it is, a slug from taxonomy/doc-types.json
+  docType?: string;
   url: string;
   detailsUrl: string;
   downloadUrl: string;
   embedUrl: string;
   thumbnail: ImageCollection;
+  // Where its cover is, a 600px picture of its first page, once it has one
+  cover?: string;
 };
 
 export default IaFile;

@@ -1,6 +1,14 @@
 ---
 model: CL
 productType: film-cameras
+styles:
+  - rangefinder
+film:
+  - 35mm
+mounts:
+  - leica-m
+aliases:
+  - Leitz Minolta CL
 ---
 
-The Leica CL, produced from 1973 to 1976, was a compact 35mm rangefinder camera developed in collaboration with Minolta to offer Leica quality at a more accessible price point. Featuring a built-in CdS light meter with LED indicators in the viewfinder, the CL provided aperture-priority automatic exposure alongside manual control. This camera accepted standard Leica M-mount lenses while maintaining the precise rangefinder focusing system that made Leica famous. The CL's smaller, lighter body compared to the M-series cameras made it popular among travel photographers and photojournalists who needed portability without sacrificing optical excellence. Despite some initial resistance from Leica purists, the CL proved that compact design could coexist with the legendary Leica precision and build quality.
+The Leica CL is a compact 35mm rangefinder camera introduced in 1973, developed with Minolta and also sold as the Leitz Minolta CL. It takes Leica M lenses and has frame lines for 40mm, 50mm and 90mm. Exposure is manual, by matching a needle, with a CdS cell on an arm that swings out of the way before the exposure. The vertical-travel cloth shutter reaches 1/1000 s and works without a battery.

@@ -1,6 +1,13 @@
 ---
 model: ETR
 productType: film-cameras
+styles:
+  - slr
+film:
+  - "120"
+  - "220"
+mounts:
+  - bronica-etr
 ---
 
-The Bronica ETR is a modular 6x4.5 medium format SLR system known for its versatility and affordability. It features interchangeable film backs (allowing mid-roll changes), lenses, and viewfinders (including waist-level and prism options). The ETR offers aperture-priority automatic exposure and manual control. Its leaf shutter lenses synchronize flash at all speeds. It typically uses 120 or 220 roll film, producing 15 or 30 exposures per roll respectively. Its compact size for a medium format camera makes it relatively portable.
+The Bronica ETR is a 6x4.5 single-lens reflex introduced in 1976, with interchangeable lenses, finders and film backs. The leaf shutter is in each lens and is timed electronically from the body, from 8 s to 1/500 s. Without a battery it fires only at 1/500 s. The later ETRS added an electrical contact for metered finders with automatic exposure.

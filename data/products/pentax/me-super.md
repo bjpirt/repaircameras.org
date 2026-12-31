@@ -1,6 +1,12 @@
 ---
 model: ME Super
 productType: film-cameras
+styles:
+  - slr
+film:
+  - 35mm
+mounts:
+  - pentax-k
 ---
 
-The Pentax ME Super is a compact and lightweight 35mm SLR offering both aperture-priority automatic and full manual exposure modes. It features push-button electronic shutter speed selection, ranging from 4 seconds to 1/2000th of a second. The bright viewfinder displays the selected shutter speed via LEDs. It has a reliable vertical-travel metal blade shutter and a top shutter speed of 1/125s for flash sync. The ME Super uses the Pentax K mount and is compatible with a range of compact M-series lenses.
+The Pentax ME Super is a compact 35mm single-lens reflex introduced in 1979, an ME with manual exposure added alongside aperture priority. Manual shutter speeds are chosen with two push buttons instead of a dial, and the electronic metal shutter runs from 4 s to 1/2000 s. Without batteries only 1/125 s and bulb work. It takes K-mount lenses.

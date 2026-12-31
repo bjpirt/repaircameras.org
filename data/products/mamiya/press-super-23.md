@@ -1,6 +1,15 @@
 ---
 model: Press Super 23
 productType: film-cameras
+styles:
+  - rangefinder
+  - large-format-and-press
+film:
+  - "120"
+  - "220"
+  - 2x3
+mounts:
+  - mamiya-press
 ---
 
-The Mamiya Press Super 23, produced from 1964 to the early 1980s, was a professional press camera designed for journalists and commercial photographers who needed reliable, high-quality medium format results under demanding conditions. This rangefinder camera shoots 6x9cm images on 120 film, providing exceptional image quality and eight exposures per roll. The camera features interchangeable lenses, roll film and sheet film capability, and a coupled rangefinder system for precise focusing. Built like a tank with robust mechanical construction, the Super 23 could withstand the rigors of professional use while delivering consistently sharp images. Its leaf shutter system enabled flash synchronization at all speeds, making it ideal for press photography and studio work where reliability was paramount.
+The Mamiya Press Super 23 is a 6x9 rangefinder press camera introduced in 1967, with interchangeable lenses and film holders. It keeps the bellows back of the first Mamiya Press, which tilts and extends, and adds a larger finder with selectable frame lines for 100mm, 150mm and 250mm lenses. Each lens has its own leaf shutter. The Universal of 1969 has the same finder but no back movements.

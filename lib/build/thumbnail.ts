@@ -26,6 +26,7 @@ export async function generateThumbnail(
 
   return (await Image(imagePath, {
     widths: [THUMBNAIL_WIDTH],
+    formats: ["webp"],
     outputDir,
     urlPath,
     filenameFormat: (hash: string, src: string, width: number, format: string) =>
