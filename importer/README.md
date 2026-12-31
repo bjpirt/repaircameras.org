@@ -59,37 +59,37 @@ new → guessed → ready → uploaded → archived → processed
 Claude moves rows to `guessed` (`/identify`); you check them in the library app and confirm
 them to `ready`; from there **`process` does the rest**, one step per state:
 
-| State | Means | What moves it on |
-| --- | --- | --- |
-| `ready` | confirmed, waiting to go up | `process` compresses, tags and uploads it → `uploaded` |
-| `uploaded` | IA has the file (`ArchiveId`) | IA indexes it and generates the thumbnail; the next `process` sees that → `archived` |
-| `archived` | IA has the thumbnail | the next `process` links it on the site → `processed` |
-| `processed` | the site points at the IA copy | nothing — the published ledger |
-| `corrected` | one of those three, edited in the app since | the next `process` sends the changes to IA (and the site) and returns it to where it was |
-| `withdrawn` | on IA, but a better copy has replaced it on the site | nothing — the app's **Restore** puts it back (see "Withdrawing a published document") |
+| State       | Means                                                | What moves it on                                                                         |
+| ----------- | ---------------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| `ready`     | confirmed, waiting to go up                          | `process` compresses, tags and uploads it → `uploaded`                                   |
+| `uploaded`  | IA has the file (`ArchiveId`)                        | IA indexes it and generates the thumbnail; the next `process` sees that → `archived`     |
+| `archived`  | IA has the thumbnail                                 | the next `process` links it on the site → `processed`                                    |
+| `processed` | the site points at the IA copy                       | nothing — the published ledger                                                           |
+| `corrected` | one of those three, edited in the app since          | the next `process` sends the changes to IA (and the site) and returns it to where it was |
+| `withdrawn` | on IA, but a better copy has replaced it on the site | nothing — the app's **Restore** puts it back (see "Withdrawing a published document")    |
 
 `uploaded`, `archived` and `processed` are read-only in the app, and only `process` sets
 them. To change one's metadata, **Reopen** it and save — that makes it `corrected` (see
 "Changing metadata after upload").
 
 `later` (the app's **Later** button) parks a row to come back to: it stays live — edits
-still re-derive its Title etc. — but `/identify` skips it; filter State = later to find
-them again. `error`, `out-of-scope`, `duplicate` and `multifile` are sidings — no command
+still re-derive its Title etc. — but `/identify` skips it unless asked (`state=later`, which
+makes each row it reads `guessed`); filter State = later to find them again. `error`, `out-of-scope`, `duplicate` and `multifile` are sidings — no command
 picks those rows up. `out-of-scope` is for a file that's fine but isn't a repair document
 (an owner's manual, a brochure, a price list); `error` is for something wrong with the
 file itself.
 
-| Command | What it does |
-| --- | --- |
-| `uv run python process_library.py scan` | **Run 1.** Add a row for every new PDF anywhere under `raw-files/`, identify the key columns from the filename, and derive Category / Author / Description / Keywords / OutputPath from them. State = `new`. Also prunes rows for deleted files and flags content-duplicates. Safe to re-run. (`process` runs it too, unless `--no-scan`; the app's **Scan for new files** button runs it on its own, with `--backup --status-lines`.) `--backup` backs `library.json` up first, as `process` does. `--settle-duplicates` also sets aside *certain* duplicates (see "How sure a duplicate is"); `--dry-run` writes nothing, so `scan --settle-duplicates --dry-run` lists what it would set aside; `--prefer FOLDER` keeps that folder's copies. |
-| `/identify [N]` (Claude Code) | Claude reads the next N `new` PDFs and writes Products, DocType etc. into each row, setting `State = guessed`. `/identify 5h=80 7d=70` instead runs batches of 10 until plan usage reaches either limit; add `type=film-cameras` (any product type) to either form to work on one product type, `exclude=S` to skip files whose name contains `S`, `nodups` to skip rows with a suspected duplicate, and `state=guessed` to identify `guessed` rows again. See "Identify with Claude, then review" below. |
-| `/quick-identify [only=S]` (Claude Code) | Claude fills every `new` row's Products, DocType etc. from its **filename and folder only** (no PDF reading), leaving it `new` and noting `claude: from filename` in Notes. Cheap first pass over a big import; scans first unless `scan=no`. See "Quick first pass from filenames" below. |
-| `uv run python -m library_app` | The library app: a searchable table of every record, an edit page with the PDF beside its fields (Confirm moves a row to `ready`), a **Scan for new files** button that runs `scan`, and a **Process files** button that runs `process --no-scan`. |
-| `/identify-products [N]` (Claude Code) | Claude looks up products missing a style, film, lens mount, focal length or aperture and fills them in. `type=lenses`, `only=nikon/` narrow it; `unsure` goes back to those it couldn't settle. See "Filling in products' details" below. |
-| `uv run python process_library.py identify …` | What `/identify` drives: `--list N [--only S] [--exclude S] [--no-duplicates] [--product-type T] [--state guessed]` (`--exclude` matches the filename; `--no-duplicates` skips rows with a DuplicateOf; `--state guessed` lists guessed rows to identify again), `--brief`, `<FileID> --set Col=Val …` to write one row, `--answers FILE` to write many in one save, `--answers FILE --text [--dry-run] [--rename]` to rewrite titles and descriptions on rows in any state, and `--text --prepare DIR` to prepare a run of that rewriting for agents (see "Rewriting titles and descriptions"). `--quick` (what `/quick-identify` drives) makes each filename-only: names-only list, a brief that says not to open the PDFs, and answers that leave rows `new`. `--products` (what `/identify-products` drives) works on product records instead: `--list N [--product-type T] [--only S] [--unsure]`, `--brief` and `--answers FILE [--dry-run]`. |
-| `uv run python process_library.py recompute` | Rebuild the derived columns on rows you've ticked `Recompute`, whatever their `State`. The per-row way to pick up an improved deriver without unfreezing everything. |
-| `uv run python process_library.py process` | **Run 2.** Move every row as far as it can go: scan, send corrections, upload `ready` rows, check `uploaded` ones for IA's thumbnail, link `archived` ones on the site. Re-run (or click the button) until everything is `processed`. |
-| `uv run python process_library.py archive-status` | Show IA's current rate-limit view for your account. |
+| Command                                           | What it does                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+| ------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `uv run python process_library.py scan`           | **Run 1.** Add a row for every new PDF anywhere under `raw-files/`, identify the key columns from the filename, and derive Category / Author / Description / Keywords / OutputPath from them. State = `new`. Also prunes rows for deleted files and flags content-duplicates. Safe to re-run. (`process` runs it too, unless `--no-scan`; the app's **Scan for new files** button runs it on its own, with `--backup --status-lines`.) `--backup` backs `library.json` up first, as `process` does. `--settle-duplicates` also sets aside _certain_ duplicates (see "How sure a duplicate is"); `--dry-run` writes nothing, so `scan --settle-duplicates --dry-run` lists what it would set aside; `--prefer FOLDER` keeps that folder's copies. |
+| `/identify [N]` (Claude Code)                     | Claude reads the next N `new` PDFs and writes Products, DocType etc. into each row, setting `State = guessed`. `/identify 5h=80 7d=70` instead runs batches of 10 until plan usage reaches either limit; add `type=film-cameras` (any product type) to either form to work on one product type, `exclude=S` to skip files whose name contains `S`, `nodups` to skip rows with a suspected duplicate, and `state=guessed` to identify `guessed` rows again (or `state=later` for rows you parked, which become `guessed`). See "Identify with Claude, then review" below.                                                                                                                                                                         |
+| `/quick-identify [only=S]` (Claude Code)          | Claude fills every `new` row's Products, DocType etc. from its **filename and folder only** (no PDF reading), leaving it `new` and noting `claude: from filename` in Notes. Cheap first pass over a big import; scans first unless `scan=no`. See "Quick first pass from filenames" below.                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| `uv run python -m library_app`                    | The library app: a searchable table of every record, an edit page with the PDF beside its fields (Confirm moves a row to `ready`), a **Scan for new files** button that runs `scan`, and a **Process files** button that runs `process --no-scan`.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+| `/identify-products [N]` (Claude Code)            | Claude looks up products missing a style, film, lens mount, focal length or aperture and fills them in. `type=lenses`, `only=nikon/` narrow it; `unsure` goes back to those it couldn't settle. See "Filling in products' details" below.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
+| `uv run python process_library.py identify …`     | What `/identify` drives: `--list N [--only S] [--exclude S] [--no-duplicates] [--product-type T] [--state guessed                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                | later]` (`--exclude`matches the filename;`--no-duplicates`skips rows with a DuplicateOf;`--state guessed`lists guessed rows to identify again,`--state later`the rows you parked),`--brief`, `<FileID> --set Col=Val …`to write one row,`--answers FILE`to write many in one save,`--answers FILE --text [--dry-run] [--rename]`to rewrite titles and descriptions on rows in any state, and`--text --prepare DIR`to prepare a run of that rewriting for agents (see "Rewriting titles and descriptions").`--quick`(what`/quick-identify`drives) makes each filename-only: names-only list, a brief that says not to open the PDFs, and answers that leave rows`new`. `--products`(what`/identify-products`drives) works on product records instead:`--list N [--product-type T] [--only S] [--unsure]`, `--brief`and`--answers FILE [--dry-run]`. |
+| `uv run python process_library.py recompute`      | Rebuild the derived columns on rows you've ticked `Recompute`, whatever their `State`. The per-row way to pick up an improved deriver without unfreezing everything.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+| `uv run python process_library.py process`        | **Run 2.** Move every row as far as it can go: scan, send corrections, upload `ready` rows, check `uploaded` ones for IA's thumbnail, link `archived` ones on the site. Re-run (or click the button) until everything is `processed`.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+| `uv run python process_library.py archive-status` | Show IA's current rate-limit view for your account.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
 
 ### process
 
@@ -98,7 +98,7 @@ once in `config.json` beside `library.json` (gitignored — it's per machine; a 
 path is relative to this folder):
 
 ```json
-{"repo_path": ".."}
+{ "repo_path": ".." }
 ```
 
 or pass `--repo <path>`, which wins. Each run backs up `library.json` first, then works
@@ -157,17 +157,17 @@ get through. So:
   in pdf data". IA rejects layers (`/OCProperties`) without their required default
   settings (`/D`) the same way; Word's Acrobat plug-in writes them for headers and footers,
   so they're given settings that show every layer. Tagging repairs forms and layers too, so
-  a file already staged with either is fixed by the next run without recompressing. A file that needs a password to *open*
+  a file already staged with either is fixed by the next run without recompressing. A file that needs a password to _open_
   still fails. To check a file the way IA does, `pdftotext file.pdf /dev/null` should
   print nothing.
 
 **Resolution defaults are `--mono-dpi 300` and `--color-dpi 200`, with colour always
 preserved** (`--grayscale` is never passed unless you ask for it). Measured on this corpus:
 
-| Case | 150 | 200 | 300 | 600 |
-| --- | --- | --- | --- | --- |
-| Colour, 12pp RGB @300dpi | 63% smaller | **36%** | 1% | — |
-| Bilevel, 13pp CCITT @600dpi | — | — | **73%** | 43% |
+| Case                        | 150         | 200     | 300     | 600 |
+| --------------------------- | ----------- | ------- | ------- | --- |
+| Colour, 12pp RGB @300dpi    | 63% smaller | **36%** | 1%      | —   |
+| Bilevel, 13pp CCITT @600dpi | —           | —       | **73%** | 43% |
 
 150 for colour is screen resolution; 300 does no downsampling at all on a 300 DPI source.
 200 keeps enough for print while still halving the 400–600 DPI tail. For bilevel, 300 is
@@ -176,7 +176,7 @@ already print quality for line art and 600 doubles the file.
 Two things worth knowing before you reach for a flag:
 
 - **`--color-dpi` also affects mono pages** on the Ghostscript path — it sets their target
-  to `color_dpi × 2`. Raising it to 200 means *less* downsampling of bilevel, not more.
+  to `color_dpi × 2`. Raising it to 200 means _less_ downsampling of bilevel, not more.
 - **Bilevel pages stored with FlateDecode used to barely compress** — pdfCompress took its
   JBIG2 path only for `ccitt`/`jbig2` input, so those fell through to Ghostscript, which
   can't beat Flate on 1-bit data. Fixed in pdfCompress (it now classifies by bit depth, not
@@ -222,7 +222,9 @@ for an article about a camera. Journal issues and course lessons keep names buil
 instead of their titles: `publications/spt-journal/1976-05-spt-journal-may-june-1976.pdf`
 for a whole issue, `national-camera-lesson-02-assignment.pdf` for a lesson.
 
-Flags: `--repo`, `--no-scan`, `--no-fingerprint`, `--skip-upload`, `--force-upload`
+Flags: `--repo`, `--no-scan`, `--no-fingerprint`, `--skip-upload`, `--no-upload` (every stage
+but the upload: ready rows stay ready while finished items are still checked and linked —
+for when IA is throttling uploads), `--force-upload`
 (re-upload a row already on IA), `--adopt`, `--rederive`, `--allow-incomplete`, `--dry-run`,
 `--limit N` (uploads only), `--only <substring>` (matched against the raw, published and
 output paths and the ArchiveId, at every stage), `--status-lines` (for the app), plus the
@@ -289,7 +291,7 @@ keep their original queue position.
 
 IA rejects uploads two different ways. Ordinary `503 SlowDown` is retried automatically,
 and `process` also asks IA whether we're over limit before each upload and waits it out.
-But **"appears to be spam"** — triggered by creating new items too quickly — is *not*
+But **"appears to be spam"** — triggered by creating new items too quickly — is _not_
 retried by the library, so `process` stops the batch when it sees it. Wait a while (hours,
 not minutes), then retry with a smaller batch:
 
@@ -307,7 +309,7 @@ uv run python process_library.py archive-status
 #### Uploaded ≠ indexed ≠ thumbnail
 
 IA accepts the bytes immediately (checksum-verified during transfer), which is when the
-row becomes `uploaded` with `ArchiveId` and `ArchiveUploaded` set. But IA doesn't *list*
+row becomes `uploaded` with `ArchiveId` and `ArchiveUploaded` set. But IA doesn't _list_
 the file until it has indexed it, which can take **an hour or more**, and generates the
 thumbnail (`__ia_thumb.jpg`) **separately from, and later than,** that. The site needs the
 thumbnail, so a row waits at `uploaded` until both are there; then the check stage stamps
@@ -354,7 +356,7 @@ The site builds its pages from the published rows of `library.json` (State `proc
 `corrected`) and the records in the repo's `data/`, so linking writes no pages. A row lists
 products in two columns, each comma-separated:
 
-- **`Products`**: what the document *covers*, the headline first. `nikon/f2, nikon/f2as`
+- **`Products`**: what the document _covers_, the headline first. `nikon/f2, nikon/f2as`
   puts it in the documents on `/products/nikon/f2/` and `/products/nikon/f2as/`. A camera
   manual's own lenses and finders are covered too.
 - **`RelatedProducts`**: what it's useful for but doesn't document, such as the bodies a
@@ -475,7 +477,7 @@ uv run python process_library.py process --adopt
 
 #### Where am I in IA's queue?
 
-An upload lands immediately, but IA queues a *derive* task per item — that's what
+An upload lands immediately, but IA queues a _derive_ task per item — that's what
 produces the full-text search, the jp2 zip, and the `__ia_thumb.jpg` that the link stage
 needs. Until it runs, the item exists with none of that.
 
@@ -572,7 +574,7 @@ uv run python process_library.py process --covers --repo .. --pdfs ~/repaircamer
 
 ### Linking the site
 
-Once a row is `archived` — on IA *and* with its thumbnail — the link stage puts it on the
+Once a row is `archived` — on IA _and_ with its thumbnail — the link stage puts it on the
 site. Per file it:
 
 - checks the item holds the row's PDF, and records its size in `ArchiveSize`
@@ -597,7 +599,7 @@ to `archived` — the next `process` links it again.
 Useful `scan` flags:
 
 - `--force-refresh` — re-identify key columns on still-`new` rows (e.g. after improving the taxonomy).
-- `--no-prune` — preview which rows *would* be removed, without removing them.
+- `--no-prune` — preview which rows _would_ be removed, without removing them.
 - `--no-fingerprint` — skip the hashing pass (much faster on a big first ingest).
 
 Full help: `uv run python process_library.py --help`.
@@ -692,11 +694,11 @@ under `oleson-tech-notes/` is `service-notes` by Rick Oleson (his BrightScreen s
 titles that author's documents of the kind `{make} {model} {label}`, matching
 `AuthorOverride` exactly, and leads with the author when it's `named`:
 
-| DocType | AuthorOverride | `named` | Title |
-|---|---|---|---|
-| `service-notes` | `Rick Oleson` | no | Mamiya C330 Service Note |
-| `installation-guide` | `Rick Oleson` | no | Hasselblad 500CM Focusing Screen Installation Guide |
-| `installation-guide` | `ProSeal` | yes | ProSeal Canon Canonet Light Seal Installation Guide |
+| DocType              | AuthorOverride | `named` | Title                                               |
+| -------------------- | -------------- | ------- | --------------------------------------------------- |
+| `service-notes`      | `Rick Oleson`  | no      | Mamiya C330 Service Note                            |
+| `installation-guide` | `Rick Oleson`  | no      | Hasselblad 500CM Focusing Screen Installation Guide |
+| `installation-guide` | `ProSeal`      | yes     | ProSeal Canon Canonet Light Seal Installation Guide |
 
 The description follows (`Service Note for the Mamiya C330`), and so does the filename. The
 site shows the author on its own line either way ("Author: Rick Oleson"). Rick Oleson's
@@ -727,7 +729,7 @@ fill the title. They give each file its own title and path:
     courses/national-camera/national-camera-lesson-13-study-procedures.pdf
 
 A lesson doesn't need a product to be processed. An unnumbered course booklet (e.g.
-*Testing Shutter Speeds*) uses the same DocType with `Lesson` left blank, and is named from
+_Testing Shutter Speeds_) uses the same DocType with `Lesson` left blank, and is named from
 its `LessonTitle` — so fill that in, or its path clashes with the others.
 
 Adding a value to either list doesn't reclassify existing rows: identifying only fills blank cells.
@@ -746,13 +748,13 @@ A publication row is one of two quite different things, and the **DocType** says
 (the Series says which publication).
 The Title, Description and OutputPath all hang off it:
 
-| | Article about a camera | Whole issue |
-| --- | --- | --- |
-| DocType | `article` | `issue` |
-| Series | `spt-journal`, `camera-craftsman` | `spt-journal`, `spt-service-notes`, `camera-craftsman` |
-| Title | `Nikon FG SPT Article` | `SPT Journal 1976, May-June` |
-| Description | `SPT Journal article on the Nikon FG` | `The May-June 1976 issue of the SPT Journal` |
-| Filename | `nikon-fg-spt-journal.pdf` | `1976-05-spt-journal-may-june-1976.pdf` |
+|             | Article about a camera                | Whole issue                                            |
+| ----------- | ------------------------------------- | ------------------------------------------------------ |
+| DocType     | `article`                             | `issue`                                                |
+| Series      | `spt-journal`, `camera-craftsman`     | `spt-journal`, `spt-service-notes`, `camera-craftsman` |
+| Title       | `Nikon FG SPT Article`                | `SPT Journal 1976, May-June`                           |
+| Description | `SPT Journal article on the Nikon FG` | `The May-June 1976 issue of the SPT Journal`           |
+| Filename    | `nikon-fg-spt-journal.pdf`            | `1976-05-spt-journal-may-june-1976.pdf`                |
 
 **Issue titles and filenames lead with the date**, year first, so a list of them is in
 publication order whether you're looking at the library, the folder or an Archive search.
@@ -779,7 +781,7 @@ Windows and illegal in an Archive identifier; and `_` — like every non-alphanu
 collapsed back to `-` by `normalise_filename()`. A four-digit group can't be an ISO date
 part, so it can only read as two months.
 
-An issue is worth finding for what's *inside* it, so the description lists every camera in
+An issue is worth finding for what's _inside_ it, so the description lists every camera in
 its `Products`:
 
 ```
@@ -801,9 +803,9 @@ usually a model or a decade. Separators are optional, so all of these parse:
 `SPT-Journal-September-October-1975`, `SPT-ServiceNotes-JanFeb1970`,
 `SPT-ServiceNotes-SeptemberOctober1972`, `SPT-ServiceNotes-MarApril1970`. A bare year
 counts only on a whole issue, where it means an annual index. `SPT-Canon-F1-1970s` is
-deliberately *not* a 1970 issue.
+deliberately _not_ a 1970 issue.
 
-An *article* is named after its first product. One about several bodies equally lists the
+An _article_ is named after its first product. One about several bodies equally lists the
 most representative first, or gets a Title override (`Yashica FR I and FR II SPT Article`).
 
 #### Rewriting titles and descriptions
@@ -818,9 +820,16 @@ uv run python process_library.py identify --answers text.json --text
 ```
 
 ```json
-[{"FileID": "…", "set": {"TitleOverride": "Argus C3 Service Note: Cleaning and Lubrication",
-  "DescriptionOverride": "Photographs and step-by-step text for …"},
-  "note": "a reviewer's note, if any"}]
+[
+  {
+    "FileID": "…",
+    "set": {
+      "TitleOverride": "Argus C3 Service Note: Cleaning and Lubrication",
+      "DescriptionOverride": "Photographs and step-by-step text for …"
+    },
+    "note": "a reviewer's note, if any"
+  }
+]
 ```
 
 `--dry-run` prints each row's title and description, old and new, as Markdown, and writes
@@ -909,7 +918,7 @@ this library:
 ```
 
 The generator knows which bodies the article covers, because they're in
-`Products` — it has no way to know it was an *update* piece.
+`Products` — it has no way to know it was an _update_ piece.
 
 `--cols` limits which derived columns are rebuilt; the default is all of them, so `Keywords`
 and `OutputPath` move too.
@@ -955,15 +964,15 @@ next `process` sends its new values.
 Every suggestion in DuplicateOf gets a level, worked out from the evidence whenever it's
 shown (never stored, so a fresh `find_duplicates.py` run re-rates everything):
 
-| Level | Means |
-| --- | --- |
-| **certain** | Same scan: equal page counts and at least 95% of pages matched, in order, page by page. |
-| **probable** | Same scan for most of it: at least 90% of the smaller file matched — one file inside the other, an extra cover, a few pages that don't match. |
+| Level        | Means                                                                                                                                                            |
+| ------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **certain**  | Same scan: equal page counts and at least 95% of pages matched, in order, page by page.                                                                          |
+| **probable** | Same scan for most of it: at least 90% of the smaller file matched — one file inside the other, an extra cover, a few pages that don't match.                    |
 | **possible** | Anything less: a partial page overlap, or only make + model + similar page count (perhaps with scan's one-page fingerprint, noted as "the middle page matches"). |
 
 A page match is close to proof: accidental page matches between different documents measure
 about 1 in 60,000 once blank pages are excluded, and only runs of 5+ pages in order count.
-What the share measures is how much of the *content* is the same. Pages that don't match —
+What the share measures is how much of the _content_ is the same. Pages that don't match —
 a rotated fold-out, a missing page — lower it, deliberately: rotation isn't matched, so such
 a pair asks you rather than being settled.
 
@@ -972,7 +981,7 @@ takes `certain`, `probable` or `possible` as well as yes/no. The compare page he
 pair with its level and reason ("certain — same scan: 176 of 176 pages match in order"), and
 after a decision moves on to the most certain pair left.
 
-**`scan --settle-duplicates`** sets aside the *certain* ones without asking. Certain pairs
+**`scan --settle-duplicates`** sets aside the _certain_ ones without asking. Certain pairs
 form groups (same scan is transitive); each keeps one row — on the Archive first, then
 `ready`, `guessed`, `new`, then the most pages, the larger file — and every `new`/`guessed`
 row in it becomes `duplicate` with the same `duplicate of <FileID>` note the compare page
@@ -996,7 +1005,7 @@ Three checks, from cheapest to most thorough:
 - **`DuplicateOf`** (`duplicates.py`), filled in by `scan`, `identify` and every app save,
   for `new` and `guessed` rows. It suggests any other row with the same make and model
   and a page count within 10% (at least 2 pages). It's the only check that catches
-  *separate scans* of one manual. It's a suggestion: settle each one on the app's compare
+  _separate scans_ of one manual. It's a suggestion: settle each one on the app's compare
   page (see "Identify with Claude, then review"). On its own it can't see a combined file
   (a repair manual plus a parts list in one PDF), and two documents about one accessory can
   match each other.
@@ -1013,9 +1022,10 @@ Three checks, from cheapest to most thorough:
   It includes identical and contained documents, and overlaps covering at least half of the
   smaller file. The compare page then opens both PDFs at the first matching page, with the
   offset already set. `page-duplicates.json` holds absolute paths, so it's gitignored.
+
 - **The fingerprint pass in `scan`** flags a re-compressed copy of the same scan as
   `content-dup of …` in Notes.
-- **`find_duplicates.py`** compares every page — *content*, including documents that
+- **`find_duplicates.py`** compares every page — _content_, including documents that
   contain or overlap each other:
 
 ```sh
@@ -1026,13 +1036,13 @@ uv run python find_duplicates.py raw-files --only nikon
 
 It hashes every page and reports three kinds of relationship:
 
-| Verdict | Meaning |
-| --- | --- |
-| `identical` | same page count, ≥90% of pages matching at the same offset |
-| `contains` | ≥90% of the smaller document's pages appear inside the larger — a `multifile` PDF, or an extract |
-| `overlap` | a shared run of ≥5 consecutive pages, e.g. common front matter |
+| Verdict     | Meaning                                                                                          |
+| ----------- | ------------------------------------------------------------------------------------------------ |
+| `identical` | same page count, ≥90% of pages matching at the same offset                                       |
+| `contains`  | ≥90% of the smaller document's pages appear inside the larger — a `multifile` PDF, or an extract |
+| `overlap`   | a shared run of ≥5 consecutive pages, e.g. common front matter                                   |
 
-**What counts as the same:** the same *digitisation*, including at a different
+**What counts as the same:** the same _digitisation_, including at a different
 resolution or re-compressed. Two independent scans of the same manual are treated
 as different documents — that's a deliberate decision, and also the only workable
 one (see CLAUDE.md).
@@ -1110,7 +1120,7 @@ repair-manual, `AF-S VR 70-300mm f/4.5-5.6G` — and write what the name support
 `identify --quick --answers FILE`. Rows stay `new`, so `/identify` still reads them; Notes
 gets `claude: from filename[: …]`, which is also how a re-run skips rows already done.
 `--quick` never touches a `guessed` row, and `/identify` replaces the note when it reads
-the PDF. Since scan only identifies into *blank* key columns, the next scan keeps these values.
+the PDF. Since scan only identifies into _blank_ key columns, the next scan keeps these values.
 
 ## Identify with Claude, then review
 
@@ -1162,14 +1172,14 @@ the PDF. Since scan only identifies into *blank* key columns, the next scan keep
    duplicate is"); each link shows its level. Each link in that column opens the **compare page**: the two PDFs
    side by side, paged together with ◀ ▶ or ←/→ (plus a right-hand offset for a scan with
    an extra cover), and each record's details underneath.
-   - **Keep this one** sets the *other* record to `duplicate`, with a
+   - **Keep this one** sets the _other_ record to `duplicate`, with a
      `duplicate of <FileID>` note.
    - **Not duplicates** adds a `not-dup: <FileID>` note so the pair isn't suggested again.
    - Either way it opens the next suspected pair in the list — the most certain one left —
      and goes back to the table when there are none left. The level and its reason head
      the page. The edit page also lists a record's suspects, with a
      Compare link for each.
-   - A record on the Archive is never set aside. Keeping a new scan *instead of* an
+   - A record on the Archive is never set aside. Keeping a new scan _instead of_ an
      archived one would mean replacing the file on the Archive and the site, which the app
      doesn't do, so that button is disabled.
 5. **Scan for new files** and **Process files.** The buttons in the table's header run

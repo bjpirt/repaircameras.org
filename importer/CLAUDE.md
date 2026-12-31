@@ -117,7 +117,7 @@ State says where a row is; the date columns (`ArchiveUploaded`,
 | State | What scan does |
 | --- | --- |
 | `new` | fills **blank** key columns by identifying, recomputes derived columns |
-| `guessed`, `later` | recomputes derived columns, **never guesses** — Claude's/your values stand. `later` = parked by you; `identify` skips it |
+| `guessed`, `later` | recomputes derived columns, **never guesses** — Claude's/your values stand. `later` = parked by you; `identify` skips it unless `--state later` (it then becomes `guessed`) |
 | `ready` | nothing — every column frozen, derived ones included |
 | `uploaded`, `archived`, `processed` | nothing — set only by `process`; read-only in the app |
 | `corrected` | nothing — on IA, edited in the app since; `process` sends it. With the three above, `ON_ARCHIVE_STATES` |
@@ -278,7 +278,8 @@ State says where a row is; the date columns (`ArchiveUploaded`,
 - One pass, stages in order (`pipeline/run.py`): backup, scan (`--no-scan`), reconcile,
   [adopt], correct, upload, check, link. Each stage selects its own rows by State +
   `--only`, and saves per row, so a Stop or crash loses at most the row in hand.
-  `--limit` counts uploads only. `--dry-run` doesn't scan and writes nothing.
+  `--limit` counts uploads only (`--limit 0` is no limit); `--no-upload` skips the upload
+  stage alone, `--skip-upload` everything after copy+tag. `--dry-run` doesn't scan and writes nothing.
 - The repo comes from `--repo`, else `repo_path` in gitignored `config.json` (relative to
   this folder; `..`, the repo this lives in). Tests redirect `config.CONFIG_PATH`.
 - `--status-lines` (on `scan` too) prints `@@status {json}` lines (`progress.py`) between the report

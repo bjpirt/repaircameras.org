@@ -1,6 +1,6 @@
 ---
 name: identify
-description: Identify the next batch of `new` library rows by reading their PDFs, writing each answer into library.json (State → guessed) for review in the library app. Usage — /identify [N=60] [agents=4] [type=film-cameras] [exclude=S] [nodups] [state=guessed], or /identify 5h=80 7d=70 [type=…] [exclude=S] [nodups] [state=guessed] to keep going in batches of 10 until plan usage reaches a limit
+description: Identify the next batch of `new` library rows by reading their PDFs, writing each answer into library.json (State → guessed) for review in the library app. Usage — /identify [N=60] [agents=4] [type=film-cameras] [exclude=S] [nodups] [state=guessed|later], or /identify 5h=80 7d=70 [type=…] [exclude=S] [nodups] [state=guessed|later] to keep going in batches of 10 until plan usage reaches a limit
 ---
 
 # /identify — Claude identifies new rows
@@ -35,6 +35,12 @@ Everything happens through `process_library.py identify`, which keeps the rules
   limit mode), stopping when the list is used up. Tell the agents the current values
   came from an earlier identification, to be checked against the document and
   overwritten where wrong.
+- **Identify rows you parked** — add `state=later` to either mode: pass `--state later`
+  to `--list`. Each row identified becomes `guessed`, so the next N would work, but
+  take the whole list once as for `state=guessed`. Many have values and a `claude:`
+  note from an earlier identification: tell the agents to check them against the
+  document and overwrite where wrong. Other Notes segments (`TODO: …`, `dup: …`) are
+  the user's and are kept.
 
 ### The usage check (limit mode only)
 

@@ -59,7 +59,9 @@ import duplicates
 import process_library as pl
 import vocabularies
 
-IDENTIFIABLE_STATES = ("new", "guessed")
+# `later` rows are parked by you: never listed unless asked for (--state later),
+# and identifying one makes it guessed like any other.
+IDENTIFIABLE_STATES = ("new", "guessed", "later")
 # A filename-only answer never touches a row Claude has read (guessed), and
 # leaves the row `new` so /identify still reads the PDF.
 QUICK_STATES = ("new",)
@@ -153,8 +155,11 @@ def product_warnings(values: dict) -> list:
 
 
 def with_note(notes: str, text: str) -> str:
-    """Notes with Claude's segment replaced by `text` (or removed if blank)."""
-    segments = [s for s in (notes or "").split(NOTE_SEPARATOR)
+    """Notes with Claude's segment replaced by `text` (or removed if blank).
+    A line break separates segments too (the app's Notes box lets you type one
+    after Claude's note), so what you wrote on the next line is kept."""
+    segments = [s.strip() for part in (notes or "").split(NOTE_SEPARATOR)
+                for s in part.splitlines()
                 if s.strip() and not s.strip().startswith(NOTE_PREFIX.strip())]
     if text.strip():
         segments.append(NOTE_PREFIX + text.strip())
@@ -394,7 +399,8 @@ def pdf_info(path: str) -> dict:
 def rows_to_identify(rows, limit: int, only: str = None, product_type: str = None,
                      quick: bool = False, exclude: str = None,
                      no_duplicates: bool = False, state: str = "new") -> list:
-    """The next `limit` rows in `state` (new, or guessed to identify them again),
+    """The next `limit` rows in `state` (new; guessed to identify them again; later
+    for rows you parked),
     in RawPath order so batches are predictable.
 
     `product_type` matches the type of the row's current headline product, which
@@ -632,11 +638,15 @@ uv run python process_library.py identify <FileID> \\
   camera's manufacturer or a journal — a guide or article by a person or a third
   party (`Mel Parker Jones`, `Daniel R. Mitchell`, `Rangefinderforum`). Write the
   name as printed. Otherwise omit it: the author is generated from the main
-  product's make or the publication. Two authors are spelled one way, because
-  their documents are titled for them: `Rick Oleson` (his notes and BrightScreen
-  sheets: `Rick Oleson Nikon F Service Note`) and `ProSeal` (its light seal kits:
-  `ProSeal Canon Canonet Light Seal Installation Guide`). A Library note of Rick
-  Oleson's is titled `Rick Oleson - ` and the printed title.
+  product's make or the publication. Two authors are always spelled one way:
+  `Rick Oleson` (his notes and BrightScreen sheets) and `ProSeal` (its light seal
+  kits, titled for it: `ProSeal Canon Canonet Light Seal Installation Guide`).
+  Rick Oleson's name never goes in a title or description (the site shows the
+  author): a note on a product is titled `<Product> Service Note: <Topic>`
+  (`Mamiya M645 Service Note: Frame Counter`; no topic when it has no single
+  subject), a Library note by its printed title alone (`Nikkor AI Conversion`), and
+  its description is one sentence on what the pages are and the job they help
+  with, never the fix itself.
 - **TitleOverride / DescriptionOverride**: rarely. The title and description are
   generated from the fields above (`Nikon F3 Repair Manual`, `Repair Manual for the
   Nikon F3`), which keeps the library consistent — so fix a field rather than
@@ -669,8 +679,9 @@ def add_arguments(parser):
                         help="print the next N new rows as JSON (takes a backup)")
     parser.add_argument("--state", choices=IDENTIFIABLE_STATES + ("processed", "corrected"),
                         help="with --list: list rows in this state (default new); guessed "
-                             "rows are identified again (they stay guessed, so take the whole "
-                             "list once rather than the next N each batch). With --prepare: "
+                             "rows are identified again, and later rows (parked) become "
+                             "guessed when identified. Either way take the whole list once "
+                             "rather than the next N each batch. With --prepare: "
                              "only rows in this state (default processed, corrected and guessed)")
     parser.add_argument("--only", help="with --list: only rows whose RawPath contains this")
     parser.add_argument("--exclude", metavar="S",

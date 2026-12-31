@@ -80,6 +80,10 @@ def run(args) -> int:
             return 1
         return 1 if covers.run(Context(args, pl.load_library(), repo_root, progress)) else 0
 
+    if args.skip_upload and getattr(args, "no_upload", False):
+        print("process: --skip-upload and --no-upload don't go together: --skip-upload "
+              "stops after copy+tag, --no-upload does everything but upload")
+        return 1
     uses_ia = not args.skip_upload
     if uses_ia and not args.dry_run:
         ok, why = pl.ia_credentials_ok()
@@ -113,7 +117,10 @@ def run(args) -> int:
         section("correct — corrected rows → Internet Archive")
         archive.correct(ctx)
     section("upload — ready → uploaded")
-    upload.run(ctx)
+    if getattr(args, "no_upload", False):
+        print("upload: skipped (--no-upload): ready rows stay ready.")
+    else:
+        upload.run(ctx)
     if uses_ia:
         section("check — uploaded → archived")
         archive.check(ctx)

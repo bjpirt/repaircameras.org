@@ -2509,6 +2509,10 @@ def main(argv=None):
     pp.add_argument("--pdfs", metavar="DIR",
                     help="with --covers: read the staged PDFs from this processed-files/ "
                          "folder, such as another checkout's (it isn't changed)")
+    pp.add_argument("--no-upload", action="store_true",
+                    help="skip the upload stage: ready rows stay ready, while corrections, "
+                         "the check, linking and --rederive run as usual (for when IA is "
+                         "throttling uploads)")
     pp.add_argument("--force-upload", action="store_true",
                     help="re-upload rows that are already on the Internet Archive "
                          "(use with --only)")
