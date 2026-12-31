@@ -9,4 +9,4 @@ mounts:
   - leica-screw
 ---
 
-The Leica iiif, a classic 35mm rangefinder, built upon its predecessors with the addition of a built-in flash synchronizer, a significant advancement for its time. It features a coupled rangefinder integrated into the viewfinder. The camera utilizes a reliable cloth focal-plane shutter with speeds from 1s to 1/500s, plus slow speeds accessible via a separate dial. It employs the Leica screw mount (M39), accepting a wide range of lenses. Compact and robust, the IIIf is a fully manual camera prized for its precision and historical significance.
+The Leica IIIf is a 35mm rangefinder camera with a screw lens mount, introduced in 1950 as the first of the III series with built-in flash synchronization. Early cameras have black synchronization numbers and later ones red. The cloth focal-plane shutter has a separate dial for slow speeds; its top speed is 1/500 s at first and 1/1000 s on red-dial cameras from 1954, when a self-timer was also added. There is no light meter.

@@ -12,4 +12,4 @@ aliases:
   - FM2 / FM2n
 ---
 
-The Nikon FM2 is a robust, fully mechanical 35mm SLR renowned for its durability and high build quality. It offers complete manual exposure control with a wide range of shutter speeds up to a fast 1/4000s and a high flash sync speed of 1/250s. The bright viewfinder displays both shutter speed and aperture. It features a built-in center-weighted light meter. Its Nikon F mount accepts a vast array of lenses. The FM2 is a dependable, battery-independent camera favored by photographers who prefer full manual operation.
+The Nikon FM2, introduced in 1982, is a mechanical 35mm single-lens reflex with manual exposure. Its shutter reaches 1/4000 s, against 1/1000 s on the FM, and needs no battery; only the meter does. Flash sync was 1/200 s at first and 1/250 s from the FM2n of 1984, which is still marked FM2 but has an N before the serial number. Unmodified pre-AI lenses do not fit.

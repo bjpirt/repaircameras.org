@@ -9,4 +9,4 @@ mounts:
   - nikon-f
 ---
 
-The Nikon FM is a robust, fully mechanical 35mm SLR known for its reliability. It features manual exposure control with shutter speeds from 1s to 1/1000s plus Bulb, and a built-in center-weighted light meter powered by batteries. The bright viewfinder displays both shutter speed and aperture. It offers a depth-of-field preview and a self-timer.
+The Nikon FM, introduced in 1977, is a mechanical 35mm single-lens reflex with manual exposure only. Its vertical-travel metal shutter runs from 1 s to 1/1000 s and needs no battery; the center-weighted meter does, and shows its reading with three LEDs in the viewfinder. It takes pre-AI lenses with stop-down metering. The FM2 replaced it in 1982.

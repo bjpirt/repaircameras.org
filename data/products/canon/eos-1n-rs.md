@@ -9,4 +9,4 @@ mounts:
   - canon-ef
 ---
 
-The Canon EOS-1N RS is a specialized professional 35mm SLR camera introduced in 1994, featuring a revolutionary pellicle mirror system that enables continuous viewing during rapid-fire shooting. This unique fixed semi-transparent mirror allows for exceptional autofocus tracking and eliminates viewfinder blackout during the camera's impressive 10 frames per second burst rate. The 1N RS includes advanced 5-area autofocus, multiple exposure modes, and professional-grade weather sealing. Designed specifically for sports and wildlife photographers requiring ultimate speed and tracking performance, it was Canon's flagship action camera, though the pellicle mirror reduced light transmission by approximately one-third of a stop.
+The Canon EOS-1N RS is a 35mm autofocus single-lens reflex introduced in March 1995, based on the EOS-1N. In place of a moving mirror it has a fixed, semi-transparent one that passes 65% of the light to the film. With the built-in motor drive it reaches 10 frames per second, with a shutter lag of 0.006 s. It takes EF lenses.

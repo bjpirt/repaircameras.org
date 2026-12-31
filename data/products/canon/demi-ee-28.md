@@ -10,4 +10,4 @@ specsChecked:
   mounts: fixed
 ---
 
-The Canon Demi EE 28 is a compact half-frame camera, meaning it takes two vertical photos on a standard 35mm frame, effectively doubling the number of shots per roll. It features a fixed 28mm f/2.8 lens. Exposure is fully automatic, controlled by a built-in selenium light meter, requiring no batteries. The viewfinder is bright and clear. It offers zone focusing with distance icons. Its small size and automatic operation make it a convenient and economical camera for casual shooting.
+The Canon Demi EE 28 is a 35mm half-frame camera introduced in April 1967, with a fixed 28mm f/2.8 lens. It uses the lens of the original Demi, but its selenium meter sets the exposure automatically instead of by matching a needle. The programmed shutter runs from 1/30 s to about 1/300 s and needs no battery. Focusing is by zone.

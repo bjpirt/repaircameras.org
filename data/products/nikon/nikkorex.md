@@ -9,4 +9,4 @@ specsChecked:
   mounts: fixed
 ---
 
-The Nikkorex, Nikon's line of lower-priced cameras of the early 1960s made with Mamiya: the fixed-lens Nikkorex 35 and 35 II, the Nikkorex Zoom 35 and the Nikkorex F. The documents here are written for the family rather than one model.
+The Nikkorex is a line of 35mm single-lens reflexes sold by Nikon from 1960. The Nikkorex 35, 35 II, Zoom 35 and Auto 35 have a fixed lens; the Zoom 35 of 1963 has a 43-86mm f/3.5 zoom. The Nikkorex F of 1962 is a different camera, made by Mamiya, with a focal-plane shutter and the Nikon F mount.

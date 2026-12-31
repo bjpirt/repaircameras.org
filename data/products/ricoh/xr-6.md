@@ -9,4 +9,4 @@ mounts:
   - pentax-k
 ---
 
-The Ricoh XR-6 is a robust, fully mechanical 35mm SLR offering manual exposure control with shutter speeds from 1s to 1/1000s plus Bulb. It features a bright viewfinder with a central split-image focusing aid. A built-in match-needle light meter assists with achieving correct exposure. The camera has a durable metal body and a Ricoh/Pentax K-compatible lens mount, providing access to a wide range of lenses. Its straightforward operation makes it a reliable choice for learning manual photography.
+The Ricoh XR-6 is a compact 35mm single-lens reflex introduced in 1981. Exposure is aperture-priority automatic only: the shutter dial has just auto, flash sync and bulb settings. The electronic shutter reaches 1/1000 s, and three lights in the viewfinder show whether exposure is correct. It runs on two SR44 or LR44 cells and takes K-mount lenses.

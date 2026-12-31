@@ -9,4 +9,4 @@ mounts:
   - pentax-k
 ---
 
-The Pentax MX, introduced in 1976, is a compact yet robust, fully mechanical 35mm SLR designed for professionals. Smaller and lighter than the KX, it offers a bright viewfinder displaying both shutter speed and aperture. Key features include interchangeable focusing screens, depth-of-field preview, and optional motor drive or winder compatibility. Its mechanical shutter operates from 1s to 1/1000s plus Bulb, needing batteries only for the light meter.
+The Pentax MX is a compact manual-exposure 35mm single-lens reflex introduced in 1976. Unlike the similar-looking ME, it has a mechanical cloth shutter, with speeds from 1 s to 1/1000 s, and needs batteries only for the meter. The viewfinder shows the shutter speed and aperture, with five lights for exposure. Focusing screens are interchangeable, and it takes K-mount lenses.

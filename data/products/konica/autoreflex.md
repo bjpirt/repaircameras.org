@@ -13,4 +13,4 @@ aliases:
   - Auto Reflex
 ---
 
-The Konica Auto-Reflex, the first 35mm SLR with automatic exposure through a focal-plane shutter, introduced in 1965. It could be switched between full and half frame. Konica's later Autoreflex T, A and TC models followed it.
+The Konica Auto-Reflex, sold in Japan as the Autorex, is a 35mm single-lens reflex introduced in 1965 with shutter-priority automatic exposure. It was the first camera of its kind to combine automatic exposure with a focal-plane shutter. A lever on top switches between full and half frame, even partway through a roll. The CdS meter reads from the front of the body, not through the lens, and is the only part that needs a battery.

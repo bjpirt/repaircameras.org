@@ -10,4 +10,4 @@ specsChecked:
   mounts: fixed
 ---
 
-The Canon Demi is a compact half-frame 35mm camera introduced in 1963, designed to maximize film economy by capturing two images per standard 35mm frame. This innovative camera features a selenium light meter with automatic exposure control and is equipped with a 28mm f/2.8 Canon lens. The Demi offers both automatic and manual exposure settings with shutter speeds ranging from 1/30 to 1/250 second. Targeted at budget-conscious photographers and travelers, its ultra-compact size and ability to capture 72 images on a standard 36-exposure roll made it ideal for casual photography and documentation, representing Canon's foray into the growing half-frame camera market.
+The Canon Demi is a 35mm half-frame camera introduced in February 1963, with a fixed 28mm f/2.8 lens. Exposure is set by matching the needle of a selenium meter, which selects shutter speed and aperture together, from f/2.8 at 1/30 s to f/22 at 1/250 s. It isn't automatic, unlike the later Demi EE models.

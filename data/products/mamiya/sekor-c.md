@@ -9,4 +9,4 @@ specsChecked:
   maxAperture: "none: a family of lenses"
 ---
 
-Mamiya's Sekor C lenses, the multi-coated lenses for its M645 medium-format cameras, from 35mm wide angles to 500mm telephotos. The documents here cover the range; single lenses have their own pages.
+Sekor C is Mamiya's name for its multi-coated lenses, used on all the manual-focus lenses for the M645 cameras. The 645 range runs from a 24mm fisheye to 500mm, with several zooms. Most rely on the focal-plane shutter in the camera, but a few have their own leaf shutter for flash at higher speeds. Mamiya also used the C name on lenses for other cameras, such as the RB67.

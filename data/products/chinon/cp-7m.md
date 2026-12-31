@@ -9,4 +9,4 @@ mounts:
   - pentax-k
 ---
 
-The Chinon CP-7M is a 35mm SLR camera introduced in the early 1980s as part of Chinon's affordable camera lineup. This pentaprism camera features manual focus through a split-image rangefinder and microprism collar in its viewfinder, with aperture-priority automatic exposure and full manual mode. The camera accepts K-mount lenses and offers shutter speeds from 1 second to 1/1000s, plus bulb mode. Built with typical Chinon quality, the CP-7M provided amateur photographers with reliable SLR functionality at an accessible price point, making it a popular choice for photography students and enthusiasts seeking manual control without premium costs.
+The Chinon CP-7m is a 35mm single-lens reflex from 1986 with a built-in motor that loads, winds and rewinds the film. It has three program modes, aperture priority and manual exposure, set with buttons and an LCD panel. The electronic shutter runs from 8 s to 1/2000 s. It focuses manually, takes Pentax K-mount lenses, and runs on four AA batteries or a 6V 2CR5.
