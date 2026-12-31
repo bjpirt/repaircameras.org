@@ -16,7 +16,7 @@ export function SiteHeader({ url }: { url: string }) {
   return (
     <header>
       <a class="siteName" href="/">
-        repaircameras.org
+        🛠️ 📷 Repair Cameras
       </a>
       <nav aria-label="Main">
         <ul>

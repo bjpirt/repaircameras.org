@@ -10,6 +10,7 @@ const types = [
   { slug: "lenses", label: "Lenses" },
   { slug: "cine-cameras", label: "Cine cameras" },
   { slug: "shutters", label: "Shutters" },
+  { slug: "tools", label: "Tools" },
 ];
 const style = (slug: string, label: string) => ({ slug, label, title: label });
 const taxonomy = {
@@ -69,9 +70,9 @@ describe("buildHomePage", () => {
     ]);
   });
 
-  it("links lenses by mount, and types with no styles by film or make", () => {
+  it("links lenses by style, and types with no styles by film or make", () => {
     const labels = Object.fromEntries(home.types.map((t) => [t.label, t.links.map((l) => l.label)]));
-    expect(labels).toMatchObject({ Lenses: ["M42"], "Cine cameras": ["16mm"], Shutters: ["COMPUR"] });
+    expect(labels).toMatchObject({ Lenses: ["Zoom"], "Cine cameras": ["16mm"], Shutters: ["COMPUR"] });
   });
 
   it("lists the makes with documents, most first, counting each document once", () => {
@@ -86,5 +87,12 @@ describe("buildHomePage", () => {
     const makes = Array.from({ length: 14 }, (_, i) => product(`make${i}/X`, "shutters"));
     const many = build(makes, makes.map((p) => doc(p.make, [p.id])));
     expect([many.types[0].links.length, many.makes.length]).toEqual([8, 12]);
+  });
+
+  it("gives the cards after the first row only a line of links", () => {
+    const more = ["film-cameras", "lenses", "cine-cameras", "shutters", "tools"];
+    // Each with fewer products than the last, all from different makes
+    const products = more.flatMap((type, t) => Array.from({ length: 12 - t }, (_, i) => product(`make${i}/${type}`, type)));
+    expect(build(products, []).types.map((t) => t.links.length)).toEqual([8, 8, 8, 8, 4]);
   });
 });

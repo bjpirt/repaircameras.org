@@ -18,6 +18,7 @@ describe("SiteHeader", () => {
       "/library/",
       "/contributing/",
     ]);
+    expect(document.querySelector(".siteName")!.textContent).toContain("Repair Cameras");
     expect(current()).toEqual([]);
   });
 

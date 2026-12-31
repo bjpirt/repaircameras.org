@@ -17,7 +17,7 @@ const home: HomePage = {
   makes: [{ label: "Nikon", url: "/products/nikon/", count: 1 }],
   allMakes: { url: "/products/", count: 179 },
 };
-const show = async (props: { home: HomePage; publications: string[]; libraryUrl?: string }) => {
+const show = async (props: { home: HomePage; publications: string[]; libraryUrl?: string; publicationsCover?: string; libraryCover?: string }) => {
   document.body.innerHTML = await jsxToString(<HomeSections {...props} />);
 };
 const text = (selector: string) => document.querySelector(selector)?.textContent;
@@ -37,6 +37,23 @@ describe("HomeSections", () => {
     expect(text(".makeCards .searchCount")).toBe("1 document");
     expect(text(".makeAll")).toBe("All 179 makes A–Z");
     expect(text(".homeMore")).toContain("SPT Journal, Camera Craftsman");
+  });
+
+  it("shows a cover beside the publications and the Library, if it has them", async () => {
+    await show({
+      home,
+      publications: ["SPT Journal"],
+      libraryUrl: "/library/",
+      publicationsCover: "/img/ia/spt.webp",
+      libraryCover: "/img/ia/lenses.webp",
+    });
+    const covers = [...document.querySelectorAll(".homeMore img")];
+    expect(covers.map((img) => [img.getAttribute("src"), img.getAttribute("alt")])).toEqual([
+      ["/img/ia/spt.webp", ""],
+      ["/img/ia/lenses.webp", ""],
+    ]);
+    await show({ home, publications: ["SPT Journal"], libraryUrl: "/library/" });
+    expect(document.querySelector(".homeMore img")).toBeNull();
   });
 
   it("leaves out what there's nothing of", async () => {

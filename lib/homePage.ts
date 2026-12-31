@@ -3,11 +3,20 @@ import { MAKES_URL, type Catalog } from "./catalog";
 import { OTHER_STYLE } from "./search/filters";
 
 // What the home page shows under its search box: a card for each product type
-// with links straight to its commonest styles (or mounts, film or makes), then
+// with links straight to its commonest styles (or film or makes), then
 // the makes with the most documents
 
 const LINKS = 8;
+// The cards after the first row have one line of links, which is no more than
+// this many (style.scss cuts off what doesn't fit)
+const FIRST_ROW = 4;
+const LINKS_IN_A_LINE = 4;
 const MAKES = 12;
+
+// The documents whose covers stand for the publications and the Library:
+// colourful ones, which still read when they're small
+export const PUBLICATIONS_COVER = "1975-09-spt-journal-september-october-1975";
+export const LIBRARY_COVER = "modern-photography-how-to-test-your-lenses";
 
 export type HomeLink = BrowseLink;
 export type TypeCard = HomeLink & { links: BrowseLink[] };
@@ -27,11 +36,10 @@ const most = (links: HomeLink[], limit: number) =>
     .sort(byCount)
     .slice(0, limit);
 
-// People look for a lens by the camera it fits. Types with no styles are split
-// by whatever else they have
-function linksInto({ mounts, styles, film, makes }: TypeBrowse): BrowseLink[] {
+// Types with no styles are split by whatever else they have
+function linksInto({ styles, film, makes }: TypeBrowse): BrowseLink[] {
   const named = styles.filter((s) => new URLSearchParams(s.url.split("?")[1]).get("style") !== OTHER_STYLE);
-  return [mounts, named, film, makes].find((links) => links.length > 0) ?? [];
+  return [named, film, makes].find((links) => links.length > 0) ?? [];
 }
 
 export function buildHomePage({ makes, products }: Catalog, { types }: Browse, documents: number): HomePage {
@@ -45,7 +53,8 @@ export function buildHomePage({ makes, products }: Catalog, { types }: Browse, d
         count: type.products.length,
         links: most(linksInto(type), LINKS),
       }))
-      .sort(byCount),
+      .sort(byCount)
+      .map((card, i) => (i < FIRST_ROW ? card : { ...card, links: card.links.slice(0, LINKS_IN_A_LINE) })),
     makes: most(
       makes.map(({ make, url, types }) => ({
         label: make.name,

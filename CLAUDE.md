@@ -45,7 +45,7 @@ The site's pages are generated from records and the importer's library (phase 3 
   - `/files/{id}/` for each document (`iaFiles.11ty.tsx`, from `lib/filePage.ts` and `components/FileDetails.tsx`): its cover, which opens the Internet Archive's reader in its place (`static/js/ia-embed.js`), download and read buttons, its details and other documents for its first product. Its breadcrumbs go through that product, its publication or the Library
   - `/library/`: the Library, documents about no product (general books, articles, guides and tables), grouped by doc type (`site/library.11ty.tsx`, from `lib/library.ts` via `site/_data/library.js`). A document is in it when its Products is empty and it isn't an issue or a course lesson, the importer's rule too (`site_records.is_library`)
   - `/search/`: the search results (`site/search.11ty.tsx`), found and filtered in the browser
-- Static assets: `site/static/`. `style.scss` has the site's colours and font as variables at the top; use those, not new colours. The font is Inter, copied from `@fontsource-variable/inter` to `/static/fonts/` by `eleventy.config.js`
+- Static assets: `site/static/`. `style.scss` has the site's colours and font as variables at the top; use those, not new colours. The backgrounds and the site's name (🛠️ 📷 Repair Cameras, in Courier New) are the original site's; the rest of the text is in Inter, copied from `@fontsource-variable/inter` to `/static/fonts/` by `eleventy.config.js`
 
 Old URLs (`/cameras/…` and the old lens pages) redirect through `site/_data/redirects.json`, which the product migration wrote.
 
@@ -53,7 +53,7 @@ Old URLs (`/cameras/…` and the old lens pages) redirect through `site/_data/re
 
 - **Layouts**: `_layouts/` - TSX templates using `.11ty.tsx` extension
   - `item.11ty.tsx` - Renders a product page (called by `site/products.11ty.tsx`)
-  - `mainIndex.11ty.tsx` - The home page: the search box, then a card for each product type linking to its commonest styles (lens mounts for lenses, film or makes for types with no styles), the most documented makes, publications and the Library (chosen by `lib/homePage.ts`, drawn by `components/HomeSections.tsx`)
+  - `mainIndex.11ty.tsx` - The home page: the search box, then a card for each product type linking to its commonest styles (film or makes for types with no styles; four lines of them in the first row of cards, one in the rest), the most documented makes, publications and the Library, each beside a colourful cover (chosen by `lib/homePage.ts`, drawn by `components/HomeSections.tsx`)
   - `content.11ty.tsx` - Generic content pages
 
 - **Components**: `components/` - Reusable TSX components

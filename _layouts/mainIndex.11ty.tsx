@@ -6,9 +6,10 @@ import { HomeSections } from "@components/HomeSections";
 import { SearchBox } from "@components/SearchBox";
 import type { Browse } from "../lib/browse";
 import type { Catalog } from "../lib/catalog";
-import { buildHomePage } from "../lib/homePage";
+import { buildHomePage, LIBRARY_COVER, PUBLICATIONS_COVER } from "../lib/homePage";
 import type { Library } from "../lib/library";
 import { issuesForPublication } from "../lib/publications";
+import { thumbnailUrl } from "../lib/thumbnails";
 
 type ViewProps = {
   collections: {
@@ -41,6 +42,8 @@ export function index({ collections, catalog, page, ia, publications, library }:
         publications={Object.values(publications)
           .filter((p) => issuesForPublication(ia, p.id).length > 0)
           .map((p) => p.title)}
+        publicationsCover={ia[PUBLICATIONS_COVER] && thumbnailUrl(ia[PUBLICATIONS_COVER].thumbnail)}
+        libraryCover={ia[LIBRARY_COVER] && thumbnailUrl(ia[LIBRARY_COVER].thumbnail)}
         libraryUrl={library.documents.length > 0 ? library.url : undefined}
       />
     </MainTemplate>
