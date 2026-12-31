@@ -11,8 +11,8 @@ For a processed row it expects:
   * the staged copy at OutputPath under processed-files/, the same size as the
     item's (ArchiveSize): the upload sends the staged file itself
   * no other published row with the same OutputPath
-  * its thumbnail, site/_data/ia/<stem>.jpg (the site shows a placeholder
-    without one), and its cover, site/_data/covers/<stem>.jpg
+  * its cover, site/_data/covers/<stem>.jpg (the site shows a placeholder
+    without one)
   * a record in data/products/ for every id in Products and RelatedProducts
     (the site's build fails without one), and no proposal left unmade
 """
@@ -53,8 +53,6 @@ def _row_problems(ctx, row, identifier, by_path):
     elif row.get("ArchiveSize") and str(os.path.getsize(staged)) != str(row["ArchiveSize"]):
         yield (f"staged copy is {os.path.getsize(staged)} bytes, the item's "
                f"{row['ArchiveSize']}: not the copy that was uploaded")
-    if not os.path.isfile(repo.thumbnail_path(ctx.repo_root, row)):
-        yield f"no thumbnail {repo.REPO_IA_SUBDIR}/{repo.document_id(row)}.jpg"
     if not os.path.isfile(covers.cover_path(ctx.repo_root, row)):
         yield f"no cover {covers.COVERS_SUBDIR}/{repo.document_id(row)}.jpg"
     for product in site_records.missing_products(ctx.repo_root, row):

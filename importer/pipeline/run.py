@@ -63,7 +63,7 @@ def run(args) -> int:
         print("process: where is the repaircameras.org checkout? Set repo_path in "
               f"{config.CONFIG_PATH} or pass --repo.")
         return 1
-    for needed in (repo.REPO_IA_SUBDIR, site_records.PRODUCTS_DIR):
+    for needed in (covers.COVERS_SUBDIR, site_records.PRODUCTS_DIR):
         if not os.path.isdir(os.path.join(repo_root, needed)):
             print(f"process: {repo_root} doesn't look like the repaircameras.org checkout "
                   f"(no {needed}/)")

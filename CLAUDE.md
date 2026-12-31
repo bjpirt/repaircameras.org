@@ -37,7 +37,7 @@ The site's pages are generated from records and the importer's library (phase 3 
   - `data/makes/{make}.md`: `name`, `aliases` (other names the importer recognises it by; no two makes may share one)
   - `data/products/{make}/{model}.md`: `model`, `productType` (a slug from `taxonomy/product-types.json`), the optional specs `styles`, `film`, `mounts` (lists of slugs from `taxonomy/styles.json`, `film.json` and `mounts.json`), `focalLength` (`min` and `max` in mm) and `maxAperture`, `specsChecked` (why a spec that was looked up is still blank, by field: `none: …` or `unsure: …`, or for a camera's mounts `fixed` or `board`; pages don't show it), `aliases`, `relatedLinks`, `troubleshooting`. Its id is `{make}/{model}`
   - `data/series/{slug}.md`: periodicals and courses: `title`, `hint`, `docTypes`, `kind`, the importer's fields and an optional `cover`. A periodical gets a page at `/publications/{slug}/`; a course has none yet
-- **Documents**: the published rows of `importer/library.json`. A row's `Products` column lists the ids of the products it covers, the headline first, and `RelatedProducts` those it's useful for without covering (a motor drive's bodies). The importer writes every value; the site only reads them (`lib/documents.ts`). Covers (the first page, 600px wide, made by the importer's `process --covers`) are `site/_data/covers/{id}.jpg`, where `{id}` is the archive.org identifier without `repaircameras-`. They're copied as they are to `/img/covers/` for the document's own page (`lib/covers.ts`), and the build shrinks them for its thumbnail everywhere else. A document with no cover yet uses the Internet Archive's small picture, `site/_data/ia/{id}.jpg`
+- **Documents**: the published rows of `importer/library.json`. A row's `Products` column lists the ids of the products it covers, the headline first, and `RelatedProducts` those it's useful for without covering (a motor drive's bodies). The importer writes every value; the site only reads them (`lib/documents.ts`). Covers (the first page, 600px wide, made by the importer's `process --covers`) are `site/_data/covers/{id}.jpg`, where `{id}` is the archive.org identifier without `repaircameras-`. They're copied as they are to `/img/covers/` for the document's own page (`lib/covers.ts`), and the build shrinks them for its thumbnail everywhere else. A document with no cover yet shows the placeholder
 - **Pages** (`lib/catalog.ts` works out which and holds the URL rules, `site/_data/catalog.js` builds it):
   - `/products/{make}/{model}/`: a product, the documents that cover it, those related to it and, beside them, the products it goes with and similar ones of its make (`lib/productPage.ts`, `components/ProductSections.tsx`). The documents are in two groups, each alphabetical by title: "From {Make}" when the document's Author is the make's name or one of its aliases, otherwise "Independent", as is one with no Author. The URL is the product's id, so reclassifying it never moves the page; its breadcrumbs still show the type (Home › Film cameras › Nikon › F2) from the page's `trail` data (`site/products.11ty.tsx`)
   - `/products/{make}/`: a make and its products (`makes.11ty.tsx`, laid out by `lib/makePage.ts` and drawn by `components/MakeProducts.tsx`). With 12 or fewer, each is shown with its documents; with more, there's a section for each type, split by style, showing the 12 most documented of each and linking to a search for the rest, with a filter (`lib/makeFilter/`). `/products/` lists the makes (`makesIndex.11ty.tsx`)
@@ -69,7 +69,7 @@ Old URLs (`/cameras/…` and the old lens pages) redirect through `site/_data/re
 
 The site uses Eleventy's global data system (`site/_data/`) to load files and external links. Each JSON data file is validated against its schema in `lib/schemas/`, and an invalid file fails the build with an error naming it.
 
-- **`ia.js`**: Reads the published rows of `importer/library.json` (State `processed` or `corrected`, validated by `LibraryRowSchema`) through `lib/documents.ts`, which only reads the values the importer stored, with a thumbnail made from its cover. The old `site/_data/ia/{id}.json` descriptors have been removed
+- **`ia.js`**: Reads the published rows of `importer/library.json` (State `processed` or `corrected`, validated by `LibraryRowSchema`) through `lib/documents.ts`, which only reads the values the importer stored, with a thumbnail made from its cover.
 - **`links.js`**: Reads JSON files from `site/_data/links/` (validated by `LinkEntrySchema`), pairs with corresponding JPG thumbnails, processes images for display
 - **`publications.js`**: The periodical series records in `data/series/` (`publicationsFromSeries` in `lib/publications.ts`): title, description (the body) and cover. Issues are not listed here — they are documents whose library row has a Series and IssueMonth, joined at render time by `lib/publications.ts`
 
@@ -170,7 +170,7 @@ The importer creates products. In the library app, a row's `Products` and `Relat
 
 ### Adding files
 
-Documents come from the importer (`importer/`): it uploads them to the Internet Archive and records them in `importer/library.json`, which the site reads. One about no product (a book on bellows, a table of lens serial numbers) is confirmed with an empty Products and its own title and description, and goes in the Library (`/library/`); its DocType still says what it is (`book`, `reference`, `report` and the rest). Their thumbnails come from their covers, `site/_data/covers/{id}.jpg`, or `site/_data/ia/{id}.jpg` until they have one; without either the site shows a placeholder.
+Documents come from the importer (`importer/`): it uploads them to the Internet Archive and records them in `importer/library.json`, which the site reads. One about no product (a book on bellows, a table of lens serial numbers) is confirmed with an empty Products and its own title and description, and goes in the Library (`/library/`); its DocType still says what it is (`book`, `reference`, `report` and the rest). Their thumbnails come from their covers, `site/_data/covers/{id}.jpg`, which `process` makes; one without shows a placeholder.
 
 ### Adding a publication issue
 
@@ -212,7 +212,7 @@ The build fails while `identifier` or `file` is blank, so the pull request can't
 
 `importer/` is the Python pipeline that ingests camera-repair PDFs, tracks them in
 `importer/library.json` (which the site reads), uploads them to the Internet Archive
-and fetches each one's thumbnail into `site/_data/ia/`. Linking checks a row's
+and makes each one's cover in `site/_data/covers/`. Linking checks a row's
 `Products` and `RelatedProducts` against `data/products/`, since a missing record fails the build. It's its own uv project with its own
 [CLAUDE.md](importer/CLAUDE.md) and [README](importer/README.md): read those before
 touching it, and run its commands from `importer/` (`uv sync`, `uv run pytest`).

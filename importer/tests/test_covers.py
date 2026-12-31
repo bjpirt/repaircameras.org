@@ -48,7 +48,6 @@ def test_keeps_the_covers_there_are(configured, cover, capsys):  # noqa: F811
     row = published()
     save(row)
     write_pdf(pl.resolve_output_path(row))
-    cover.parent.mkdir()
     cover.write_bytes(b"mine")
     assert process("--covers") == 0
     assert cover.read_bytes() == b"mine"
@@ -92,7 +91,7 @@ def test_a_dry_run_makes_none(configured, cover, capsys):  # noqa: F811
     save(row)
     write_pdf(pl.resolve_output_path(row))
     assert process("--covers", "--dry-run") == 0
-    assert "would make 1" in capsys.readouterr().out and not cover.parent.exists()
+    assert "would make 1" in capsys.readouterr().out and not cover.exists()
 
 
 def test_a_full_run_makes_them_too(configured, cover, capsys):  # noqa: F811

@@ -15,10 +15,10 @@ Stages, in the order run.py runs them:
   upload     ready rows: compress if needed, tag, upload          → uploaded
   check      uploaded rows whose thumbnail IA has generated       → archived
              (--rederive re-submits the derive for stuck items)
-  link       archived rows: Products checked against data/products/,
-             IA's thumbnail fetched for the site                   → processed
+  link       archived rows: Products checked against data/products/  → processed
+  covers     published rows with no cover: a picture of the first page, for the site
   consistency  every processed row: PDF named after its item, staged copy,
-             thumbnail and product records agree (reports only; pipeline/consistency.py)
+             cover and product records agree (reports only; pipeline/consistency.py)
 
 Each stage is its own module; run.py holds the order and the shared Context.
 """

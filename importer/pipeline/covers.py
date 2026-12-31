@@ -1,6 +1,6 @@
 """
 Covers: a picture of each published document's first page, for its file page and
-the site's lists, at site/_data/covers/<stem>.jpg beside the thumbnails IA makes.
+the site's lists, at site/_data/covers/<stem>.jpg.
 
 The stage makes one for every published row that hasn't one, from its staged copy,
 so documents linked in this run get theirs and any missed before are caught up. To

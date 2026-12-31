@@ -110,9 +110,9 @@ through these stages in order, each picking its own rows by State:
    where it was. The site reads the row itself.
 4. **upload** — `ready` rows: compress if needed, tag, upload → `uploaded`.
 5. **check** — `uploaded` rows: once IA lists the file and has made the thumbnail → `archived`.
-6. **link** — `archived` rows: Products checked, IA's thumbnail fetched for the site → `processed`.
+6. **link** — `archived` rows: Products checked against the site's records → `processed`.
 7. **covers** — published rows without a cover: a 600px picture of the PDF's first page → `site/_data/covers/` (below).
-8. **consistency** — every `processed` row checked against its item, staged copy, thumbnail, cover and product records (reports only).
+8. **consistency** — every `processed` row checked against its item, staged copy, cover and product records (reports only).
 
 So a single run can take a corrected row all the way back to `processed`,
 and a file uploaded today is usually picked up by a run an hour or two later. Nothing is
@@ -311,8 +311,8 @@ uv run python process_library.py archive-status
 IA accepts the bytes immediately (checksum-verified during transfer), which is when the
 row becomes `uploaded` with `ArchiveId` and `ArchiveUploaded` set. But IA doesn't _list_
 the file until it has indexed it, which can take **an hour or more**, and generates the
-thumbnail (`__ia_thumb.jpg`) **separately from, and later than,** that. The site needs the
-thumbnail, so a row waits at `uploaded` until both are there; then the check stage stamps
+thumbnail (`__ia_thumb.jpg`) **separately from, and later than,** that. The thumbnail
+shows that IA has finished with the file, its online reader included, so a row waits at `uploaded` until both are there; then the check stage stamps
 `ArchiveVerified` and `ArchiveThumbnail` and moves it to `archived`.
 
 Each run lists what's still waiting, with how long since upload:
@@ -539,8 +539,8 @@ message says to correct the row.
 Every `process` ends with a consistency check of the published rows. It reports any
 whose PDF isn't named after its item, whose staged copy under `processed-files/` is
 missing or isn't the uploaded file (a different size from the item's), whose
-OutputPath another published row shares, whose thumbnail `site/_data/ia/<stem>.jpg` is
-missing (the site shows a placeholder), that have no cover, that list a product with no record or still carry
+OutputPath another published row shares, that have no cover
+`site/_data/covers/<stem>.jpg` (the site shows a placeholder), that list a product with no record or still carry
 a proposal. It changes nothing.
 
 #### Withdrawing a published document
@@ -558,7 +558,8 @@ Rows not yet uploaded need nothing — `process` sends the current metadata when
 ### Covers
 
 A cover is a picture of a document's first page, 600 pixels wide, for its page on the
-site: `site/_data/covers/<stem>.jpg`, named like its thumbnail. `process` makes one for
+site: `site/_data/covers/<stem>.jpg`, where `<stem>` is the identifier without
+`repaircameras-`. It's shrunk for the document's thumbnail everywhere else. `process` makes one for
 every published row that hasn't got one, from the staged copy, and leaves them
 uncommitted. To make one again, delete it and run `process`.
 
@@ -580,8 +581,6 @@ site. Per file it:
 - checks the item holds the row's PDF, and records its size in `ArchiveSize`
 - makes any proposal still on the row into a record, and checks every id in `Products`
   and `RelatedProducts` has one (see "Which pages list a document" above)
-- downloads IA's own `__ia_thumb.jpg` to `site/_data/ia/<stem>.jpg`, where `<stem>` is the
-  identifier without `repaircameras-`
 - stamps `RepoUpdated` and sets the row `processed`
 
 The site reads everything else (title, description, file, issue fields) from the row.
@@ -592,8 +591,7 @@ The site reads everything else (title, description, file, issue fields) from the
 git -C "$R" status
 ```
 
-To undo one, `git checkout` the modified page and deleted PDF, delete the two
-`site/_data/ia/` files, and in `library.json` clear `RepoUpdated` and set the row's State
+To undo one, delete its cover and any new record, and in `library.json` clear `RepoUpdated` and set the row's State
 to `archived` — the next `process` links it again.
 
 Useful `scan` flags:

@@ -251,7 +251,7 @@ State says where a row is; the date columns (`ArchiveUploaded`,
   sends the staged file itself), so its size is `ArchiveSize`. `process` ends with
   `pipeline/consistency.py`, which reports any processed row whose PDF isn't named
   after its item, whose staged copy is missing or another size, whose OutputPath
-  another published row shares, whose thumbnail or cover is missing, whose Products name a
+  another published row shares, whose cover is missing, whose Products name a
   product with no record, or still hold a proposal. It only reports.
 - **`ArchiveSize`** (bytes of that PDF, as IA lists it) is set when a row is linked or
   renamed. **`IssueMonth`/`IssueLabel`** (`1972-05`, `May-June`) are derived from
@@ -366,12 +366,12 @@ State says where a row is; the date columns (`ArchiveUploaded`,
   `site/_data/ia/*.json` descriptors and the camera/lens pages are gone).
 - Runs on `archived` rows: checks the item holds the row's PDF (`remote_pdf`, recording
   `ArchiveSize`), makes any proposal left on the row a record, checks every id in
-  `Products` and `RelatedProducts` has a record in `data/products/` (`site_records.py`), fetches IA's thumbnail to `site/_data/ia/<stem>.jpg` (the stem is
-  `document_id`, the identifier without its prefix, so a rename never moves it), then
-  sets `RepoUpdated` and `State = processed`. Thumbnails are left uncommitted for you to
-  commit with library.json.
+  `Products` and `RelatedProducts` has a record in `data/products/` (`site_records.py`), then
+  sets `RepoUpdated` and `State = processed`. IA's own thumbnail is only waited for (it shows
+  IA has finished with the file), never fetched: the site's pictures are the covers.
 - **Covers** (`pipeline/covers.py`, the stage after link): page 1 of each published row's
-  staged copy as `site/_data/covers/<stem>.jpg`, 600px wide at JPEG quality 65 (agreed: about
+  staged copy as `site/_data/covers/<stem>.jpg` (the stem is `document_id`, the identifier
+  without its prefix, so a rename never moves it), 600px wide at JPEG quality 65 (agreed: about
   33 KB each, and they stay in git's history for good). Only missing ones are made, so it
   catches up by itself; delete one to remake it. `process --covers [--pdfs DIR]` runs it alone
   and never writes library.json; `--pdfs` reads another checkout's `processed-files/`.

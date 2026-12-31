@@ -92,7 +92,7 @@ def ia(monkeypatch):
 @pytest.fixture
 def repo(tmp_path):
     root = tmp_path / "repo"
-    (root / "site" / "_data" / "ia").mkdir(parents=True)
+    (root / "site" / "_data" / "covers").mkdir(parents=True)
     (root / "data" / "products").mkdir(parents=True)
     (root / "data" / "series").mkdir()
     return root
@@ -175,8 +175,7 @@ def test_a_row_goes_all_the_way_across_runs(ia, configured, capsys):
     r = row_n1()
     assert (r["State"], bool(r["ArchiveThumbnail"]), bool(r["RepoUpdated"])) == \
         ("processed", True, True)
-    assert (configured / "site/_data/ia" / f"{STEM}.jpg").read_bytes() == Response().content
-    assert not (configured / "site/_data/ia" / f"{STEM}.json").exists()     # no descriptor
+    assert not (configured / "site/_data/ia").exists()     # no descriptor or IA thumbnail
     assert ia.uploads == [ID]                 # never uploaded twice
 
 
@@ -528,7 +527,7 @@ def test_correcting_a_processed_row_sends_it_and_writes_nothing_to_the_site(ia, 
     process()
     assert row_n1()["State"] == "processed"
     assert ia.patches == [(ID, {"description": "Russian edition"})]
-    assert os.listdir(configured / "site/_data/ia") == []
+    assert os.listdir(configured / "site/_data") == ["covers"]
 
 
 def test_correction_never_sends_the_collection(ia, configured):
@@ -728,7 +727,6 @@ def test_linking_refuses_a_product_with_no_record(ia, configured, capsys):
     ia.add(ID, f"{STEM}.pdf", 10, thumb=True)
     process()
     assert row_n1()["State"] == "archived"
-    assert not (configured / "site/_data/ia" / f"{STEM}.jpg").exists()
     assert not (configured / "data/products/nikon/f3.md").exists()
     assert "nikon/md-4 listed, with no record" in capsys.readouterr().out
 
@@ -1007,13 +1005,11 @@ def test_a_move_cut_short_is_finished_by_the_next_run(ia, configured, moves, cap
 # -- consistency (the last stage) -----------------------------------------------------
 
 def consistent(configured, **kw):
-    """A published row whose staged copy, thumbnail and products agree with it."""
+    """A published row whose staged copy, cover and products agree with it."""
     row = nikon("processed", ArchiveId=ID, ArchiveThumbnail="d", RepoUpdated="d",
                 OutputPath=f"cameras/Nikon/{STEM}.pdf", ArchiveSize="10",
                 **{"Products": "nikon/f3", **kw})
     stage_file(row, b"x" * 10)
-    (configured / "site/_data/ia" / f"{STEM}.jpg").write_bytes(b"jpeg")
-    (configured / "site/_data/covers").mkdir()
     (configured / "site/_data/covers" / f"{STEM}.jpg").write_bytes(b"jpeg")
     product_record(configured, "nikon/f3")
     return row
@@ -1043,14 +1039,14 @@ def test_consistency_reports_a_staged_copy_that_isnt_the_upload(ia, configured, 
     assert "staged copy is 7 bytes, the item's 10" in capsys.readouterr().out
 
 
-def test_consistency_reports_a_missing_staged_copy_and_thumbnail(ia, configured, capsys):
+def test_consistency_reports_a_missing_staged_copy_and_cover(ia, configured, capsys):
     row = consistent(configured)
     os.remove(pl.resolve_output_path(row))
-    (configured / "site/_data/ia" / f"{STEM}.jpg").unlink()
+    (configured / "site/_data/covers" / f"{STEM}.jpg").unlink()
     save(row)
     process()
     out = capsys.readouterr().out
-    assert "no staged copy" in out and f"no thumbnail site/_data/ia/{STEM}.jpg" in out
+    assert "no staged copy" in out and f"no cover site/_data/covers/{STEM}.jpg" in out
 
 
 def test_consistency_reports_a_product_with_no_record(ia, configured, capsys):
