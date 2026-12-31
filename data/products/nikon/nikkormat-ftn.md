@@ -7,6 +7,8 @@ film:
   - 35mm
 mounts:
   - nikon-f
+aliases:
+  - Nikomat FTN
 relatedLinks:
   - nikon-nikkormat-ftn-youtube
 ---

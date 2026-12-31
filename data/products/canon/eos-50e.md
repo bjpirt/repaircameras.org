@@ -7,6 +7,8 @@ film:
   - 35mm
 mounts:
   - canon-ef
+aliases:
+  - EOS Elan IIE
 ---
 
 
