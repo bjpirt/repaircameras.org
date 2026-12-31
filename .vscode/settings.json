@@ -1,0 +1,17 @@
+{
+  "files.watcherExclude": {
+    "**/_site/**": true,
+    "**/raw-files/**": true,
+    "**/processed-files/**": true,
+    "**/node_modules/**": true,
+    "**/.git/objects/**": true,
+    "**/importer/.venv/**": true,
+    "**/importer/library-backups/**": true
+  },
+  "search.exclude": {
+    "**/_site": true,
+    "**/raw-files": true,
+    "**/processed-files": true,
+    "**/importer/library-backups": true
+  }
+}
