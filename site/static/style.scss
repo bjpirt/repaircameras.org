@@ -1,9 +1,11 @@
+@use "sass:color";
+
 /* The site's colours and font. Every colour below comes from here, bar white */
 $ink: #1f1f1e;
-$ink-hover: #45453f;
 $muted: #5c5c57;
-$link: #1d56c2;
-$link-hover: #123e91;
+// Links and buttons. The darker shade, for the mouse over one, follows from it
+$accent: #0b5f66;
+$accent-hover: color.scale($accent, $lightness: -30%);
 $page: #eee;
 $band: #e5d8ca;
 $band-dark: #c6baae;
@@ -74,6 +76,8 @@ img {
 body {
   background: $page;
   color: $ink;
+  // Radio buttons and tick boxes
+  accent-color: $accent;
   font-family: $font;
   line-height: 1.5;
 
@@ -84,11 +88,11 @@ body {
 }
 
 a {
-  color: $link;
+  color: $accent;
   text-decoration: none;
 
   &:hover {
-    color: $link-hover;
+    color: $accent-hover;
     text-decoration: underline;
   }
 }
@@ -442,7 +446,7 @@ main {
   }
 
   &:hover .fileCover-cta {
-    background: $ink-hover;
+    background: $accent-hover;
   }
 }
 
@@ -452,7 +456,7 @@ main {
   left: 50%;
   transform: translateX(-50%);
   padding: 8px 18px;
-  background: $ink;
+  background: $accent;
   border-radius: 999px;
   color: #fff;
   font-size: 15px;
@@ -490,24 +494,25 @@ main {
 
   a {
     padding: 11px 20px;
-    border: 1px solid $ink;
+    border: 1px solid $accent;
     border-radius: 8px;
     font-weight: 600;
     text-decoration: none;
   }
 
   .fileDownload {
-    background: $ink;
+    background: $accent;
     color: #fff;
 
     &:hover {
-      background: $ink-hover;
+      border-color: $accent-hover;
+      background: $accent-hover;
     }
   }
 
   .fileRead {
     background: #fff;
-    color: $ink;
+    color: $accent;
 
     &:hover {
       background: $tint;
@@ -655,12 +660,17 @@ main {
 
   button {
     padding: 0 16px;
-    border: 1px solid $ink;
+    border: 1px solid $accent;
     border-radius: 0 8px 8px 0;
-    background: $ink;
+    background: $accent;
     color: #fff;
     font: 16px $font;
     cursor: pointer;
+
+    &:hover {
+      border-color: $accent-hover;
+      background: $accent-hover;
+    }
   }
 }
 
@@ -896,10 +906,10 @@ main .searchCard {
 .searchMore {
   margin-top: 12px;
   padding: 10px 16px;
-  border: 1px solid $input;
+  border: 1px solid $accent;
   border-radius: 8px;
   background: #fff;
-  color: $ink;
+  color: $accent;
   font: 15px $font;
   cursor: pointer;
 

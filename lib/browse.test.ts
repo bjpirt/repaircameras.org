@@ -95,11 +95,10 @@ describe("specLines", () => {
     expect(lines("nikon/f2")).toEqual([
       { label: "Style", values: [{ text: "SLR", url: "/search/?type=film-cameras&style=slr" }] },
       { label: "Film", values: [{ text: "35mm", url: "/search/?type=film-cameras&film=35mm" }] },
-      { label: "Lens mount", values: [{ text: "Nikon F" }] },
-      { label: "Lenses", values: [{ text: "For the Nikon F mount", url: "/search/?type=lenses&mount=nikon-f&sort=focal-length" }] },
+      { label: "Lens mount", values: [{ text: "Nikon F", url: "/search/?type=lenses&mount=nikon-f&sort=focal-length" }] },
     ]);
     // No lenses for it, so nothing to link to
-    expect(lines("canon/ae-1").map((l) => l.label)).toEqual(["Style", "Film", "Lens mount"]);
+    expect(lines("canon/ae-1").at(-1)).toEqual({ label: "Lens mount", values: [{ text: "Canon FD" }] });
   });
 
   it("gives a lens's mounts, focal length and aperture", () => {

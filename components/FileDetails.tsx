@@ -66,7 +66,6 @@ export function FileDetails({ file, kind, covers, related }: DetailsProps) {
     ["File size", file.size ? `${formatFileSize(file.size)} PDF` : undefined],
     ["Covers", covers.length > 0 ? productLinks(covers) : undefined],
     ["Also useful for", related.length > 0 ? productLinks(related) : undefined],
-    ["Hosted by", <a href={file.detailsUrl}>Internet Archive</a>],
   ];
   return (
     <table class="fileDetails">

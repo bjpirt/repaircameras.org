@@ -37,14 +37,13 @@ describe("FileDetails", () => {
       ["Pages", "190"],
       ["File size", "2.9 MB PDF"],
       ["Covers", "Nikon F3"],
-      ["Hosted by", "Internet Archive"],
     ]);
     expect(document.querySelector("li a")!.getAttribute("href")).toBe("/products/nikon/f3/");
   });
 
   it("leaves out what isn't", async () => {
     await show(<FileDetails file={{ ...file, author: undefined, pages: undefined, size: undefined }} covers={[]} related={[f3]} />);
-    expect(rows().map(([label]) => label)).toEqual(["Also useful for", "Hosted by"]);
+    expect(rows().map(([label]) => label)).toEqual(["Also useful for"]);
   });
 });
 

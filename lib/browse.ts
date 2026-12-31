@@ -112,9 +112,7 @@ export function specLines(
   taxonomy: Pick<Taxonomy, "styles" | "film" | "mounts">,
 ): SpecLine[] {
   const { styles = [], film = [], mounts = [], focalLength: focal, maxAperture } = product;
-  const lens = type.slug === LENSES;
   const ofType = taxonomy.styles.find((s) => s.productType === type.slug)?.styles ?? [];
-  const itsMounts = taxonomy.mounts.filter((m) => mounts.includes(m.slug));
   const lines: SpecLine[] = [
     {
       label: "Style",
@@ -129,22 +127,17 @@ export function specLines(
         .map((f) => ({ text: f.label, url: searchUrl({ type: type.slug, film: f.slug }) })),
     },
     {
+      // Linked to the lenses that fit it, when there are any
       label: "Lens mount",
-      values: itsMounts.map((m) => ({ text: m.label, ...(lens && { url: mountSearch(m.slug) }) })),
+      values: taxonomy.mounts
+        .filter((m) => mounts.includes(m.slug))
+        .map((m) => ({ text: m.label, ...(lensMounts.includes(m.slug) && { url: mountSearch(m.slug) }) })),
     },
     {
       label: "Focal length",
       values: focal ? [{ text: focal.min === focal.max ? `${focal.min}mm` : `${focal.min}–${focal.max}mm` }] : [],
     },
     { label: "Maximum aperture", values: maxAperture ? [{ text: `f/${maxAperture}` }] : [] },
-    {
-      label: "Lenses",
-      values: lens
-        ? []
-        : itsMounts
-            .filter((m) => lensMounts.includes(m.slug))
-            .map((m) => ({ text: `For the ${m.label} mount`, url: mountSearch(m.slug) })),
-    },
   ];
   return lines.filter((line) => line.values.length > 0);
 }
