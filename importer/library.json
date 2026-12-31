@@ -39148,7 +39148,7 @@
  {
   "FileID": "4186139558a5",
   "RawPath": "s3-upload/learncamerarepair.com/downloads/pdf/Camera-Craftsman-Index-1969-1978.pdf",
-  "State": "uploaded",
+  "State": "processed",
   "Recompute": "",
   "DocType": "reference",
   "Series": "camera-craftsman",
@@ -39174,9 +39174,9 @@
   "ArchiveId": "repaircameras-the-camera-craftsman-index-to-technical-articles-1969-1978",
   "ArchiveUploaded": "2026-12-30",
   "ArchiveVerified": "2026-12-30",
-  "ArchiveThumbnail": "",
-  "ArchiveSize": "",
-  "RepoUpdated": "",
+  "ArchiveThumbnail": "2026-12-31",
+  "ArchiveSize": "876821",
+  "RepoUpdated": "2026-12-31",
   "Pages": "3",
   "Fingerprint": "12008468691120727718",
   "DuplicateOf": "",
@@ -46247,7 +46247,7 @@
   "Pages": "16",
   "Fingerprint": "807049468518540035",
   "DuplicateOf": "",
-  "Notes": "content-dup of 3ce2451acbb1 | claude: library: cumulative index to SPT Service Notes pages 1-426, not an issue; DocType reference vs issue unsure"
+  "Notes": "claude: library: cumulative index to SPT Service Notes pages 1-426, not an issue; DocType reference vs issue unsure | content-dup of 3ce2451acbb1"
  },
  {
   "FileID": "4e2b63873258",
@@ -50058,7 +50058,7 @@
   "Pages": "207",
   "Fingerprint": "799154853964875520",
   "DuplicateOf": "0f4b2790aba4",
-  "Notes": "content-dup of 0f4b2790aba4 | claude: book covering ~22 Soviet cameras, Zorki first as the book treats its shutter most fully; author's initials Z. A. (Zakhar Arkadievich), not A.; plain Zenit (1953) omitted for want of a model name; Zarya maker (FED) and Mir/Moskva under KMZ unsure; English translation of 0f4b2790aba4"
+  "Notes": "claude: book covering ~22 Soviet cameras, Zorki first as the book treats its shutter most fully; author's initials Z. A. (Zakhar Arkadievich), not A.; plain Zenit (1953) omitted for want of a model name; Zarya maker (FED) and Mir/Moskva under KMZ unsure; English translation of 0f4b2790aba4 | content-dup of 0f4b2790aba4"
  },
  {
   "FileID": "54c8ec1ef76f",
@@ -74404,7 +74404,7 @@
   "Pages": "3",
   "Fingerprint": "3689339984154425195",
   "DuplicateOf": "",
-  "Notes": "content-dup of 349aab48ac0c | claude: library: general electronics repair technique, no product; French original of 349aab48ac0c (Philippe Raybaudi's site), author as printed"
+  "Notes": "claude: library: general electronics repair technique, no product; French original of 349aab48ac0c (Philippe Raybaudi's site), author as printed | content-dup of 349aab48ac0c"
  },
  {
   "FileID": "7c738caf61d2",
@@ -86207,7 +86207,7 @@
   "Pages": "156",
   "Fingerprint": "7593495335769091116",
   "DuplicateOf": "",
-  "Notes": "content-dup of 643960405d47 | claude: lens-headline; make Carl Zeiss (as existing C-lens records), Hasselblad duplicate proposals dropped; TitleOverride: covers 15 lenses across three lines"
+  "Notes": "claude: lens-headline; make Carl Zeiss (as existing C-lens records), Hasselblad duplicate proposals dropped; TitleOverride: covers 15 lenses across three lines | content-dup of 643960405d47"
  },
  {
   "FileID": "90af211dd979",
@@ -90055,7 +90055,7 @@
   "Pages": "1",
   "Fingerprint": "6419051425991303985",
   "DuplicateOf": "",
-  "Notes": "content-dup of 53857856e555 | claude: single page (page 3, code 6251-13-1) from Lesson 13's text: cycle-of-operations chart; low confidence: LessonPart, LessonTitle (page heading 'Complex Escapement Retard Shutter - Part 1')"
+  "Notes": "claude: single page (page 3, code 6251-13-1) from Lesson 13's text: cycle-of-operations chart; low confidence: LessonPart, LessonTitle (page heading 'Complex Escapement Retard Shutter - Part 1') | content-dup of 53857856e555"
  },
  {
   "FileID": "9639d29cea77",
@@ -91239,7 +91239,7 @@
   "Pages": "1",
   "Fingerprint": "12055941930082592743",
   "DuplicateOf": "",
-  "Notes": "content-dup of 92a8058b8c2d | claude: hand-drawn one-page chart identifying the four Nikon F Photomic finders (F, T, Tn, FTn) with part numbers; F body moved to RelatedProducts; low confidence: Source"
+  "Notes": "claude: hand-drawn one-page chart identifying the four Nikon F Photomic finders (F, T, Tn, FTn) with part numbers; F body moved to RelatedProducts; low confidence: Source | content-dup of 92a8058b8c2d"
  },
  {
   "FileID": "986d9e6fda3d",
@@ -93052,7 +93052,7 @@
   "Pages": "1",
   "Fingerprint": "2306814347292508180",
   "DuplicateOf": "2cd45fec06f4",
-  "Notes": "content-dup of 669882412b0c | claude: sheet says only 'Perfex Lens Mount': models are the interchangeable-lens Perfexes, headline unsure"
+  "Notes": "claude: sheet says only 'Perfex Lens Mount': models are the interchangeable-lens Perfexes, headline unsure | content-dup of 669882412b0c"
  },
  {
   "FileID": "9c349a68eaa9",
@@ -96272,6 +96272,43 @@
   "Fingerprint": "7731356040788921099",
   "DuplicateOf": "",
   "Notes": "claude: factory formula"
+ },
+ {
+  "FileID": "a147856c0b1c",
+  "RawPath": "misc/Minolta_A5_guide.pdf",
+  "State": "uploaded",
+  "Recompute": "",
+  "DocType": "repair-guide",
+  "Series": "",
+  "Source": "third-party",
+  "IssueDate": "",
+  "Lesson": "",
+  "LessonPart": "",
+  "LessonTitle": "",
+  "Products": "minolta/a5",
+  "RelatedProducts": "",
+  "Title": "Minolta A5 Repair Guide",
+  "Author": "Gisle H. Stenseth",
+  "Description": "Walkthrough with photographs of opening the Minolta A5 rangefinder: removing the lens assembly to replace the light seals, and taking out the front and rear lens element groups.",
+  "NewFilename": "stenseth-minolta-a5-repair-guide",
+  "AuthorOverride": "Gisle H. Stenseth",
+  "TitleOverride": "",
+  "DescriptionOverride": "Walkthrough with photographs of opening the Minolta A5 rangefinder: removing the lens assembly to replace the light seals, and taking out the front and rear lens element groups.",
+  "Keywords": "Minolta, Minolta A5, repair-guide, film-cameras, repaircameras.org",
+  "OutputPath": "film-cameras/Minolta/stenseth-minolta-a5-repair-guide.pdf",
+  "IssueMonth": "",
+  "IssueLabel": "",
+  "PublishedPath": "",
+  "ArchiveId": "repaircameras-stenseth-minolta-a5-repair-guide",
+  "ArchiveUploaded": "2026-12-31",
+  "ArchiveVerified": "",
+  "ArchiveThumbnail": "",
+  "ArchiveSize": "",
+  "RepoUpdated": "",
+  "Pages": "11",
+  "Fingerprint": "9700346803927854848",
+  "DuplicateOf": "",
+  "Notes": "claude: no author named; new product record"
  },
  {
   "FileID": "a1c51a045960",
@@ -100267,7 +100304,7 @@
   "Pages": "4",
   "Fingerprint": "1381245175396508419",
   "DuplicateOf": "",
-  "Notes": "content-dup of 123404d92af0 | content-dup of 7f4792ae6446 | claude: only 4 pages (351-354), all flash schematics, footers read 'The Camera Craftsman': may be just the schematic pages, so wiring-diagram rather than issue, and series unsure; Goldcrest new-make; also an unnamed Vivitar flash"
+  "Notes": "claude: only 4 pages (351-354), all flash schematics, footers read 'The Camera Craftsman': may be just the schematic pages, so wiring-diagram rather than issue, and series unsure; Goldcrest new-make; also an unnamed Vivitar flash | content-dup of 123404d92af0 | content-dup of 7f4792ae6446"
  },
  {
   "FileID": "a76708a14a53",
@@ -104892,7 +104929,7 @@
   "Pages": "3",
   "Fingerprint": "3109501532131498752",
   "DuplicateOf": "",
-  "Notes": "make: Zenit | content-dup of 4191f65b75d1 | claude: DocType/Title follow the sibling Old Camera Reviews rows; original Zenit has no record (model name 'Zenit' unsure)"
+  "Notes": "make: Zenit | claude: DocType/Title follow the sibling Old Camera Reviews rows; original Zenit has no record (model name 'Zenit' unsure) | content-dup of 4191f65b75d1"
  },
  {
   "FileID": "afb77035595d",
@@ -106150,7 +106187,7 @@
   "Pages": "21",
   "Fingerprint": "16415285082514177452",
   "DuplicateOf": "",
-  "Notes": "content-dup of a0e964691d2f | claude: proposed the 1-MX in place of the generic compur/synchro-compur-shutter; merge if preferred"
+  "Notes": "claude: proposed the 1-MX in place of the generic compur/synchro-compur-shutter; merge if preferred | content-dup of a0e964691d2f"
  },
  {
   "FileID": "b1fd73e441ac",
@@ -122652,7 +122689,7 @@
   "Pages": "257",
   "Fingerprint": "3177634263016354615",
   "DuplicateOf": "",
-  "Notes": "content-dup of 1c6624f2cf8e | content-dup of 5d6ea19eb7f9 | content-dup of a232f37455ff | claude: TitleOverride: covers Compur's whole shutter range (Synchro-Compur 00/0/1, Compur-Rapid, Compound) and quick-change mounts, not one model; 257-page compilation (BAM 2007)"
+  "Notes": "claude: TitleOverride: covers Compur's whole shutter range (Synchro-Compur 00/0/1, Compur-Rapid, Compound) and quick-change mounts, not one model; 257-page compilation (BAM 2007) | content-dup of 1c6624f2cf8e | content-dup of 5d6ea19eb7f9 | content-dup of a232f37455ff"
  },
  {
   "FileID": "cd16d6e2dc4d",
@@ -122726,7 +122763,7 @@
   "Pages": "3",
   "Fingerprint": "432352290635448844",
   "DuplicateOf": "",
-  "Notes": "content-dup of 0f4fc9155fd2 | claude: Product No. 23123 ESII Data (data-back version): lists only parts that differ from the ESII; proposed new product"
+  "Notes": "claude: Product No. 23123 ESII Data (data-back version): lists only parts that differ from the ESII; proposed new product | content-dup of 0f4fc9155fd2"
  },
  {
   "FileID": "cd23fe4aa563",
@@ -123984,7 +124021,7 @@
   "Pages": "10",
   "Fingerprint": "2994347359599568397",
   "DuplicateOf": "",
-  "Notes": "dup: s3-upload/learncamerarepair.com/downloads/pdf/NatCam-Prontor-0-SVS.pdf | content-dup of 4937909dca2e | claude: filed under lesson 15 (filename) but its text refers back to the 'Complex Escapement Retard Shutter - Part II' lesson — check lesson number"
+  "Notes": "dup: s3-upload/learncamerarepair.com/downloads/pdf/NatCam-Prontor-0-SVS.pdf | claude: filed under lesson 15 (filename) but its text refers back to the 'Complex Escapement Retard Shutter - Part II' lesson — check lesson number | content-dup of 4937909dca2e"
  },
  {
   "FileID": "cfb0a9b2a33c",
@@ -124761,7 +124798,7 @@
   "Pages": "3",
   "Fingerprint": "940792834389576463",
   "DuplicateOf": "39157a89896e",
-  "Notes": "dup: oleson-tech-notes/Leaf Shutters/Wollensak/Wollensak Alphax Shutter.pdf | dup: oleson-tech-notes/DeJur/DeJur DR10 Alphax Shutter.pdf | content-dup of 3bb495af6e54 | content-dup of a140a4ce5610 | claude: follows Ciro F Rapax sibling; Ciro-flex C dropped (Rapax per filenames); Ciro models from filename only, drawings name just the Alphax; photo is a DeJur reflex"
+  "Notes": "dup: oleson-tech-notes/Leaf Shutters/Wollensak/Wollensak Alphax Shutter.pdf | dup: oleson-tech-notes/DeJur/DeJur DR10 Alphax Shutter.pdf | claude: follows Ciro F Rapax sibling; Ciro-flex C dropped (Rapax per filenames); Ciro models from filename only, drawings name just the Alphax; photo is a DeJur reflex | content-dup of 3bb495af6e54 | content-dup of a140a4ce5610"
  },
  {
   "FileID": "d1245f81a5b9",
@@ -130755,7 +130792,7 @@
   "Pages": "3",
   "Fingerprint": "1085108214851118353",
   "DuplicateOf": "",
-  "Notes": "content-dup of 9a2709e7a5b4 | claude: lens-headline; sheets say only 'Start 58/2.0' (Helios-44 in Start mount assumed); Start body has no record"
+  "Notes": "claude: lens-headline; sheets say only 'Start 58/2.0' (Helios-44 in Start mount assumed); Start body has no record | content-dup of 9a2709e7a5b4"
  },
  {
   "FileID": "dc47390f2a02",
@@ -133271,7 +133308,7 @@
   "Pages": "45",
   "Fingerprint": "17637335060210489378",
   "DuplicateOf": "",
-  "Notes": "content-dup of 886f9c4efbe1 | claude: tutorial on a sticking aperture control ring and the FRE (functional resistance element)"
+  "Notes": "claude: tutorial on a sticking aperture control ring and the FRE (functional resistance element) | content-dup of 886f9c4efbe1"
  },
  {
   "FileID": "e073ceecd924",
@@ -143039,7 +143076,7 @@
   "Pages": "3",
   "Fingerprint": "432378658746140684",
   "DuplicateOf": "",
-  "Notes": "not-dup: 9feaf4d7cd4c | content-dup of 1252edb4bea7 | claude: Product No. 23121 SPF Data (data-back version): lists only parts that differ from the SPF; proposed new product"
+  "Notes": "not-dup: 9feaf4d7cd4c | claude: Product No. 23121 SPF Data (data-back version): lists only parts that differ from the SPF; proposed new product | content-dup of 1252edb4bea7"
  },
  {
   "FileID": "f0d7477977bf",
@@ -145703,7 +145740,7 @@
   "Pages": "96",
   "Fingerprint": "2885979493565927225",
   "DuplicateOf": "fcd59d72843d",
-  "Notes": "content-dup of 6557f88a2412 | claude: TitleOverride: one of two parts lists split by production date (see 40a87acf5bb8); low confidence: lens model names"
+  "Notes": "claude: TitleOverride: one of two parts lists split by production date (see 40a87acf5bb8); low confidence: lens model names | content-dup of 6557f88a2412"
  },
  {
   "FileID": "f58f7f48b5dc",
