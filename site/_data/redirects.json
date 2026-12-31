@@ -3558,5 +3558,9 @@
   {
     "from": "/products/pentax/s3v/",
     "to": "/products/pentax/sv/"
+  },
+  {
+    "from": "/products/kmz/mir/",
+    "to": "/products/zorki/mir/"
   }
 ]
