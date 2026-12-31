@@ -158,6 +158,13 @@ header {
     }
   }
 
+  // Black, like the rest of the header
+  .searchBox button,
+  .searchBox button:hover {
+    border-color: $ink;
+    background: $ink;
+  }
+
   // A row of their own, all of them in view
   @media (max-width: 860px) {
     nav {
@@ -852,7 +859,7 @@ main .searchRow {
   align-items: baseline;
   gap: 16px;
   padding: 12px 16px;
-  color: $ink;
+  color: $accent;
   text-decoration: none;
 
   & + .searchRow {
@@ -878,7 +885,7 @@ main .searchCard {
   display: flex;
   flex-direction: column;
   gap: 6px;
-  color: $ink;
+  color: $accent;
   font-size: 15px;
   text-decoration: none;
   overflow-wrap: anywhere;
