@@ -1,5 +1,5 @@
 ---
-name: Rollei
+name: Rollei 35TE
 ---
 
 
