@@ -16,7 +16,7 @@ const MAKES = 12;
 // The documents whose covers stand for the publications and the Library:
 // colourful ones, which still read when they're small
 export const PUBLICATIONS_COVER = "1975-09-spt-journal-september-october-1975";
-export const LIBRARY_COVER = "modern-photography-how-to-test-your-lenses";
+export const LIBRARY_COVER = "edmund-scientific-collimators-and-collimation";
 
 export type HomeLink = BrowseLink;
 export type TypeCard = HomeLink & { links: BrowseLink[] };
