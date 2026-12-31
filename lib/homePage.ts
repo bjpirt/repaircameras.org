@@ -1,11 +1,13 @@
 import type { Browse, BrowseLink, TypeBrowse } from "./browse";
-import type { Catalog } from "./catalog";
+import { MAKES_URL, type Catalog } from "./catalog";
 import { OTHER_STYLE } from "./search/filters";
 
 // What the home page shows under its search box: a card for each product type
-// with links straight to its commonest styles (or mounts, film or makes)
+// with links straight to its commonest styles (or mounts, film or makes), then
+// the makes with the most documents
 
 const LINKS = 8;
+const MAKES = 12;
 
 export type HomeLink = BrowseLink;
 export type TypeCard = HomeLink & { links: BrowseLink[] };
@@ -13,8 +15,8 @@ export type HomePage = {
   documents: number;
   products: number;
   types: TypeCard[];
-  // How many makes have products
-  makes: number;
+  makes: HomeLink[];
+  allMakes: { url: string; count: number };
 };
 
 const names = new Intl.Collator("en", { numeric: true, sensitivity: "base" }).compare;
@@ -44,6 +46,15 @@ export function buildHomePage({ makes, products }: Catalog, { types }: Browse, d
         links: most(linksInto(type), LINKS),
       }))
       .sort(byCount),
-    makes: makes.filter((m) => m.types.length > 0).length,
+    makes: most(
+      makes.map(({ make, url, types }) => ({
+        label: make.name,
+        url,
+        // One covering two of its products counts once
+        count: new Set(types.flatMap((t) => t.products.flatMap((p) => p.documents))).size,
+      })),
+      MAKES,
+    ),
+    allMakes: { url: MAKES_URL, count: makes.filter((m) => m.types.length > 0).length },
   };
 }

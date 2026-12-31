@@ -36,6 +36,25 @@ export function HomeSections({ home, publications, libraryUrl }: Props) {
         </div>
       </section>
 
+      {home.makes.length > 0 ? (
+        <section>
+          <div class="makeHeading">
+            <h2>Most documented makes</h2>
+            <a class="makeAll" href={home.allMakes.url}>
+              All {number(home.allMakes.count)} makes A–Z
+            </a>
+          </div>
+          <div class="makeCards">
+            {home.makes.map((make) => (
+              <a class="homeCard" href={make.url}>
+                <b>{make.label}</b>
+                <span class="searchCount">{count(make.count, "document")}</span>
+              </a>
+            ))}
+          </div>
+        </section>
+      ) : undefined}
+
       <section class="homeMore">
         {publications.length > 0 ? (
           <a class="homeCard" href="/publications/">

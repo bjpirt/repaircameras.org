@@ -28,7 +28,7 @@ export function index({ collections, catalog, page, ia, publications, library }:
       <h1>Helping to keep cameras alive</h1>
       <p>
         An open archive of {home.documents.toLocaleString("en")} repair documents for{" "}
-        {home.products.toLocaleString("en")} cameras, lenses and more from {String(home.makes)} makers
+        {home.products.toLocaleString("en")} cameras, lenses and more from {String(home.allMakes.count)} makers
       </p>
       <SearchBox large />
     </div>

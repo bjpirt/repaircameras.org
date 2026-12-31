@@ -1254,6 +1254,12 @@ main .homeCard {
   }
 }
 
+.makeCards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(180px, 45%), 1fr));
+  gap: 12px;
+}
+
 .homeMore {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));

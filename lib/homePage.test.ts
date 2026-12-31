@@ -74,13 +74,17 @@ describe("buildHomePage", () => {
     expect(labels).toMatchObject({ Lenses: ["M42"], "Cine cameras": ["16mm"], Shutters: ["COMPUR"] });
   });
 
-  it("counts everything, leaving out makes with no products", () => {
-    expect(home).toMatchObject({ documents: 4, products: 8, makes: 5 });
+  it("lists the makes with documents, most first, counting each document once", () => {
+    expect(home.makes.map((m) => [m.label, m.count])).toEqual([["NIKON", 2], ["ROLLEI", 1]]);
   });
 
-  it("limits how many links a card has", () => {
+  it("counts everything, leaving out makes with no products", () => {
+    expect(home).toMatchObject({ documents: 4, products: 8, allMakes: { url: "/products/", count: 5 } });
+  });
+
+  it("limits how many it shows", () => {
     const makes = Array.from({ length: 14 }, (_, i) => product(`make${i}/X`, "shutters"));
     const many = build(makes, makes.map((p) => doc(p.make, [p.id])));
-    expect(many.types[0].links).toHaveLength(8);
+    expect([many.types[0].links.length, many.makes.length]).toEqual([8, 12]);
   });
 });
