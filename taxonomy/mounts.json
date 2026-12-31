@@ -132,6 +132,11 @@
     "label": "Kiev 15"
   },
   {
+    "slug": "kmz-start",
+    "label": "KMZ Start",
+    "note": "The Start SLR's own bayonet, not the M39 of KMZ's Zenits"
+  },
+  {
     "slug": "zenit-m39",
     "label": "Zenit M39",
     "note": "The same thread as Leica screw, but set for an SLR's longer register, so lenses don't swap"

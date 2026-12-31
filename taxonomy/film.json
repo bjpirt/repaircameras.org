@@ -95,6 +95,11 @@
     "productTypes": ["film-cameras"]
   },
   {
+    "slug": "9x12",
+    "label": "9x12 cm plates and sheet film",
+    "productTypes": ["film-cameras"]
+  },
+  {
     "slug": "instant-pack",
     "label": "Instant pack film",
     "productTypes": ["film-cameras"]
