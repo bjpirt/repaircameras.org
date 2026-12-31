@@ -3546,5 +3546,17 @@
   {
     "from": "/products/pentax/h3v/",
     "to": "/products/pentax/sv/"
+  },
+  {
+    "from": "/products/pentax/h1a/",
+    "to": "/products/pentax/s1a/"
+  },
+  {
+    "from": "/products/pentax/h2/",
+    "to": "/products/pentax/s2/"
+  },
+  {
+    "from": "/products/pentax/s3v/",
+    "to": "/products/pentax/sv/"
   }
 ]
