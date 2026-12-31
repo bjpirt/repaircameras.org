@@ -165,8 +165,8 @@ export function applyFilters(results: Results, state: SearchState, index: Search
 
 // What a search is for, as its page's heading. With nothing typed it's named
 // by its filters: "Twin-lens reflex cameras · 120"
-export function describeSearch({ query, chosen }: SearchState, index: SearchIndex): { title: string; description?: string } {
-  if (query) return { title: `Results for “${query}”` };
+export function searchTitle({ query, chosen }: SearchState, index: SearchIndex): string {
+  if (query) return `Results for “${query}”`;
   const labels = filterLabels(index);
   const only = (key: FilterKey) => (chosen[key].length === 1 ? labels[key][chosen[key][0]] : undefined);
   const style = chosen.style.length === 1 ? index.styles[chosen.style[0]] : undefined;
@@ -178,5 +178,5 @@ export function describeSearch({ query, chosen }: SearchState, index: SearchInde
     only("film"),
     only("doc"),
   ].filter((part) => part !== undefined);
-  return { title: parts.join(" · ") || "Search", description: style?.description };
+  return parts.join(" · ") || "Search";
 }

@@ -9,7 +9,7 @@ const types = [
   { slug: "lenses", label: "Lenses" },
   { slug: "flashes", label: "Flashes" },
 ];
-const style = (slug: string, label: string) => ({ slug, label, title: label, description: label });
+const style = (slug: string, label: string) => ({ slug, label, title: label });
 const taxonomy = {
   styles: [
     { productType: "film-cameras", styles: [style("slr", "SLR"), style("half-frame", "Half-frame"), style("tlr", "TLR")] },

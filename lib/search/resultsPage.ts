@@ -1,10 +1,10 @@
 import { el, plural } from "./dom";
 import {
   applyFilters,
-  describeSearch,
   hasFilters,
   noFilters,
   readState,
+  searchTitle,
   shown,
   writeState,
   type FilterGroup,
@@ -116,7 +116,7 @@ export function showResults(root: HTMLElement, index: SearchIndex, searcher: Sea
   function render(folded = false) {
     const { makes, products, documents, groups, lenses } = applyFilters(results, state, index);
     const total = makes.length + products.length + documents.length;
-    const { title, description } = describeSearch(state, index);
+    const title = searchTitle(state, index);
     document.title = `Repair Cameras | ${title}`;
 
     const open = root.querySelector("details")?.open ?? !narrow;
@@ -169,7 +169,6 @@ export function showResults(root: HTMLElement, index: SearchIndex, searcher: Sea
     const scrolled = new Map([...before].map(([key, g]) => [key, g.querySelector(".searchChoices")!.scrollTop]));
     const page = [
       el("h1", {}, title),
-      description && el("p", {}, description),
       el(
         "div",
         { class: "searchSummary" },
@@ -178,7 +177,7 @@ export function showResults(root: HTMLElement, index: SearchIndex, searcher: Sea
       ),
       el("div", { class: "searchLayout" }, filters, found),
     ];
-    root.replaceChildren(...page.filter((part) => part !== undefined && part !== ""));
+    root.replaceChildren(...page);
     for (const g of root.querySelectorAll<HTMLElement>("[data-group]")) {
       const choices = g.querySelector(".searchChoices")!;
       const chosen = choices.querySelector("input:checked")?.closest("label");

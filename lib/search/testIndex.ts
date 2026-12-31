@@ -4,9 +4,9 @@ import type { SearchIndex } from "./searchIndex";
 export const testIndex = (): SearchIndex => ({
   types: { "film-cameras": "Film cameras", lenses: "Lenses", "light-meters": "Light meters" },
   styles: {
-    slr: { label: "SLR", type: "film-cameras", title: "Single-lens reflex cameras", description: "One lens" },
-    tlr: { label: "TLR", type: "film-cameras", title: "Twin-lens reflex cameras", description: "Two lenses" },
-    standard: { label: "Standard", type: "lenses", title: "Standard lenses", description: "About 50mm" },
+    slr: { label: "SLR", type: "film-cameras", title: "Single-lens reflex cameras" },
+    tlr: { label: "TLR", type: "film-cameras", title: "Twin-lens reflex cameras" },
+    standard: { label: "Standard", type: "lenses", title: "Standard lenses" },
   },
   film: { "35mm": "35mm / 135", "120": "120" },
   mounts: { "nikon-f": "Nikon F", "canon-fd": "Canon FD" },

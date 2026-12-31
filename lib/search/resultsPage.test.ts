@@ -136,7 +136,6 @@ describe("the results page", () => {
 
     open("?type=film-cameras&style=tlr");
     expect(root.querySelector("h1")!.textContent).toBe("Twin-lens reflex cameras");
-    expect(root.textContent).toContain("Two lenses");
     expect(document.title).toBe("Repair Cameras | Twin-lens reflex cameras");
   });
 

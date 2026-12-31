@@ -30,7 +30,7 @@ export type SearchProduct = {
 };
 
 // A style is of one product type, and heads a search for it with its title
-export type SearchStyle = { label: string; type: string; title: string; description: string };
+export type SearchStyle = { label: string; type: string; title: string };
 
 export type SearchDocument = {
   id: string;

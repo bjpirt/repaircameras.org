@@ -176,8 +176,7 @@ def write_answers(repo_root: str, answers: list, dry_run: bool = False) -> tuple
 
 def _entries(entries) -> str:
     return "\n".join(f"  - `{e['slug']}` ({e['label']})"
-                     + (f": {e.get('note') or e.get('description')}"
-                        if e.get("note") or e.get("description") else "") for e in entries)
+                     + (f": {e['note']}" if e.get("note") else "") for e in entries)
 
 
 def build_brief() -> str:

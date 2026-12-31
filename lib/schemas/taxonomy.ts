@@ -166,7 +166,6 @@ const namedEntry = { slug, label: z.string().min(1) };
 export const StyleSchema = z.strictObject({
   ...namedEntry,
   title: z.string().min(1).describe("The heading of a search for it (Twin-lens reflex cameras)"),
-  description: z.string().min(1).describe("One line under the heading, saying what they are"),
 });
 export type Style = z.infer<typeof StyleSchema>;
 export const TypeStylesSchema = z.strictObject({

@@ -26,18 +26,12 @@
               "type": "string",
               "minLength": 1,
               "description": "The heading of a search for it (Twin-lens reflex cameras)"
-            },
-            "description": {
-              "type": "string",
-              "minLength": 1,
-              "description": "One line under the heading, saying what they are"
             }
           },
           "required": [
             "slug",
             "label",
-            "title",
-            "description"
+            "title"
           ],
           "additionalProperties": false
         },

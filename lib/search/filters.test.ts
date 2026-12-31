@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { applyFilters, describeSearch, readState, searchUrl, writeState } from "./filters";
+import { applyFilters, searchTitle, readState, searchUrl, writeState } from "./filters";
 import { createSearcher } from "./search";
 import { testIndex } from "./testIndex";
 
@@ -120,18 +120,15 @@ describe("searchUrl", () => {
   });
 });
 
-describe("describeSearch", () => {
-  const title = (address: string) => describeSearch(readState(address), index).title;
+describe("searchTitle", () => {
+  const title = (address: string) => searchTitle(readState(address), index);
 
   it("is what was typed, whatever the filters", () => {
     expect(title("?q=nikon&type=lenses")).toBe("Results for “nikon”");
   });
 
   it("names a search with nothing typed by its filters", () => {
-    expect(describeSearch(readState("?type=film-cameras&style=tlr"), index)).toEqual({
-      title: "Twin-lens reflex cameras",
-      description: "Two lenses",
-    });
+    expect(title("?type=film-cameras&style=tlr")).toBe("Twin-lens reflex cameras");
     expect(title("?type=lenses&mount=nikon-f")).toBe("Lenses · Nikon F mount");
     expect(title("?make=nikon&type=film-cameras&film=120")).toBe("Nikon · Film cameras · 120");
     expect(title("?type=lenses&style=other")).toBe("Other lenses");

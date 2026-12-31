@@ -65,7 +65,7 @@ describe("buildContentIndex", () => {
   });
 
   it("lists the styles, film and mounts a product can have, without what only the site shows", () => {
-    const styles = [{ slug: "slr", label: "SLR", title: "Single-lens reflex cameras", description: "A mirror" }];
+    const styles = [{ slug: "slr", label: "SLR", title: "Single-lens reflex cameras" }];
     const specs = {
       styles: [{ productType: "film-cameras", styles }],
       film: [{ slug: "120", label: "120", productTypes: ["film-cameras"] }],
