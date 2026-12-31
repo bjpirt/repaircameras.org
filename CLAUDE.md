@@ -81,7 +81,9 @@ These data files are available globally in all templates as `ia`, `links` and `p
 
 A missing thumbnail doesn't fail the build: it logs a warning and the page shows `site/static/img/file-placeholder.svg` (see `lib/thumbnails.ts`).
 
-**Redirects**: when a page moves, add its old and new URL to `site/_data/redirects.json`. `site/redirects.11ty.js` writes a page at the old URL that refreshes to the new one (`lib/redirects.ts`). The sitemap leaves these pages out.
+**Redirects**: when a page moves, add its old and new URL to `site/_data/redirects.json`. `site/redirects.11ty.js` writes a page at the old URL that refreshes to the new one (`lib/redirects.ts`). The sitemap leaves these pages out. A redirect from a PDF the site used to host is written with a slash after it (`/files/canon/x.pdf/`): GitHub Pages sends `/files/canon/x.pdf` there. `check-links` fails on a redirect to a page that's gone, so when a document is withdrawn, point its redirects at what replaced it.
+
+**Page not found**: `site/notFound.11ty.tsx` writes `/404.html` (`lib/notFound.ts`), which GitHub Pages shows at any address with nothing at it.
 
 **Content index**: `site/contentIndex.11ty.js` publishes `/admin/content-index.json`, a summary of every product type, the styles, film and mounts products can have, make, product, document (with its products, and `library: true` when the Library lists it), link and publication built by `lib/contentIndex.ts` from the catalog. The admin uses it to search content without reading hundreds of files from GitHub.
 

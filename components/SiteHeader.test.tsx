@@ -27,10 +27,12 @@ describe("SiteHeader", () => {
     expect(current()).toEqual(["Library"]);
   });
 
-  it("has a search box, except on the home page", async () => {
+  it("has a search box, except on pages with their own", async () => {
     await show("/library/");
     expect(document.querySelector("form")).not.toBeNull();
-    await show("/");
-    expect(document.querySelector("form")).toBeNull();
+    for (const url of ["/", "/404.html"]) {
+      await show(url);
+      expect(document.querySelector("form")).toBeNull();
+    }
   });
 });
