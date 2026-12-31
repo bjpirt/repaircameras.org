@@ -25,13 +25,11 @@ export type TypeBrowse = {
   mounts: BrowseLink[];
   film: BrowseLink[];
   makes: BrowseLink[];
-  mostDocumented: ProductPage[];
 };
 
 // lensMounts: the mounts that have lenses to link to
 export type Browse = { types: TypeBrowse[]; lensMounts: string[] };
 
-const MOST_DOCUMENTED = 10;
 const EXAMPLES = 3;
 
 const names = new Intl.Collator("en", { numeric: true, sensitivity: "base" }).compare;
@@ -90,10 +88,6 @@ export function buildBrowse(catalog: Catalog, taxonomy: Pick<Taxonomy, "styles" 
         })),
       ),
       makes: page.makes.map((m) => ({ label: m.title, url: m.url, count: m.products.length })),
-      mostDocumented: [...products]
-        .sort(byDocuments)
-        .filter((p) => p.documents.length > 0)
-        .slice(0, MOST_DOCUMENTED),
     };
   });
 

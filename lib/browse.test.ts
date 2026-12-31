@@ -78,11 +78,6 @@ describe("type pages", () => {
       { label: "M42", url: "/search/?type=lenses&mount=m42&sort=focal-length", count: 1 },
     ]);
   });
-
-  it("list the most documented products, only of those with documents", () => {
-    expect(type("film-cameras").mostDocumented.map((p) => p.title)).toEqual(["Canon AE-1", "Nikon FM"]);
-    expect(type("darkroom")).toMatchObject({ styles: [], mostDocumented: [] });
-  });
 });
 
 describe("countLine", () => {

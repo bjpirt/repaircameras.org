@@ -1,8 +1,7 @@
 import { MainTemplate } from "@components/MainTemplate";
 import { countLine, type BrowseLink, type TypeBrowse } from "../lib/browse.ts";
 
-// A product type's styles, mounts, film, makes and most documented products,
-// e.g. /film-cameras/
+// A product type's styles, mounts, film and makes, e.g. /film-cameras/
 export const data = {
   pagination: { data: "catalog.browse.types", size: 1, alias: "typeBrowse", addAllPagesToCollections: true },
   eleventyComputed: {
@@ -27,7 +26,7 @@ const linkSection = (heading: string, links: BrowseLink[]) =>
   ) : undefined;
 
 export function render({ typeBrowse, page, collections }: any) {
-  const { page: { title }, products, styles, mounts, film, makes, mostDocumented }: TypeBrowse = typeBrowse;
+  const { page: { title }, products, styles, mounts, film, makes }: TypeBrowse = typeBrowse;
   return (
     <MainTemplate title={title} page={page} allPages={collections.all}>
       <div class="browsePage">
@@ -52,21 +51,6 @@ export function render({ typeBrowse, page, collections }: any) {
         {linkSection("By lens mount", mounts)}
         {linkSection("By film", film)}
         {linkSection("By make", makes)}
-        {mostDocumented.length > 0 ? (
-          <section>
-            <h2>Most documented</h2>
-            <div class="searchList">
-              {mostDocumented.map((p) => (
-                <a class="searchRow" href={p.url}>
-                  <b>{p.title}</b>
-                  <span class="searchCount">
-                    {`${p.documents.length} ${p.documents.length === 1 ? "document" : "documents"}`}
-                  </span>
-                </a>
-              ))}
-            </div>
-          </section>
-        ) : undefined}
       </div>
     </MainTemplate>
   );
