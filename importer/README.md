@@ -53,7 +53,7 @@ uv run python process_library.py <subcommand>
 The `State` column drives the phases:
 
 ```
-new → guessed → ready → uploaded → archived → processed
+new → guessed → ready → uploaded → processed
 ```
 
 Claude moves rows to `guessed` (`/identify`); you check them in the library app and confirm
@@ -62,13 +62,12 @@ them to `ready`; from there **`process` does the rest**, one step per state:
 | State       | Means                                                | What moves it on                                                                         |
 | ----------- | ---------------------------------------------------- | ---------------------------------------------------------------------------------------- |
 | `ready`     | confirmed, waiting to go up                          | `process` compresses, tags and uploads it → `uploaded`                                   |
-| `uploaded`  | IA has the file (`ArchiveId`)                        | IA indexes it and generates the thumbnail; the next `process` sees that → `archived`     |
-| `archived`  | IA has the thumbnail                                 | the next `process` links it on the site → `processed`                                    |
+| `uploaded`  | IA has the file (`ArchiveId`)                        | the same `process` run links it on the site → `processed`. It only stays here if a product has no record |
 | `processed` | the site points at the IA copy                       | nothing — the published ledger                                                           |
-| `corrected` | one of those three, edited in the app since          | the next `process` sends the changes to IA (and the site) and returns it to where it was |
+| `corrected` | one of those two, edited in the app since          | the next `process` sends the changes to IA (and the site) and returns it to where it was |
 | `withdrawn` | on IA, but a better copy has replaced it on the site | nothing — the app's **Restore** puts it back (see "Withdrawing a published document")    |
 
-`uploaded`, `archived` and `processed` are read-only in the app, and only `process` sets
+`uploaded` and `processed` are read-only in the app, and only `process` sets
 them. To change one's metadata, **Reopen** it and save — that makes it `corrected` (see
 "Changing metadata after upload").
 
@@ -88,7 +87,7 @@ file itself.
 | `/identify-products [N]` (Claude Code) | Claude looks up products missing a style, film, lens mount, focal length or aperture and fills them in. `type=lenses`, `only=nikon/` narrow it; `unsure` goes back to those it couldn't settle. See "Filling in products' details" below. |
 | `uv run python process_library.py identify …` | What `/identify` drives: `--list N [--only S] [--exclude S] [--no-duplicates] [--product-type T] [--state guessed\|later]` (`--exclude` matches the filename; `--no-duplicates` skips rows with a DuplicateOf; `--state guessed` lists guessed rows to identify again, `--state later` the rows you parked), `--brief`, `<FileID> --set Col=Val …` to write one row, `--answers FILE` to write many in one save, `--answers FILE --text [--dry-run] [--rename]` to rewrite titles and descriptions on rows in any state, and `--text --prepare DIR` to prepare a run of that rewriting for agents (see "Rewriting titles and descriptions"). `--quick` (what `/quick-identify` drives) makes each filename-only: names-only list, a brief that says not to open the PDFs, and answers that leave rows `new`. `--products` (what `/identify-products` drives) works on product records instead: `--list N [--product-type T] [--only S] [--unsure]`, `--brief` and `--answers FILE [--dry-run]`. |
 | `uv run python process_library.py recompute` | Rebuild the derived columns on rows you've ticked `Recompute`, whatever their `State`. The per-row way to pick up an improved deriver without unfreezing everything. |
-| `uv run python process_library.py process` | **Run 2.** Move every row as far as it can go: scan, send corrections, upload `ready` rows, check `uploaded` ones for IA's thumbnail, link `archived` ones on the site. Re-run (or click the button) until everything is `processed`. |
+| `uv run python process_library.py process` | **Run 2.** Move every row as far as it can go: scan, send corrections, upload `ready` rows, link them on the site, and check IA lists what's published. |
 | `uv run python process_library.py archive-status` | Show IA's current rate-limit view for your account. |
 
 ### process
@@ -109,13 +108,12 @@ through these stages in order, each picking its own rows by State:
 3. **correct** — `corrected` rows: the changed fields go to IA, then the row returns to
    where it was. The site reads the row itself.
 4. **upload** — `ready` rows: compress if needed, tag, upload → `uploaded`.
-5. **check** — `uploaded` rows: once IA lists the file and has made the thumbnail → `archived`.
-6. **link** — `archived` rows: Products checked against the site's records → `processed`.
+5. **link** — `uploaded` rows: Products checked against the site's records → `processed`.
+6. **check** — published rows IA hadn't listed yet: stamps those it now does and reports the rest. `--rederive --only S` follows it.
 7. **covers** — published rows without a cover: a 600px picture of the PDF's first page → `site/_data/covers/` (below).
 8. **consistency** — every `processed` row checked against its item, staged copy, cover and product records (reports only).
 
-So a single run can take a corrected row all the way back to `processed`,
-and a file uploaded today is usually picked up by a run an hour or two later. Nothing is
+So a single run takes a `ready` or corrected row all the way to `processed`. Nothing is
 lost by stopping a run part-way: every stage saves after each row.
 
 The upload stage writes the library's Title / Description / Author / Keywords into the PDF,
@@ -273,18 +271,17 @@ emptied folders. It's a no-op once everything agrees. Rows already on IA are lef
 their OutputPath records the name they were uploaded under.
 
 `--limit` counts **uploads only**, and rows held back don't count against it — so
-`--limit 10` uploads ten new files. The check and link stages always cover every row, so
-a small batch never leaves earlier uploads waiting.
+`--limit 10` uploads ten new files. The link and check stages always cover every row.
 
-**`--force-upload` also reaches rows already on IA** (`uploaded`, `archived`, `processed`),
+**`--force-upload` also reaches rows already on IA** (`uploaded`, `processed`),
 so you can still re-push a file after it's been linked — by then the repo's PDF has been
 deleted, and `process` falls back to the tagged copy already in `processed-files/`. Use it
 with `--only`. A re-pushed row keeps its State.
 
 Uploads request IA's **interactive** derive queue
 (`x-archive-interactive-priority: 1`). The default bulk queue runs at priority -6 and has
-been days behind, which matters because the derive is what generates the thumbnail
-the link stage needs. This applies to new uploads only — items uploaded before this change
+been days behind, which matters because the derive is what makes the online reader
+work. This applies to new uploads only — items uploaded before this change
 keep their original queue position.
 
 #### If IA rate-limits you
@@ -306,37 +303,42 @@ current view of your account:
 uv run python process_library.py archive-status
 ```
 
-#### Uploaded ≠ indexed ≠ thumbnail
+#### Uploaded ≠ listed
 
 IA accepts the bytes immediately (checksum-verified during transfer), which is when the
-row becomes `uploaded` with `ArchiveId` and `ArchiveUploaded` set. But IA doesn't _list_
-the file until it has indexed it, which can take **an hour or more**, and generates the
-thumbnail (`__ia_thumb.jpg`) **separately from, and later than,** that. The thumbnail
-shows that IA has finished with the file, its online reader included, so a row waits at `uploaded` until both are there; then the check stage stamps
-`ArchiveVerified` and `ArchiveThumbnail` and moves it to `archived`.
+row gets its `ArchiveId`, `ArchiveUploaded` and `ArchiveSize`. The same run then links it
+on the site. But IA doesn't _list_ the file until it has indexed it, which can take **an
+hour or more**, and occasionally days. Until then the page's download link may not work,
+nor its online reader, which IA makes later still. If that matters, wait for the check
+below before you commit and push.
 
-Each run lists what's still waiting, with how long since upload:
+The check stage asks IA about every published row with no `ArchiveVerified` date. It
+stamps those IA now lists and reports the rest, with how long since upload. It never holds
+a row back:
 
 ```
-check: 3 now archived, 2 still waiting on IA.
-  … repaircameras-nikon-f3-repair-manual  [indexed] nikon-f3-repair-manual.pdf (812345 bytes); uploaded 2026-11-26, 1 day(s) ago
+check: 3 now listed by IA, 2 not yet.
+  … repaircameras-nikon-f3-repair-manual  [missing] no such item: repaircameras-nikon-f3-repair-manual; uploaded 2026-11-27, 0 day(s) ago
   … repaircameras-pentax-mx-parts-list  [pending] item exists, pentax-mx-parts-list.pdf not listed yet (3 file(s)); uploaded 2026-11-27, 0 day(s) ago
 ```
 
-`pending` is normal shortly after upload. `missing` — the item isn't there at all — is
-normal for a few minutes; after two days a row gets an `ia: not on IA …` note, and means the
-upload didn't stick: set the row back to `ready` and clear its `ArchiveId` by hand (in
-`library.json` — back it up first), and re-run.
+- `pending` is normal shortly after upload.
+- `missing` (the item isn't there at all) is normal for a while too. After two days the row
+  gets an `ia: not on IA …` note, and it means the upload didn't stick: send it again with
+  `process --force-upload --only <ArchiveId>`.
+- `misnamed`: the item holds a PDF under another name. Correct the row to rename it (see
+  "A published document's PDF name").
 
-#### When a thumbnail never arrives
+#### When the online reader never appears
 
-IA occasionally finishes a derive without emitting `__ia_thumb.jpg`, or the derive
-errors outright. Those rows wait at `uploaded` for ever. `process` only reports them;
-**`--rederive`** re-submits `derive.php` for each `uploaded` row still without a thumbnail:
+IA occasionally finishes processing an item (its _derive_) without making the reader's
+pages, or the derive errors outright. A missing thumbnail (`__ia_thumb.jpg`) is the sign
+of it. **`--rederive`** re-submits `derive.php` for the items `--only` names, if they have
+no thumbnail:
 
 ```sh
-uv run python process_library.py process --rederive --dry-run
-uv run python process_library.py process --rederive
+uv run python process_library.py process --rederive --only nikon-f3-repair-manual --dry-run
+uv run python process_library.py process --rederive --only nikon-f3-repair-manual
 ```
 
 It tells the two cases apart, because they need different requests:
@@ -347,8 +349,7 @@ It tells the two cases apart, because they need different requests:
   rebuild, which also regenerates the jp2 zip and djvu text.
 
 Items with a task already queued or running are left alone rather than piled on. The new
-derives queue like anything else — watch with `archive_queue.py`; a later `process` run
-picks the thumbnails up.
+derives queue like anything else — watch with `archive_queue.py`.
 
 #### Which pages list a document
 
@@ -426,7 +427,7 @@ for example after adding a mount to `taxonomy/mounts.json`; a product looked up 
 blank has its unsure ones looked at again as well.
 
 **Missing records.** An id with no record would fail the site's build, so the link stage
-leaves the row `archived` and the correct stage leaves it `corrected`, saying which id is
+leaves the row `uploaded` and the correct stage leaves it `corrected`, saying which id is
 missing: add the record, or correct the row. A proposal still on a row is made into a
 record by either stage. A row with no Products links into the Library (below); a lesson
 with none still links, but only its own `/files/<stem>/` page shows it, so the summary
@@ -478,8 +479,8 @@ uv run python process_library.py process --adopt
 #### Where am I in IA's queue?
 
 An upload lands immediately, but IA queues a _derive_ task per item — that's what
-produces the full-text search, the jp2 zip, and the `__ia_thumb.jpg` that the link stage
-needs. Until it runs, the item exists with none of that.
+produces the full-text search, the jp2 zip, and the pages its online reader
+shows. Until it runs, the item exists with none of that.
 
 ```sh
 uv run python archive_queue.py
@@ -499,7 +500,7 @@ zero rows, expired cookies are the likely cause and it says so.
 
 #### Changing metadata after upload
 
-A row on IA (`uploaded`, `archived` or `processed`) is read-only, because its metadata is on
+A row on IA (`uploaded` or `processed`) is read-only, because its metadata is on
 the Archive — and once `processed`, on the site too. To correct one, open it in the app and
 click **Reopen to correct**. That only unlocks the form — nothing is saved, and **Cancel**
 puts it back as it was. Edit it (the Title/Description overrides are usually what you want,
@@ -514,7 +515,8 @@ The next `process` run, in its **correct** stage:
 - refuses a row listing a product with no record (it stays `corrected`), and makes any
   proposal still on it into a record
 - returns the row to the state its dates say it had reached: `processed` if it has
-  `RepoUpdated`, else `archived` if it has `ArchiveThumbnail`, else `uploaded`
+  `RepoUpdated`, else `uploaded`
+- leaves a row whose PDF IA doesn't list yet `corrected`, for a later run to send
 
 If sending fails the row stays `corrected` and the next run tries again. Until then it
 can only stay `corrected` — the app won't confirm or set it aside, as that would strand an
@@ -533,8 +535,8 @@ straight to the old PDF name stop working.
 
 The name can't be chosen: the Filename on a published row can only be the item's.
 archive.org can't rename an item, so a document whose identifier is wrong needs a new
-item. `process` refuses to link a row whose item holds a differently named PDF, and the
-message says to correct the row.
+item. `process` reports a row whose item holds a differently named PDF as `misnamed`, and
+says to correct the row.
 
 Every `process` ends with a consistency check of the published rows. It reports any
 whose PDF isn't named after its item, whose staged copy under `processed-files/` is
@@ -575,10 +577,11 @@ uv run python process_library.py process --covers --repo .. --pdfs ~/repaircamer
 
 ### Linking the site
 
-Once a row is `archived` — on IA _and_ with its thumbnail — the link stage puts it on the
-site. Per file it:
+Once a row is `uploaded`, the link stage puts it on the site in the same run, without
+waiting for IA to list it. Per file it:
 
-- checks the item holds the row's PDF, and records its size in `ArchiveSize`
+- takes the size the upload recorded in `ArchiveSize`; a row without one (`--adopt`) gets it
+  from IA's listing, once the item holds the row's PDF
 - makes any proposal still on the row into a record, and checks every id in `Products`
   and `RelatedProducts` has one (see "Which pages list a document" above)
 - stamps `RepoUpdated` and sets the row `processed`
@@ -592,7 +595,7 @@ git -C "$R" status
 ```
 
 To undo one, delete its cover and any new record, and in `library.json` clear `RepoUpdated` and set the row's State
-to `archived` — the next `process` links it again.
+to `uploaded` — the next `process` links it again.
 
 Useful `scan` flags:
 
@@ -614,7 +617,7 @@ scan: reading library.json …
 Redirected to a file or a pipe it prints one plain line every 50 files instead.
 
 If a row's file leaves `raw-files/`, the row is pruned — except one already on the Archive
-(`uploaded`, `archived`, `processed`), which is the ledger of that item, so it's kept,
+(`uploaded`, `processed`), which is the ledger of that item, so it's kept,
 flagged in `Notes`, and listed at the end of the run:
 
 ```
@@ -898,7 +901,7 @@ uv run python process_library.py recompute --force-refresh --only SPT-ServiceNot
 ```
 
 A ticked row is one you've explicitly handed back to the script, so `State` doesn't hold it
-back — **except rows on the Archive (`uploaded`, `archived`, `processed`), which are always
+back — **except rows on the Archive (`uploaded`, `processed`), which are always
 skipped**. Their Title and Description are the ones on IA (and on the site once processed),
 and `recompute` updates neither. Re-deriving would just leave the library quietly
 disagreeing with both. Ticked rows in those states are listed and their ticks left alone;
@@ -950,10 +953,9 @@ next `process` sends its new values.
 4. `uv run python -m library_app` — filter State = guessed, check each against its PDF,
    Confirm → `ready`.
 5. Click **Process files** (or `uv run python process_library.py process --limit 5`) —
-   uploads the `ready` rows to the Internet Archive.
-6. An hour or two later, click it again — uploads whose thumbnails have appeared become
-   `archived` and are linked on the site in the same run. Repeat until nothing is waiting,
-   then review and commit the checkout.
+   uploads the `ready` rows to the Internet Archive and links them on the site.
+6. Review and commit the checkout. New download links may not work until IA lists the
+   files, an hour or more later: click **Process files** again to see whether it does.
 
 ## Finding duplicates
 
@@ -1160,7 +1162,7 @@ the PDF. Since scan only identifies into _blank_ key columns, the next scan keep
      (issues, articles, lessons, guides), Issue date only for journal issues, and the
      Lesson fields only for National Camera lessons — or when they already hold a value.
    - `ready` rows can be edited but keep their Title/Description (they're frozen);
-     rows on the Archive (`uploaded`, `archived`, `processed`) are read-only, with a
+     rows on the Archive (`uploaded`, `processed`) are read-only, with a
      **Reopen to correct** button (see "Changing metadata after upload"); a `processed`
      one also has **Withdraw** (see "Withdrawing a published document"). The State
      dropdown never offers those, `corrected` or `withdrawn` — `process`, Save and
@@ -1177,8 +1179,8 @@ the PDF. Since scan only identifies into _blank_ key columns, the next scan keep
      and goes back to the table when there are none left. The level and its reason head
      the page. The edit page also lists a record's suspects, with a
      Compare link for each.
-   - A record on the Archive is never set aside. Keeping a new scan _instead of_ an
-     archived one would mean replacing the file on the Archive and the site, which the app
+   - A record on the Archive is never set aside. Keeping a new scan _instead of_ a
+     published one would mean replacing the file on the Archive and the site, which the app
      doesn't do, so that button is disabled.
 5. **Scan for new files** and **Process files.** The buttons in the table's header run
    `scan` and `process --no-scan` on the server: the scan, walking every PDF under

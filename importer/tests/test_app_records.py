@@ -51,7 +51,7 @@ def test_ready_rows_keep_hand_written_derived_columns():
         about("Leica", "M2"), "Leica M3 (hand)", "Hand")
 
 
-@pytest.mark.parametrize("state", ["uploaded", "archived", "processed"])
+@pytest.mark.parametrize("state", ["uploaded", "processed"])
 def test_rows_on_the_archive_are_read_only(state):
     row = make_row("p1", "a.pdf", state, Products="leica/m3", ArchiveId="repaircameras-x")
     with pytest.raises(records.EditError) as e:
@@ -60,31 +60,31 @@ def test_rows_on_the_archive_are_read_only(state):
     assert records.record_view(row)["read_only"]
 
 
-@pytest.mark.parametrize("state", ["uploaded", "archived", "processed"])
+@pytest.mark.parametrize("state", ["uploaded", "processed"])
 def test_cannot_set_an_archive_state_by_hand(state):
     with pytest.raises(records.EditError) as e:
         records.apply_edit(guessed(), {"State": state}, "save")
     assert "set by process" in str(e.value)
 
 
-def archived_row(**kw):
-    return make_row("p1", "a.pdf", "archived", Products="leica/m3", ArchiveId="repaircameras-x",
+def uploaded_row(**kw):
+    return make_row("p1", "a.pdf", "uploaded", Products="leica/m3", ArchiveId="repaircameras-x",
                     ArchiveThumbnail="2026-11-20", Title="Hand title", **kw)
 
 
 def test_correct_applies_the_edits_and_marks_it_corrected():
-    row = archived_row()
-    records.apply_edit(row, {"TitleOverride": "Corrected", "State": "archived"}, "correct")
+    row = uploaded_row()
+    records.apply_edit(row, {"TitleOverride": "Corrected", "State": "uploaded"}, "correct")
     assert (row["State"], row["ArchiveId"], row["Title"]) == \
         ("corrected", "repaircameras-x", "Corrected")
     view = records.record_view(row)
-    assert not view["read_only"] and view["returns_to"] == "archived"
+    assert not view["read_only"] and view["returns_to"] == "uploaded"
     records.apply_edit(row, {"Notes": "again", "State": "corrected"}, "save")   # editable still
     assert row["Notes"] == "again" and row["State"] == "corrected"
 
 
 def test_a_published_pdf_can_only_take_its_items_name():
-    row = archived_row()
+    row = uploaded_row()
     with pytest.raises(records.EditError, match="named after its item"):
         records.apply_edit(row, {"NewFilename": "something-else"}, "correct")
     records.apply_edit(row, {"NewFilename": "x"}, "correct")      # repaircameras-x → x.pdf
@@ -114,7 +114,7 @@ def test_corrected_cannot_be_picked_by_hand():
 
 
 def test_preview_of_a_read_only_row_previews_the_correction():
-    row = archived_row()
+    row = uploaded_row()
     result = records.preview(row, {"TitleOverride": "New"}, [row])
     assert result["derived"]["Title"] == "New" and row["Title"] == "Hand title"
 
@@ -300,7 +300,7 @@ def test_preview_reports_the_title_without_its_override():
 
 
 def test_a_frozen_rows_generated_title_is_its_saved_one():
-    row = archived_row()
+    row = uploaded_row()
     assert records.preview(row, {}, [row])["generated"]["Title"] == "Hand title"
 
 
@@ -325,7 +325,7 @@ def test_withdraw_needs_a_reason():
         records.apply_edit(processed_row(), {"Notes": " "}, "withdraw")
 
 
-@pytest.mark.parametrize("state", ["guessed", "ready", "uploaded", "archived", "corrected"])
+@pytest.mark.parametrize("state", ["guessed", "ready", "uploaded", "corrected"])
 def test_only_a_processed_row_can_be_withdrawn(state):
     row = make_row("p1", "a.pdf", state, ArchiveId="repaircameras-x")
     with pytest.raises(records.EditError, match="only a processed row"):

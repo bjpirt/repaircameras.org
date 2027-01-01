@@ -12,8 +12,7 @@ Phased workflow (see --help):
 
   run 2   process   Moves every row as far as it can go (see pipeline/): scans,
                     then ready -> uploaded (compress, tag, upload to IA) ->
-                    archived (IA has made the thumbnail) -> processed (the
-                    repaircameras.org site links to it). Re-run it until done.
+                    processed (the repaircameras.org site links to it).
 
 Design notes:
   * library.json is the source of truth. Each file is keyed by FileID, a short
@@ -135,8 +134,8 @@ COLUMNS = [
     # ArchiveId is what makes re-runs skip a row instead of uploading it twice;
     # ArchiveUploaded is the date, so a stuck item's wait can be reported.
     # ArchiveVerified is the date `process` saw IA list the file (indexing takes
-    # an hour or more). ArchiveThumbnail is the date IA's own __ia_thumb.jpg was
-    # there — it derives separately from, and later than, the file listing.
+    # an hour or more); blank on a published row means not yet. ArchiveThumbnail is
+    # history: the date IA's own thumbnail was seen, when linking waited for it.
     # State says where a row is; these dates are the record of when, and what a
     # corrected row is returned to once process has sent it (pipeline/archive.py).
     "ArchiveId", "ArchiveUploaded", "ArchiveVerified", "ArchiveThumbnail",
@@ -159,21 +158,20 @@ IDENTIFIED_KEY_COLUMNS = ["DocType", "Series", "Source", "IssueDate", "Lesson", 
                           "LessonTitle", "Products", "RelatedProducts"]
 
 # Controlled vocabularies (the browser app offers these as dropdowns).
-# new -> guessed -> ready -> uploaded -> archived -> processed is the path through
+# new -> guessed -> ready -> uploaded -> processed is the path through
 # the pipeline; `process` moves rows from ready on (pipeline/):
-#   uploaded   — IA accepted the file (ArchiveId); waiting for it to be indexed
-#                and to generate the thumbnail the site shows
-#   archived   — the thumbnail is there; the next process run links it on the site
+#   uploaded   — IA accepted the file (ArchiveId). The same run links it on the
+#                site, unless something holds it back (a product with no record)
 #   processed  — the site points at the IA copy. The published ledger.
-#   corrected  — one of those three, edited in the app since (Reopen → Save).
+#   corrected  — one of those two, edited in the app since (Reopen → Save).
 #                `process` sends the changed metadata to IA (the site reads the
 #                row itself) and returns it to where its dates say it was.
-# Those four are ON_ARCHIVE_STATES: their metadata is on IA, so nothing
+# Those three are ON_ARCHIVE_STATES: their metadata is on IA, so nothing
 # re-derives them, scan and prune leave them alone, and the app edits them only
-# as a correction. Only `process` sets uploaded/archived/processed.
+# as a correction. Only `process` sets uploaded/processed.
 #   withdrawn  — on IA but kept off the site: a processed row replaced by a
 #                better copy (Notes say which). Set and undone only with the app's
-#                Withdraw / Restore. process never selects it; like the four above
+#                Withdraw / Restore. process never selects it; like the three above
 #                it's never pruned and keeps its IA identifier, so no other row
 #                can take it. The site shows only processed and corrected rows,
 #                so withdrawing takes it off the site at the next build.
@@ -193,11 +191,11 @@ IDENTIFIED_KEY_COLUMNS = ["DocType", "Series", "Source", "IssueDate", "Lesson", 
 #                on disk (so the row isn't pruned) and the pieces are ingested as
 #                their own files from a separate folder under raw-files/, each
 #                getting its own FileID and a single clean DocType.
-STATES = ["new", "guessed", "later", "ready", "uploaded", "archived", "processed",
+STATES = ["new", "guessed", "later", "ready", "uploaded", "processed",
           "corrected", "withdrawn", "error", "out-of-scope", "duplicate", "multifile"]
 CORRECTED = "corrected"
 WITHDRAWN = "withdrawn"
-ON_ARCHIVE_STATES = ("uploaded", "archived", "processed", CORRECTED)
+ON_ARCHIVE_STATES = ("uploaded", "processed", CORRECTED)
 # Rows with an item on IA, whether or not the site shows it
 HAS_ARCHIVE_ITEM_STATES = ON_ARCHIVE_STATES + (WITHDRAWN,)
 # The Recompute tick. Blank means no, so the dropdown only has to offer the two
@@ -1665,7 +1663,7 @@ def cmd_scan(args, status=None):
 
 def cmd_recompute(args):
     """Rebuild the derived columns on rows ticked Recompute — any State but the
-    ON_ARCHIVE_STATES (uploaded, archived, processed).
+    ON_ARCHIVE_STATES (uploaded, processed, corrected).
 
     Derivation normally only reaches "new" rows, which is what stops scan
     regenerating a hand-written Description — but it also means a fix to
@@ -2249,6 +2247,7 @@ def verify_archive_row(row: dict, identifier: str = ""):
     "indexed"  — the item exists and lists our file
     "pending"  — the item exists but the file hasn't appeared yet (normal for
                  up to an hour or so after upload; check again later)
+    "misnamed" — the item holds a PDF, but not under the row's name
     "missing"  — the item doesn't exist at all, which after a decent wait means
                  the upload did not stick and the row should be re-uploaded
 
@@ -2265,6 +2264,11 @@ def verify_archive_row(row: dict, identifier: str = ""):
     files = {f.get("name"): f for f in item.files}
     has_thumb = IA_THUMB in files
     if want not in files:
+        others = [n for n, f in files.items()
+                  if f.get("source") == "original" and str(n).lower().endswith(".pdf")]
+        if others:
+            return ("misnamed", f"the item holds {', '.join(others)}, not {want}: correct "
+                                "the row to rename its PDF after the item", has_thumb)
         return ("pending",
                 f"item exists, {want} not listed yet ({len(files)} file(s))",
                 has_thumb)
@@ -2490,8 +2494,8 @@ def main(argv=None):
 
     pp = sub.add_parser("process",
                         help="move every row as far as it can go: scan, upload ready "
-                             "rows, check uploaded ones for IA's thumbnail, link "
-                             "archived ones on the site")
+                             "rows, link them on the site, and check IA lists "
+                             "what's published")
     pp.add_argument("--repo",
                     help="path to the repaircameras.org checkout (default: repo_path "
                          "in config.json)")
@@ -2521,8 +2525,9 @@ def main(argv=None):
                          "IA and record their ArchiveId if so (recovers uploads that "
                          "never got written to the library)")
     pp.add_argument("--rederive", action="store_true",
-                    help="re-submit IA's derive for uploaded items still without a "
-                         "thumbnail and with nothing queued")
+                    help="with --only: re-submit IA's derive for those items, if they "
+                         "have no thumbnail and nothing queued (for an online reader "
+                         "that never appears)")
     pp.add_argument("--allow-incomplete", action="store_true",
                     help="upload rows even if they're missing required metadata "
                          f"({', '.join(REQUIRED_FOR_PROCESS)}; a journal issue "

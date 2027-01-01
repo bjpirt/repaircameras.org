@@ -552,7 +552,7 @@ def test_state_dropdown_offers_no_pipeline_states(page, base):
     open_edit(page, base, "aaa000000003", "")
     options = page.locator("#f-State option").all_inner_texts()
     assert "guessed" in options and "ready" in options
-    assert not {"uploaded", "archived", "processed", "corrected"} & set(options)
+    assert not {"uploaded", "processed", "corrected"} & set(options)
 
 
 def test_products_preview_and_confirm_fill_it(page, base, tmp_path):

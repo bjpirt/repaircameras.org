@@ -7,9 +7,11 @@ The Internet Archive side of `process`, apart from the upload itself:
            fields that differ go to IA (the site reads the row itself), and it
            returns to the state its dates record. A row naming a product with
            no record waits, since the site would fail to build
-  check    uploaded → archived once IA has generated the thumbnail the site needs.
-           IA never says how long that takes, so a row just waits here, reported
-           with its age. --rederive re-submits the derive for stuck items
+  check    rows already linked on the site whose file IA hadn't listed when last
+           asked (no ArchiveVerified). It holds nothing back: it stamps those IA
+           now lists and reports the rest with their age
+  rederive (--rederive, with --only) re-submits IA's derive for an item without
+           a thumbnail
 
 IA lowercases metadata keys and turns one-element lists into scalars, so
 metadata is compared loosely (same_value).
@@ -42,8 +44,6 @@ def settled_state(row) -> str:
     what a corrected row returns to."""
     if (row.get("RepoUpdated") or "").strip():
         return "processed"
-    if (row.get("ArchiveThumbnail") or "").strip():
-        return "archived"
     return "uploaded"
 
 
@@ -64,7 +64,7 @@ def adopt(ctx):
             print(f"  skip {identifier}: " + "; ".join(taken))
             continue
         try:
-            status, detail, has_thumb = pl.verify_archive_row(row, identifier)
+            status, detail, _ = pl.verify_archive_row(row, identifier)
         except Exception as exc:                       # noqa: BLE001
             print(f"  ! {identifier}: {exc}")
             continue
@@ -79,8 +79,6 @@ def adopt(ctx):
             continue
         row["ArchiveId"] = identifier
         row["ArchiveVerified"] = ctx.today
-        if has_thumb:
-            row["ArchiveThumbnail"] = ctx.today
         row["State"] = settled_state(row)
         ctx.save()
     print(f"adopt: {adopted} of {len(todo)} ready row(s) were already on IA.")
@@ -197,56 +195,76 @@ def set_note(row: dict, text: str):
 
 
 def check(ctx):
-    todo = ctx.select("uploaded")
+    """Reports only: the site already links to these."""
+    todo = [r for r in ctx.select(*pl.ON_ARCHIVE_STATES)
+            if archive_id(r) and not (r.get("ArchiveVerified") or "").strip()]
     if not todo:
-        print("check: nothing waiting on IA.")
+        print("check: IA lists every published file.")
         return
-    ctx.progress.stage("check", "Checking IA for thumbnails", len(todo))
-    archived, waiting = 0, []
+    ctx.progress.stage("check", "Checking IA has the files", len(todo))
+    verified, waiting = 0, []
     for n, row in enumerate(todo, 1):
         identifier = archive_id(row)
         ctx.progress.item(n, identifier)
         try:
-            status, detail, has_thumb = pl.verify_archive_row(row, identifier)
+            status, detail, _ = pl.verify_archive_row(row, identifier)
         except Exception as exc:                        # noqa: BLE001
-            status, detail, has_thumb = "error", str(exc), False
-        if ctx.dry_run:
-            pass
-        elif status == "indexed":
-            row["ArchiveVerified"] = row.get("ArchiveVerified") or ctx.today
-        if has_thumb and not ctx.dry_run:
-            row["ArchiveThumbnail"] = ctx.today
-        # Linking needs both: the file listed (its size is recorded) and the
-        # thumbnail (the site shows it).
-        if status == "indexed" and has_thumb:
-            archived += 1
-            print(f"  ✓ {identifier}: thumbnail ready")
+            status, detail = "error", str(exc)
+        if status == "indexed":
+            verified += 1
+            print(f"  ✓ {identifier}: {detail}")
             if not ctx.dry_run:
-                row["State"] = "archived"
+                row["ArchiveVerified"] = ctx.today
                 set_note(row, "")
                 ctx.save()
             continue
 
         age = days_since(row.get("ArchiveUploaded"), ctx.today)
         waiting.append((row, status, detail, age))
-        if status == "missing" and age is not None and age >= MISSING_AFTER_DAYS:
+        if (status == "missing" and age is not None and age >= MISSING_AFTER_DAYS
+                and not ctx.dry_run):
             set_note(row, f"not on IA {age} days after upload (checked {ctx.today})")
-        if ctx.args.rederive and status in ("indexed", "pending"):
-            rederive(identifier, ctx.dry_run)
-        if not ctx.dry_run:
             ctx.save()
 
-    print(f"check: {archived} now archived, {len(waiting)} still waiting on IA.")
+    print(f"check: {verified} now listed by IA, {len(waiting)} not yet.")
     for row, status, detail, age in waiting:
         when = (f"uploaded {row['ArchiveUploaded']}, {age} day(s) ago" if age is not None
                 else "upload date not recorded")
         print(f"  … {archive_id(row)}  [{status}] {detail}; {when}")
+    if waiting:
+        print("         Their download links and readers on the site may not work until "
+              "IA lists them, normally within hours.")
     if any(status == "missing" for _, status, _, _ in waiting):
         print("         'missing' for more than a day or two means the upload didn't "
-              "stick: set the row back to ready, clear ArchiveId by hand, and re-run.")
-    if waiting and not ctx.args.rederive:
-        print("         IA normally adds the thumbnail within hours. Items stuck for "
-              "longer: re-run with --rederive.")
+              "stick: send it again with --force-upload --only <ArchiveId>.")
+
+
+# --------------------------------------------------------------------------- #
+# rederive
+# --------------------------------------------------------------------------- #
+
+def rederive_items(ctx):
+    """--rederive: for the items --only names, where IA has made no thumbnail,
+    the sign that its processing (which the online reader needs) didn't finish."""
+    todo = [r for r in ctx.select(*pl.ON_ARCHIVE_STATES) if archive_id(r)]
+    ctx.progress.stage("rederive", "Re-submitting derives", len(todo))
+    sent = 0
+    for n, row in enumerate(todo, 1):
+        identifier = archive_id(row)
+        ctx.progress.item(n, identifier)
+        print(f"  {identifier}")
+        try:
+            status, detail, has_thumb = pl.verify_archive_row(row, identifier)
+        except Exception as exc:                        # noqa: BLE001
+            print(f"         ! rederive: {exc}")
+            continue
+        if has_thumb:
+            print("         rederive: IA has made its thumbnail, leaving it")
+        elif status == "missing":
+            print(f"         rederive: {detail}")
+        else:
+            sent += rederive(identifier, ctx.dry_run)
+    print(f"rederive: {'would submit' if ctx.dry_run else 'submitted'} {sent} of {len(todo)}.")
 
 
 def rederive(identifier: str, dry_run: bool = False) -> bool:

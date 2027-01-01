@@ -3,8 +3,8 @@
 archive_queue.py — where are our uploads in IA's processing queue?
 
 An upload lands immediately, but IA then queues a derive task per item (that's
-what produces the full-text search, the jp2 zip, and the __ia_thumb.jpg that
-`process` needs to link it on the site). Until the task runs, an item exists but has none of that.
+what produces the full-text search, the jp2 zip, and the pages its
+online reader shows). Until the task runs, an item exists but has none of that.
 
 This reads https://archive.org/catalog.php?whereami=1 — the global list of
 outstanding tasks, in queue order — and reports where ours sit in it. Ours are

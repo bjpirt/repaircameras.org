@@ -51,7 +51,7 @@ function fieldDefinitions() {
       placeholder: "blank = generated from the fields above", textarea: true },
     { key: "NewFilename", label: "Filename (from the title; edit to override it)" },
     { key: "Notes", label: "Notes", textarea: true },
-    // uploaded/archived/processed/corrected are set by process or a correction,
+    // uploaded/processed/corrected are set by process or a correction,
     // never picked by hand (the current one stays listed so the form shows it).
     { key: "State", label: "State", noBlank: true,
       options: meta.states.filter((s) => !meta.pipeline_states.includes(s) || s === view.row.State) },

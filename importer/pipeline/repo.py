@@ -1,11 +1,12 @@
 """
-archived → processed: put the Internet Archive copy on repaircameras.org.
+uploaded → processed: put the Internet Archive copy on repaircameras.org.
 
 The site builds its pages from library.json's published rows and the records in
 the repo's data/ (lib/catalog.ts), so linking writes no page or descriptor. For
-each archived row it:
+each uploaded row, straight after its upload, it:
 
-  * checks the item holds the row's PDF (remote_pdf) and records its size
+  * takes the PDF's size as the upload recorded it. Without one (an adopted row)
+    it checks the item holds the row's PDF (remote_pdf) and records its size
   * makes any product the row still proposes, "(Make, Model, type)", into a
     record (site_records.realise_proposals; normally done when it was confirmed)
   * checks every id in Products and RelatedProducts has a record in
@@ -17,8 +18,8 @@ Its picture on the site is its cover, which the next stage makes (covers.py).
 A correction needs nothing here: the site reads the corrected row itself.
 
 A row on IA has one PDF in its item, named as its OutputPath's file: that's how it
-was uploaded, and a correction that renames it updates both together. Linking
-refuses a row where the two disagree rather than assuming which file is ours.
+was uploaded, and a correction that renames it updates both together. Where the
+two disagree, remote_pdf refuses rather than assuming which file is ours.
 """
 
 import os
@@ -66,9 +67,9 @@ def remote_pdf(identifier: str, row: dict) -> dict:
 
 
 def link(ctx):
-    todo = ctx.select("archived")
+    todo = ctx.select("uploaded")
     if not todo:
-        print("link: nothing archived and waiting to be linked.")
+        print("link: nothing uploaded and waiting to be linked.")
         return
     repo_root = ctx.repo_root
     ctx.progress.stage("link", "Linking on the site", len(todo))
@@ -80,7 +81,8 @@ def link(ctx):
         stem = document_id(row)
         ctx.progress.item(n, stem)
         try:
-            remote = remote_pdf(identifier, row)
+            size = int(row.get("ArchiveSize") or 0) or int(
+                remote_pdf(identifier, row).get("size") or 0)
             # Checked before any record is written, so a row that waits leaves
             # nothing behind.
             created = site_records.realise_proposals(repo_root, dict(row), dry_run=True)
@@ -88,9 +90,8 @@ def link(ctx):
             if missing:
                 raise RuntimeError(f"{', '.join(missing)} listed, with no record in "
                                    f"{site_records.PRODUCTS_DIR}/: add it, or correct the row")
-            size = int(remote.get("size") or 0)
             print(f"  {'would link' if ctx.dry_run else 'link'}  {stem}  "
-                  f"({remote['name']}, {size} bytes on IA)")
+                  f"({output_file(row)}, {size} bytes)")
             for path in created:
                 print(f"        + {path}   (new record)")
             products = [e if isinstance(e, str) else site_records.format_entry(e)

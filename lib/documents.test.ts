@@ -57,10 +57,10 @@ describe("publishedDocuments", () => {
   });
 
   it("shows only rows on the Internet Archive and linked", () => {
-    const rows = ["new", "ready", "uploaded", "archived", "withdrawn", "processed", "corrected"]
+    const rows = ["new", "ready", "uploaded", "withdrawn", "processed", "corrected"]
       .map((State, n) => row({ State, ArchiveId: `repaircameras-x${n}` }));
     rows.push(row({ ArchiveId: "" }));
-    expect(publishedDocuments(rows).map((d) => d.id)).toEqual(["x5", "x6"]);
+    expect(publishedDocuments(rows).map((d) => d.id)).toEqual(["x4", "x5"]);
   });
 });
 
