@@ -121,9 +121,11 @@ linearizes it, saves it to `processed-files/<OutputPath>`, and uploads it to the
 Archive as its own item. It takes the PDF from the first of these that exists:
 
 1. `processed-files/<OutputPath>` — whatever is already staged here.
-2. The raw scan under `raw-files/` — **compressed first**, keeping whichever is smaller:
-   the compressed copy or the cleaned original (some scans are already compact Acrobat
-   files that compression only makes bigger). The raw file itself is never uploaded as-is.
+2. The raw scan under `raw-files/` — **compressed first**. The compressed copy is used
+   only if it's less than 80% of the original's size (`COMPRESS_WORTHWHILE_PERCENT`).
+   Otherwise the original goes up at full quality, as so small a saving isn't worth
+   the lost detail. That original is a cleaned copy (encryption and empty forms removed,
+   metadata added), never the raw file itself.
 
 #### Compression
 

@@ -2,8 +2,8 @@
 ready → uploaded: compress if needed, tag the PDF from the library, upload it.
 
 Sources, in order of preference: the file already staged at OutputPath, else the
-raw scan, put through compression on the way — which stages the smaller of the compressed copy and the
-cleaned original (compress_to). A raw scan never goes up without that step.
+raw scan, put through compression on the way — which stages the compressed copy only if it's under 80% of the
+cleaned original's size, else that original (compress_to). A raw scan never goes up without that step.
 
 ArchiveId and ArchiveUploaded are saved the moment IA accepts a file, so a crash
 never re-uploads it, with ArchiveSize, as IA has checked it got those exact bytes

@@ -1,6 +1,7 @@
 """compress_to: hands pdfcompress a path it can't misread."""
 
 import os
+import shutil
 import stat
 import sys
 
@@ -89,7 +90,7 @@ open(out, "wb").write(data + b"\\n%" + b"x" * 100000)
 """
 
 
-def test_the_smaller_copy_is_kept(tmp_path):
+def test_a_bigger_copy_is_never_kept(tmp_path):
     """A compressor that makes the file bigger: the cleaned original is staged."""
     exe = tmp_path / "bloat"
     exe.write_text(BLOATING)
@@ -120,3 +121,24 @@ source = pikepdf.open(src); pdf = pikepdf.new(); pdf.pages.append(source.pages[0
     pl.compress_to(str(exe), str(src), str(dst))
     with pikepdf.open(dst) as pdf:
         assert len(pdf.pages) == 1                      # the compressor's output
+
+
+@pytest.mark.parametrize("percent,kept", [(79, "compressed"), (80, "original"), (95, "original")])
+def test_the_compressed_copy_must_save_enough(tmp_path, monkeypatch, capsys, percent, kept):
+    """Under 80% of the original's size, or the original is staged untouched."""
+    from pipeline import pdf_repair
+    monkeypatch.setattr(pdf_repair, "prepare_for_compression",
+                        lambda src, dst: shutil.copyfile(src, dst) and [])
+    exe = tmp_path / "shrink"
+    exe.write_text(f"""#!{sys.executable}
+import sys
+open(sys.argv[sys.argv.index("-o") + 1], "wb").write(b"c" * {percent * 10})
+""")
+    exe.chmod(exe.stat().st_mode | stat.S_IEXEC)
+    src = tmp_path / "a.pdf"
+    src.write_bytes(b"o" * 1000)
+    dst = tmp_path / "out" / "a.pdf"
+    size = pl.compress_to(str(exe), str(src), str(dst))
+    assert size == (1000 if kept == "original" else percent * 10) == dst.stat().st_size
+    assert dst.read_bytes()[:1] == (b"o" if kept == "original" else b"c")
+    assert ("keeping the original" in capsys.readouterr().out) == (kept == "original")
