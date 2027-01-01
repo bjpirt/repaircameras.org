@@ -48,7 +48,8 @@ and the app back up for themselves (`backup_library()`). Backups are gitignored.
   reconcile), `upload.py`, `archive.py` (adopt/correct/check/rederive), `repo.py`
   (linking the site), `covers.py` (first-page pictures), `site_records.py` (reading and writing the repo's `data/` records),
   `product_specs.py` (what styles, film, mounts, focal length and aperture a product can have),
-  `consistency.py` (the last stage), `pdf_repair.py`
+  `consistency.py` (the last stage), `quality.py` (how sharp a PDF's scans are) and
+  `replace.py` (`--replace-poor`), `pdf_repair.py`
   (cleans a PDF before compressing/tagging), `config.py` (`config.json`: `repo_path`),
   `progress.py` (`@@status` lines). It imports `process_library`; the reverse only
   lazily, inside functions (`cmd_process`, compression and tagging use `pdf_repair`).
@@ -296,6 +297,15 @@ State says where a row is; the date columns (`ArchiveUploaded`, `ArchiveVerified
   filename, i.e. the title, so they collide easily (two manuals for one product, or a
   new article on a camera with a published one). Without it, upload reuses the other row's
   staged PDF and replaces a published item's file.
+- **`--replace-poor`** (`pipeline/replace.py`) is a mode of its own, like `--covers`: it swaps
+  published PDFs at 130 dpi or less (`POOR_DPI`; `--below-dpi`) for a fresh compression of a raw
+  file with at least 1.25x the pixels. About 70 went up that way, ~100 dpi copies made
+  before the importer. The new copy is made in `replaced-files/new/` and only replaces the
+  staged one after IA accepts it; the old PDF stays in `replaced-files/` (gitignored). A raw
+  file that isn't the published scan (`quality.difference`: page count, three pages compared)
+  is listed, never replaced without `--different-scan --only`: the Fujica ST-705's is another
+  edition. Resolution counts only images covering half a page, so a small picture in a page of
+  real text isn't a poor scan.
 - `REQUIRED_FOR_PROCESS` holds back incomplete rows (an issue needs only Title and
   Description; a Library document its two overrides instead of Products). Held-back and already-uploaded rows are excluded **before** `--limit`.
 - `reconcile_output_paths()` runs first over every frozen row **without an ArchiveId**,
@@ -454,9 +464,9 @@ State says where a row is; the date columns (`ArchiveUploaded`, `ArchiveVerified
 ## What's left
 
 1. `verify-repo`, to catch link-stage changes to the site that were reverted.
-2. Duplicates by quality: "same scan" copies can differ in resolution (a settled
+2. Duplicates by quality (`--replace-poor` only uses a row's own raw file): "same scan" copies can differ in resolution (a settled
    `duplicate` was 400 dpi vs the kept 96 dpi), but `_keep_rank` picks by state. Wanted:
    compare image resolution, keep or swap in the better copy — for a row on IA that
-   means re-uploading its file, which `process` can't do yet. Settled duplicates'
+   means uploading another row's file over it, which `process` can't do yet. Settled duplicates'
    raw files are kept on disk until then (no `.duplicate` stubs).
 3. Optional: recognise accessory tokens (`DP-3`, finder) and multiple models per file.
