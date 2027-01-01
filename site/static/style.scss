@@ -97,23 +97,6 @@ a {
   }
 }
 
-/* Shown on every page of the beta */
-.beta-banner {
-  padding: 10px 40px;
-  background: $ink;
-  color: #fff;
-  font-size: 14px;
-
-  strong {
-    margin-right: 8px;
-  }
-
-  a {
-    color: #fff;
-    text-decoration: underline;
-  }
-}
-
 /* Header styling */
 header {
   display: flex;

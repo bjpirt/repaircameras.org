@@ -5,7 +5,6 @@ import { resolve } from "path";
 
 export async function eleventySetup(eleventyConfig) {
   // Imported here, not above: TypeScript only loads once tsx/esm has run
-  const { isBeta } = await import("./lib/build/siteEnv.ts");
   const { COVERS_DIR, COVERS_URL } = await import("./lib/covers.ts");
 
   eleventyConfig.addExtension(["11ty.jsx", "11ty.ts", "11ty.tsx"], {
@@ -64,8 +63,7 @@ export async function eleventySetup(eleventyConfig) {
     [`${inter}/files/inter-latin-ext-wght-normal.woff2`]: "static/fonts/inter-latin-ext.woff2",
     [`${inter}/LICENSE`]: "static/fonts/LICENSE.txt",
   });
-  // The admin is only on the live site, even if there's a local build of it
-  if (!isBeta()) eleventyConfig.addPassthroughCopy("site/admin");
+  eleventyConfig.addPassthroughCopy("site/admin");
 
   return {
     dir: {

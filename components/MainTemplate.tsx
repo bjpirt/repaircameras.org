@@ -1,7 +1,5 @@
 import Breadcrumbs from "./Breadcrumbs";
-import { BetaBanner } from "./BetaBanner";
 import { SiteHeader } from "./SiteHeader";
-import { isBeta } from "../lib/build/siteEnv";
 import { NOT_FOUND_URL } from "../lib/notFound";
 import { SEARCH_SCRIPT_URL } from "../lib/search/searchIndex";
 import { canonicalUrl } from "../lib/siteUrl";
@@ -23,8 +21,6 @@ export function MainTemplate({
   preMain,
   pageScripts,
 }: Props): JSX.Element {
-  const beta = isBeta();
-
   return (
     <html lang="en">
       <head>
@@ -36,14 +32,12 @@ export function MainTemplate({
           content="A repository of useful manuals and resources to help you repair your camera"
         />
         <title>{title ? `Repair Cameras | ${title}` : "Repair Cameras"}</title>
-        {beta ? <meta name="robots" content="noindex" /> : undefined}
         {/* The 404 page is shown at any address, so has none of its own */}
         {page.url !== NOT_FOUND_URL ? <link rel="canonical" href={canonicalUrl(page.url)} /> : undefined}
         <link rel="preload" href="/static/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin="" />
         <link rel="stylesheet" href="/static/style.css" />
       </head>
       <body>
-        {beta ? <BetaBanner /> : undefined}
         <SiteHeader url={page.url} />
         {page.url !== "/" && page.url !== NOT_FOUND_URL ? (
           <nav id="breadcrumbs" aria-label="Breadcrumbs">

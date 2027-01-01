@@ -1,11 +1,7 @@
 import { canonicalUrl } from "./siteUrl";
 
-// robots.txt: the live site is open to every crawler, the beta to none
-export const robotsTxt = (beta: boolean): string =>
-  beta
-    ? `User-agent: *
-Disallow: /`
-    : `User-agent: *
+// robots.txt: the site is open to every crawler
+export const robotsTxt = (): string => `User-agent: *
 Allow: /
 
 Sitemap: ${canonicalUrl("/sitemap.xml")}`;

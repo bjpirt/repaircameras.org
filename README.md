@@ -21,16 +21,6 @@ npm run build
 
 The site is built with [Eleventy](https://www.11ty.dev/) and outputs to `_site/`.
 
-### Beta
-
-Every push to the `beta` branch is built and published at https://beta.repaircameras.org by `.github/workflows/deploy-beta.yml`, which pushes the built pages to the `gh-pages` branch of [bjpirt/beta.repaircameras.org](https://github.com/bjpirt/beta.repaircameras.org).
-
-It's built with `SITE_ENV=beta`, which keeps search engines out, adds a banner linking to the live site and leaves out the admin. To build it locally:
-
-```bash
-SITE_ENV=beta npm run build -- --output=_site-beta
-```
-
 ## Admin SPA
 
 The admin interface lives in `admin/` and is a React app built with Vite.
