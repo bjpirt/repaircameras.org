@@ -94,7 +94,6 @@ A missing thumbnail doesn't fail the build: it logs a warning and the page shows
 - **`eleventy.config.js`**: Custom extensions for TSX/SCSS compilation using tsx and sass packages
 - **`tsconfig.json`**: JSX configuration with `jsx-async-runtime` for async component rendering
 - Output directory: `_site/` (default Eleventy output)
-- **`SITE_ENV=beta`** builds the beta (`isBeta()` in `lib/build/siteEnv.ts`): robots.txt blocks everything, every page has `noindex` and a Beta banner linking to the live site, and there is no admin, content index or "Edit this page" link. Unset builds the live site; any other value fails the build. Pushing to the `beta` branch deploys it to beta.repaircameras.org (`.github/workflows/deploy-beta.yml`)
 
 ### Shared Library (`lib/`)
 

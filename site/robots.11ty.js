@@ -1,4 +1,3 @@
-import { isBeta } from "../lib/build/siteEnv.ts";
 import { robotsTxt } from "../lib/robots.ts";
 
 export const data = {
@@ -7,5 +6,5 @@ export const data = {
 };
 
 export function render() {
-  return robotsTxt(isBeta());
+  return robotsTxt();
 }
