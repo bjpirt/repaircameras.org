@@ -286,9 +286,10 @@ State says where a row is; the date columns (`ArchiveUploaded`, `ArchiveVerified
   lines; `library_app/jobs.py` splits them from the log. Keep the report itself readable
   — the app shows it verbatim.
 - Sources in order: the staged file at `OutputPath`, else the raw scan,
-  **compressed on the way through** — and `compress_to` stages the **smaller** of the
-  compressed copy and the cleaned source (agreed: pdfCompress can grow a compact
-  Distiller PDF). Never the raw file itself: it may still be encrypted.
+  **compressed on the way through** — and `compress_to` stages the
+  compressed copy **only if it's under 80% of the cleaned source's size**
+  (`COMPRESS_WORTHWHILE_PERCENT`), else that source (agreed: a small saving isn't worth
+  the lost detail, and pdfCompress can even grow a compact Distiller PDF). Never the raw file itself: it may still be encrypted.
 - **No two rows share a staged file or IA item** (`clashes.py`): a row whose OutputPath
   or identifier another `ready`/on-IA row has is held back by upload and never adopted,
   and the app refuses to make it `ready` (409, "give it a different Filename"). Both come from the

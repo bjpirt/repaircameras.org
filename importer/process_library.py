@@ -1969,6 +1969,9 @@ PDFCOMPRESS_FALLBACKS = (
 # sharpen hatching that a laser printer won't resolve anyway.
 COMPRESS_MONO_DPI = 300
 COMPRESS_COLOR_DPI = 200
+# The compressed copy is only used when it's under this share of the original's
+# size: a smaller saving isn't worth re-encoding the scan for.
+COMPRESS_WORTHWHILE_PERCENT = 80
 
 
 def _is_exe(path: str) -> bool:
@@ -2013,12 +2016,12 @@ def compress_options(args) -> list:
 
 
 def compress_to(exe: str, src: str, dst: str, opts=None, verbose=False) -> int:
-    """Compress src to dst, keeping whichever is smaller: the compressed copy or
-    the cleaned source. Returns the size staged at dst; raises on failure.
+    """Compress src to dst, keeping the compressed copy only if it's under
+    COMPRESS_WORTHWHILE_PERCENT of the cleaned source's size. Returns the size staged at dst; raises on failure.
 
-    pdfCompress can make a file bigger — an Acrobat Distiller PDF is often
-    already compact — and there's no point uploading the larger copy. The
-    fallback is the cleaned source (decrypted, empty form dropped), never the
+    Compressing loses detail, so it has to save enough to be worth it, and
+    pdfCompress can even make a file bigger (an Acrobat Distiller PDF is often
+    already compact). The fallback is the cleaned source (decrypted, empty form dropped), never the
     raw file, which may still be encrypted.
 
     Written to a temp directory and moved into place, for two reasons: the
@@ -2052,9 +2055,9 @@ def compress_to(exe: str, src: str, dst: str, opts=None, verbose=False) -> int:
                 detail = lines[-1].strip() if lines else "no output produced"
             raise RuntimeError(detail)
         compressed, original = os.path.getsize(out), os.path.getsize(source)
-        if original <= compressed:
-            print(f"        compressing made it bigger ({original:,} -> {compressed:,} "
-                  "bytes): keeping the original")
+        if compressed * 100 >= original * COMPRESS_WORTHWHILE_PERCENT:
+            print(f"        compressing saved too little ({original:,} -> {compressed:,} "
+                  f"bytes, {100 * compressed / original:.0f}%): keeping the original")
             out = source
         shutil.move(out, dst)
     return os.path.getsize(dst)
