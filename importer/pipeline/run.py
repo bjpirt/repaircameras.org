@@ -15,7 +15,7 @@ from dataclasses import dataclass, field
 
 import process_library as pl
 
-from . import archive, config, consistency, covers, repo, site_records, upload
+from . import archive, config, consistency, covers, replace, repo, site_records, upload
 from .progress import Progress
 
 # The columns --only searches, so one needle finds a row at any stage.
@@ -80,6 +80,13 @@ def run(args) -> int:
             return 1
         return 1 if covers.run(Context(args, pl.load_library(), repo_root, progress)) else 0
 
+    if not args.replace_poor and (args.below_dpi or args.different_scan):
+        print("process: --below-dpi and --different-scan go with --replace-poor")
+        return 1
+    if args.different_scan and not args.only:
+        print("process: --different-scan needs --only, to say which document")
+        return 1
+
     if args.skip_upload and getattr(args, "no_upload", False):
         print("process: --skip-upload and --no-upload don't go together: --skip-upload "
               "stops after copy+tag, --no-upload does everything but upload")
@@ -97,6 +104,13 @@ def run(args) -> int:
 
     if not args.dry_run and os.path.exists(pl.LIBRARY_PATH):
         print(f"process: library backed up to {pl.backup_library('process')}")
+
+    if args.replace_poor:
+        # A mode of its own: no scan, and no other row is touched.
+        ctx = Context(args, pl.load_library(), repo_root, progress)
+        failed = replace.run(ctx)
+        progress.stage("done", "Finished")
+        return failed
 
     if args.no_scan:
         pass

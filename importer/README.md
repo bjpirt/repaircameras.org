@@ -280,6 +280,31 @@ so you can still re-push a file after it's been linked — by then the repo's PD
 deleted, and `process` falls back to the tagged copy already in `processed-files/`. Use it
 with `--only`. A re-pushed row keeps its State.
 
+#### Replacing poor copies
+
+Some documents were published as copies much coarser than the raw files they came from.
+**`--replace-poor`** finds them, compresses the raw file again with today's settings and
+uploads the result over the old PDF, under the same name, so no link changes. Nothing else is
+scanned or uploaded. List them first, then do a few at a time:
+
+```sh
+uv run python process_library.py process --replace-poor --dry-run
+uv run python process_library.py process --replace-poor --limit 10
+```
+
+- It takes scans published at **130 dpi or less** (`--below-dpi N` for another limit) whose raw
+  file has at least 1.25 times the pixels. The new copy must too, or the old one stays.
+- The first run measures every published PDF, which takes a minute or two; later runs remember.
+- `--only <substring>` picks documents, and `--skip-upload` stops once the new copies are made,
+  in `replaced-files/new/`, so you can look at them. The next run uploads those.
+- The staged copy, `ArchiveSize`, `ArchiveUploaded` and the cover change only once IA has
+  accepted the new PDF. The old one is kept in `replaced-files/` at the repo root; delete it
+  when you're happy. IA rebuilds its online reader by itself, usually within the hour.
+- If a run stops, run it again: documents already replaced aren't found again.
+- A raw file that **isn't the scan that was published** (a different number of pages, or they
+  look different) is listed but left alone, as it may be another edition. Once you've checked
+  it, `--different-scan --only NAME` replaces it anyway.
+
 Uploads request IA's **interactive** derive queue
 (`x-archive-interactive-priority: 1`). The default bulk queue runs at priority -6 and has
 been days behind, which matters because the derive is what makes the online reader

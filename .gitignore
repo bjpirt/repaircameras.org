@@ -15,6 +15,7 @@ site/admin
 # The importer's PDFs (see importer/CLAUDE.md): local only, never committed
 /raw-files/
 /processed-files/
+/replaced-files/
 
 # Personal to-do list
 /TODO.md

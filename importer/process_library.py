@@ -2523,6 +2523,17 @@ def main(argv=None):
     pp.add_argument("--force-upload", action="store_true",
                     help="re-upload rows that are already on the Internet Archive "
                          "(use with --only)")
+    pp.add_argument("--replace-poor", action="store_true",
+                    help="only replace published PDFs much coarser than their raw files: "
+                         "compress the raw file again and upload it over the old one. Use "
+                         "--dry-run to list them, --limit N or --only for a few, "
+                         "--skip-upload to stop once the new copies are made")
+    pp.add_argument("--below-dpi", type=int, metavar="DPI",
+                    help="with --replace-poor: look at scans published at this resolution "
+                         "or less (default 130)")
+    pp.add_argument("--different-scan", action="store_true",
+                    help="with --replace-poor --only: replace it even though the raw file "
+                         "isn't the scan that was published (check it's the same document)")
     pp.add_argument("--adopt", action="store_true",
                     help="before uploading, check whether ready rows are already on "
                          "IA and record their ArchiveId if so (recovers uploads that "
