@@ -54,7 +54,7 @@ def test_keeps_the_covers_there_are(configured, cover, capsys):  # noqa: F811
     assert "every published document has one" in capsys.readouterr().out
 
 
-@pytest.mark.parametrize("state,made", [("corrected", True), ("archived", False), ("withdrawn", False)])
+@pytest.mark.parametrize("state,made", [("corrected", True), ("uploaded", False), ("withdrawn", False)])
 def test_only_documents_on_the_site_get_one(configured, cover, state, made):  # noqa: F811
     row = published(state)
     save(row)

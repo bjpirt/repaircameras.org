@@ -15,7 +15,7 @@ Editing rules:
     DescriptionOverride): typing one is an explicit say-so, so on a frozen row
     it's copied straight into its column. Clearing one there leaves the column
     as it is — nothing re-derives a frozen row.
-  * Rows on the Internet Archive (uploaded / archived / processed) are read-only:
+  * Rows on the Internet Archive (uploaded / processed) are read-only:
     their metadata is on IA, and once processed on the site too. Only `process`
     moves a row into or between those states. To correct one, the page unlocks
     the form (Reopen — nothing is saved yet) and saves with the "correct"

@@ -2,9 +2,9 @@
 The order `process` runs its stages in, and the Context they share.
 
 Every stage picks its own rows by State (plus --only), so a run moves each row
-as far as it can: a file uploaded this run is checked for a thumbnail in the
-same run (normally not there yet — IA takes an hour or more), and one whose
-thumbnail appeared since last time is linked on the site.
+as far as it can: a file uploaded this run is linked on the site in the same run.
+IA takes an hour or more to list it, so the check after that only reports, and
+later runs ask again.
 """
 
 import argparse
@@ -84,6 +84,9 @@ def run(args) -> int:
         print("process: --skip-upload and --no-upload don't go together: --skip-upload "
               "stops after copy+tag, --no-upload does everything but upload")
         return 1
+    if args.rederive and not args.only:
+        print("process: --rederive needs --only, to say which items")
+        return 1
     uses_ia = not args.skip_upload
     if uses_ia and not args.dry_run:
         ok, why = pl.ia_credentials_ok()
@@ -122,10 +125,13 @@ def run(args) -> int:
     else:
         upload.run(ctx)
     if uses_ia:
-        section("check — uploaded → archived")
-        archive.check(ctx)
-        section("link — archived → processed")
+        section("link — uploaded → processed")
         repo.link(ctx)
+        section("check — published files IA hasn't listed yet")
+        archive.check(ctx)
+        if args.rederive:
+            section("rederive — items without a thumbnail")
+            archive.rederive_items(ctx)
 
     section("covers — published documents without one")
     covers.run(ctx)

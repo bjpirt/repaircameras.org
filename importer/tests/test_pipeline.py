@@ -1,4 +1,4 @@
-"""pipeline/: `process` moving rows ready → uploaded → archived → processed, with
+"""pipeline/: `process` moving rows ready → uploaded → processed, with
 corrections, adopt, rederive, config and status lines. The Internet Archive is a
 fake (FakeIA), and tagging just copies the file — pikepdf isn't under test."""
 
@@ -31,6 +31,7 @@ class FakeIA:
     def __init__(self):
         self.items = {}           # identifier -> {"files", "metadata", "tasks"}
         self.uploads, self.patches, self.derives = [], [], []
+        self.listing = True       # False: IA shows no items yet, as just after an upload
 
     def add(self, identifier, name, size, thumb=False, metadata=None):
         files = [{"name": name, "source": "original", "size": str(size)}]
@@ -53,7 +54,7 @@ class FakeIA:
 class FakeItem:
     def __init__(self, ia, identifier):
         self.ia, self.identifier = ia, identifier
-        data = ia.items.get(identifier)
+        data = ia.items.get(identifier) if ia.listing else None
         self.exists = data is not None
         self.files = data["files"] if data else []
         self.metadata = data["metadata"] if data else {}
@@ -155,28 +156,29 @@ def row_n1():
 
 # -- the whole journey ------------------------------------------------------------
 
-def test_a_row_goes_all_the_way_across_runs(ia, configured, capsys):
+def test_a_row_is_published_in_the_run_that_uploads_it(ia, configured, capsys):
     row = nikon()
     save(row)
-    stage_file(row)
+    path = stage_file(row)
+    ia.listing = False                        # IA has the bytes but lists nothing yet
 
     assert process() == 0
     r = row_n1()
-    assert (r["State"], r["ArchiveId"]) == ("uploaded", ID)
-    assert r["ArchiveUploaded"] and not r["ArchiveThumbnail"]
-    assert ia.uploads == [ID]
+    assert (r["State"], r["ArchiveId"]) == ("processed", ID)
+    assert r["ArchiveUploaded"] and r["RepoUpdated"] and not r["ArchiveVerified"]
+    assert r["ArchiveSize"] == str(os.path.getsize(path))
+    assert f"{ID}  [missing]" in capsys.readouterr().out
 
-    assert process() == 0                     # IA still deriving: it waits
-    assert row_n1()["State"] == "uploaded"
-    assert "still waiting on IA" in capsys.readouterr().out
-
-    ia.thumbnail(ID)
-    assert process() == 0                     # thumbnail → archived → linked, one run
+    ia.listing = True
+    assert process() == 0                     # a later run sees it listed
     r = row_n1()
-    assert (r["State"], bool(r["ArchiveThumbnail"]), bool(r["RepoUpdated"])) == \
-        ("processed", True, True)
+    assert r["State"] == "processed" and r["ArchiveVerified"] and not r["ArchiveThumbnail"]
     assert not (configured / "site/_data/ia").exists()     # no descriptor or IA thumbnail
     assert ia.uploads == [ID]                 # never uploaded twice
+
+    capsys.readouterr()
+    process()
+    assert "IA lists every published file" in capsys.readouterr().out
 
 
 def test_backs_up_before_writing(ia, configured):
@@ -208,7 +210,7 @@ def test_limit_counts_uploads_only(ia, configured):
     process("--limit", "1")
     lib = read_library()
     assert len(ia.uploads) == 1
-    assert lib["u2"]["State"] in ("archived", "processed")   # checked despite the limit
+    assert lib["u2"]["State"] == "processed"   # checked despite the limit
 
 
 def test_incomplete_rows_are_held_back(ia, configured, capsys):
@@ -235,7 +237,7 @@ def test_no_upload_links_finished_items_but_uploads_nothing(ia, configured):
     process("--no-upload")
     lib = read_library()
     assert ia.uploads == [] and lib["n1"]["State"] == "ready"
-    assert lib["u2"]["State"] in ("archived", "processed")
+    assert lib["u2"]["State"] == "processed"
 
 
 def test_no_upload_and_skip_upload_refused_together(ia, configured, capsys):
@@ -463,40 +465,80 @@ def test_adopt_never_claims_another_rows_item(ia, configured, capsys):
 
 # -- check ------------------------------------------------------------------------
 
-def uploaded_row(**kw):
-    return nikon("uploaded", **{"ArchiveId": ID, "ArchiveUploaded": "2026-11-20", **kw})
+def linked_row(**kw):
+    """On the site, its file not yet seen listed by IA."""
+    return nikon("processed", **{"ArchiveId": ID, "ArchiveUploaded": "2026-11-20",
+                                 "RepoUpdated": "2026-11-20", **kw})
 
 
-def test_indexed_without_thumbnail_waits(ia, configured, capsys):
-    row = uploaded_row()
-    save(row)
+def test_check_stamps_a_listed_file_without_waiting_for_a_thumbnail(ia, configured):
+    save(linked_row())
     ia.add(ID, f"{STEM}.pdf", 10)
     process()
-    r = row_n1()
-    assert r["State"] == "uploaded" and r["ArchiveVerified"] and not r["ArchiveThumbnail"]
-    assert "uploaded 2026-11-20" in capsys.readouterr().out
-    assert ia.derives == []                   # report only, unless asked
+    assert row_n1()["State"] == "processed" and row_n1()["ArchiveVerified"]
+    assert ia.derives == []
+
+
+def test_check_reports_a_file_ia_hasnt_listed_and_leaves_it_published(ia, configured, capsys):
+    save(linked_row())
+    ia.add(ID, f"{STEM}.pdf", 10)
+    ia.items[ID]["files"].clear()
+    process()
+    out = capsys.readouterr().out
+    assert row_n1()["State"] == "processed" and not row_n1()["ArchiveVerified"]
+    assert "[pending]" in out and "uploaded 2026-11-20" in out
+
+
+def test_check_says_when_the_item_holds_another_name(ia, configured, capsys):
+    save(linked_row())
+    ia.add(ID, "nikon-f3-guide.pdf", 10)
+    process()
+    assert not row_n1()["ArchiveVerified"]
+    assert "correct the row to rename" in capsys.readouterr().out
+
+
+def test_check_skips_what_is_already_verified(ia, configured, capsys):
+    save(linked_row(ArchiveVerified="2026-11-21"))        # IA would say it's missing
+    process()
+    assert "missing" not in capsys.readouterr().out
+
+
+def test_dry_run_check_writes_no_note(ia, configured):
+    save(linked_row(ArchiveUploaded="2026-01-01"))
+    before = read_library()
+    process("--dry-run")
+    assert read_library() == before
 
 
 def test_rederive_only_when_asked_and_nothing_queued(ia, configured):
-    save(uploaded_row())
+    save(linked_row(ArchiveVerified="2026-11-21"))
     ia.add(ID, f"{STEM}.pdf", 10)
     ia.items[ID]["tasks"] = {"queued": 1}
-    process("--rederive")
+    process("--rederive", "--only", ID)
     assert ia.derives == []                   # a task is already queued
     ia.items[ID]["tasks"] = {}
-    process("--rederive")
+    process("--rederive", "--only", ID)
     assert ia.derives == [(ID, "*")]          # completed without a thumbnail: rebuild
     ia.items[ID]["tasks"] = {"error": 1}
-    process("--rederive")
+    process("--rederive", "--only", ID)
     assert ia.derives[-1] == (ID, None)       # errored: plain re-run
+    ia.thumbnail(ID)
+    process("--rederive", "--only", ID)
+    assert len(ia.derives) == 2               # it has a thumbnail: nothing to do
 
 
-def test_missing_item_is_noted_after_a_while(ia, configured):
-    save(uploaded_row(ArchiveUploaded="2026-01-01"))
+def test_rederive_needs_only(ia, configured, capsys):
+    save(linked_row())
+    assert process("--rederive") == 1
+    assert "--rederive needs --only" in capsys.readouterr().out
+
+
+def test_missing_item_is_noted_after_a_while(ia, configured, capsys):
+    save(linked_row(ArchiveUploaded="2026-01-01"))
     process()
     r = row_n1()
-    assert r["State"] == "uploaded" and "ia: not on IA" in r["Notes"]
+    assert r["State"] == "processed" and "ia: not on IA" in r["Notes"]
+    assert "--force-upload --only" in capsys.readouterr().out
     ia.add(ID, f"{STEM}.pdf", 10, thumb=True)
     process()
     assert "ia:" not in row_n1()["Notes"]
@@ -505,7 +547,7 @@ def test_missing_item_is_noted_after_a_while(ia, configured):
 # -- corrections --------------------------------------------------------------------
 
 def test_corrected_row_sends_only_changed_fields_and_returns(ia, configured):
-    row = nikon("archived", ArchiveId=ID, ArchiveThumbnail="2026-11-20")
+    row = nikon("uploaded", ArchiveId=ID, ArchiveThumbnail="2026-11-20")
     ia.add(ID, f"{STEM}.pdf", 10, thumb=True, metadata=pl.build_ia_metadata(row))
     row.update(State="corrected", TitleOverride="Nikon F3 Repair Manual (Russian)")
     pl.derive_row(row)
@@ -513,8 +555,24 @@ def test_corrected_row_sends_only_changed_fields_and_returns(ia, configured):
     process()
     (identifier, patch), = ia.patches
     assert identifier == ID and patch == {"title": "Nikon F3 Repair Manual (Russian)"}
-    # Back to archived — and then on through the link stage, since it was waiting.
+    # Back to uploaded — and then on through the link stage, since it was waiting.
     assert row_n1()["State"] == "processed" and ia.uploads == []
+
+
+def test_a_correction_before_ia_lists_the_file_waits(ia, configured, capsys):
+    row = linked_row()
+    ia.add(ID, f"{STEM}.pdf", 10, metadata=pl.build_ia_metadata(row))
+    listed = list(ia.items[ID]["files"])
+    ia.items[ID]["files"].clear()
+    row.update(State="corrected", TitleOverride="New title")
+    pl.derive_row(row)
+    save(row)
+    process()
+    assert row_n1()["State"] == "corrected" and ia.patches == []
+    assert "IA doesn't list its PDF yet" in capsys.readouterr().out
+    ia.items[ID]["files"].extend(listed)
+    process()
+    assert row_n1()["State"] == "processed" and len(ia.patches) == 1
 
 
 def test_correcting_a_processed_row_sends_it_and_writes_nothing_to_the_site(ia, configured):
@@ -533,7 +591,7 @@ def test_correcting_a_processed_row_sends_it_and_writes_nothing_to_the_site(ia, 
 def test_correction_never_sends_the_collection(ia, configured):
     """IA's curators move items (here into `manuals`); a patch that tried to put
     `opensource` back would be refused outright."""
-    row = nikon("archived", ArchiveId=ID, ArchiveThumbnail="2026-11-20")
+    row = nikon("uploaded", ArchiveId=ID, ArchiveThumbnail="2026-11-20")
     live = {**pl.build_ia_metadata(row), "collection": ["manuals_contributions", "manuals"],
             "mediatype": "texts"}
     ia.add(ID, f"{STEM}.pdf", 10, thumb=True, metadata=live)
@@ -697,15 +755,15 @@ def test_a_shared_staged_path_moves_only_the_copy_of_the_right_size(ia, configur
 
 
 def test_linking_refuses_an_item_whose_pdf_isnt_the_rows(ia, configured, capsys):
-    save(nikon("archived", ArchiveId=ID, ArchiveThumbnail="2026-11-20"))
+    save(nikon("uploaded", ArchiveId=ID, ArchiveThumbnail="2026-11-20"))
     ia.add(ID, OLD, 10, thumb=True)
     process()
-    assert row_n1()["State"] == "archived"
+    assert row_n1()["State"] == "uploaded"
     assert "correct the row to rename" in capsys.readouterr().out
 
 
 def test_linking_records_the_size(ia, configured):
-    save(nikon("archived", ArchiveId=ID, ArchiveThumbnail="2026-11-20"))
+    save(nikon("uploaded", ArchiveId=ID, ArchiveThumbnail="2026-11-20"))
     ia.add(ID, f"{STEM}.pdf", 1234, thumb=True)
     process()
     assert (row_n1()["State"], row_n1()["ArchiveSize"]) == ("processed", "1234")
@@ -713,7 +771,7 @@ def test_linking_records_the_size(ia, configured):
 
 def test_linking_lists_the_products(ia, configured, capsys):
     product_record(configured, "nikon/f3")
-    save(nikon("archived", ArchiveId=ID, ArchiveThumbnail="2026-11-20", Products="nikon/f3"))
+    save(nikon("uploaded", ArchiveId=ID, ArchiveThumbnail="2026-11-20", Products="nikon/f3"))
     ia.add(ID, f"{STEM}.pdf", 10, thumb=True)
     process()
     assert row_n1()["State"] == "processed"
@@ -722,17 +780,17 @@ def test_linking_lists_the_products(ia, configured, capsys):
 
 def test_linking_refuses_a_product_with_no_record(ia, configured, capsys):
     """The site's build would fail on it. A proposal isn't made while the row waits."""
-    save(nikon("archived", ArchiveId=ID, ArchiveThumbnail="2026-11-20",
+    save(nikon("uploaded", ArchiveId=ID, ArchiveThumbnail="2026-11-20",
                Products="(Nikon, F3, film-cameras)", RelatedProducts="nikon/md-4"))
     ia.add(ID, f"{STEM}.pdf", 10, thumb=True)
     process()
-    assert row_n1()["State"] == "archived"
+    assert row_n1()["State"] == "uploaded"
     assert not (configured / "data/products/nikon/f3.md").exists()
     assert "nikon/md-4 listed, with no record" in capsys.readouterr().out
 
 
 def test_linking_makes_a_proposal_left_on_the_row(ia, configured, capsys):
-    save(nikon("archived", ArchiveId=ID, ArchiveThumbnail="2026-11-20",
+    save(nikon("uploaded", ArchiveId=ID, ArchiveThumbnail="2026-11-20",
                Products="(Nikon, F3, film-cameras)"))
     ia.add(ID, f"{STEM}.pdf", 10, thumb=True)
     process()
@@ -745,7 +803,7 @@ def test_linking_makes_a_proposal_left_on_the_row(ia, configured, capsys):
 
 
 def test_a_dry_run_link_writes_no_record(ia, configured, capsys):
-    save(nikon("archived", ArchiveId=ID, ArchiveThumbnail="2026-11-20",
+    save(nikon("uploaded", ArchiveId=ID, ArchiveThumbnail="2026-11-20",
                Products="(Nikon, F3, film-cameras)"))
     ia.add(ID, f"{STEM}.pdf", 10, thumb=True)
     process("--dry-run")
@@ -781,7 +839,7 @@ def test_correcting_anything_else_leaves_the_product_type(ia, configured):
 
 
 def test_linking_a_row_with_no_products_puts_it_in_the_library(ia, configured, capsys):
-    row = nikon("archived", ArchiveId=ID, ArchiveThumbnail="2026-11-20")
+    row = nikon("uploaded", ArchiveId=ID, ArchiveThumbnail="2026-11-20")
     row["Products"] = ""                # its file was named before Products was cleared
     save(row)
     ia.add(ID, f"{STEM}.pdf", 10, thumb=True)
@@ -792,7 +850,7 @@ def test_linking_a_row_with_no_products_puts_it_in_the_library(ia, configured, c
 
 
 def test_linking_an_issue_checks_its_series_has_a_record(ia, configured, capsys):
-    row = nikon("archived", ArchiveId=ID, ArchiveThumbnail="2026-11-20",
+    row = nikon("uploaded", ArchiveId=ID, ArchiveThumbnail="2026-11-20",
                 DocType="issue", Series="spt-journal", IssueDate="1972-0506")
     ia.add(ID, f"{STEM}.pdf", 10, thumb=True)
     row["OutputPath"] = f"publications/spt-journal/{STEM}.pdf"
@@ -805,7 +863,7 @@ def test_linking_an_issue_checks_its_series_has_a_record(ia, configured, capsys)
 
 
 @pytest.mark.parametrize("dates,state", [({}, "uploaded"),
-                                         ({"ArchiveThumbnail": "d"}, "archived"),
+                                         ({"ArchiveThumbnail": "d"}, "uploaded"),
                                          ({"ArchiveThumbnail": "d", "RepoUpdated": "d"},
                                           "processed")])
 def test_settled_state_follows_the_dates(dates, state):
@@ -821,7 +879,8 @@ def test_adopt_records_an_unrecorded_upload_instead_of_reuploading(ia, configure
     ia.add(ID, f"{STEM}.pdf", os.path.getsize(path), thumb=False)
     process("--adopt")
     r = row_n1()
-    assert (r["State"], r["ArchiveId"]) == ("uploaded", ID) and ia.uploads == []
+    assert (r["State"], r["ArchiveId"]) == ("processed", ID) and ia.uploads == []
+    assert r["ArchiveVerified"] and r["ArchiveSize"] == str(os.path.getsize(path))
 
 
 # -- reconcile ----------------------------------------------------------------------

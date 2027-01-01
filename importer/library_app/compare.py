@@ -8,8 +8,8 @@ Suggestions come from duplicates.py (the DuplicateOf column). Three decisions:
   distinct          both records get a `not-dup:` note naming the other, so the
                     pair is never suggested again.
 
-A record on the Internet Archive (uploaded, archived, processed, or corrected)
-is never set aside — the same rule as the edit page: keeping a new scan *instead of* an archived one would mean replacing the file on IA and
+A record on the Internet Archive (uploaded, processed, or corrected)
+is never set aside — the same rule as the edit page: keeping a new scan *instead of* a published one would mean replacing the file on IA and
 the site, which this app doesn't do. Read-only records take no note either. For `distinct`, the note goes on whichever
 records can take it — one is enough, since duplicates.py reads both sides.
 """

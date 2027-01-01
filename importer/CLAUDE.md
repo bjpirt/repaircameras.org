@@ -107,20 +107,20 @@ brief, the app, identifying and derivation follow.
 
 ## States and derivation
 
-`new → guessed → ready → uploaded → archived → processed`. `scan` adds rows (`new`),
+`new → guessed → ready → uploaded → processed`. `scan` adds rows (`new`),
 `/identify` fills them (`guessed`), you confirm in the app (`ready`), then `process` moves
-each row as far as it can: uploads (`uploaded`), sees IA's thumbnail (`archived`), links
-the site (`processed`); a row edited since is `corrected` until `process` sends it.
-State says where a row is; the date columns (`ArchiveUploaded`,
-`ArchiveVerified`, `ArchiveThumbnail`, `RepoUpdated`) record when.
+each row as far as it can: uploads (`uploaded`) and, in the same run, links the site
+(`processed`); a row edited since is `corrected` until `process` sends it.
+State says where a row is; the date columns (`ArchiveUploaded`, `ArchiveVerified`,
+`RepoUpdated`) record when. `ArchiveThumbnail` is history: nothing sets it now.
 
 | State | What scan does |
 | --- | --- |
 | `new` | fills **blank** key columns by identifying, recomputes derived columns |
 | `guessed`, `later` | recomputes derived columns, **never guesses** — Claude's/your values stand. `later` = parked by you; `identify` skips it unless `--state later` (it then becomes `guessed`) |
 | `ready` | nothing — every column frozen, derived ones included |
-| `uploaded`, `archived`, `processed` | nothing — set only by `process`; read-only in the app |
-| `corrected` | nothing — on IA, edited in the app since; `process` sends it. With the three above, `ON_ARCHIVE_STATES` |
+| `uploaded`, `processed` | nothing — set only by `process`; read-only in the app |
+| `corrected` | nothing — on IA, edited in the app since; `process` sends it. With the two above, `ON_ARCHIVE_STATES` |
 | `withdrawn` | nothing — on IA but kept off the site: a processed row replaced by a better copy. Never pruned, keeps its IA identifier |
 | `error` / `out-of-scope` / `duplicate` / `multifile` | nothing — sidings set by hand. `out-of-scope` = a fine file that isn't a repair document (owner's manual, brochure); `error` = something wrong with the file |
 
@@ -148,7 +148,7 @@ State says where a row is; the date columns (`ArchiveUploaded`,
   (and the site). To change one: **Reopen** in the app (unlocks the form only — nothing
   saved, Cancel undoes it), edit, Save → the edits + State `corrected` in one request
   (the `correct` action). `corrected` is editable; the app's `READ_ONLY_STATES` are the
-  other three. `process` sends only the changed fields (the site reads the row itself)
+  other two. `process` sends only the changed fields (the site reads the row itself)
   and returns it to `settled_state()` (from the dates). Until then the app keeps
   it `corrected` — setting it aside would strand an IA item. The State dropdown never
   offers `ON_ARCHIVE_STATES`; the server refuses them by hand.
@@ -236,7 +236,7 @@ State says where a row is; the date columns (`ArchiveUploaded`,
   `film-cameras` in frozen OutputPaths (they keep `cameras/`).
 - **A published PDF is named after its item**: `<identifier without repaircameras->.pdf`
   (`rename.wanted_file`), and the row's OutputPath names it (one PDF per item).
-  Linking refuses a row where item and row disagree rather than assuming which is right. Correcting
+  The check reports a row where item and row disagree (`misnamed`). Correcting
   the row puts a mismatch right: the correct stage moves the file inside the item
   (`pipeline/rename.py`: IA's copy, then delete with its derived files, as `ia move`
   does), gives OutputPath that name (its folder stays), moves the staged copy (found
@@ -253,8 +253,8 @@ State says where a row is; the date columns (`ArchiveUploaded`,
   after its item, whose staged copy is missing or another size, whose OutputPath
   another published row shares, whose cover is missing, whose Products name a
   product with no record, or still hold a proposal. It only reports.
-- **`ArchiveSize`** (bytes of that PDF, as IA lists it) is set when a row is linked or
-  renamed. **`IssueMonth`/`IssueLabel`** (`1972-05`, `May-June`) are derived from
+- **`ArchiveSize`** (bytes of that PDF, as IA lists it) is set when a row is uploaded or
+  renamed (when linked, for an adopted one). **`IssueMonth`/`IssueLabel`** (`1972-05`, `May-June`) are derived from
   IssueDate for journal issues (`publication_fields`). The site reads these as stored.
 - **Author**: AuthorOverride, else `National Camera` for its documents
   (`DOCTYPE_AUTHORS`, by key), else the first product's make for manuals, the series for publications,
@@ -276,7 +276,7 @@ State says where a row is; the date columns (`ArchiveUploaded`,
 ## process
 
 - One pass, stages in order (`pipeline/run.py`): backup, scan (`--no-scan`), reconcile,
-  [adopt], correct, upload, check, link. Each stage selects its own rows by State +
+  [adopt], correct, upload, link, check, [rederive], covers, consistency. Each stage selects its own rows by State +
   `--only`, and saves per row, so a Stop or crash loses at most the row in hand.
   `--limit` counts uploads only (`--limit 0` is no limit); `--no-upload` skips the upload
   stage alone, `--skip-upload` everything after copy+tag. `--dry-run` doesn't scan and writes nothing.
@@ -339,20 +339,22 @@ State says where a row is; the date columns (`ArchiveUploaded`,
   across all of archive.org), collection `opensource`. Custom lowercase fields
   `manufacturer, model, producttype, documenttype, series, author`; blanks dropped.
 - **No link back to repaircameras.org** — the site links to IA, not the reverse.
-- `ArchiveId` (+ `ArchiveUploaded`) is saved immediately after each upload, so a crash
+- `ArchiveId` (+ `ArchiveUploaded`, `ArchiveSize`) is saved immediately after each upload, so a crash
   never re-uploads.
 - **Upload acceptance ≠ indexing.** `verify=True` (Content-MD5) proves IA got the
   bytes; that's what records `ArchiveId` and sets `uploaded`. Never check the file
-  listing at upload time — indexing takes an hour+. The check stage stamps
-  `ArchiveVerified` / `ArchiveThumbnail` later and needs both (file listed + thumbnail)
-  for `archived`. `--adopt` (runs before upload) recovers uploads missing from the library.
+  listing at upload time — indexing takes an hour+. **Publishing doesn't wait for it**
+  (agreed: the site has its own covers, and a download link that's dead for a few hours is
+  accepted). The check stage runs after link on on-IA rows with no `ArchiveVerified`, stamps
+  those IA lists and only reports the rest; one that didn't stick goes up again with
+  `--force-upload --only`. `--adopt` (runs before upload) recovers uploads missing from the library.
 - Uploads send `x-archive-interactive-priority: 1` (otherwise the derive queues for
   days). **Uploads only** — IA warns against mixing it across transactions, so
   corrections and rederives don't.
 - IA never says how long to wait. 503 SlowDown is retried; an **"appears to be spam"**
   rejection is not retryable, so `process` stops the batch — use smaller `--limit`.
-- Stuck thumbnails are **reported only** (with age since upload); `--rederive` re-submits
-  them (agreed: never automatic). A completed-without-thumbnail derive needs
+- An item with no thumbnail is one whose derive (the online reader) didn't finish;
+  `--rederive --only S` re-submits it (agreed: never automatic). A completed-without-thumbnail derive needs
   `remove_derived`; items with a task queued/running are skipped. A correction sends only
   changed fields and clears `IA_RETIRED_FIELDS`, but **never `collection`/`mediatype`**
   (`UPLOAD_ONLY_FIELDS`): IA's curators move items (e.g. into `manuals`) and a patch that
@@ -364,11 +366,11 @@ State says where a row is; the date columns (`ArchiveUploaded`,
   `corrected`) and the records in the repo's `data/` (`lib/catalog.ts`): it reads every
   value as stored, and works nothing out. So linking writes no page or descriptor (the
   `site/_data/ia/*.json` descriptors and the camera/lens pages are gone).
-- Runs on `archived` rows: checks the item holds the row's PDF (`remote_pdf`, recording
-  `ArchiveSize`), makes any proposal left on the row a record, checks every id in
+- Runs on `uploaded` rows, straight after their upload, asking IA nothing unless
+  `ArchiveSize` is blank (an adopted row: `remote_pdf`). It makes any proposal left on the row a record, checks every id in
   `Products` and `RelatedProducts` has a record in `data/products/` (`site_records.py`), then
-  sets `RepoUpdated` and `State = processed`. IA's own thumbnail is only waited for (it shows
-  IA has finished with the file), never fetched: the site's pictures are the covers.
+  sets `RepoUpdated` and `State = processed`. The site's pictures are the covers, never
+  IA's thumbnail.
 - **Covers** (`pipeline/covers.py`, the stage after link): page 1 of each published row's
   staged copy as `site/_data/covers/<stem>.jpg` (the stem is `document_id`, the identifier
   without its prefix, so a rename never moves it), 600px wide at JPEG quality 65 (agreed: about
@@ -379,7 +381,7 @@ State says where a row is; the date columns (`ArchiveUploaded`,
   list a document: Products what it covers, headline first; RelatedProducts what it's
   useful for without documenting (a motor drive's bodies), shown under "Related
   documents". `CamerasCovered` is retired: names come from the records. **A listed id
-  with no record fails the site's build**, so link leaves such a row `archived`, the
+  with no record fails the site's build**, so link leaves such a row `uploaded`, the
   correct stage leaves it `corrected`, and the consistency check reports it. An empty
   Products links but is reported: only the document's own `/files/` page shows it.
 - **Entries are ids or proposals**: `(Make, Model, product-type)` where a product has no

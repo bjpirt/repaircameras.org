@@ -6,8 +6,9 @@ raw scan, put through compression on the way — which stages the smaller of the
 cleaned original (compress_to). A raw scan never goes up without that step.
 
 ArchiveId and ArchiveUploaded are saved the moment IA accepts a file, so a crash
-never re-uploads it. Acceptance (Content-MD5 verified) is not indexing — that's
-the check stage's job, an hour or more later.
+never re-uploads it, with ArchiveSize, as IA has checked it got those exact bytes
+(Content-MD5). So the link stage needn't wait for IA to list the file, an hour or
+more later; the check stage follows that up.
 """
 
 import contextlib
@@ -222,6 +223,7 @@ def _upload_one(ctx, n, row, plan, plans, preparing, counts):
         return None
     row["ArchiveId"] = identifier
     row["ArchiveUploaded"] = ctx.today
+    row["ArchiveSize"] = str(os.path.getsize(dst))
     row["ArchiveVerified"] = ""        # not indexed yet; the check stage fills it
     if row.get("State") == "ready":
         row["State"] = "uploaded"

@@ -36,6 +36,9 @@ def plan(identifier: str, row: dict) -> dict | None:
         raise RuntimeError(f"Filename {new!r}: a published PDF is named after its item, "
                            f"{wanted!r} (another name needs a new item)")
     originals = repo.original_pdfs(identifier)
+    if not originals:
+        raise RuntimeError("IA doesn't list its PDF yet, normal for some hours after an "
+                           "upload: the next process tries again")
     names = [f.get("name") for f in originals]
     ours = [f for f in originals if f.get("name") in (wanted, repo.output_file(row))]
     if len(ours) == 2 and len({f.get("size") for f in ours}) == 1:

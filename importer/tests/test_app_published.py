@@ -35,7 +35,7 @@ def test_no_product_no_published():
 
 def test_a_published_record_lists_the_others_not_itself():
     a = make_row("a", "a.pdf", "processed", Manufacturer="Leica", Model="M3")
-    b = make_row("b", "b.pdf", "archived", Manufacturer="Leica", Model="M3")
+    b = make_row("b", "b.pdf", "uploaded", Manufacturer="Leica", Model="M3")
     assert records.published_for_camera(a, [a, b]) == [b]
 
 
