@@ -72,21 +72,6 @@ a:hover {
   text-decoration: underline;
 }
 
-/* Shown on every page of the beta */
-.beta-banner {
-  padding: 10px 40px;
-  background: #1f1f1e;
-  color: #fff;
-  font-size: 14px;
-}
-.beta-banner strong {
-  margin-right: 8px;
-}
-.beta-banner a {
-  color: #fff;
-  text-decoration: underline;
-}
-
 /* Header styling */
 header {
   display: flex;
