@@ -1,0 +1,5 @@
+{
+  "title": "Nikon F100 Arduino Data Downloader from astroturtle",
+  "url": "https://www.astroturtle.com/arduino-data-downloader-for-the-nikon-f100-camera/",
+  "description": "A project using an Arduino Pro Micro to download shooting data from a Nikon F100, with an open-source sketch, a Python interface and notes on the camera's serial protocol."
+}
