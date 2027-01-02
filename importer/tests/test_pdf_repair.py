@@ -160,3 +160,71 @@ def test_links_to_missing_pages_are_dropped(tmp_path):
     with pikepdf.open(out) as pdf:
         assert len(pdf.pages[0].obj.Annots) == 2
         assert pdf_repair.drop_broken_links(pdf) == 0
+
+
+GOOD_PROFILE = bytes(36) + b"acsp" + bytes(88)
+
+
+def with_profile(path, out, data=bytes(128), n=3, **extra):
+    """A page whose colours go through one profile: named directly, by reference,
+    inside an indexed palette, as an image's and as the default RGB."""
+    with pikepdf.open(path) as pdf:
+        profile = pdf.make_stream(data, N=n, **extra)
+
+        def space():
+            return pikepdf.Array([pikepdf.Name.ICCBased, profile])
+        resources = pdf.pages[0].Resources
+        resources.ColorSpace = pikepdf.Dictionary(
+            Cs1=space(), Cs2=pdf.make_indirect(space()), DefaultRGB=space(),
+            Cs3=pikepdf.Array([pikepdf.Name.Indexed, space(), 0, pikepdf.String("abc")]))
+        resources.XObject = pikepdf.Dictionary(Im1=pdf.make_stream(
+            bytes(n), Type=pikepdf.Name.XObject, Subtype=pikepdf.Name.Image, Width=1, Height=1,
+            BitsPerComponent=8, ColorSpace=space()))
+        pdf.pages[0].Contents = pdf.make_stream(
+            b"/Cs1 cs " + b"0 " * n + b"sc 0 0 9 9 re f /Cs2 cs " + b"0 " * n + b"sc 9 9 9 9 re f")
+        pdf.save(out)
+    return out
+
+
+@pytest.mark.parametrize("n, plain_name", [(1, "/DeviceGray"), (3, "/DeviceRGB"), (4, "/DeviceCMYK")])
+def test_corrupted_profiles_become_plain_colours(plain, tmp_path, n, plain_name):
+    src, out = with_profile(plain, tmp_path / "p.pdf", n=n), tmp_path / "out.pdf"
+    assert pdf_repair.prepare_for_compression(str(src), str(out)) == ["dropped 1 corrupted colour profile(s)"]
+    with pikepdf.open(out) as pdf:
+        resources = pdf.pages[0].Resources
+        assert resources.ColorSpace.Cs1 == plain_name
+        assert resources.ColorSpace.Cs2 == plain_name
+        assert resources.ColorSpace.Cs3[1] == plain_name
+        assert "/DefaultRGB" not in resources.ColorSpace
+        assert resources.XObject.Im1.ColorSpace == plain_name
+        assert pdf_repair.drop_broken_profiles(pdf) == 0
+
+
+def test_a_corrupted_profiles_named_alternative_is_used(plain, tmp_path):
+    src = with_profile(plain, tmp_path / "p.pdf", Alternate=pikepdf.Name.DeviceRGB)
+    with pikepdf.open(src) as pdf:
+        assert pdf_repair.drop_broken_profiles(pdf) == 1
+        assert pdf.pages[0].Resources.ColorSpace.Cs1 == "/DeviceRGB"
+
+
+@pytest.mark.parametrize("options", [
+    {"data": GOOD_PROFILE},
+    {"n": 2},                                                       # no plain colours have two parts
+    {"Alternate": pikepdf.Array([pikepdf.Name.Lab, pikepdf.Dictionary()])},
+], ids=["sound", "two-parts", "alternative-not-plain"])
+def test_other_profiles_are_left_alone(plain, tmp_path, options):
+    src = with_profile(plain, tmp_path / "p.pdf", **options)
+    with pikepdf.open(src) as pdf:
+        assert pdf_repair.drop_broken_profiles(pdf) == 0
+        assert pdf.pages[0].Resources.ColorSpace.Cs1[0] == "/ICCBased"
+
+
+@pytest.mark.skipif(not shutil.which("pdftotext"), reason="needs poppler's pdftotext")
+def test_tagging_drops_corrupted_profiles_so_poppler_reads_them_cleanly(plain, tmp_path):
+    staged = with_profile(plain, tmp_path / "staged.pdf")
+    def poppler_errors():
+        return subprocess.run(["pdftotext", str(staged), "/dev/null"],
+                              capture_output=True, text=True, check=False).stderr
+    assert "ICC" in poppler_errors()
+    pl.tag_pdf(str(staged), str(staged), make_row("x", "x.pdf", "ready", Title="T"))
+    assert poppler_errors() == ""
