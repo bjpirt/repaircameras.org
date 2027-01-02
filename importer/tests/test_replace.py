@@ -3,8 +3,10 @@ real, made with Pillow, as measuring them is what's under test; compressing just
 copies the file, and the Internet Archive is test_pipeline's fake."""
 
 import os
+import random
 import shutil
 
+import pikepdf
 import pytest
 from PIL import Image, ImageDraw
 
@@ -242,4 +244,134 @@ def test_a_misnamed_pdf_is_refused(configured, ia, compressor, capsys):
     save(published(OutputPath="cameras/Nikon/old-name.pdf"))
     assert process("--replace-poor") == 1
     assert "correct the row first" in capsys.readouterr().out
+    assert not ia.uploads
+
+
+# -- the original itself ----------------------------------------------------------------
+
+def page_pdf(path, pages, dpi=150, shrink_wide=False, text=True, order=None):
+    """A scan with searchable text, every third page wide. `shrink_wide`, no `text` and
+    `order` are what compressing used to do to it."""
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with pikepdf.new() as pdf:
+        for n in order or range(1, pages + 1):
+            image = page(n, dpi).convert("L")
+            dice = random.Random(n)
+            for _ in range(6):                      # so that no two pages look alike
+                x, y = dice.random() * image.width, dice.random() * image.height
+                ImageDraw.Draw(image).rectangle([x, y, x + 0.6 * dpi, y + 0.6 * dpi], fill=0)
+            w, h = (5 * 72, 4 * 72) if n % 3 == 0 else (4 * 72, 5 * 72)
+            image = image.resize((w * dpi // 72, h * dpi // 72))
+            sheet, scale = (w, h), 1
+            if shrink_wide and w > h:
+                sheet, scale = (h, w), h / w
+            new = pdf.add_blank_page(page_size=sheet)
+            stream = pdf.make_stream(image.tobytes())
+            stream.Type, stream.Subtype = pikepdf.Name.XObject, pikepdf.Name.Image
+            stream.Width, stream.Height = image.size
+            stream.ColorSpace, stream.BitsPerComponent = pikepdf.Name.DeviceGray, 8
+            font = pikepdf.Dictionary(Type=pikepdf.Name.Font, Subtype=pikepdf.Name.Type1,
+                                      BaseFont=pikepdf.Name.Helvetica)
+            new.Resources = pikepdf.Dictionary(XObject=pikepdf.Dictionary(Im=stream),
+                                               Font=pikepdf.Dictionary(F=font))
+            words = f"BT /F 5 Tf 3 Tr 20 40 Td ({'searchable ' * 8}) Tj ET " if text else ""
+            new.Contents = pdf.make_stream(
+                f"{words}q {w * scale} 0 0 {h * scale} 0 0 cm /Im Do Q".encode())
+        pdf.save(path)
+    return path
+
+
+def saved_little(pages=6, raw=None, **copy):
+    """A published row whose copy is about as big as its raw file, with `copy` done to it."""
+    row = nikon("processed", **{"ArchiveId": ID, "OutputPath": f"cameras/Nikon/{STEM}.pdf",
+                                "ArchiveUploaded": "2025-04-30", "ArchiveVerified": "2025-05-01"})
+    page_pdf(os.path.join(pl.INCOMING, row["RawPath"]), pages, **(raw or {}))
+    row["ArchiveSize"] = str(os.path.getsize(
+        page_pdf(pl.resolve_output_path(row), pages, **copy)))
+    return row
+
+
+@pytest.mark.parametrize("copy, fault", [
+    (dict(text=False), "text lost"),
+    (dict(shrink_wide=True), "pages the wrong shape"),
+])
+def test_damage_says_what_was_lost(tmp_path, copy, fault):
+    original = page_pdf(str(tmp_path / "o" / "a.pdf"), 6)
+    damaged = page_pdf(str(tmp_path / "d" / "a.pdf"), 6, **copy)
+    assert quality.damage(damaged, original) == {"faults": [fault], "different": ""}
+    assert quality.damage(original, original) == {"faults": [], "different": ""}
+
+
+def test_damage_knows_shuffled_pages_from_another_document(tmp_path):
+    original = page_pdf(str(tmp_path / "o" / "a.pdf"), 104, dpi=40)
+    order = sorted(range(1, 105), key=lambda n: f"{n:02d}.")
+    assert order[9:12] == [10, 100, 101]
+    shuffled = page_pdf(str(tmp_path / "s" / "a.pdf"), 104, dpi=40, order=order)
+    assert quality.damage(shuffled, original) == {"faults": ["pages out of order"], "different": ""}
+    backwards = page_pdf(str(tmp_path / "b" / "a.pdf"), 104, dpi=40, order=range(104, 0, -1))
+    assert "looks different" in quality.damage(backwards, original)["different"]
+
+
+def test_originals_replaces_a_damaged_copy_with_the_raw_file(configured, ia, compressor, capsys):
+    row = saved_little(text=False, shrink_wide=True)
+    save(row)
+    raw = os.path.join(pl.INCOMING, row["RawPath"])
+    assert process("--replace-poor", "--originals") == 0
+    assert "pages the wrong shape, text lost" in capsys.readouterr().out
+    assert ia.uploads == [ID] and not compressor        # nothing is compressed
+    staged = pl.resolve_output_path(row)
+    assert quality.damage(staged, raw) == {"faults": [], "different": ""}
+    assert only_row()["ArchiveSize"] == str(os.path.getsize(staged))
+
+    process("--replace-poor", "--originals")            # and it isn't found again
+    assert ia.uploads == [ID]
+
+
+def test_originals_takes_a_coarser_copy(configured, ia, compressor, capsys):
+    save(saved_little(raw=dict(dpi=160)))
+    process("--replace-poor", "--originals")
+    assert "150 dpi -> 160 dpi, 6 pages; coarser" in capsys.readouterr().out
+    assert ia.uploads == [ID]
+
+
+def test_originals_leaves_good_and_much_smaller_copies(configured, ia, compressor, capsys):
+    smaller = published(FileID="n2", RawPath="m.pdf", ArchiveId="repaircameras-other",
+                        OutputPath="cameras/Nikon/other.pdf")      # 100 dpi from 200
+    save(saved_little(), smaller)
+    assert process("--replace-poor", "--originals") == 0
+    assert "nothing to replace" in capsys.readouterr().out and not ia.uploads
+
+
+def test_originals_leaves_another_document(configured, ia, compressor, capsys):
+    row = saved_little(text=False)
+    page_pdf(pl.resolve_output_path(row), 6, text=False, order=[9, 8, 7, 13, 11, 10])
+    save(row)
+    process("--replace-poor", "--originals")
+    assert "looks different" in capsys.readouterr().out and not ia.uploads
+
+
+def test_originals_leaves_one_the_archive_would_refuse(configured, ia, compressor, monkeypatch, capsys):
+    row = saved_little(text=False)
+    save(row)
+    monkeypatch.setattr(quality, "complaint", lambda pdf: "Syntax Warning: bad profile")
+    assert process("--replace-poor", "--originals") == 1
+    assert "would refuse the original: Syntax Warning: bad profile" in capsys.readouterr().out
+    assert not ia.uploads and only_row() == row
+    assert not os.path.exists(replace.new_copy(row, original=True))
+
+
+def test_complaint_is_what_poppler_finds_wrong(tmp_path):
+    path = scan(str(tmp_path / "a.pdf"), 100)
+    assert quality.complaint(path) == ""
+    with pikepdf.open(path, allow_overwriting_input=True) as pdf:
+        pdf.Root.OCProperties = pikepdf.Dictionary(OCGs=pikepdf.Array([pdf.make_indirect(
+            pikepdf.Dictionary(Type=pikepdf.Name.OCG, Name=pikepdf.String("layer")))]))
+        pdf.save(path)
+    assert quality.complaint(path)
+
+
+def test_originals_goes_with_replace_poor_alone(configured, ia, compressor):
+    save(saved_little(text=False))
+    assert process("--originals") == 1
+    assert process("--replace-poor", "--originals", "--below-dpi", "150") == 1
     assert not ia.uploads

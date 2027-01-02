@@ -25,10 +25,14 @@ gets past it but not past IA's check:
     pdf data". repair_layers() adds a /D that shows every layer, as a viewer
     does without one, or drops /OCProperties when it has no layers to configure.
 
-prepare_for_compression() fixes all three before pdfCompress sees the file.
-drop_unusable_form() and repair_layers() also run when tagging, so a file
-already staged with either is repaired on its next run instead of needing
-recompressing.
+A fourth is links to pages that aren't there, left when a PDF's pages were taken
+out of a longer one. Poppler warns "Bad annotation destination" about each, and
+they go nowhere. drop_broken_links() removes them.
+
+prepare_for_compression() fixes all four before pdfCompress sees the file.
+All but the encryption are also fixed when tagging: that repairs a file already
+staged with one on its next run, and the links pdfCompress breaks by splitting
+the file into pages.
 
 A form is kept only if it has fields — a non-empty /Fields array of
 dictionaries. Anything else carries nothing a reader can use.
@@ -67,9 +71,33 @@ def repair_layers(pdf: "pikepdf.Pdf") -> bool:
     return True
 
 
+def drop_broken_links(pdf: "pikepdf.Pdf") -> int:
+    """Remove links to a page that isn't in the file. Returns how many."""
+    dropped = 0
+    for page in pdf.pages:
+        links = page.obj.get("/Annots")
+        if not isinstance(links, pikepdf.Array):
+            continue
+        kept = [link for link in links if not _goes_nowhere(link)]
+        if len(kept) < len(links):
+            dropped += len(links) - len(kept)
+            page.obj.Annots = pikepdf.Array(kept)
+    return dropped
+
+
+def _goes_nowhere(link) -> bool:
+    if not isinstance(link, pikepdf.Dictionary) or link.get("/Subtype") != pikepdf.Name.Link:
+        return False
+    target, action = link.get("/Dest"), link.get("/A")
+    if isinstance(action, pikepdf.Dictionary) and action.get("/S") == pikepdf.Name.GoTo:
+        target = action.get("/D")
+    # A named target (a string or name) is looked up elsewhere; an array starts with its page
+    return isinstance(target, pikepdf.Array) and (len(target) == 0 or target[0] is None)
+
+
 def prepare_for_compression(src: str, dst: str) -> list:
-    """Write src to dst unencrypted, without an unusable form and with usable
-    layers. Returns what was changed, for the log (e.g. ["decrypted",
+    """Write src to dst unencrypted, without an unusable form or broken links and
+    with usable layers. Returns what was changed, for the log (e.g. ["decrypted",
     "dropped empty form"]).
 
     Only an empty user password can be opened here; a file that needs a password
@@ -82,5 +110,7 @@ def prepare_for_compression(src: str, dst: str) -> list:
             changes.append("dropped empty form")
         if repair_layers(pdf):
             changes.append("repaired layers")
+        if links := drop_broken_links(pdf):
+            changes.append(f"dropped {links} broken link(s)")
         pdf.save(dst)
     return changes

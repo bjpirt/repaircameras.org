@@ -21,6 +21,11 @@ finished document is no longer coarse, so it isn't found again.
 A raw file that isn't the scan that was published (other pages, or they look
 different) is listed but left alone, unless --different-scan: it may be another
 edition.
+
+With --originals it instead finds published copies that compressing made under 20%
+smaller, and that are coarser for it or were damaged (quality.damage), and uploads
+the raw file itself, cleaned and tagged: what the upload stage now does when
+compressing saves so little.
 """
 
 import json
@@ -32,13 +37,15 @@ from concurrent.futures import ThreadPoolExecutor
 import clashes
 import process_library as pl
 
-from . import covers, quality, rename
+from . import covers, pdf_repair, quality, rename
 
 # Published scans up to this resolution are looked at. 150 is readable; the old
 # copies at about 100 aren't always.
 POOR_DPI = 130
 # How many times the pixels across a page the original, and the new copy, must have
 WORTHWHILE = 1.25
+# The same for an original used as it is, which has no compressing to lose it again
+COARSER = 1.05
 WORKERS = 6
 
 
@@ -51,8 +58,11 @@ def old_copy(row) -> str:
     return os.path.join(folder(), rename.wanted_file(row["ArchiveId"].strip()))
 
 
-def new_copy(row) -> str:
-    return os.path.join(folder(), "new", rename.wanted_file(row["ArchiveId"].strip()))
+def new_copy(row, original=False) -> str:
+    """Where the new PDF is made. One that's the original has a folder of its own, so
+    a compressed one left waiting isn't taken for it."""
+    return os.path.join(folder(), "new", *(["originals"] if original else []),
+                        rename.wanted_file(row["ArchiveId"].strip()))
 
 
 def raw_file(row) -> str:
@@ -94,6 +104,9 @@ class Measurements:
         return self._remember(self._key(pdf, raw),
                               lambda: quality.difference(pdf, raw, pages, raw_pages))
 
+    def damage(self, pdf, raw) -> dict:
+        return self._remember("damage " + self._key(pdf, raw), lambda: quality.damage(pdf, raw))
+
     def save(self):
         """Adds to whatever another run has saved meanwhile."""
         os.makedirs(folder(), exist_ok=True)
@@ -124,6 +137,28 @@ def _look(row, below, seen):
         return {"row": row, "error": str(exc)}
 
 
+def _look_at_saving(row, seen):
+    """The same for --originals: a row whose published copy saved little, and is
+    coarser or damaged ("faults" says how)."""
+    staged, raw = pl.resolve_output_path(row), raw_file(row)
+    if not (os.path.isfile(staged) and os.path.isfile(raw)):
+        return None
+    if os.path.getsize(staged) * 100 < os.path.getsize(raw) * pl.COMPRESS_WORTHWHILE_PERCENT:
+        return None
+    try:
+        published, original = seen.measure(staged), seen.measure(raw)
+        found = seen.damage(staged, raw)
+        faults = list(found["faults"])
+        if original["width"] and quality.sharper(original, published, COARSER):
+            faults.append("coarser")
+        if not faults:
+            return None
+        return {"row": row, "published": published, "original": original,
+                "different": found["different"], "faults": faults}
+    except (quality.Unreadable, OSError) as exc:
+        return {"row": row, "error": str(exc)}
+
+
 def find(ctx, below) -> list:
     """Every published row to consider, coarsest first."""
     rows = [r for r in ctx.select("processed") if (r.get("ArchiveId") or "").strip()]
@@ -131,9 +166,13 @@ def find(ctx, below) -> list:
     print(f"replace: measuring {len(rows)} published PDF(s)…", flush=True)
     seen = Measurements()
     with ThreadPoolExecutor(WORKERS) as pool:
-        found = [f for f in pool.map(lambda r: _look(r, below, seen), rows) if f]
+        look = ((lambda r: _look_at_saving(r, seen)) if ctx.args.originals
+                else (lambda r: _look(r, below, seen)))
+        found = [f for f in pool.map(look, rows) if f]
     seen.save()
-    return sorted(found, key=lambda f: ("error" in f, f.get("published", {}).get("dpi", 0),
+    # Damaged ones first, then the coarsest. A drawn page has no dpi
+    return sorted(found, key=lambda f: ("error" in f, f.get("faults") == ["coarser"],
+                                        f.get("published", {}).get("dpi") or 0,
                                         f["row"]["ArchiveId"]))
 
 
@@ -165,7 +204,9 @@ def run(ctx) -> int:
     total = len(todo)
     if args.limit:
         todo = todo[:args.limit]
-    print(f"\nreplace: {total} published at {below} dpi or less from a sharper original"
+    what = ("barely smaller than a better original" if args.originals
+            else f"at {below} dpi or less from a sharper original")
+    print(f"\nreplace: {total} published {what}"
           + (f"; doing {len(todo)}" if len(todo) < total else "") + ":")
     for f in todo:
         print(f"  {_line(f)}")
@@ -173,14 +214,15 @@ def run(ctx) -> int:
         print("\n         DRY RUN — nothing compressed, uploaded or written.")
         return 0
 
-    exe, why = pl.find_pdfcompress()
-    if not exe:
+    exe, why = ("", "") if args.originals else pl.find_pdfcompress()
+    if not exe and not args.originals:
         print(f"replace: {why}")
         return 1
     counts = {"replaced": 0, "prepared": 0, "not better": 0, "failed": 0}
     ctx.progress.stage("replace", "Replacing", len(todo))
     for n, f in enumerate(todo, 1):
-        ctx.progress.item(n, rename.wanted_file(f["row"]["ArchiveId"]), "compressing")
+        ctx.progress.item(n, rename.wanted_file(f["row"]["ArchiveId"]),
+                          "preparing" if args.originals else "compressing")
         print(f"\n[{n}/{len(todo)}] {_line(f)}", flush=True)
         outcome = _replace(ctx, f, exe)
         if outcome == "stop":
@@ -197,15 +239,16 @@ def _line(f) -> str:
     row = f["row"]
     return (f"{row['ArchiveId'].removeprefix(pl.IA_ID_PREFIX)}  "
             f"{resolution(f['published'])} -> {resolution(f['original'])}, "
-            f"{f['original']['pages']} pages")
+            f"{f['original']['pages']} pages"
+            + (f"; {', '.join(f['faults'])}" if "faults" in f else ""))
 
 
 def _replace(ctx, f, exe) -> str:
     """One document, start to finish. Returns what happened, or "stop" when IA
     won't take any more."""
-    row = f["row"]
+    row, original = f["row"], ctx.args.originals
     identifier = row["ArchiveId"].strip()
-    staged, new = pl.resolve_output_path(row), new_copy(row)
+    staged, new = pl.resolve_output_path(row), new_copy(row, original)
     if os.path.basename(staged) != os.path.basename(new):
         print(f"        FAILED: its PDF isn't named after its item ({os.path.basename(new)}): "
               "correct the row first")
@@ -226,7 +269,11 @@ def _replace(ctx, f, exe) -> str:
               f"{f['original']['pages']}")
         os.remove(new)
         return "failed"
-    if not quality.sharper(made, f["published"], WORTHWHILE):
+    if original and (wrong := quality.complaint(new)):
+        print(f"        FAILED: the Internet Archive would refuse the original: {wrong}")
+        os.remove(new)
+        return "failed"
+    if not original and not quality.sharper(made, f["published"], WORTHWHILE):
         print(f"        not better once compressed ({resolution(made)}): left as it is")
         os.remove(new)
         return "not better"
@@ -268,11 +315,17 @@ def _replace(ctx, f, exe) -> str:
 
 
 def _prepare(ctx, row, exe, new):
-    """The raw file, compressed and tagged, at `new`. One a run stopped before
-    uploading left there is used again if the raw file hasn't changed since."""
+    """The raw file, compressed (or with --originals only cleaned) and tagged, at
+    `new`. One a run stopped before uploading left there is used again if the raw file
+    hasn't changed since."""
     raw = raw_file(row)
     if os.path.isfile(new) and os.path.getmtime(new) >= os.path.getmtime(raw):
-        print("        using the copy already compressed")
+        print("        using the copy already made")
+    elif ctx.args.originals:
+        os.makedirs(os.path.dirname(new), exist_ok=True)
+        changes = pdf_repair.prepare_for_compression(raw, new + ".part")
+        os.replace(new + ".part", new)
+        print("        using the original" + (f": {', '.join(changes)}" if changes else ""))
     else:
         started = time.time()
         pl.compress_to(exe, raw, new, pl.compress_options(ctx.args), verbose=ctx.args.verbose)
