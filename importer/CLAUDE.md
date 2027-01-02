@@ -303,8 +303,7 @@ State says where a row is; the date columns (`ArchiveUploaded`, `ArchiveVerified
   before the importer. The new copy is made in `replaced-files/new/` and only replaces the
   staged one after IA accepts it; the old PDF stays in `replaced-files/` (gitignored). A raw
   file that isn't the published scan (`quality.difference`: page count, three pages compared)
-  is listed, never replaced without `--different-scan --only`: the Fujica ST-705's is another
-  edition. Resolution counts only images covering half a page, so a small picture in a page of
+  is listed, never replaced without `--different-scan --only`, as it may be another edition. Resolution counts only images covering half a page, so a small picture in a page of
   real text isn't a poor scan.
 - `REQUIRED_FOR_PROCESS` holds back incomplete rows (an issue needs only Title and
   Description; a Library document its two overrides instead of Products). Held-back and already-uploaded rows are excluded **before** `--limit`.
