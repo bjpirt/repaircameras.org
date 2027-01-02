@@ -80,8 +80,11 @@ def run(args) -> int:
             return 1
         return 1 if covers.run(Context(args, pl.load_library(), repo_root, progress)) else 0
 
-    if not args.replace_poor and (args.below_dpi or args.different_scan):
-        print("process: --below-dpi and --different-scan go with --replace-poor")
+    if not args.replace_poor and (args.below_dpi or args.different_scan or args.originals):
+        print("process: --below-dpi, --originals and --different-scan go with --replace-poor")
+        return 1
+    if args.originals and args.below_dpi:
+        print("process: --originals goes by size and damage, not --below-dpi")
         return 1
     if args.different_scan and not args.only:
         print("process: --different-scan needs --only, to say which document")

@@ -2,13 +2,15 @@
 How sharp a PDF's scanned pages are, and whether two PDFs are the same scan.
 
 Used by `process --replace-poor` (replace.py) to find published copies much
-coarser than the raw files they came from. Resolution comes from poppler's image
+coarser than the raw files they came from, or damaged by compressing. Resolution comes from poppler's image
 list, so nothing is rendered: a page is as sharp as the finest images that cover
 half of it. A page no image covers is drawn (real text and lines), which has no
 resolution to lose, however coarse a picture or background it also has.
 """
 
 import io
+import os
+import re
 import statistics
 import subprocess
 
@@ -21,6 +23,11 @@ POINTS = 72             # to the inch: the unit of a PDF's page size
 THUMB = (48, 64)
 SAME_PAGE = 0.9         # correlation: the same scan gives 0.95 or more, another under 0.6
 SAME_SHAPE = 0.05       # how far apart two pages' proportions may be
+INK = 128               # darker than this is ink, when trimming a page's margins
+
+# Losing text: the original has this many characters a page, and the copy under this share
+SEARCHABLE = 50
+TEXT_KEPT = 0.5
 
 
 class Unreadable(Exception):
@@ -105,6 +112,17 @@ def _thumbnail(pdf: str, page: int):
         return image.width / image.height, list(image.resize(THUMB, Image.BOX).tobytes())
 
 
+def _trimmed(pdf: str, page: int):
+    """A small grey copy of what's printed on a page, without its margins."""
+    from PIL import Image
+
+    data = _poppler("pdftoppm", "-f", str(page), "-l", str(page), "-gray", "-scale-to", "600",
+                    pdf, text=False)
+    with Image.open(io.BytesIO(data)) as image:
+        ink = image.point(lambda v: 255 if v < INK else 0).getbbox()
+        return list(image.crop(ink).resize(THUMB, Image.BOX).tobytes())
+
+
 def _correlation(a, b) -> float:
     try:
         return statistics.correlation(a, b)
@@ -124,3 +142,67 @@ def difference(one: str, other: str, pages: int, other_pages: int) -> str:
         if _correlation(a, b) < SAME_PAGE:
             return f"page {page} looks different"
     return ""
+
+
+# -- damage done by compressing -----------------------------------------------------
+
+def _shapes(pdf: str) -> list:
+    """Each page's proportions, as it's shown."""
+    sizes, turned = [], []
+    for line in _poppler("pdfinfo", "-f", "1", "-l", "99999", pdf).splitlines():
+        if found := re.match(r"Page\s+\d+ size:\s+([\d.]+) x ([\d.]+)", line):
+            sizes.append((float(found[1]), float(found[2])))
+        elif found := re.match(r"Page\s+\d+ rot:\s+(\d+)", line):
+            turned.append(int(found[1]) % 180 != 0)
+    return [h / w if turn else w / h for (w, h), turn in zip(sizes, turned)]
+
+
+def complaint(pdf: str) -> str:
+    """The first thing poppler finds wrong with a PDF, or "". The Internet Archive makes
+    the same check, and refuses one that has anything."""
+    try:
+        done = subprocess.run(["pdftotext", pdf, os.devnull], capture_output=True, timeout=TIMEOUT)
+    except subprocess.TimeoutExpired:
+        raise Unreadable(f"pdftotext took over {TIMEOUT}s") from None
+    return done.stderr.decode("utf-8", "replace").strip().split("\n")[0]
+
+
+def _letters(pdf: str) -> int:
+    return len("".join(_poppler("pdftotext", pdf, "-").split()))
+
+
+def _shuffled(pages: int) -> list:
+    """The order pdfCompress once put a document's pages in, by sorting their
+    names as text: 1 to 10, then 100."""
+    return sorted(range(1, pages + 1), key=lambda n: f"{n:02d}.")
+
+
+def damage(copy: str, original: str) -> dict:
+    """What compressing did to a copy: {"faults": [...], "different": why it isn't a
+    copy of this original after all, or ""}."""
+    shapes, wanted = _shapes(copy), _shapes(original)
+    if len(shapes) != len(wanted):
+        return {"faults": [], "different":
+                f"{len(shapes)} pages published, {len(wanted)} in the original"}
+    pages = len(shapes)
+
+    def alike(page, other):
+        return (_correlation(_thumbnail(copy, page)[1], _thumbnail(original, other)[1]) >= SAME_PAGE
+                or _correlation(_trimmed(copy, page), _trimmed(original, other)) >= SAME_PAGE)
+
+    faults, different = [], ""
+    sample = sorted({max(1, round(pages * share)) for share in (0.1, 0.45, 0.8)})
+    unlike = [page for page in sample if not alike(page, page)]
+    if unlike:
+        order = _shuffled(pages)
+        if pages >= 100 and all(alike(page, order[page - 1]) for page in sample):
+            faults.append("pages out of order")
+        else:
+            different = f"page {unlike[0]} looks different"
+    # A shuffled copy's pages can't be matched up by number
+    if not faults and any(abs(a / b - 1) > SAME_SHAPE for a, b in zip(shapes, wanted)):
+        faults.append("pages the wrong shape")
+    letters = _letters(original)
+    if letters >= SEARCHABLE * pages and _letters(copy) < letters * TEXT_KEPT:
+        faults.append("text lost")
+    return {"faults": faults, "different": different}

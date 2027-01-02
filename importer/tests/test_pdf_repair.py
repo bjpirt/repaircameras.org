@@ -137,3 +137,26 @@ def test_tagging_repairs_staged_layers_so_poppler_reads_them_cleanly(plain, tmp_
     assert "default config" in poppler_errors()
     pl.tag_pdf(str(staged), str(staged), make_row("x", "x.pdf", "ready", Title="T"))
     assert poppler_errors() == ""
+
+
+def test_links_to_missing_pages_are_dropped(tmp_path):
+    path, out = tmp_path / "links.pdf", tmp_path / "out.pdf"
+    write_text_pdf(str(path), ["page 1", "page 2"])
+    with pikepdf.open(path, allow_overwriting_input=True) as pdf:
+        def link(**kw):
+            return pikepdf.Dictionary(Type=pikepdf.Name.Annot, Subtype=pikepdf.Name.Link,
+                                      Rect=pikepdf.Array([0, 0, 10, 10]), **kw)
+
+        def go_to(page):
+            return pikepdf.Array([page, pikepdf.Name.Fit])
+        pdf.pages[0].obj.Annots = pikepdf.Array([
+            link(Dest=go_to(None)),
+            link(A=pikepdf.Dictionary(S=pikepdf.Name.GoTo, D=go_to(None))),
+            link(Dest=go_to(pdf.pages[1].obj)),
+            link(A=pikepdf.Dictionary(S=pikepdf.Name.URI, URI=pikepdf.String("https://example.com"))),
+        ])
+        pdf.save(path)
+    assert pdf_repair.prepare_for_compression(str(path), str(out)) == ["dropped 2 broken link(s)"]
+    with pikepdf.open(out) as pdf:
+        assert len(pdf.pages[0].obj.Annots) == 2
+        assert pdf_repair.drop_broken_links(pdf) == 0

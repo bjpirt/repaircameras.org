@@ -1915,6 +1915,8 @@ def tag_pdf(src: str, dst: str, row: dict):
             print("        dropped an empty/broken form (/AcroForm) IA would reject")
         if pdf_repair.repair_layers(pdf):
             print("        repaired layers (/OCProperties) IA would reject")
+        if links := pdf_repair.drop_broken_links(pdf):
+            print(f"        dropped {links} link(s) to pages that aren't there")
         # set_pikepdf_as_editor=False: otherwise pikepdf stamps itself into
         # xmp:CreatorTool and overwrites what we set below.
         with pdf.open_metadata(set_pikepdf_as_editor=False) as meta:
@@ -2531,6 +2533,10 @@ def main(argv=None):
     pp.add_argument("--below-dpi", type=int, metavar="DPI",
                     help="with --replace-poor: look at scans published at this resolution "
                          "or less (default 130)")
+    pp.add_argument("--originals", action="store_true",
+                    help="with --replace-poor: instead, find published PDFs that compressing "
+                         "made little smaller but coarser, or that lost their text, page "
+                         "shapes or page order, and upload the raw file itself")
     pp.add_argument("--different-scan", action="store_true",
                     help="with --replace-poor --only: replace it even though the raw file "
                          "isn't the scan that was published (check it's the same document)")

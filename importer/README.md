@@ -36,7 +36,7 @@ and the tools it drives. It's a separate project with its own venv, so it isn't 
 `venv/bin/pdfcompress`.
 
 ```sh
-brew install ghostscript qpdf poppler jbig2enc coherentpdf
+brew install ghostscript qpdf poppler jbig2enc
 ```
 
 Rows with nothing staged need it — without it, `process` still handles the rest, and
@@ -304,6 +304,24 @@ uv run python process_library.py process --replace-poor --limit 10
 - A raw file that **isn't the scan that was published** (a different number of pages, or they
   look different) is listed but left alone, as it may be another edition. Once you've checked
   it, `--different-scan --only NAME` replaces it anyway.
+
+**`--replace-poor --originals`** instead looks for published PDFs that compressing made less than
+20% smaller, and uploads the raw file itself, cleaned and tagged. New files already go up that way;
+this is for those compressed before that rule:
+
+```sh
+uv run python process_library.py process --replace-poor --originals --dry-run
+uv run python process_library.py process --replace-poor --originals --limit 10
+```
+
+- It takes only the ones with something to gain: the raw file has at least 5% more pixels, or the
+  published copy lost its searchable text, its pages' shapes (wide ones shrunk onto a portrait
+  sheet) or their order (100 before 11). pdfCompress did all three until January 2027. The list
+  says which, damaged ones first.
+- An original with a fault the Internet Archive would refuse is reported as failed and left.
+- Everything else works as above, apart from `--below-dpi`, which it doesn't use. The new copies
+  are made in `replaced-files/new/originals/`.
+- The first run compares several hundred PDFs with their raw files, which takes about six minutes.
 
 Uploads request IA's **interactive** derive queue
 (`x-archive-interactive-priority: 1`). The default bulk queue runs at priority -6 and has

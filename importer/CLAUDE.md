@@ -304,7 +304,10 @@ State says where a row is; the date columns (`ArchiveUploaded`, `ArchiveVerified
   staged one after IA accepts it; the old PDF stays in `replaced-files/` (gitignored). A raw
   file that isn't the published scan (`quality.difference`: page count, three pages compared)
   is listed, never replaced without `--different-scan --only`, as it may be another edition. Resolution counts only images covering half a page, so a small picture in a page of
-  real text isn't a poor scan.
+  real text isn't a poor scan. **`--originals`** makes it look for copies at least
+  `COMPRESS_WORTHWHILE_PERCENT` of their raw file's size that are coarser (1.05x) or damaged
+  (`quality.damage`: text, page shapes or page order lost, as pdfCompress did until January
+  2027), and upload the raw file through `prepare_for_compression` and `tag_pdf`.
 - `REQUIRED_FOR_PROCESS` holds back incomplete rows (an issue needs only Title and
   Description; a Library document its two overrides instead of Products). Held-back and already-uploaded rows are excluded **before** `--limit`.
 - `reconcile_output_paths()` runs first over every frozen row **without an ArchiveId**,
@@ -337,7 +340,7 @@ State says where a row is; the date columns (`ArchiveUploaded`, `ArchiveVerified
   without the default configuration `/D` the standard requires (Word's Acrobat PDFMaker
   writes a header/footer layer and no `/D`; poppler: `Expected the default config`).
   `repair_layers` adds a `/D` turning every layer on, or drops `/OCProperties` if it lists
-  none. `tag_pdf` runs both repairs too, so already-staged files heal on re-run.
+  none. Links to pages that aren't in the file make poppler warn too; `drop_broken_links`. `tag_pdf` runs these repairs too, so already-staged files heal on re-run.
   To check a file the way IA does: `pdftotext f.pdf /dev/null` must print nothing.
 - PDF metadata (`PDF_METADATA`) via pikepdf XMP with `set_pikepdf_as_editor=False`,
   saved linearized.
