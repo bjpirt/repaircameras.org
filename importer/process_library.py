@@ -1917,6 +1917,8 @@ def tag_pdf(src: str, dst: str, row: dict):
             print("        repaired layers (/OCProperties) IA would reject")
         if links := pdf_repair.drop_broken_links(pdf):
             print(f"        dropped {links} link(s) to pages that aren't there")
+        if profiles := pdf_repair.drop_broken_profiles(pdf):
+            print(f"        dropped {profiles} corrupted colour profile(s)")
         # set_pikepdf_as_editor=False: otherwise pikepdf stamps itself into
         # xmp:CreatorTool and overwrites what we set below.
         with pdf.open_metadata(set_pikepdf_as_editor=False) as meta:

@@ -156,8 +156,11 @@ get through. So:
   of `pdfunite` pointing at the wrong object, which IA rejects as "Syntax error detected
   in pdf data". IA rejects layers (`/OCProperties`) without their required default
   settings (`/D`) the same way; Word's Acrobat plug-in writes them for headers and footers,
-  so they're given settings that show every layer. Tagging repairs forms and layers too, so
-  a file already staged with either is fixed by the next run without recompressing. A file that needs a password to _open_
+  so they're given settings that show every layer. Corrupted colour profiles are replaced by
+  the plain grey, RGB or CMYK that viewers use in their place, so the pages look the same, and
+  links to pages that aren't in the file are removed. Tagging makes all these repairs too
+  (apart from decrypting), so a file already staged with one is fixed by the next run without
+  recompressing. A file that needs a password to _open_
   still fails. To check a file the way IA does, `pdftotext file.pdf /dev/null` should
   print nothing.
 

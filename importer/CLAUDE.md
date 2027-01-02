@@ -340,7 +340,9 @@ State says where a row is; the date columns (`ArchiveUploaded`, `ArchiveVerified
   without the default configuration `/D` the standard requires (Word's Acrobat PDFMaker
   writes a header/footer layer and no `/D`; poppler: `Expected the default config`).
   `repair_layers` adds a `/D` turning every layer on, or drops `/OCProperties` if it lists
-  none. Links to pages that aren't in the file make poppler warn too; `drop_broken_links`. `tag_pdf` runs these repairs too, so already-staged files heal on re-run.
+  none. Links to pages that aren't in the file make poppler warn too; `drop_broken_links`. So do
+  corrupted ICC colour profiles; `drop_broken_profiles` names the plain colours viewers
+  use in their place. `tag_pdf` runs these repairs too, so already-staged files heal on re-run.
   To check a file the way IA does: `pdftotext f.pdf /dev/null` must print nothing.
 - PDF metadata (`PDF_METADATA`) via pikepdf XMP with `set_pikepdf_as_editor=False`,
   saved linearized.
